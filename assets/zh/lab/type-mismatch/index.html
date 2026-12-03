@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS 应答类型与查询类型不一致 — Doviren</title>
+<meta name="description" content="实测中 24 次应答段里没有所查类型的记录，且全部集中在同一个域名。原始行逐条公开，单一出口不足以判定原因，因此不推断劫持或污染。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/lab/type-mismatch/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/type-mismatch/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/type-mismatch/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/type-mismatch/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="DNS 应答类型与查询类型不一致 — Doviren">
+<meta property="og:description" content="实测中 24 次应答段里没有所查类型的记录，且全部集中在同一个域名。原始行逐条公开，单一出口不足以判定原因，因此不推断劫持或污染。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/lab/type-mismatch/">
+<meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-type-mismatch.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"DNS 应答类型与查询类型不一致 — Doviren","description":"实测中 24 次应答段里没有所查类型的记录，全部集中在同一个域名，逐行公开，不推断劫持或污染。附复跑命令与换出口、改用 TCP/53 的对照方法：单一出口下成因无法区分。","url":"https://hub.piccalc.com/zh/lab/type-mismatch/","temporalCoverage":"2026-12-02","inLanguage":"zh-CN","creator":{"@type":"Organization","name":"Doviren"},"license":"https://creativecommons.org/licenses/by/4.0/","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02/.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02/.json"}]}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DNS 应答类型与查询类型不一致 — Doviren">
+<meta name="twitter:description" content="实测中 24 次应答段里没有所查类型的记录，且全部集中在同一个域名。原始行逐条公开，单一出口不足以判定原因，因此不推断劫持或污染。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/type-mismatch/" lang="en">English</a><a href="/zh/lab/type-mismatch/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a> · <a href="/zh/">返回主页</a></p>
+<h1>DNS 应答类型与查询类型不一致</h1>
+<div class="lab-answer">519 次成功应答里，有 24 次的 answer 段不含所查询的记录类型。它们全部来自样本中的同一个域名，分布在 5 种查询类型、5 个解析器上。我们把逐行数据放出来，不推断原因。</div>
+<h2>原始行</h2>
+<p>下面是 24 行里的前 14 行。完整集合在 CSV，JSON 里保留的是每条应答记录，不只是第一条。</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/lab/lab-type-mismatch.png" alt="type-mismatch — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>文章插图</b> · 图取自本页公布的 DNS 应答类型与查询类型不一致 实测数据，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+</figure>
+<div class="lab-scroll"><table class="labtable "><thead><tr><th>域名</th><th>所查类型</th><th>解析器</th><th>应答条数</th><th>实际类型</th><th>值</th></tr></thead><tbody><tr><td>wikipedia.org</td><td>MX</td><td>8.8.8.8</td><td>1</td><td>A</td><td>31.13.88.26</td></tr><tr><td>wikipedia.org</td><td>TXT</td><td>8.8.8.8</td><td>1</td><td>A</td><td>31.13.68.169</td></tr><tr><td>wikipedia.org</td><td>NS</td><td>8.8.8.8</td><td>1</td><td>A</td><td>31.13.94.41</td></tr><tr><td>wikipedia.org</td><td>SOA</td><td>8.8.8.8</td><td>1</td><td>A</td><td>31.13.73.169</td></tr><tr><td>wikipedia.org</td><td>CNAME</td><td>8.8.8.8</td><td>1</td><td>A</td><td>31.13.73.9</td></tr><tr><td>wikipedia.org</td><td>MX</td><td>1.1.1.1</td><td>1</td><td>A</td><td>31.13.73.169</td></tr><tr><td>wikipedia.org</td><td>TXT</td><td>1.1.1.1</td><td>1</td><td>A</td><td>199.16.158.182</td></tr><tr><td>wikipedia.org</td><td>NS</td><td>1.1.1.1</td><td>1</td><td>A</td><td>31.13.106.4</td></tr><tr><td>wikipedia.org</td><td>CNAME</td><td>1.1.1.1</td><td>1</td><td>A</td><td>31.13.73.9</td></tr><tr><td>wikipedia.org</td><td>SOA</td><td>1.1.1.1</td><td>1</td><td>A</td><td>199.59.148.229</td></tr><tr><td>wikipedia.org</td><td>MX</td><td>1.0.0.1</td><td>1</td><td>A</td><td>199.16.158.9</td></tr><tr><td>wikipedia.org</td><td>TXT</td><td>1.0.0.1</td><td>1</td><td>A</td><td>31.13.73.169</td></tr><tr><td>wikipedia.org</td><td>NS</td><td>1.0.0.1</td><td>1</td><td>A</td><td>31.13.73.9</td></tr><tr><td>wikipedia.org</td><td>SOA</td><td>1.0.0.1</td><td>1</td><td>A</td><td>199.59.148.20</td></tr></tbody></table></div>
+<h2>异常的形状</h2>
+<p>这 24 行查的都是 <code>wikipedia.org</code>，所查类型分别是 MX（5 次）、TXT（5 次）、NS（5 次）、CNAME（5 次）、SOA（4 次）；返回的值落在 157.240.17.35、199.16.158.182、199.16.158.9、199.59.148.20、199.59.148.229、199.59.148.96 …… 等。同一时刻对该域发 A 查询，拿到的是 199.16.158.182 这类地址。</p><p>观测到此为止。我们不把它叫劫持、污染、配置错误或过滤——单一出口下这些无法区分，贴标签就等于说了数据撑不起的话。</p>
+<h2>复跑时该盯哪一行</h2>
+<p>看这 24 行时，先记下它们全部来自同一个域名、分布在哪些查询类型和哪几台解析器上，再去 CSV 里找同一时刻对该域名的 A 查询返回了什么。这一步能把「应答段里没有所查类型」和「完全没应答」分开。若你有另一条出口，用同一组查询重跑一遍：行消失、换一组值、或只在 UDP 下出现，都是可以记录的结果。不要把单一出口的观测直接写成对某个网络状况的定性结论。</p>
+
+<section class="v126-tcp" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">同一出口的传输对照：UDP/53 与 TCP/53</h2>
+<p style="margin:0 0 10px">我们用同一进程、同一时刻、同一出口，把同一组 40 次查询（8 个公共解析器 × wikipedia.org 的 5 种非 A 记录）在两种传输上各跑一遍。40 次 UDP/53 查询里 38 次收到应答：25 条只带 A 记录、13 条应答段为空、2 次超时；38 条应答中没有一条包含所查类型。</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>传输方式</th><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>查询数</th><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>可用应答</th><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>含所查类型</th><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>UDP/53</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>40</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>38</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>25 条仅 A、13 条空、2 次超时</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>TCP/53</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>40</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>—</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>35 次连接重置、5 次其它错误</td></tr></tbody></table></div>
+<p style="margin:12px 0 10px">TCP/53 一条可比应答都没拿到：40 次里 35 次连接被重置、5 次以其它错误结束，没有可摆到 UDP 旁边的响应。同一出口再试 DNS-over-HTTPS 通道，返回 HTTP 403。我们把这些失败也逐行公开，不拿推测值补空。</p>
+<p style="margin:0 0 10px">所以这份对照不能判定原因：它只说明该出口上 UDP/53 与 TCP/53 表现不同，且没有第二个观察点可用。海外出口对照仍未做，本页也不把这些行标成劫持、解析器策略或区域变更。</p>
+<p style="margin:0"><code>python3 tools/collect_dns_tcp.py</code> · <a href="/lab/data/tcp-control-2026-12-03.csv">对照 CSV</a> · <a href="/lab/data/tcp-control-2026-12-03.json">对照 JSON</a></p>
+</section>
+<h2>为什么留着而不是删掉</h2>
+<p>悄悄剔掉不好看的行，这份实测就不再可复现。41 次超时也照同样理由以 timeout 留在 CSV 里。如果你重跑一次这些行消失了，那本身也是值得记下来的结果。</p>
+<h2>自己核</h2>
+<pre class="labcode"><code>python3 tools/collect_dns.py
+grep -v &quot;,ok,&quot; assets/lab/data/measurement-2026-12-02.csv</code></pre><p><a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a>。相关：<a href="/zh/lab/record-coverage/">哪些记录类型真会应答</a>、<a href="/zh/lab/public-resolvers/">八个公共解析器实测</a>。</p>
+<h2>换一个出口复跑</h2>
+<p>单一出口分不清「应答异常」到底来自链路上的改写、解析器策略，还是区域本身的变化。要自己核，就换一条网络用同一组查询重跑，或改用 TCP/53 再问一次：<code>dig +tcp wikipedia.org A</code>。如果这些行消失、换了值、或只在 UDP 下出现，差异本身就是值得公开的结果。原始 24 行照原样留着，不因为后来的一次复跑就回头给它们贴标签。</p>
+<div class="labcta"><a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/lab/mx-lookup/">回到正常的记录 →</a></div>
+
+<section class="v131-labtool prose" style="margin-top:18px">
+<h2>自己动手复核</h2><p>实测中 24 次应答段里没有所查类型的记录，且全部集中在同一个域名。原始行逐条公开，单一出口不足以判定原因，因此不推断劫持或污染。. 本页「type-mismatch」这一组数据里，如果你怀疑自己的出口不同，<a href="/zh/dns/">DNS 查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 提供三个本地复核入口，不会保存查询。</p></section>
+
+<section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「DNS 应答类型与查询类型不一致」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「DNS 应答类型与查询类型不一致」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> · <a href="/zh/privacy/">隐私</a> · <a href="/zh/terms/">条款</a> · <a href="/zh/sources/">数据来源</a> · <a href="/zh/contact/">联系</a></span>
+<span class="tiny">反常的行照原样保留，不写我们核不了的原因。</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

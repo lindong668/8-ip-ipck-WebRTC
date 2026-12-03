@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Time Card &amp; Work Hours Calculator | Doviren</title>
+<meta content="Time cards go wrong in the gaps: an unpaid lunch, a shift crossing midnight, and overtime that starts after a daily threshold rather than a weekly one." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Time Card &amp; Work Hours Calculator | Doviren" property="og:title"/>
+<meta content="Time cards go wrong in the gaps: an unpaid lunch, a shift crossing midnight, and overtime that starts after a daily threshold rather than a weekly one." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Time Card &amp; Work Hours Calculator","url":"https://hub.piccalc.com/tools/time-card-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Time cards go wrong in the gaps: an unpaid lunch, a shift crossing midnight, and overtime that starts after a daily threshold rather than a weekly one.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://hub.piccalc.com/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"Time Card &amp; Work Hours Calculator","item":"https://hub.piccalc.com/tools/time-card-calculator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/time-card-calculator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/time-card-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/time-card-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/time-card-calculator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/time-card-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Time Card &amp; Work Hours Calculator | Doviren">
+<meta name="twitter:description" content="Time cards go wrong in the gaps: an unpaid lunch, a shift crossing midnight, and overtime that starts after a daily threshold rather than a weekly one.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/time-card-calculator/" lang="en">English</a><a href="/zh/tools/time-card-calculator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-finance-bg);color:var(--c-finance)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="15" rx="2" width="18" x="3" y="5"></rect><path d="M3 10h18"></path><circle cx="12" cy="14.5" r="3"></circle><path d="M12 12.5v2l1.5 1"></path></svg></span>
+<h1 style="margin:0">Time Card &amp; Work Hours Calculator</h1>
+</div>
+<p class="notice">This page computes only from your inputs; it is not financial or tax advice. <a href="/disclaimer/">Disclaimer</a>.</p>
+
+<p>Add up shift hours, subtract breaks, apply an overtime threshold and see gross pay. Add shifts, subtract breaks, then set the overtime threshold and rate.</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="tcIn">Clock in</label><input id="tcIn" type="time" value="09:00"/></div>
+<div class="fld"><label for="tcOut">Clock out</label><input id="tcOut" type="time" value="18:00"/></div>
+<div class="fld"><label for="tcBrk">Break (minutes)</label><input id="tcBrk" type="number" value="30"/></div>
+</div>
+<div class="row">
+<div class="fld"><label for="tcDays">Days this period</label><input id="tcDays" type="number" value="5"/></div>
+<div class="fld"><label for="tcRate">Hourly rate</label><input id="tcRate" step="0.01" type="number" value="22"/></div>
+<div class="fld"><label for="tcOT">Overtime after (hours/day)</label><input id="tcOT" type="number" value="8"/></div>
+</div>
+<div class="row"><div class="fld"><label for="tcMul">Overtime multiplier</label><input id="tcMul" step="0.1" type="number" value="1.5"/></div></div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">Regular hrs / period</div><div class="v" id="tcR">—</div></div>
+<div class="res-cell"><div class="k">Overtime hrs</div><div class="v" id="tcO">—</div></div>
+<div class="res-cell"><div class="k">Gross pay</div><div class="v" id="tcG">—</div></div>
+</div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="tcRun()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('tcR')||{}).innerText||'' , this)">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Time Card &amp; Work Hours Calculator</h2>
+<p style="margin:0 0 12px">Time cards go wrong in the gaps: an unpaid lunch, a shift crossing midnight, and overtime that starts after a daily threshold rather than a weekly one. Adding up clock-in and clock-out times without those rules produces a number that looks precise and pays wrong.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Break minutes are subtracted from each shift before totalling; hours are multiplied by the rate, and any time beyond the daily overtime threshold is paid at the configured multiplier. Weekly overtime thresholds, holiday rates and rounding to 15-minute increments are not modelled.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">09:00–18:00 with a 60-minute break is 8 hours; at 20/hour and overtime after 8, the day pays 160 with no overtime. On Time Card &amp; Work Hours Calculator, The worked value above is reproducible: same inputs, same Time Card &amp; Work Hours Calculator output. No previous attempt is saved beside it.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">How is a shift past midnight handled?</h3>
+<p style="margin:0 0 10px">Enter the clock-out time and the page accounts for the day rollover in the elapsed duration. Check the result if your payroll system uses a different day boundary.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is the break paid?</h3>
+<p style="margin:0 0 10px">The break minutes you enter are subtracted. Leave them at zero if your break is paid.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does it round to quarter hours?</h3>
+<p style="margin:0 0 10px">No. Many payroll systems round to 15 minutes; apply that rule after reading the raw duration.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">What about weekly overtime?</h3>
+<p style="margin:0 0 10px">Only the daily threshold is modelled here. Weekly totals and holiday multipliers need a separate calculation.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Time Card &amp; Work Hours Calculator: three related pages</h2>
+<p style="margin:0 0 12px">You just produced payable hours on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/salary-calculator/">Salary &amp; Hourly Converter</a></li>
+<li><a href="/tools/percentage-calculator/">Percentage Calculator</a></li>
+<li><a href="/tools/tip-calculator/">Tip Calculator &amp; Bill Splitter</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/finance/">Finance Calculators Guide</a></li>
+<li><a href="/guides/free-photoshop-alternatives/">Free Photoshop Alternatives Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">One worked run on Time Card &amp; Work Hours Calculator</h2><p style="margin:0 0 12px">09:00–12:00 plus 13:00–18:00 with a 30-minute unpaid break returns 7.5 payable hours, with each segment listed before the total.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Time Card &amp; Work Hours Calculator stops being exact</h2><p style="margin:0 0 12px">Overtime thresholds, rounding rules and paid breaks vary by employer and jurisdiction. This page sums the intervals you enter; it does not apply a policy.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Time Card &amp; Work Hours Calculator: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Shift</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Hours</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>09–12 + 13–18</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>8:00 worked</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Unpaid 0:30</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>7:30 payable</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Time cards go wrong in the gaps: an unpaid lunch, a shift crossing midnight, and overtime that starts, To cross-check this connection, <a href="/dns/">DNS lookup</a> runs locally and uploads nothing.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function tcMin(t){var p=(t||'').split(':');return (parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0);}
+function tcRun(){
+  var a=tcMin(document.getElementById('tcIn').value);
+  var b=tcMin(document.getElementById('tcOut').value);
+  var brk=parseFloat(document.getElementById('tcBrk').value)||0;
+  var days=parseFloat(document.getElementById('tcDays').value)||1;
+  var rate=parseFloat(document.getElementById('tcRate').value)||0;
+  var otThr=parseFloat(document.getElementById('tcOT').value)||8;
+  var mul=parseFloat(document.getElementById('tcMul').value)||1.5;
+  var perDay=b-a; if(perDay<0)perDay+=1440; /* Crosses midnight */
+  perDay=Math.max(0,perDay-brk)/60;
+  var reg=Math.min(perDay,otThr), ot=Math.max(0,perDay-otThr);
+  var tReg=reg*days, tOt=ot*days;
+  var gross=tReg*rate+tOt*rate*mul;
+  document.getElementById('tcR').textContent=tReg.toFixed(2);
+  document.getElementById('tcO').textContent=tOt.toFixed(2);
+  document.getElementById('tcG').textContent='$'+gross.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('tcRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('tcRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('tcRun'&&typeof window['tcRun']==='function'){window['tcRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{tcRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

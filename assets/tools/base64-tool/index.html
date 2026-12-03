@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Base64 Encode / Decode — Free Online Tool | Doviren</title>
+<meta content="Encode and decode Base64 with correct UTF-8 handling, so emoji and accents survive the round trip. Base64 is a transport encoding, not a lock." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Base64 Encode / Decode — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Encode and decode Base64 with correct UTF-8 handling, so emoji and accents survive the round trip. Base64 is a transport encoding, not a lock." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 Encode / Decode","url":"https://hub.piccalc.com/tools/base64-tool/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Base64 is a transport encoding, not a lock. Encoding happens on UTF-8 bytes, so a character outside ASCII becomes two to four bytes before the six-bit groupin","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"Base64 Encode / Decode","item":"https://hub.piccalc.com/tools/base64-tool/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/base64-tool/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/base64-tool/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/base64-tool/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/base64-tool/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/base64-tool/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Base64 Encode / Decode — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Encode and decode Base64 with correct UTF-8 handling, so emoji and accents survive the round trip. Base64 is a transport encoding, not a lock.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/base64-tool/" lang="en">English</a><a href="/zh/tools/base64-tool/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="7" rx="1.5" width="7" x="3" y="4"></rect><rect height="7" rx="1.5" width="7" x="14" y="13"></rect><path d="M6.5 11v3a3 3 0 0 0 3 3h1.5"></path><path d="M17.5 13v-3a3 3 0 0 0-3-3H13"></path></svg></span>
+<h1 style="margin:0">Base64 Encode / Decode</h1></div>
+
+<p>Encode and decode Base64 with correct UTF-8 handling, so emoji and accents survive the round trip. Paste text or a data URI, then choose encode or decode to see the result.</p></div>
+<div class="panel"><div class="fld"><label for="bIn">Text</label><textarea id="bIn" placeholder="Type text, or paste Base64 to decode"></textarea></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap">
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="bEnc()">Encode →</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('bOut').value,this)">Copy</button></div>
+<button class="btn-o" onclick="bDec()">← Decode</button></div>
+<div id="bMsg"></div>
+<div class="fld" style="margin-top:12px"><label>Result</label><textarea id="bOut" readonly=""></textarea></div>
+</div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Base64 Encode / Decode</h2>
+<p style="margin:0 0 12px">Base64 is a transport encoding, not a lock. People reach for it when an API wants a binary blob inside a JSON string, or when a data URI has to carry a small icon inline. The failure that brings most people here is a round trip that mangles emoji or accented letters.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Encoding happens on UTF-8 bytes, so a character outside ASCII becomes two to four bytes before the six-bit grouping is applied. Decoding reverses that byte stream back through UTF-8. Output grows by roughly a third, and there is no key, no salt and no secrecy of any kind.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">Encoding &#x27;café ☕&#x27; yields &#x27;Y2Fmw6kg4piV&#x27; — the accented é and the coffee emoji survive a decode-and-encode round trip intact. On Base64 Encode / Decode, That figure is the tool's full output for these inputs. Base64 Encode / Decode shows no intermediate rounding and keeps no session log.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is Base64 safe for passwords?</h3>
+<p style="margin:0 0 10px">No. Anyone can decode it instantly. It is a way to represent bytes as text, not a way to protect them.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why does my output contain + and / instead of just letters?</h3>
+<p style="margin:0 0 10px">Those are part of standard Base64&#x27;s 64-character alphabet. URL-safe variants replace them with - and _, which this page does not substitute automatically.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why did another tool produce different text for the same word?</h3>
+<p style="margin:0 0 10px">It probably encoded a different byte encoding, such as Latin-1. UTF-8 input is what this page assumes.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does padding matter?</h3>
+<p style="margin:0 0 10px">The trailing = characters pad the final group to a multiple of four. Some parsers tolerate their absence, others do not.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Base64 Encode / Decode: three related pages</h2>
+<p style="margin:0 0 12px">You just produced Base64 text on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/url-encoder/">URL Encoder / Decoder</a></li>
+<li><a href="/tools/hash-generator/">Hash Generator</a></li>
+<li><a href="/tools/jwt-decoder/">JWT Decoder</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/text/">Text &amp; Code Tools Guide</a></li>
+<li><a href="/guides/compress-images-without-losing-quality/">Compress Images Without Losing Quality</a></li>
+<li><a href="/guides/compress-images-without-losing-quality/">Compress Images Without Losing Quality Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A value you can reproduce on Base64 Encode / Decode</h2><p style="margin:0 0 12px">Typing Hello, world into the encode box gives SGVsbG8sIHdvcmxk; pasting that string back into decode returns the original text, including the comma and the space.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Base64 Encode / Decode stops being exact</h2><p style="margin:0 0 12px">Base64 is an encoding, not encryption. Binary files whose bytes are not UTF-8 text will decode into mojibake here, because this page treats the result as a string.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Base64 Encode / Decode: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Action</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Result</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Encode `Hello, world`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>SGVsbG8sIHdvcmxk</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Decode `SGVsbG8=`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Hello</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Encode and decode Base64 with correct UTF-8 handling, so emoji and accents survive the round trip, The same exit also shows up in <a href="/network/webrtc/">WebRTC leak test</a>; the query never leaves your browser.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function bMsg(t,ok){document.getElementById('bMsg').innerHTML='<div class="'+(ok?'ok-t':'err-t')+'">'+t+'</div>';}
+function bEnc(){
+  var v=document.getElementById('bIn').value;
+  if(!v){bMsg('Type something to encode.',false);return;}
+  try{document.getElementById('bOut').value=btoa(unescape(encodeURIComponent(v)));bMsg('Encoded.',true);}
+  catch(e){bMsg('Error: '+e.message,false);}
+}
+function bDec(){
+  var v=document.getElementById('bIn').value.trim();
+  if(!v){bMsg('Paste Base64 to decode.',false);return;}
+  try{document.getElementById('bOut').value=decodeURIComponent(escape(atob(v.replace(/\s/g,''))));bMsg('Decoded.',true);}
+  catch(e){bMsg('Not valid Base64: '+e.message,false);}
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('bEnc'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('bEnc'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    /* 首屏不预跑：空输入只会显示报错/假结果，等用户输入后由按钮触发 */
+  }catch(e){console.warn(e);}
+});
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

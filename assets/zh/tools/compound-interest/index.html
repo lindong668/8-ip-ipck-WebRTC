@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>复利计算器 — 免费在线工具 | Doviren</title>
+<meta content="复利问题里最容易被藏起来的是时间假设：每月追加的钱是期初还是期末到账，年利率到底按什么频次生效。 按任意计息频率推算储蓄增长。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="复利计算器 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="复利问题里最容易被藏起来的是时间假设：每月追加的钱是期初还是期末到账，年利率到底按什么频次生效。 按任意计息频率推算储蓄增长。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"复利计算器","url":"https://hub.piccalc.com/zh/tools/compound-interest/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"复利问题里最容易被藏起来的是时间假设：每月追加的钱是期初还是期末到账，年利率到底按什么频次生效。年利率先按复利频次拆开，每期作用一次；每月追加按期末普通年金计入。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"财务计算","item":"https://hub.piccalc.com/zh/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"复利计算器","item":"https://hub.piccalc.com/zh/tools/compound-interest/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/compound-interest/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/compound-interest/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/compound-interest/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/compound-interest/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/compound-interest/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="复利计算器 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="复利问题里最容易被藏起来的是时间假设：每月追加的钱是期初还是期末到账，年利率到底按什么频次生效。 按任意计息频率推算储蓄增长。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/compound-interest/" lang="en">English</a><a href="/zh/tools/compound-interest/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-finance-bg);color:var(--c-finance)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M3 20h18"></path><path d="M4 17c3 0 4-4 7-4s4-6 9-6"></path><path d="M17 4l3 3-3 3"></path></svg></span>
+<h1 style="margin:0">复利计算器</h1>
+</div>
+<p class="notice">这页只按输入参数算数，不含费率、税费或机构口径，不构成理财或税务建议。 <a href="/zh/disclaimer/">免责声明</a>。</p>
+
+<p>按任意计息频率推算储蓄增长。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="ciP">初始金额</label><input id="ciP" type="number" value="10000"/></div>
+<div class="fld"><label for="ciR">年利率（%）</label><input id="ciR" step="0.01" type="number" value="7"/></div>
+<div class="fld"><label for="ciY">年数</label><input id="ciY" type="number" value="20"/></div>
+</div>
+<div class="row">
+<div class="fld"><label for="ciN">每年计息次数</label><select id="ciN" onchange="ciRun()">
+<option value="1">按年</option><option value="2">按半年</option><option value="4">按季</option>
+<option selected="" value="12">按月</option><option value="365">按日</option></select></div>
+<div class="fld"><label for="ciC">每月追加投入</label><input id="ciC" type="number" value="250"/></div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="ciRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('ciF')||{}).innerText||'' , this)">复制</button></div>
+<div class="res-grid" style="margin-top:14px">
+<div class="res-cell"><div class="k">最终余额</div><div class="v" id="ciF">—</div></div>
+<div class="res-cell"><div class="k">累计投入</div><div class="v" id="ciC2">—</div></div>
+<div class="res-cell"><div class="k">总利息</div><div class="v" id="ciI">—</div></div>
+</div>
+<div id="ciTbl" style="margin-top:14px"></div></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于复利计算器</h2>
+<p style="margin:0 0 12px">复利问题里最容易被藏起来的是时间假设：每月追加的钱是期初还是期末到账，年利率到底按什么频次生效。这两处差一点，二十年后的余额差得比多数人想的多。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">年利率先按复利频次拆开，每期作用一次；每月追加按期末普通年金计入。算的是名义利率，所以「6% 按月复利」并不等于 6% 的实际年利率。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">1 万本金、6%、20 年、按月复利、每月追加 200，期末接近 12.5 万，其中 4.8 万来自追加本身。在复利计算器上点「复制」把数字以纯文本带走。复利计算器不保留上一次的运行记录。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">扣通胀了吗？</h3>
+<p style="margin:0 0 10px">没有，全部是按你填的币种计的名义金额，购买力不在模型里。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">「每年复利次数」改的到底是什么？</h3>
+<p style="margin:0 0 10px">它同时决定利率被拆几份、一共存在多少个计息期。标称利率不变，频次越高余额越大。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">含税费吗？</h3>
+<p style="margin:0 0 10px">不含。可以把税费折成更低的有效利率，或在结果之后另行扣除，本页都不建模。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">利率填 0 怎么还在涨？</h3>
+<p style="margin:0 0 10px">因为追加额一直在累加，零利率下的增长就只是你投进去的总和。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完复利计算器之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出长期本息。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/discount-calculator/">折扣计算器</a></li>
+<li><a href="/zh/tools/roi-calculator/">投资回报与盈亏平衡计算器</a></li>
+<li><a href="/zh/tools/time-card-calculator/">工时计算器</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/finance/">财务计算分类指南</a></li>
+<li><a href="/zh/guides/generate/">generate 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">复利计算器：输入到输出核对</h2><p style="margin:0 0 12px">本金 10,000、年利率 5%、按月复利 10 年且不追加投入，期末约 16,470，其中约 6,470 是利息。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">复利计算器：什么时候会不准</h2><p style="margin:0 0 12px">公式假设利率固定，且不计税费与中途取出；名义利率不变时，复利频率不同结果也不同。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">复利计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">复利频率</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">10 年后余额</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>按月</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 16,470</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>按年</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 16,289</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 复利问题里最容易被藏起来的是时间假设：每月追加的钱是期初还是期末到账，年利率到底按什么频次生效。 按任意计息频率推算储蓄增长。，同一个网络出口还能用 <a href="/zh/dns/">DNS 查询</a> 交叉验证，查询内容不会离开浏览器。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function ciRun(){
+  var P=parseFloat(document.getElementById('ciP').value)||0;
+  var r=parseFloat(document.getElementById('ciR').value)/100||0;
+  var y=parseFloat(document.getElementById('ciY').value)||0;
+  var n=parseInt(document.getElementById('ciN').value,10)||12;
+  var c=parseFloat(document.getElementById('ciC').value)||0;
+  if(y<=0){document.getElementById('ciF').textContent='—';return;}
+  var bal=P, contributed=P, rows=[];
+  for(var yr=1;yr<=Math.round(y);yr++){
+    for(var k=0;k<n;k++){
+      bal=bal*(1+r/n);
+      bal+=c*(12/n);
+      contributed+=c*(12/n);
+    }
+    if(yr%Math.ceil(y/10)===0||yr===Math.round(y))rows.push({y:yr,bal:bal});
+  }
+  var interest=bal-contributed;
+  document.getElementById('ciF').textContent=fMoney(bal);
+  document.getElementById('ciC2').textContent=fMoney(contributed);
+  document.getElementById('ciI').textContent=fMoney(interest);
+  var h='<div class="panel"><div class="panel-t">逐年明细</div><table class="tbl"><thead><tr><th>年份</th><th>余额</th></tr></thead><tbody>';
+  rows.forEach(function(x){h+='<tr><td>'+x.y+'</td><td>'+fMoney(x.bal)+'</td></tr>';});
+  h+='</tbody></table><p class="note">每月追加投入按与余额相同的计息频率复利计算。</p></div>';
+  document.getElementById('ciTbl').innerHTML=h;
+}
+function fMoney(x){return '¥'+x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('ciRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('ciRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('ciRun'&&typeof window['ciRun']==='function'){window['ciRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{ciRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

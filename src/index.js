@@ -1,0 +1,479 @@
+// hub.piccalc.com · 统一入口 v1.4
+// 静态页由 ASSETS 提供；/network/* 走 8 号原 handler（IP 查询 / WebRTC 原页面）；
+// /api/* 走 8 号原接口；/dns/* 走 DNS 原 handler。站内任何跳转都不出现第二个域名。
+import ipck from './ipck-handler.js';
+import dns from './dns-handler.js';
+import { DYNAMIC_SEO, ldFor } from './seo.js';
+
+const DNS_PREFIX = /^\/(zh\/)?dns(\/|$)/;
+const NET_PREFIX = /^\/(zh\/)?network(\/|$)/;
+
+// 合并站路径 → 8 号原站路径
+function ipckPath(p) {
+  // 8 号原站真实路径：/en/、/en/ip-lookup/、/en/webrtc-leak/、/zh/、/zh/ip-lookup/…
+  const zh = p.startsWith('/zh/');
+  let rest = p.replace(/^\/zh\/network/, '').replace(/^\/network/, '');
+  const map = { '/': '', '/ip/': 'ip-lookup', '/webrtc/': 'webrtc-leak' };
+  const slug = map[rest] !== undefined ? map[rest] : rest.replace(/^\/+|\/+$/g, '');
+  return (zh ? '/zh/' : '/en/') + (slug ? slug + '/' : '');
+}
+
+// 把 8 号渲染出来的页面里所有站内链接，前缀到 /network/（中文 /zh/network/）下。
+// /api/*、静态资源、外链、锚点一律不动 —— 前端脚本 fetch('/api/...') 用的是单引号，不受影响。
+function rewriteIpck(txt, isZh) {
+  const skip = /^\/(api|assets|geo|favicon|sitemap|robots|version|ads|__)/;
+  const short = { '/ip-lookup/': '/ip/', '/webrtc-leak/': '/webrtc/' };
+  const legal = /^\/(about|privacy|terms|data-rights|contact|sources|disclaimer)\/?$/;
+  const fix = (h) => {
+    if (!h || h.startsWith('http') || h.startsWith('//') || h.startsWith('#') ||
+        h.startsWith('mailto:') || h.startsWith('data:') || skip.test(h)) return h;
+    let q = h.split('?')[0].split('#')[0];
+    if (!q.startsWith('/')) return h;
+    const zhLink = q.startsWith('/zh/') || q === '/zh';
+    if (q.startsWith('/en/')) q = '/' + q.slice(4);
+    else if (q.startsWith('/zh/')) q = '/' + q.slice(4);
+    else if (q === '/en' || q === '/zh') q = '/';
+    q = short[q] || q;
+    // 法律页指向全站统一页，不再落到 8 号自带的法律页
+    if (legal.test(q)) return (zhLink ? '/zh' : '') + q;
+    const base = zhLink ? '/zh/network' : '/network';
+    if (q === '/') return base + '/';
+    return base + q;
+  };
+  let out = txt.replace(/(href|content|action)="(\/[^""]*)"/g,
+                        (m, a, h) => a + '="' + fix(h) + '"');
+  out = out.replace(/(href|content)="https:\/\/hub\.piccalc\.com(\/[^""]*)"/g,
+                    (m, a, h) => a + '="https://hub.piccalc.com' + fix(h) + '"');
+  // v1.22：JSON-LD 里的 item/url 是 JSON 字符串，不走 href 替换；单独把旧站绝对路径
+  // 映射到合并站规范路径，避免结构化数据指向 /en/* 这类不存在的 URL。
+  out = out.replace(/(<script[^>]*application\/ld\+json[^>]*>)([\s\S]*?)(<\/script>)/g,
+    (m, a, b, c) => a + b.replace(/https:\/\/hub\.piccalc\.com(\/[^"\s]*)/g,
+      (mm, h) => 'https://hub.piccalc.com' + fix(h)) + c);
+  return out.replace(/\/network\/\//g, '/network/').replace(/\/zh\/network\/\//g, '/zh/network/');
+}
+
+
+
+// ---------------- v1.8 统一 UI ----------------
+const HUB_ICONS = '<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+  + '<link rel="icon" href="/favicon.ico" sizes="any">'
+  + '<link rel="apple-touch-icon" href="/apple-touch-icon.png">';
+const HUB_CSS_LINK = '<link rel="stylesheet" href="/assets/hub-unify.css">';
+
+// 8 号 handler 返回 nonce-based CSP：style-src 'nonce-xxx'。
+// 注入的样式表必须带同一个 nonce，否则浏览器直接不解析（v1.8 第一版就栽在这）。
+function cspNonce(res) {
+  const c = res.headers.get('content-security-policy') || '';
+  const m = c.match(/style-src[^;]*'nonce-([^']+)'/);
+  return m ? m[1] : '';
+}
+
+// v1.20：动态模块顶栏改成和静态页完全一样的 .hubbar —— 左上角站名、四个模块、
+// 右上角语言下拉一个字都不变，点进 IP / DNS 不再像换了套导航。
+function hubBar(zh, mod, path) {
+  const home = zh ? '/zh/' : '/';
+  const items = zh
+    ? [['在线工具','/zh/tools/'],['导航目录','/zh/nav/'],['网络自查','/zh/network/'],['DNS 查询','/zh/dns/'],['实测实验室','/zh/lab/']]
+    : [['Tools','/tools/'],['Directory','/nav/'],['Network','/network/'],['DNS','/dns/'],['Lab','/lab/']];
+  let enUrl, zhUrl;
+  if (mod === 'network') {
+    const rest = path.replace(/^\/zh\/network/, '').replace(/^\/network/, '');
+    enUrl = '/network' + rest; zhUrl = '/zh/network' + rest;
+  } else { enUrl = '/dns/'; zhUrl = '/zh/dns/'; }
+  const cur = zh ? '中文' : 'English';
+  const links = items.map(x => '<a href="' + x[1] + '">' + x[0] + '</a>').join('');
+  return '<div class="hubbar"><a class="brand" href="' + home + '">Doviren</a>'
+    + '<nav class="hubnav">' + links + '</nav>'
+    + '<details class="lang"><summary>' + cur + ' ▾</summary><div class="langmenu">'
+    + '<a href="' + enUrl + '" lang="en">English</a><a href="' + zhUrl + '" lang="zh-CN">中文</a>'
+    + '</div></details></div>';
+}
+
+// 模块头放在顶栏下面、页面内容区顶部：大标题 + 返回主页 + 本模块自己的子页入口。
+// 不再占用网站顶栏，也不会和「在线工具 / 导航目录」那排混在一起。
+function hubMod(zh, mod, path) {
+  const home = zh ? '/zh/' : '/';
+  const title = mod === 'network'
+    ? (zh ? 'IP 查询 · 个人网络状态与安全排查' : 'IP Lookup · Network Status & Security Check')
+    : (zh ? 'DNS 查询' : 'DNS Lookup');
+  let sub;
+  if (mod === 'network') {
+    sub = zh
+      ? [['总览','/zh/network/'],['IP 归属','/zh/network/ip/'],['WebRTC 泄露','/zh/network/webrtc/']]
+      : [['Overview','/network/'],['IP Lookup','/network/ip/'],['WebRTC Leak','/network/webrtc/']];
+  } else {
+    sub = zh
+      ? [['DNS 查询','/zh/dns/'],['使用指南','/zh/guides/dns/']]
+      : [['DNS Lookup','/dns/'],['Guide','/guides/dns/']];
+  }
+  const links = sub.map(x => {
+    const active = path === x[1] || (x[1].endsWith('/') && path.startsWith(x[1]) && x[1] !== (zh ? '/zh/network/' : '/network/') && x[1] !== (zh ? '/zh/dns/' : '/dns/'));
+    return '<a href="' + x[1] + '"' + (active ? ' class="is-active"' : '') + '>' + x[0] + '</a>';
+  }).join('');
+  return '<div class="hub-mod"><div class="hub-mod-title">' + title + '</div>'
+    + '<a class="hub-mod-home" href="' + home + '">← ' + (zh ? '返回主页' : 'Home') + '</a>'
+    + '<nav class="hub-mod-sub">' + links + '</nav></div>';
+}
+
+function hubFoot(zh) {
+  const p = zh ? '/zh' : '';
+  const L = zh
+    ? {home:'首页',about:'关于',privacy:'隐私',terms:'条款',sources:'数据来源',contact:'联系',
+       tiny:'工具运算在浏览器本地完成。',cookie:'隐私与 Cookie',rights:'数据权利'}
+    : {home:'Home',about:'About',privacy:'Privacy',terms:'Terms',sources:'Sources',contact:'Contact',
+       tiny:'Tools run locally in your browser.',cookie:'Privacy & Cookies',rights:'Data rights'};
+  return '<footer class="hubfoot homecenter"><span>© Doviren · <a href="' + p + '/">' + L.home + '</a></span>'
+    + '<span><a href="' + p + '/about/">' + L.about + '</a> · '
+    + '<a href="' + p + '/privacy/">' + L.privacy + '</a> · '
+    + '<a href="' + p + '/terms/">' + L.terms + '</a> · '
+    + '<a href="' + p + '/sources/">' + L.sources + '</a> · '
+    + '<a href="' + p + '/contact/">' + L.contact + '</a></span>'
+    + '<span class="tiny">' + L.tiny + (zh ? '' : ' ') + '<a href="' + p + '/privacy/">' + L.cookie + '</a> · '
+    + '<a href="' + p + '/data-rights/">' + L.rights + '</a>。</span></footer>';
+}
+
+// 收敛 DNS 页：34 条未发布语种 hreflang、footer 旧 /en/ 与 /zh/dns/ 路径全部清掉，
+// 中英 canonical / hreflang 各自正确指向。
+function cleanDns(html, zh) {
+  const HOST = 'https://hub.piccalc.com';
+  html = html.replace(/<link[^>]*rel="alternate"[^>]*hreflang="[^"]*"[^>]*>\s*/gi, '');
+  const tags = '<link rel="alternate" hreflang="en" href="' + HOST + '/dns/">\n'
+    + '<link rel="alternate" hreflang="zh-CN" href="' + HOST + '/zh/dns/">\n'
+    + '<link rel="alternate" hreflang="x-default" href="' + HOST + '/dns/">\n';
+  html = html.replace('</head>', tags + '</head>');
+  html = html.replace(/<link rel="canonical" href="[^"]*">/i,
+                      '<link rel="canonical" href="' + HOST + (zh ? '/zh/dns/' : '/dns/') + '">');
+  html = html.replace(/(<meta[^>]*property="og:url"[^>]*content=")[^"]*(")/i,
+                      '$1' + HOST + (zh ? '/zh/dns/' : '/dns/') + '$2');
+  const mapEn = {'/en/guide/':'/guides/dns/','/en/about/':'/about/','/en/privacy/':'/privacy/','/en/terms/':'/terms/','/en/contact/':'/contact/'};
+  const mapZh = {'/zh/dns/guide/':'/zh/guides/dns/','/zh/dns/about/':'/zh/about/','/zh/dns/privacy/':'/zh/privacy/','/zh/dns/terms/':'/zh/terms/','/zh/dns/contact/':'/zh/contact/'};
+  const map = zh ? mapZh : mapEn;
+  for (const [from, to] of Object.entries(map)) {
+    html = html.split(HOST + from).join(HOST + to);
+    html = html.split('"' + from + '"').join('"' + to + '"');
+  }
+  return html;
+}
+
+function unify(html, zh, mod, path, nonce) {
+  if (!html || html.indexOf('<body') < 0) return html;
+  // 左上角/标签页不再出现品牌自称：标题与 og 里的 "· Doviren" 去掉，og:site_name 用模块名
+  if (mod === 'network') {
+    html = html.replace(/\s*·\s*Doviren/g, '');
+    html = html.replace(/(property="og:site_name" content=")Doviren(")/g,
+                        '$1' + (zh ? '网络自查' : 'Network Tools') + '$2');
+    // 原站自带的两处旧合规入口彻底删掉：页脚 legalbar（关于本站/隐私政策…）和
+    // 「本页相关」里混进去的合规链接。工具入口已移到模块头，整站合规页统一走 hubfoot。
+    html = html.replace(/<footer class="ipck-legalbar">[\s\S]*?<\/footer>/gi, '');
+    html = html.replace(/<nav class="ipck-sc-related"[\s\S]*?<\/nav>/gi, '');
+  } else {
+    // DNS 原站页脚有两套重复的合规链接（legalbar + fnav）和一条独立语言链接。
+    // 删掉链接，只留「免费 DNS 解析查询…」与 flag-icons / DB-IP 的许可署名文字；
+    // 合规页统一走 hubfoot，语言统一走顶栏下拉。
+    html = html.replace(/<div class="legalbar"[^>]*>[\s\S]*?<\/div>/gi, '');
+    html = html.replace(/<div class="fnav"[^>]*>[\s\S]*?<\/div>/gi, '');
+  }
+  html = html.replace(/<link[^>]*rel=["'](?:icon|apple-touch-icon|shortcut icon)["'][^>]*>/gi, '');
+  const cssLink = nonce
+    ? '<link rel="stylesheet" href="/assets/hub-unify.css" nonce="' + nonce + '">'
+    : HUB_CSS_LINK;
+  html = html.replace('</head>', HUB_ICONS + cssLink + '</head>');
+  html = html.replace(/<body([^>]*)>/i,
+                      (m, a) => '<body' + a + '>' + hubBar(zh, mod, path) + hubMod(zh, mod, path));
+  html = html.replace(/<\/body>/i, hubFoot(zh) + '</body>');
+  return html;
+}
+
+
+// ---------------- v1.27 · 动态页真实输出整改 ----------------
+// 关键顺序：unify() 会把 network 页 title 里的「· Doviren」剥掉，
+// 所以 SEO 覆盖必须放在 unify() 之后，否则写了又被删。
+function escHtml(v) {
+  return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// 8 个动态页逐页独立的 title / desc / JSON-LD / og:image。
+// 原 8 号 handler 的字典与渲染逻辑一个字不动，只在统一收敛层覆盖最终 HTML。
+function seoOverride(html, path, nonce) {
+  const seo = DYNAMIC_SEO[path];
+  if (!seo) return html;
+  const H = 'https://hub.piccalc.com';
+  const t = escHtml(seo.title), d = escHtml(seo.desc);
+  // CSP 是 script-src 'nonce-xxx'：无 nonce 的内联 <script> 会被浏览器直接忽略，
+  // JSON-LD 也就读不到。保持 LD 内联但带上同一个 nonce。
+  const LN = nonce ? ' nonce="' + nonce + '"' : '';
+  html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>' + t + '</title>');
+  html = html.replace(/<meta name="description" content="[^"]*">/,
+                      '<meta name="description" content="' + d + '">');
+  html = html.replace(/(<meta property="og:title" content=")[^"]*(")/, '$1' + t + '$2');
+  html = html.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + d + '$2');
+  html = html.replace(/(<meta name="twitter:title" content=")[^"]*(")/, '$1' + t + '$2');
+  html = html.replace(/(<meta name="twitter:description" content=")[^"]*(")/, '$1' + d + '$2');
+  if (html.indexOf('og:image') < 0) {
+    html = html.replace('</head>', '<meta property="og:image" content="' + H + '/og.png">\n'
+      + '<meta name="twitter:image" content="' + H + '/og.png">\n</head>');
+  } else if (html.indexOf('twitter:image') < 0) {
+    html = html.replace('</head>', '<meta name="twitter:image" content="' + H + '/og.png">\n</head>');
+  }
+  // 整段替换：原站 LD 的 @id / url / isPartOf / 面包屑在 rewriteIpck 后全部塌成
+  // 同一个 /network/ URL，且带 FAQPage。这里给出与页面一致的 WebApplication +
+  // BreadcrumbList，URL 全部等于 canonical（带尾斜杠），不带 FAQPage。
+  html = html.replace(/<script[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/,
+    '<script type="application/ld+json"' + LN + '>' + ldFor(path, seo) + '</script>');
+  return html;
+}
+
+// 把 8 号原站 7 段内联脚本 + 1 段内联 CSS 换成带同一 nonce 的静态外链。
+// nonce 由原响应 CSP 提供，script-src / style-src 都认带 nonce 的外链（CSP3）。
+// 静态文件由 tools/extract_runtime.py 从真实渲染输出逐字节提取，不是重写模块。
+const RUNTIME_FILES = {
+  '/network/': 'en-overview', '/network/ip/': 'en-ip', '/network/webrtc/': 'en-rtc',
+  '/zh/network/': 'zh-overview', '/zh/network/ip/': 'zh-ip', '/zh/network/webrtc/': 'zh-rtc',
+};
+function externalizeRuntime(html, path, nonce) {
+  const file = RUNTIME_FILES[path];
+  if (!file) return html;
+  const N = nonce ? ' nonce="' + nonce + '"' : '';
+  html = html.replace(/<style[^>]*nonce="[^"]*"[^>]*>[\s\S]*?<\/style>/,
+                      '<link rel="stylesheet" href="/assets/network.css"' + N + '>');
+  html = html.replace(/(<script)([^>]*nonce="[^"]*"[^>]*>)([\s\S]*?)(<\/script>)/g,
+    function (m, a, b, c, z) {
+      if (/application\/ld\+json/.test(b)) return m;   // LD 保留内联
+      return '';                                       // 运行时移走
+    });
+  html = html.replace('</body>',
+    '<script' + N + ' src="/assets/network-runtime/' + file + '.js"></script>\n</body>');
+  return html;
+}
+
+
+export default {
+  async fetch(req, env, ctx) {
+    const res = await handleFetch(req, env, ctx);
+    const h = new Headers(res.headers);
+    const ctNow = h.get('Content-Type') || '';
+    if (ctNow.startsWith('text/html') && !ctNow.includes('charset')) h.set('Content-Type', 'text/html; charset=utf-8');
+    if (!h.has('X-Content-Type-Options')) h.set('X-Content-Type-Options', 'nosniff');
+    if (!h.has('Referrer-Policy')) h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    if (!h.has('X-Frame-Options')) h.set('X-Frame-Options', 'SAMEORIGIN');
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+  },
+  async scheduled(event, env, ctx) {
+    if (ipck.scheduled) return ipck.scheduled(event, env, ctx);
+  },
+};
+
+async function handleFetch(req, env, ctx) {
+    const u = new URL(req.url);
+    const p = u.pathname;
+
+    // [v1.33] 尾斜杠归一：探测制，不依赖 Accept 头。
+    // v1.31/v1.32 用 includes('text/html') 判定，导致 Accept:*/* 的社交卡片抓取、
+    // Twitterbot、部分 CLI 直接落到 404 或 200 不归一（/network/ip、/dns 尤其明显）。
+    // 改为只看「GET/HEAD + 无扩展名 + 目标目录有静态壳」，任何客户端都走同一条 301。
+    // 放在 DNS/NET 分支之前，动态页也能命中；/api、/version.txt、/robots.txt 排除。
+    if ((req.method === 'GET' || req.method === 'HEAD')
+        && p !== '/' && !p.endsWith('/') && !/\.[a-z0-9]+$/i.test(p)
+        && !p.startsWith('/api/') && p !== '/version.txt' && p !== '/robots.txt') {
+      const probe = await env.ASSETS.fetch(new Request(u.origin + p + '/' + u.search));
+      if (probe.status === 200) {
+        return new Response('', { status: 301, headers: {
+          'Location': u.origin + p + '/' + u.search,
+          'Cache-Control': 'public, max-age=3600',
+          'Vary': 'Accept',
+        } });
+      }
+    }
+
+    // [v1.33] N11 · /index.html 变体归一到规范目录（只在该目录静态壳存在时 301）。
+    // /dns/index.html、/network/index.html 没有静态壳，保持 404，不制造新 URL。
+    if ((req.method === 'GET' || req.method === 'HEAD') && p.endsWith('/index.html')) {
+      const dir = p.slice(0, -'index.html'.length);
+      const ip = await env.ASSETS.fetch(new Request(u.origin + dir + u.search));
+      if (ip.status === 200) {
+        return new Response('', { status: 301, headers: {
+          'Location': u.origin + dir + u.search,
+          'Cache-Control': 'public, max-age=3600',
+        } });
+      }
+    }
+
+    // [v1.33] N10 · /404/ 与 /zh/404/ 是错误页的实体，不该作为可索引 200 页面。
+    // 用对应语言的 404 内容回 404 状态；/404.html 本身是 CF 约定文件，保持原样。
+    if (p === '/404/' || p === '/zh/404/') {
+      const zh404 = p.startsWith('/zh/');
+      const nfp = zh404 ? '/zh/404/index.html' : '/404.html';
+      const nf = await env.ASSETS.fetch(new Request(new URL(nfp, u.origin)));
+      if (nf.status === 200) {
+        const nh = new Headers(nf.headers);
+        nh.set('Cache-Control', 'no-store');
+        nh.set('X-Robots-Tag', 'noindex, nofollow');
+        return new Response(nf.body, { status: 404, headers: nh });
+      }
+      return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+    }
+
+    // ---- DNS 模块 ----
+    if (DNS_PREFIX.test(p) || p === '/api/dns') {
+      let sub = p.replace(/^\/dns/, '').replace(/^\/zh\/dns/, '');
+      let mapped = sub || '/';
+      if (p.startsWith('/zh/')) mapped = '/zh-CN' + (sub === '/' ? '/' : sub);
+      if (p === '/api/dns') mapped = '/api/dns';
+      // 关键修复：保留 query string。之前 new URL(mapped, origin) 把 ?name=...&type=... 丢了，
+      // DNS 前端 fetch('/api/dns?name=...') 收到空参数，页面显示「未查询到解析记录」。
+      const u2 = new URL(mapped + u.search, u.origin);
+      const res = await dns.fetch(new Request(u2.toString(), req), env, ctx);
+      const ct = (res.headers.get('content-type') || '');
+      if (!ct.includes('text/html')) return res;   // /api/dns 直接原样返回
+      // DNS 站把 canonical / og:url 按「请求 URL 的 origin + /」生成，会指到 hub 根域。
+      // 收敛到 /dns/ 或 /zh/dns/，避免全站 canonical 串味。
+      const pref = p.startsWith('/zh/') ? '/zh/dns/' : '/dns/';
+      let b = await res.text();
+      b = b.replace(/(href|content)="https:\/\/hub\.piccalc\.com\/"/g,
+                    '$1="https://hub.piccalc.com' + pref + '"');
+      // 中文 DNS 站的 canonical / og:url 写的是 /zh-CN/，收敛成 /zh/dns/
+      b = b.replace(/https:\/\/hub\.piccalc\.com\/zh-CN\//g,
+                    'https://hub.piccalc.com/zh/dns/');
+      b = b.replace(/(href)="\/zh-CN\//g, '$1="/zh/dns/');
+      b = b.replace(/(href|content)="\/"/g, '$1="' + pref + '"');
+      // DNS 自带合规链接是裸路径 /about /privacy /terms /contact，
+      // 指到全站统一合规页（带尾斜杠），避免落到不存在的静态页或 DNS 自己的旧页。
+      for (const k of ['about','privacy','terms','contact','disclaimer','sources','data-rights']) {
+        const re2 = new RegExp('(href)="/' + k + '"', 'g');
+        b = b.replace(re2, '$1="/' + k + '/"');
+      }
+      const dnsZh = p.startsWith('/zh/');
+      // 单独 Cookie 弹窗：整段同意栏脚本失效（真标签本来已 0，这里连运行时分支一起断）
+      b = b.replace(/getElementById\(['"]cookiebar['"]\)/g, "getElementById('__hub_disabled_cookiebar__')");
+      b = cleanDns(b, dnsZh);
+      // [v1.25] The DNS tool is the highest-traffic entry point; give the measurement
+      // data a real internal link here instead of leaving /lab/ reachable only from home.
+      const labPre = dnsZh ? '/zh' : '';
+      const labBlock = dnsZh
+        ? '<section class="prose" style="margin-top:18px"><h2>这组数字我们真的测过</h2>' +
+          '<p>本页查的是一次解析结果；<a href="' + labPre + '/lab/">实测实验室</a>公开的是另一类东西：向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 都可下载。解析器的时延中位数、同一条记录在不同解析器上的剩余 TTL、以及应答段里没有所查类型的那些行，都在里面。</p>' +
+          '<p><a class="btnlink" href="' + labPre + '/lab/public-resolvers/">八个解析器实测 →</a> · ' +
+          '<a class="btnlink" href="' + labPre + '/lab/ttl-cache/">为什么 TTL 会不一样 →</a> · ' +
+          '<a class="btnlink" href="' + labPre + '/lab/type-mismatch/">那些反常的行 →</a></p></section>'
+        : '<section class="prose" style="margin-top:18px"><h2>We measured this — see the raw data</h2>' +
+          '<p>This page answers one lookup. The <a href="' + labPre + '/lab/">measurement lab</a> publishes something else: 560 plain UDP/53 queries against eight public resolvers, with the per-query CSV and full JSON available to download. Resolver latency medians, differing remaining TTLs for the same record, and the rows whose answer section did not contain the requested type are all there.</p>' +
+          '<p><a class="btnlink" href="' + labPre + '/lab/public-resolvers/">Eight resolvers, measured →</a> · ' +
+          '<a class="btnlink" href="' + labPre + '/lab/ttl-cache/">Why TTLs disagree →</a> · ' +
+          '<a class="btnlink" href="' + labPre + '/lab/type-mismatch/">The odd rows, published →</a></p></section>';
+      if (b.indexOf('</main>') >= 0) b = b.replace('</main>', labBlock + '</main>', 1);
+      // [v1.31] 核心网络子页入链过少：DNS 结果页再补 3 条 network 链接（中英各一套）
+      const netBlock = dnsZh
+        ? '<section class="prose" style="margin-top:14px"><h2>同一次连接还能查什么</h2>' +
+          '<p>解析结果之外，<a href="/zh/network/ip/">查本机 IP 与归属</a>能显示这个出口的国家和 ASN；' +
+          '<a href="/zh/network/webrtc/">WebRTC 泄露自查</a>检查浏览器暴露的地址是否与出口一致；' +
+          '<a href="/zh/network/">网络总览</a>把三者放在一起看。</p></section>'
+        : '<section class="prose" style="margin-top:14px"><h2>What else this connection can tell you</h2>' +
+          '<p>Beyond the answer section, <a href="/network/ip/">IP lookup</a> shows the country and ASN of this exit, ' +
+          '<a href="/network/webrtc/">WebRTC leak test</a> checks whether the browser exposes a different public address, ' +
+          'and the <a href="/network/">network overview</a> puts all three together.</p></section>';
+      if (b.indexOf('</main>') >= 0) b = b.replace('</main>', netBlock + '</main>', 1);
+      // v1.22 dns ld url：原站 WebApplication.url 用内部首页路径，合并后应为 /dns/ 或 /zh/dns/
+      const dnsCanon = (b.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+      if (dnsCanon) b = b.replace(/"url"\s*:\s*"https:\/\/hub\.piccalc\.com\/(?:zh-CN\/|zh\/)?"(\s*[,}])/g,
+                                  '"url":' + JSON.stringify(dnsCanon) + '$1');
+      const dnsNonce = cspNonce(res);
+      b = unify(b, dnsZh, 'dns', p, dnsNonce);
+      b = seoOverride(b, p, dnsNonce);
+      const dh = new Headers(res.headers);
+      dh.set('Cache-Control', 'public, max-age=0, must-revalidate');
+      return new Response(b, { status: res.status, headers: dh });
+    }
+
+    // [v1.28] 8 号原站遗留在 /network/ 下的法务页不再可达：
+    // ipckPath() 会把 /network/about/ 映射到旧 About（含合并残留），
+    // 统一 301 到 hub 自己的合规页，避免第二套可索引文本。
+    const LEGACY_LEGAL = /^\/(zh\/)?network\/(about|privacy|terms|contact|sources|disclaimer|data-rights)\/?$/;
+    const legalHit = p.match(LEGACY_LEGAL);
+    if (legalHit) {
+      const pre = legalHit[1] || '';
+      return new Response('', { status: 301, headers: {
+        'Location': 'https://hub.piccalc.com/' + pre + legalHit[2] + '/',
+        'Cache-Control': 'public, max-age=3600',
+      } });
+    }
+
+    // ---- 网络模块：8 号原站完整页面（IP 归属 / WebRTC 自查）----
+    if (NET_PREFIX.test(p)) {
+      const zh = p.startsWith('/zh/');
+      const mapped = ipckPath(p);
+      const u2 = new URL(mapped + u.search, u.origin);
+      const res = await ipck.fetch(new Request(u2.toString(), req), env, ctx);
+      const ct = (res.headers.get('content-type') || '');
+      if (!ct.includes('text/html')) return res;
+      const raw = rewriteIpck(await res.text(), zh);
+      const netNonce = cspNonce(res);
+      let body = unify(raw, zh, 'network', p, netNonce);
+      body = externalizeRuntime(body, p, netNonce);
+      body = seoOverride(body, p, netNonce);
+      const nh = new Headers(res.headers);
+      // 页面外壳不含访客 IP，可缓存；/api/* 仍由 8 号 handler 返回 no-store。
+      nh.set('Cache-Control', 'public, max-age=0, must-revalidate');
+      return new Response(body, { status: res.status, headers: nh });
+    }
+
+    // ---- 8 号原有接口 ----
+    if (p.startsWith('/api/')) return ipck.fetch(req, env, ctx);
+
+    // [v1.28] 部署自检口：原先只在子 handler 里定义、index.js 不路由，线上实测 404。
+    // 这里直出，数字与当前仓库一致（232 个 URL / 235 个 HTML）。
+    if (p === '/version.txt') {
+      let geoV = 'unknown', geoRows = 'unknown';
+      try {
+        const gm = await env.ASSETS.fetch(new Request(u.origin + '/geo/meta.json'));
+        if (gm.ok) { const j = await gm.json(); geoV = j.version || 'unknown'; geoRows = j.rowCount || 'unknown'; }
+      } catch (_) { /* 库未随包部署时如实报 unknown，不编值 */ }
+      const v = [
+        'BUILD_ID=HUB-V133-20261203',
+        'BUILD_DATE=2026-12-03T16:10:00+08:00',
+        'BUILD_SHA=2e14d06c',
+        'GEO_VERSION=' + geoV,
+        'GEO_ROWS=' + geoRows,
+        'SITE=Doviren / hub.piccalc.com',
+        'SITEMAP_URLS=232',
+        'STATIC_HTML_PAGES=235',
+        'DYNAMIC_PAGES=8',
+        '',
+      ].join('\n');
+      return new Response(v, { status: 200, headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+      } });
+    }
+
+    // 其余全部静态资源（尾斜杠归一已在 handleFetch 入口统一处理）
+    // [v1.31] 数据资产不再对匿名公开。geodb.js 走 env.ASSETS 内部绑定读取，
+    // 不经过本路由；公开访问一律 404，避免 360 MB 库被整包镜像 / 刷出网。
+    if (p.startsWith('/geo/')) {
+      return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+    }
+    let assetRes = await env.ASSETS.fetch(req);
+    // [v1.31] /geo/ 公开路由已 404；内部 env.ASSETS 读取不走这里，无需长缓存包装。
+    // [v1.29] CF Workers Assets 默认给静态文件 max-age=0，浏览器每次进站都要
+    // 对 CSS / JS 发一次条件请求，v1.27 外置出去的 90 KB runtime 等于白拆。
+    // 文件名不带内容哈希，所以不用 immutable（改版会拿到旧文件），用一天 +
+    // must-revalidate：重复访问走缓存，发版后一天内自动收敛。
+    if (assetRes.status === 200 && !p.endsWith('.html') && !p.endsWith('.xml') && !p.endsWith('.txt')
+        && (p.startsWith('/assets/') || /\.(?:css|js|svg|png|ico|webp|jpe?g|gif|woff2?)$/i.test(p))) {
+      const ah = new Headers(assetRes.headers);
+      ah.set('Cache-Control', 'public, max-age=86400, must-revalidate');
+      assetRes = new Response(assetRes.body, { status: 200, headers: ah });
+    }
+    // [v1.25] Explicit 404 fallback. With run_worker_first=true the Worker is the
+    // last hop, so relying only on assets.not_found_handling is not enough: serve
+    // /404.html ourselves for navigation requests that found no asset.
+    if (assetRes.status === 404 && (req.headers.get('accept') || '').indexOf('text/html') >= 0) {
+      const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', u.origin)));
+      if (nf.status === 200) {
+        const h = new Headers(nf.headers); h.set('Cache-Control', 'no-store');
+        return new Response(nf.body, { status: 404, headers: h });
+      }
+    }
+    return assetRes;
+}

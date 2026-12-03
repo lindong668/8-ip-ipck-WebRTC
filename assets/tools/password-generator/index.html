@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Password Generator — Free Online Tool | Doviren</title>
+<meta content="Generate strong passwords locally with crypto-grade randomness and no ambiguous characters option. Length usually buys more than a few extra characters." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Password Generator — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Generate strong passwords locally with crypto-grade randomness and no ambiguous characters option. Length usually buys more than a few extra characters." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Password Generator","url":"https://hub.piccalc.com/tools/password-generator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Password strength is mostly length, and the fastest way to lose it is a character policy that shrinks the alphabet. Characters are drawn from the character se","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://hub.piccalc.com/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"Password Generator","item":"https://hub.piccalc.com/tools/password-generator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/password-generator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/password-generator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/password-generator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/password-generator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/password-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Password Generator — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Generate strong passwords locally with crypto-grade randomness and no ambiguous characters option. Length usually buys more than a few extra characters.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/password-generator/" lang="en">English</a><a href="/zh/tools/password-generator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-generate-bg);color:var(--c-generate)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="11" rx="2" width="16" x="4" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15.5" r="1.5"></circle></svg></span>
+<h1 style="margin:0">Password Generator</h1></div>
+
+<p>Generate strong passwords locally with crypto-grade randomness and no ambiguous characters option. Set length and character options, then generate a password locally.</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="pwLen">Length</label><input id="pwLen" max="128" min="4" type="number" value="20"/></div>
+<div class="fld"><label for="pwN">How many</label><input id="pwN" max="50" min="1" type="number" value="1"/></div>
+</div>
+<div class="row">
+<div class="fld"><label><input checked="" id="pwU" onchange="pwRun()" type="checkbox"/> A–Z</label></div>
+<div class="fld"><label><input checked="" id="pwL" onchange="pwRun()" type="checkbox"/> a–z</label></div>
+<div class="fld"><label><input checked="" id="pwD" onchange="pwRun()" type="checkbox"/> 0–9</label></div>
+<div class="fld"><label><input checked="" id="pwS" onchange="pwRun()" type="checkbox"/> Symbols</label></div>
+</div>
+<div class="fld"><label><input id="pwA" onchange="pwRun()" type="checkbox"/> Avoid look-alikes (0 O l I 1)</label></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="pwRun()">Generate</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('pwOut').value,this)">Copy</button></div>
+<div class="fld" style="margin-top:12px"><label>Result</label><textarea id="pwOut" readonly="" style="min-height:110px;font-family:var(--mono);font-size:13px"></textarea></div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">Entropy</div><div class="v" id="pwE">—</div></div>
+<div class="res-cell"><div class="k">Charset</div><div class="v" id="pwC">—</div></div>
+</div>
+
+<p class="note">Generated with crypto.getRandomValues — nothing is stored or sent anywhere.</p></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Password Generator</h2>
+<p style="margin:0 0 12px">Password strength is mostly length, and the fastest way to lose it is a character policy that shrinks the alphabet. A generated string is only as good as the entropy behind it — and as the place you are about to paste it.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Characters are drawn from the character sets you enable using the browser&#x27;s cryptographic random source, then checked so at least one from each selected set appears. Avoid-look-alikes removes 0, O, l, I and 1 to make manual transcription less error-prone, at a small cost in entropy.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">Sixteen characters from all four sets yields roughly 95^16 possibilities; dropping to letters only cuts that to 52^16. On Password Generator, That figure is the tool's full output for these inputs. Password Generator shows no intermediate rounding and keeps no session log.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is the password stored or sent anywhere?</h3>
+<p style="margin:0 0 10px">No. Generation happens in the page and nothing leaves your browser; the clipboard copy is local too.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why not always use symbols?</h3>
+<p style="margin:0 0 10px">Some systems reject them, and some users have to type them on a phone. Length usually buys more than a few extra characters.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does &#x27;avoid look-alikes&#x27; make it weaker?</h3>
+<p style="margin:0 0 10px">Slightly, because the alphabet shrinks. It is a trade for fewer transcription errors when a human must read it aloud.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Can I regenerate just one password?</h3>
+<p style="margin:0 0 10px">Each run produces the requested count fresh. There is no seed, so an earlier value cannot be reproduced.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Password Generator: three related pages</h2>
+<p style="margin:0 0 12px">You just produced a fresh secret on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/uuid-generator/">UUID Generator</a></li>
+<li><a href="/tools/qr-code-generator/">QR Code Generator</a></li>
+<li><a href="/tools/lorem-ipsum/">Lorem Ipsum Generator</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/generate/">Generators &amp; Utilities Guide</a></li>
+<li><a href="/guides/developer-tools-that-save-time/">8 Developer Tools That Save Real Time</a></li>
+<li><a href="/guides/convert/">Convert Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">One worked run on Password Generator</h2><p style="margin:0 0 12px">A 20-character password drawn from upper, lower, digits and symbols reports about 130 bits of entropy; pressing Generate again replaces it and never shows the previous one.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Password Generator stops being exact</h2><p style="margin:0 0 12px">Entropy assumes a uniform random source and that you keep all four character sets on. Removing symbols or excluding look-alike characters lowers the estimate accordingly.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Password Generator: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Length / sets</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Entropy shown</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>20 / 4 sets</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>≈ 130 bits</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>12 / letters only</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>≈ 68 bits</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Generate strong passwords locally with crypto-grade randomness and no ambiguous characters option, If you need the exit details too, <a href="/network/ip/">IP lookup</a> adds them without sending anything off-page.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function pwRun(){
+  var len=Math.min(128,Math.max(4,parseInt(document.getElementById('pwLen').value,10)||20));
+  var n=Math.min(50,Math.max(1,parseInt(document.getElementById('pwN').value,10)||1));
+  var U='ABCDEFGHIJKLMNOPQRSTUVWXYZ',L='abcdefghijklmnopqrstuvwxyz',D='0123456789',S='!@#$%^&*()-_=+[]{};:,.<>?';
+  var cs='';
+  if(document.getElementById('pwU').checked)cs+=U;
+  if(document.getElementById('pwL').checked)cs+=L;
+  if(document.getElementById('pwD').checked)cs+=D;
+  if(document.getElementById('pwS').checked)cs+=S;
+  if(!cs){document.getElementById('pwOut').value='Select at least one character set.';return;}
+  if(document.getElementById('pwA').checked)cs=cs.replace(/[0OIl1]/g,'');
+  if(!cs){document.getElementById('pwOut').value='Nothing left after removing look-alikes.';return;}
+  var req=[];
+  if(document.getElementById('pwU').checked)req.push(U);
+  if(document.getElementById('pwL').checked)req.push(L);
+  if(document.getElementById('pwD').checked)req.push(D);
+  if(document.getElementById('pwS').checked)req.push(S);
+  if(document.getElementById('pwA').checked)req=req.map(function(x){return x.replace(/[0OIl1]/g,'');}).filter(function(x){return x.length;});
+  var arr=new Uint32Array(len);
+  var out=[];
+  for(var k=0;k<n;k++){
+    crypto.getRandomValues(arr);
+    var s='';
+    for(var i=0;i<len;i++)s+=cs[arr[i]%cs.length];
+    /* guarantee at least one char from every ticked set (U-01) */
+    for(var q=0;q<req.length;q++){
+      var set=req[q],ok=false;
+      for(var z=0;z<s.length;z++)if(set.indexOf(s.charAt(z))>=0){ok=true;break;}
+      if(!ok&&set.length){
+        var pos=arr[(k+1)%len]%len;
+        s=s.substring(0,pos)+set.charAt(arr[(q+3)%len]%set.length)+s.substring(pos+1);
+      }
+    }
+    out.push(s);
+  }
+  document.getElementById('pwOut').value=out.join('\n');
+  var bits=len*Math.log2(cs.length);
+  document.getElementById('pwE').textContent=Math.round(bits)+' bits';
+  document.getElementById('pwC').textContent=cs.length+' chars';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('pwRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('pwRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('pwRun'&&typeof window['pwRun']==='function'){window['pwRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{pwRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

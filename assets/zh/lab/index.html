@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网络实测实验室 — Doviren</title>
+<meta name="description" content="向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/lab/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="网络实测实验室 — Doviren">
+<meta property="og:description" content="向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/lab/">
+<meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-overview.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"网络实测实验室 — Doviren","description":"向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与单一出口、单一时点的边界。","url":"https://hub.piccalc.com/zh/lab/","inLanguage":"zh-CN","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="网络实测实验室 — Doviren">
+<meta name="twitter:description" content="向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/" lang="en">English</a><a href="/zh/lab/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
+
+<h1>网络实测实验室</h1>
+<div class="lab-answer">2026-12-02 我们从单一出口发出 560 次明文 UDP/53 查询，519 次收到应答，41 次超时，另有 24 次应答段里没有所查的记录类型。每次查询的 CSV 与完整 JSON 都放在这里，下面每个数字都能自己核。</div>
+<h2>这次测了什么</h2>
+<p>向 8 个解析器分别查询 10 个域名的 A、AAAA、MX、TXT、NS、SOA、CNAME 共七种记录：example.com、cloudflare.com、wikipedia.org、github.com 等。每个组合只发一次，不重试、不带 EDNS0、不做 DNSSEC 校验。时延另用每个解析器对 <code>example.com</code> 的三次 A 查询取中位数。</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/lab/lab-overview.png" alt="index.html — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>文章插图</b> · 图取自本页公布的 网络实测实验室 实测数据，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+</figure>
+<div class="lab-scroll"><table class="labtable "><thead><tr><th>观测项</th><th>实测结果</th></tr></thead><tbody><tr><td>560 次查询</td><td>519 次有应答，41 次超时</td></tr><tr><td>8 个解析器</td><td>A 探测时延中位数 8.4–227.7 毫秒（同一出口）</td></tr><tr><td>7 种记录类型</td><td>A 每次都应答；对裸域查 CNAME 一次都没命中</td></tr><tr><td>45 / 53 组</td><td>同一条记录在不同解析器上剩余 TTL 不同</td></tr><tr><td>24 次异常</td><td>应答段里不含所查类型</td></tr></tbody></table></div>
+<h2>从哪一页开始看</h2>
+<p>如果只是想知道自己这条网络此刻能不能正常解析，先看解析器时延与成功率那张表，超时集中在哪里比「谁最快」更有用。如果要排查改动生效时间，直接翻 TTL 那篇；如果查出来的记录和预期类型对不上，再看反常行那篇。七篇用的是同一份 560 行原始数据的不同切面，不必按顺序读，按手上那个问题挑一篇就够。所有数字都能点开 CSV 对到具体某一行，这也是我们不放「结论摘要」卡片的原因。</p>
+<h2>七篇报告</h2>
+<ul class="lablist"><li><a href="/zh/lab/public-resolvers/">八个公共解析器实测</a></li><li><a href="/zh/lab/ttl-cache/">同一条记录，不同的 TTL</a></li><li><a href="/zh/lab/record-coverage/">哪些记录类型真会应答</a></li><li><a href="/zh/lab/type-mismatch/">应答类型与查询类型不一致</a></li><li><a href="/zh/lab/mx-lookup/">MX 记录不是网站地址</a></li><li><a href="/zh/lab/txt-records/">TXT 记录里到底装了什么</a></li><li><a href="/zh/lab/aaaa-vs-a/">A、AAAA，以及一个域名为什么有很多地址</a></li></ul><p>每篇只回答一个问题，用的是同一份原始数据的不同切面，不共用一套段落模板。</p>
+<h2>怎么复核</h2>
+<p>数字由 <code>tools/collect_dns.py</code> 采集、<code>tools/build_lab.py</code> 写进页面，没有手填的数值。</p><pre class="labcode"><code>python3 tools/collect_dns.py
+python3 tools/build_lab.py</code></pre><p><a href="/lab/data/measurement-2026-12-02.csv">逐次查询 CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">含每条应答记录的完整 JSON</a>。</p>
+<h2>哪些情况不适用</h2>
+<p>单一出口、单一时点、明文 UDP。Anycast 路由、ECS、缓存冷热、本地过滤都会改变结果。这里记录的是 2026-12-02 的一次观测，不是解析器的全球排名，也不代表发起探测之外的任何网络。</p><p>这一批探测发自 中国大陆网络 出口；该出口上的明文 UDP/53 可能受本地网络干预影响，换一个出口或换一种传输方式，拿到的行可能不同。我们把出口条件写明，而不是把这份不确定性塞进一个排名里。</p>
+<h2>数据版本与下一次采集</h2>
+<p>已发布的批次是 2026-12-02（<code>/lab/data/measurement-2026-12-02.csv</code> 与 <code>.json</code>），2026-12-03 的传输对照在 <code>/lab/data/tcp-control-2026-12-03.csv</code> 与 <code>.json</code>。现在每周一 03:00 UTC（北京 11:00）自动采集一次，手动 workflow 仍可随时触发。每次按当天日期生成新文件、单独标注出口、旧批次原样保留；下一次自动采集是 2026-12-07 周一。只有真产出新批次才重发页面，不会为了刷新 lastmod 改页面。</p>
+<div class="labcta"><a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/lab/public-resolvers/">从解析器时延表看起 →</a></div>
+
+<section class="v131-labtool prose" style="margin-top:18px">
+<h2>自己动手复核</h2><p>向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与。. 本页「index」这一组数据里，如果你怀疑自己的出口不同，<a href="/zh/dns/">DNS 查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 提供三个本地复核入口，不会保存查询。</p></section>
+
+<section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「网络实测实验室」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「网络实测实验室」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> · <a href="/zh/privacy/">隐私</a> · <a href="/zh/terms/">条款</a> · <a href="/zh/sources/">数据来源</a> · <a href="/zh/contact/">联系</a></span>
+<span class="tiny">单一出口、单次运行，逐行原始都留着——包括不好看的那些。</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

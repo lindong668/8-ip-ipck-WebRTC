@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>颜色转换器 — 免费在线工具 | Doviren</title>
+<meta content="HEX、RGB 与 HSL 互转，实时显示色块。 这页管的是中间那一步，不负责配整套色板。 支持，#abc 会先展开成 #aabbcc 再读通道。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="颜色转换器 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="HEX、RGB 与 HSL 互转，实时显示色块。 这页管的是中间那一步，不负责配整套色板。 支持，#abc 会先展开成 #aabbcc 再读通道。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"颜色转换器","url":"https://hub.piccalc.com/zh/tools/color-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"十六进制和 RGB 说的是同一个颜色，可一旦要给悬停态调个同色系浅色、需要 HSL，手算就变成猜数。HEX 按三个 8 位通道解析；RGB 转 HSL 由通道最大值和最小值推出，","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"单位换算","item":"https://hub.piccalc.com/zh/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"颜色转换器","item":"https://hub.piccalc.com/zh/tools/color-converter/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/color-converter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/color-converter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/color-converter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/color-converter/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/color-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="颜色转换器 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="HEX、RGB 与 HSL 互转，实时显示色块。 这页管的是中间那一步，不负责配整套色板。 支持，#abc 会先展开成 #aabbcc 再读通道。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/color-converter/" lang="en">English</a><a href="/zh/tools/color-converter/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-convert-bg);color:var(--c-convert)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 1.5-2s-1.5-1.5-1.5-2.5 1-1.5 2-1.5h2.5A4.5 4.5 0 0 0 21 10c0-3.9-4-7-9-7z"></path><circle cx="8" cy="10" r="1.1"></circle><circle cx="12" cy="7.5" r="1.1"></circle><circle cx="7" cy="14" r="1.1"></circle></svg></span>
+<h1 style="margin:0">颜色转换器</h1></div>
+
+<p>HEX、RGB 与 HSL 互转，实时显示色块。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="ccIn">HEX</label><input id="ccIn" value="#6366F1"/></div>
+<div class="fld"><label for="ccR">红 (R)</label><input id="ccR" max="255" min="0" type="number" value="99"/></div>
+<div class="fld"><label for="ccG">绿 (G)</label><input id="ccG" max="255" min="0" type="number" value="102"/></div>
+<div class="fld"><label for="ccB">蓝 (B)</label><input id="ccB" max="255" min="0" type="number" value="241"/></div>
+</div>
+<div id="ccSw" style="height:78px;border-radius:var(--r);margin:12px 0;border:1px solid var(--border)"></div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">HEX</div><div class="v" id="ccHex" style="font-family:var(--mono);font-size:14px">—</div></div>
+<div class="res-cell"><div class="k">RGB</div><div class="v" id="ccRgb" style="font-family:var(--mono);font-size:13px">—</div></div>
+<div class="res-cell"><div class="k">HSL</div><div class="v" id="ccHsl" style="font-family:var(--mono);font-size:13px">—</div></div>
+</div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="ccFromRgb()">转换</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('ccHex').textContent,this)">复制 HEX</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('ccRgb').textContent,this)">复制 RGB</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('ccHsl').textContent,this)">复制 HSL</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于颜色转换器</h2>
+<p style="margin:0 0 12px">十六进制和 RGB 说的是同一个颜色，可一旦要给悬停态调个同色系浅色、需要 HSL，手算就变成猜数。这页管的是中间那一步，不负责配整套色板。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">HEX 按三个 8 位通道解析；RGB 转 HSL 由通道最大值和最小值推出，色相落在 0～360 度，饱和度和亮度是百分比。这里不把 alpha 纳入 HSL 运算，半透明色转换后会丢掉透明度。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">#1E90FF 等于 rgb(30,144,255)，再转成 hsl(210, 100%, 56%)；做浅色变体时要留住的就是那个 210。在颜色转换器上点「复制」把数字以纯文本带走。颜色转换器不保留上一次的运行记录。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">看着挺柔和，饱和度怎么是 100%？</h3>
+<p style="margin:0 0 10px">HSL 的饱和度衡量的是「同亮度下离灰有多远」，不是视觉鲜艳度，浅蓝照样可能满饱和。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">支持三位简写吗？</h3>
+<p style="margin:0 0 10px">支持，#abc 会先展开成 #aabbcc 再读通道。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">透明度怎么办？</h3>
+<p style="margin:0 0 10px">转换只覆盖三个颜色通道；#RRGGBBAA 或 rgba 的 alpha 需要单独带着走。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">HSL 和 HSB/HSV 一样吗？</h3>
+<p style="margin:0 0 10px">不一样。色相轮相同，但亮度与明度对中性点的定义不同，同一个颜色会得到不同百分比。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完颜色转换器之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出颜色写法。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/timestamp-converter/">Unix 时间戳转换器</a></li>
+<li><a href="/zh/tools/timezone-converter/">时区转换器</a></li>
+<li><a href="/zh/tools/csv-json-converter/">CSV 与 JSON 互转工具</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/convert/">单位换算分类指南</a></li>
+<li><a href="/zh/guides/compress-images-without-losing-quality/">图片压缩不失真</a></li>
+<li><a href="/zh/guides/developer-tools-that-save-time/">developer tools that save time 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">颜色转换器：可复算的一组值</h2><p style="margin:0 0 12px">输入 #2563EB，页面给出 rgb(37, 99, 235) 与 hsl(221, 83%, 53%)，三种写法旁显示同一色块。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">颜色转换器：什么时候会不准</h2><p style="margin:0 0 12px">这里只处理 hex/RGB/HSL，不含透明度与 `rebeccapurple` 这类 CSS 颜色关键字；HSL 经过取整，往返转换可能差 1 个通道值。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">颜色转换器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">转换结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>#2563EB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>rgb(37, 99, 235)</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>#2563EB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>hsl(221, 83%, 53%)</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 HEX、RGB 与 HSL 互转，实时显示色块。 这页管的是中间那一步，不负责配整套色板。 支持，#abc 会先展开成 #aabbcc 再读通道。，如果想核对这次连接的出口，可以顺手做一次 <a href="/zh/network/ip/">查本机 IP 与归属</a>；结果只在本地产生，不会上传。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function ccSet(r,g,b){
+  document.getElementById('ccR').value=r;document.getElementById('ccG').value=g;document.getElementById('ccB').value=b;
+  document.getElementById('ccIn').value='#'+[r,g,b].map(function(x){return ('0'+Math.round(x).toString(16)).slice(-2);}).join('').toUpperCase();
+  ccShow(r,g,b);
+}
+function ccFromHex(){
+  var h=document.getElementById('ccIn').value.trim().replace('#','');
+  if(h.length===3)h=h.split('').map(function(c){return c+c;}).join('');
+  if(!/^[0-9a-fA-F]{6}$/.test(h))return;
+  ccShow(parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16));
+}
+function ccFromRgb(){
+  var r=Math.min(255,Math.max(0,parseInt(document.getElementById('ccR').value,10)||0));
+  var g=Math.min(255,Math.max(0,parseInt(document.getElementById('ccG').value,10)||0));
+  var b=Math.min(255,Math.max(0,parseInt(document.getElementById('ccB').value,10)||0));
+  ccSet(r,g,b);
+}
+function ccShow(r,g,b){
+  document.getElementById('ccSw').style.background='rgb('+r+','+g+','+b+')';
+  document.getElementById('ccHex').textContent='#'+[r,g,b].map(function(x){return ('0'+x.toString(16)).slice(-2);}).join('').toUpperCase();
+  document.getElementById('ccRgb').textContent='rgb('+r+', '+g+', '+b+')';
+  var rr=r/255,gg=g/255,bb=b/255;
+  var mx=Math.max(rr,gg,bb),mn=Math.min(rr,gg,bb),d=mx-mn;
+  var h=0,s=0,l=(mx+mn)/2;
+  if(d){
+    s=l>0.5?d/(2-mx-mn):d/(mx+mn);
+    if(mx===rr)h=((gg-bb)/d+(gg<bb?6:0));
+    else if(mx===gg)h=(bb-rr)/d+2;
+    else h=(rr-gg)/d+4;
+    h*=60;
+  }
+  document.getElementById('ccHsl').textContent='hsl('+Math.round(h)+', '+Math.round(s*100)+'%, '+Math.round(l*100)+'%)';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('ccRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('ccRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('ccRun'&&typeof window['ccRun']==='function'){window['ccRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{ccFromRgb();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

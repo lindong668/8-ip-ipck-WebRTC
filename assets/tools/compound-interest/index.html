@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Compound Interest Calculator — Free Online Tool | Doviren</title>
+<meta content="Compound interest questions usually hide a timing assumption: does the monthly contribution land at the start or the end of each period, and how often is." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Compound Interest Calculator — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Compound interest questions usually hide a timing assumption: does the monthly contribution land at the start or the end of each period, and how often is." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compound Interest Calculator","url":"https://hub.piccalc.com/tools/compound-interest/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compound interest questions usually hide a timing assumption: does the monthly contribution land at the start or the end of each period, and how often is.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://hub.piccalc.com/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"Compound Interest Calculator","item":"https://hub.piccalc.com/tools/compound-interest/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/compound-interest/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/compound-interest/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/compound-interest/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/compound-interest/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/compound-interest/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compound Interest Calculator — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Compound interest questions usually hide a timing assumption: does the monthly contribution land at the start or the end of each period, and how often is.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/compound-interest/" lang="en">English</a><a href="/zh/tools/compound-interest/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-finance-bg);color:var(--c-finance)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M3 20h18"></path><path d="M4 17c3 0 4-4 7-4s4-6 9-6"></path><path d="M17 4l3 3-3 3"></path></svg></span>
+<h1 style="margin:0">Compound Interest Calculator</h1>
+</div>
+<p class="notice">This page computes only from your inputs; it is not financial or tax advice. <a href="/disclaimer/">Disclaimer</a>.</p>
+
+<p>Project how savings or a deposit grows with any compounding frequency and regular contributions. Set the deposit, rate, frequency and contributions to project the balance year by year.</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="ciP">Starting amount</label><input id="ciP" type="number" value="10000"/></div>
+<div class="fld"><label for="ciR">Annual rate (%)</label><input id="ciR" step="0.01" type="number" value="7"/></div>
+<div class="fld"><label for="ciY">Years</label><input id="ciY" type="number" value="20"/></div>
+</div>
+<div class="row">
+<div class="fld"><label for="ciN">Compounds per year</label><select id="ciN" onchange="ciRun()">
+<option value="1">Annually</option><option value="2">Semiannually</option><option value="4">Quarterly</option>
+<option selected="" value="12">Monthly</option><option value="365">Daily</option></select></div>
+<div class="fld"><label for="ciC">Contribution / month</label><input id="ciC" type="number" value="250"/></div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="ciRun()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('ciF')||{}).innerText||'' , this)">Copy</button></div>
+<div class="res-grid" style="margin-top:14px">
+<div class="res-cell"><div class="k">Final balance</div><div class="v" id="ciF">—</div></div>
+<div class="res-cell"><div class="k">Total contributed</div><div class="v" id="ciC2">—</div></div>
+<div class="res-cell"><div class="k">Total interest</div><div class="v" id="ciI">—</div></div>
+</div>
+<div id="ciTbl" style="margin-top:14px"></div></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Compound Interest Calculator</h2>
+<p style="margin:0 0 12px">Compound interest questions usually hide a timing assumption: does the monthly contribution land at the start or the end of each period, and how often is the annual rate actually applied? Small differences there move a twenty-year balance more than most people expect.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">The annual rate is divided by the compounding frequency, then applied once per period; monthly contributions are added as an ordinary annuity, at period end. It is a nominal-rate calculation, so a 6% rate compounded monthly is not the same as a 6% effective annual rate.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">10,000 at 6% over 20 years with monthly compounding and 200 added each month ends near 125,000 — contributions account for 48,000 of that. On Compound Interest Calculator, Copy puts the printed figure on the clipboard as plain text. Compound Interest Calculator keeps no history of earlier runs.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is the result inflation-adjusted?</h3>
+<p style="margin:0 0 10px">No. All figures are nominal in the currency you entered; purchasing power is outside the model.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">What does &#x27;compounds per year&#x27; actually change?</h3>
+<p style="margin:0 0 10px">It sets both how often the rate is divided and how many periods exist. More frequent compounding raises the balance even with the same stated rate.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Are taxes and fees included?</h3>
+<p style="margin:0 0 10px">No. Add them as a lower effective rate or subtract them after the fact; neither is modelled here.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why does a 0% rate still grow?</h3>
+<p style="margin:0 0 10px">Because contributions keep accumulating. Growth at zero rate is just the sum of what you put in.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Compound Interest Calculator: three related pages</h2>
+<p style="margin:0 0 12px">You just produced growth over time on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/discount-calculator/">Discount Calculator</a></li>
+<li><a href="/tools/roi-calculator/">ROI &amp; Break-even Calculator</a></li>
+<li><a href="/tools/time-card-calculator/">Time Card &amp; Work Hours Calculator</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/finance/">Finance Calculators Guide</a></li>
+<li><a href="/guides/generate/">Generate Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Checked input to output on Compound Interest Calculator</h2><p style="margin:0 0 12px">A 10,000 principal at 5% annual interest, compounded monthly for 10 years with no additions, grows to about 16,470, of which roughly 6,470 is interest.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Compound Interest Calculator stops being exact</h2><p style="margin:0 0 12px">The formula assumes a fixed rate and no tax, fees or withdrawals. Changing the compounding frequency changes the result even when the nominal rate stays the same.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Compound Interest Calculator: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Compounding</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Balance after 10 years</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Monthly</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>≈ 16,470</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Annually</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>≈ 16,289</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Compound interest questions usually hide a timing assumption: does the monthly contribution land at the, If you need the exit details too, <a href="/dns/">DNS lookup</a> adds them without sending anything off-page.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function ciRun(){
+  var P=parseFloat(document.getElementById('ciP').value)||0;
+  var r=parseFloat(document.getElementById('ciR').value)/100||0;
+  var y=parseFloat(document.getElementById('ciY').value)||0;
+  var n=parseInt(document.getElementById('ciN').value,10)||12;
+  var c=parseFloat(document.getElementById('ciC').value)||0;
+  if(y<=0){document.getElementById('ciF').textContent='—';return;}
+  var bal=P, contributed=P, rows=[];
+  for(var yr=1;yr<=Math.round(y);yr++){
+    for(var k=0;k<n;k++){
+      bal=bal*(1+r/n);
+      bal+=c*(12/n);
+      contributed+=c*(12/n);
+    }
+    if(yr%Math.ceil(y/10)===0||yr===Math.round(y))rows.push({y:yr,bal:bal});
+  }
+  var interest=bal-contributed;
+  document.getElementById('ciF').textContent=fMoney(bal);
+  document.getElementById('ciC2').textContent=fMoney(contributed);
+  document.getElementById('ciI').textContent=fMoney(interest);
+  var h='<div class="panel"><div class="panel-t">Year by year</div><table class="tbl"><thead><tr><th>Year</th><th>Balance</th></tr></thead><tbody>';
+  rows.forEach(function(x){h+='<tr><td>'+x.y+'</td><td>'+fMoney(x.bal)+'</td></tr>';});
+  h+='</tbody></table><p class="note">Monthly contributions are compounded at the same frequency as the balance.</p></div>';
+  document.getElementById('ciTbl').innerHTML=h;
+}
+function fMoney(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('ciRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('ciRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('ciRun'&&typeof window['ciRun']==='function'){window['ciRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{ciRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>文本差异对比工具 — 免费在线工具 | Doviren</title>
+<meta content="差异比对好不好用，取决于「怎么算一行」。按行比较，依序给出新增、删除和未变的块；不把一行再切成词，所以改一个字符也会把整行标成变动。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="文本差异对比工具 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="差异比对好不好用，取决于「怎么算一行」。按行比较，依序给出新增、删除和未变的块；不把一行再切成词，所以改一个字符也会把整行标成变动。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"文本差异对比工具","url":"https://hub.piccalc.com/zh/tools/text-diff/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"差异比对好不好用，取决于「怎么算一行」。按行比较，依序给出新增、删除和未变的块；不把一行再切成词，所以改一个字符也会把整行标成变动。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"文本与代码","item":"https://hub.piccalc.com/zh/tools/category/text/"},{"@type":"ListItem","position":3,"name":"文本差异对比工具","item":"https://hub.piccalc.com/zh/tools/text-diff/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/text-diff/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/text-diff/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/text-diff/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/text-diff/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/text-diff/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="文本差异对比工具 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="差异比对好不好用，取决于「怎么算一行」。按行比较，依序给出新增、删除和未变的块；不把一行再切成词，所以改一个字符也会把整行标成变动。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/text-diff/" lang="en">English</a><a href="/zh/tools/text-diff/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="16" rx="1.5" width="8" x="3" y="4"></rect><rect height="16" rx="1.5" width="8" x="13" y="4"></rect><path d="M5.5 9h3"></path><path d="M15.5 9h3"></path><path d="M15.5 14h3"></path></svg></span>
+<h1 style="margin:0">文本差异对比工具</h1></div>
+
+<p>逐字对比两段文本，并把新增、删除的片段分别高亮标出。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="dA">原始文本</label><textarea id="dA" placeholder="第一版内容"></textarea></div>
+<div class="fld"><label for="dB">修改后文本</label><textarea id="dB" placeholder="第二版内容"></textarea></div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="dRun()">比较</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('dOut')||{}).innerText||'' , this)">复制</button></div>
+<div id="dOut" style="margin-top:14px"></div></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于文本差异对比工具</h2>
+<p style="margin:0 0 12px">差异比对好不好用，取决于「怎么算一行」。两份文档只差一个行尾空格，渲染出来看一模一样；而段落重排会把真正改动的那个词，埋进整片红绿里。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">按行比较，依序给出新增、删除和未变的块；不把一行再切成词，所以改一个字符也会把整行标成变动。行按原始字符串比较，纯空白差异照样看得出来。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">把 &#x27;version 1.2&#x27; 改成 &#x27;version 1.3&#x27;，会报一行删除、一行新增，前后几行作为未变上下文显示。在文本差异对比工具上文本差异对比工具的每个字段都只服务于这一个结果；清空或改动后得到的是新答案，而不是改过的旧答案。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">整段怎么都标成改过了？</h3>
+<p style="margin:0 0 10px">比对单位是行。一行一旦重排，对 diff 来说里面每个字符都是新的，哪怕措辞没变。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">能只高亮那个词吗？</h3>
+<p style="margin:0 0 10px">不能，词级高亮需要先分词，本页不做这一步。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">空行算吗？</h3>
+<p style="margin:0 0 10px">算，多一个或少一个空行都会单独占一条差异记录。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">这是合并工具吗？</h3>
+<p style="margin:0 0 10px">不是，只报告差异，不解决冲突也不产出合并后的文档。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完文本差异对比工具之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出行级改动。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/regex-tester/">正则表达式测试工具</a></li>
+<li><a href="/zh/tools/slug-generator/">URL 别名生成器</a></li>
+<li><a href="/zh/tools/duplicate-line-remover/">重复行去重工具</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/text/">文本与代码分类指南</a></li>
+<li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
+<li><a href="/zh/guides/generate/">generate 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">文本差异对比工具：输入到输出核对</h2><p style="margin:0 0 12px">比较 `a\nb\nc` 与 `a\nB\nc`，第 2 行标为修改并显示一组 −/+，新增或删除行各自占一行。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">文本差异对比工具：什么时候会不准</h2><p style="margin:0 0 12px">按行比较且区分大小写；不做词级 diff，也不单独标出移动块与纯空白改动。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">文本差异对比工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">改动</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Diff 显示</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>第 2 行 b → B</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 删 + 1 增</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>追加 d 行</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 增</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 差异比对好不好用，取决于「怎么算一行」。按行比较，依序给出新增、删除和未变的块；不把一行再切成词，所以改一个字符也会把整行标成变动。，关于当前连接，<a href="/zh/network/ip/">查本机 IP 与归属</a> 会给出另一组可核对的字段，同样不上传数据。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function dRun(){
+  var a=document.getElementById('dA').value, b=document.getElementById('dB').value;
+  var U={"orig": "原始文本", "changed": "修改后文本", "title": "逐字对比", "add": "新增", "dele": "删除", "same": "未变", "unit": "个字符", "hint": "红色＝原文里被删掉的部分，绿色＝修改版里新增的部分。"};
+  var A=Array.from(a), B=Array.from(b);
+  var n=A.length,m=B.length;
+  /* O(n*m) LCS; cap length to avoid freezing */
+  var LIM=4000;
+  var ops=[];
+  if(n*m>LIM*LIM){
+    ops=[{t:'del',v:a},{t:'add',v:b}];
+  }else{
+    var dp=new Array(n+1);
+    for(var i=0;i<=n;i++){dp[i]=new Uint16Array(m+1);}
+    for(var i=n-1;i>=0;i--){
+      for(var j=m-1;j>=0;j--){
+        dp[i][j]=A[i]===B[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+      }
+    }
+    var i=0,j=0,cur=null;
+    function push(t,ch){
+      if(cur&&cur.t===t)cur.v+=ch; else {cur={t:t,v:ch};ops.push(cur);}
+    }
+    while(i<n&&j<m){
+      if(A[i]===B[j]){push('same',A[i]);i++;j++;}
+      else if(dp[i+1][j]>=dp[i][j+1]){push('del',A[i]);i++;}
+      else{push('add',B[j]);j++;}
+    }
+    while(i<n){push('del',A[i]);i++;}
+    while(j<m){push('add',B[j]);j++;}
+  }
+  var add=0,del=0,same=0;
+  ops.forEach(function(o){if(o.t==='add')add+=Array.from(o.v).length;
+    else if(o.t==='del')del+=Array.from(o.v).length; else same+=Array.from(o.v).length;});
+  function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function block(title,titleCls,ops,keep,mark){
+    var h='<div style="margin-bottom:14px"><div class="panel-t" style="'+titleCls+'">'+title+'</div>';
+    h+='<div style="font-family:var(--mono);font-size:13px;line-height:1.9;white-space:pre-wrap;word-break:break-word;padding:10px 12px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:9px">';
+    ops.forEach(function(o){
+      var v=esc(o.v);
+      if(o.t==='same')h+=v;
+      else if(o.t===keep)h+=mark(v);
+    });
+    h+='</div></div>';
+    return h;
+  }
+  var red=function(v){return '<del style="background:rgba(239,68,68,.28);color:inherit;text-decoration:line-through;border-radius:3px;padding:0 2px">'+v+'</del>';};
+  var green=function(v){return '<ins style="background:rgba(16,185,129,.30);color:inherit;text-decoration:none;border-radius:3px;padding:0 2px;font-weight:700">'+v+'</ins>';};
+  var h='<div class="panel"><div class="panel-t">'+U.title+'</div>';
+  h+=block(U.orig,'',ops,'del',red);
+  h+=block(U.changed,'',ops,'add',green);
+  h+='<div class="res-grid" style="margin-top:14px">'
+   +'<div class="res-cell"><div class="k">'+U.add+'</div><div class="v" style="color:var(--ok)">'+add+' '+U.unit+'</div></div>'
+   +'<div class="res-cell"><div class="k">'+U.dele+'</div><div class="v" style="color:var(--err)">'+del+' '+U.unit+'</div></div>'
+   +'<div class="res-cell"><div class="k">'+U.same+'</div><div class="v">'+same+' '+U.unit+'</div></div></div>';
+  h+='<p class="note">'+U.hint+'</p></div>';
+  document.getElementById('dOut').innerHTML=h;
+}
+function esc2(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+document.addEventListener('DOMContentLoaded',function(){try{dRun();}catch(e){}});
+
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

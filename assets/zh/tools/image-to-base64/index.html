@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>图片转 Base64 — 免费在线工具 | Doviren</title>
+<meta content="把图片转成可内联进 CSS 的 Base64 数据。 图片不会离开你的浏览器。 Base64 编码后体积约比原文件大 33%，小图标没问题，照片就太浪费了。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="图片转 Base64 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="把图片转成可内联进 CSS 的 Base64 数据。 图片不会离开你的浏览器。 Base64 编码后体积约比原文件大 33%，小图标没问题，照片就太浪费了。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"图片转 Base64","url":"https://hub.piccalc.com/zh/tools/image-to-base64/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"把图片内联成 data URI 能少一次 HTTP 请求，邮件模板里的小图标、单文件演示很吃这一套。文件按原 MIME 类型读成 data URL，base64 载荷跟在前缀后面","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"单位换算","item":"https://hub.piccalc.com/zh/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"图片转 Base64","item":"https://hub.piccalc.com/zh/tools/image-to-base64/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/image-to-base64/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/image-to-base64/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/image-to-base64/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/image-to-base64/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/image-to-base64/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="图片转 Base64 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="把图片转成可内联进 CSS 的 Base64 数据。 图片不会离开你的浏览器。 Base64 编码后体积约比原文件大 33%，小图标没问题，照片就太浪费了。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/image-to-base64/" lang="en">English</a><a href="/zh/tools/image-to-base64/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-convert-bg);color:var(--c-convert)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="4"></rect><circle cx="8.5" cy="9" r="1.6"></circle><path d="M3 15l4.5-4 3 3 3-2.5 4.5 4"></path><path d="M8 21h8"></path></svg></span>
+<h1 style="margin:0">图片转 Base64</h1></div>
+
+<p>把图片转成可内联进 CSS 的 Base64 数据。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="fld"><label for="ibF">选择图片</label><input accept="image/*" id="ibF" onchange="ibRun()" type="file"/></div>
+<div id="ibPrev" style="margin:12px 0"></div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">原始大小</div><div class="v" id="ibS1">—</div></div>
+<div class="res-cell"><div class="k">Base64 大小</div><div class="v" id="ibS2">—</div></div>
+<div class="res-cell"><div class="k">类型</div><div class="v" id="ibT">—</div></div>
+</div>
+<div class="fld" style="margin-top:12px"><label>Data URI</label><textarea id="ibOut" readonly="" style="min-height:110px"></textarea></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="ibRun()">转换为 Base64</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('ibOut').value,this)">复制 Data URI</button></div>
+<p class="note">Base64 编码后体积约比原文件大 33%，小图标没问题，照片就太浪费了。图片不会离开你的浏览器。</p></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于图片转 Base64</h2>
+<p style="margin:0 0 12px">把图片内联成 data URI 能少一次 HTTP 请求，邮件模板里的小图标、单文件演示很吃这一套。换成照片就亏了：编码后的文本比原始字节更大，还不能单独缓存。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">文件按原 MIME 类型读成 data URL，base64 载荷跟在前缀后面。代价是文档体积涨约文件大小的 33%；浏览器解出的还是同一批字节，尺寸和质量都不变。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">2 KB 的 PNG 会变成约 2.7 KB 文本，开头是 data:image/png;base64,iVBORw0KGgo...在图片转 Base64 上同样的输入、同样的图片转 Base64输出，可以自己复现一遍；旁边不会并排放着上一次的尝试。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">编码能缩小体积吗？</h3>
+<p style="margin:0 0 10px">不能，反而涨约三分之一。压缩要在编码之前做，不能拿它替代压缩。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">结果能贴进 CSS 吗？</h3>
+<p style="margin:0 0 10px">可以，写成 url(data:image/png;base64,...)。长行难维护，只适合小资源。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">SVG 的前缀怎么不一样？</h3>
+<p style="margin:0 0 10px">MIME 类型取自你选的文件，SVG 源自然就是 svg+xml。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">断网还能显示吗？</h3>
+<p style="margin:0 0 10px">能，字节就在文档里，这正是它适合单文件交付的原因。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完图片转 Base64 之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出 data URL。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/speed-converter/">速度换算器</a></li>
+<li><a href="/zh/tools/data-storage-converter/">数据存储单位换算器</a></li>
+<li><a href="/zh/tools/unit-converter/">单位换算器</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/convert/">单位换算分类指南</a></li>
+<li><a href="/zh/guides/compress-images-without-losing-quality/">图片压缩不失真</a></li>
+<li><a href="/zh/guides/convert/">convert 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">图片转 Base64：一次实际运行</h2><p style="margin:0 0 12px">1×1 透明 PNG 会转成 `iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ…`，可直接拼进 `data:image/png;base64,` URL。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">图片转 Base64：什么时候会不准</h2><p style="margin:0 0 12px">Base64 会让体积增加约三分之一，大图塞进 HTML/CSS 会明显变重；本页编码前不缩放图片。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">图片转 Base64：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">来源</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">前缀</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>PNG</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>data:image/png;base64,</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>JPEG</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>data:image/jpeg;base64,</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 把图片转成可内联进 CSS 的 Base64 数据。 图片不会离开你的浏览器。 Base64 编码后体积约比原文件大 33%，小图标没问题，照片就太浪费了。，需要确认出口信息时，<a href="/zh/network/ip/">查本机 IP 与归属</a> 是紧挨着的一步；整个过程留在本地。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function ibSize(n){return n<1024?n+' B':(n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB');}
+function ibRun(){
+  var f=document.getElementById('ibF').files[0];
+  if(!f){if(typeof toast==='function')toast("请先选择图片");return;}
+  var r=new FileReader();
+  r.onload=function(e){
+    var uri=e.target.result;
+    document.getElementById('ibOut').value=uri;
+    document.getElementById('ibS1').textContent=ibSize(f.size);
+    document.getElementById('ibS2').textContent=ibSize(uri.length);
+    document.getElementById('ibT').textContent=f.type||'unknown';
+    document.getElementById('ibPrev').innerHTML='<img src="'+uri+'" alt="" style="max-width:200px;max-height:160px;border-radius:var(--r-sm);border:1px solid var(--border)">';
+  };
+  r.readAsDataURL(f);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if(''==='grInit'){grAdd();grAdd();grAdd();}
+    else if(''==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if(''&&typeof window['']==='function'){window['']();}
+  }catch(e){console.warn(e);}
+});
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

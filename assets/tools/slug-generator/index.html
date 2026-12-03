@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Slug Generator — Free Online Tool | Doviren</title>
+<meta content="Turn headlines into clean, URL-safe slugs with optional lowercasing and separator choice. Paste a headline, pick a separator, and copy the URL-safe slug." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Slug Generator — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Turn headlines into clean, URL-safe slugs with optional lowercasing and separator choice. Paste a headline, pick a separator, and copy the URL-safe slug." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Slug Generator","url":"https://hub.piccalc.com/tools/slug-generator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A slug is a URL identity, which means it has a longer life than the headline that produced it. The headline is lowercased or uppercased per your setting, diac","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"Slug Generator","item":"https://hub.piccalc.com/tools/slug-generator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/slug-generator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/slug-generator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/slug-generator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/slug-generator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/slug-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Slug Generator — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Turn headlines into clean, URL-safe slugs with optional lowercasing and separator choice. Paste a headline, pick a separator, and copy the URL-safe slug.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/slug-generator/" lang="en">English</a><a href="/zh/tools/slug-generator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M4 12h6"></path><path d="M14 12h6"></path><circle cx="12" cy="12" r="1.6"></circle><path d="M4 7h3"></path><path d="M4 17h3"></path></svg></span>
+<h1 style="margin:0">Slug Generator</h1></div>
+
+<p>Turn headlines into clean, URL-safe slugs with optional lowercasing and separator choice. Paste a headline, pick a separator, and copy the URL-safe slug.</p></div>
+<div class="panel"><div class="fld"><label for="sIn">Headline or title</label><input id="sIn" value="How to Build a Fast Website in 2026"/></div>
+<div class="row">
+<div class="fld"><label for="sSep">Separator</label><select id="sSep" onchange="sRun()"><option value="-">hyphen</option><option value="_">underscore</option></select></div>
+<div class="fld"><label for="sCase">Case</label><select id="sCase" onchange="sRun()"><option value="lower">lowercase</option><option value="keep">keep</option></select></div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="sRun()">Generate</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('sOut').textContent,this)">Copy</button></div><div class="out"><div class="k" style="font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase">Slug</div><div class="out-val" id="sOut" style="font-family:var(--mono);font-size:19px"></div></div>
+</div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Slug Generator</h2>
+<p style="margin:0 0 12px">A slug is a URL identity, which means it has a longer life than the headline that produced it. Changing a headline after publication is cheap; changing a slug breaks inbound links unless a redirect is waiting, so the choices here are worth a second look.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">The headline is lowercased or uppercased per your setting, diacritics and punctuation are stripped, and remaining word boundaries become the chosen separator. Non-Latin scripts are transliterated where possible; characters with no mapping are dropped rather than percent-encoded.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">&#x27;What&#x27;s New in 2026? Café Guide&#x27; at lowercase with hyphens becomes whats-new-in-2026-cafe-guide. On Slug Generator, The line above is what Slug Generator returns for this exact input; a different input gives a different line, not a stored one.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why did accented letters become plain ones?</h3>
+<p style="margin:0 0 10px">URLs are safer with ASCII. Diacritics are folded to their base letters so the slug stays readable and portable.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">What happens to Chinese or Cyrillic headlines?</h3>
+<p style="margin:0 0 10px">Transliteration is attempted where a mapping exists; otherwise characters are removed. A hand-written Latin slug is often better for those cases.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Should I include stop words?</h3>
+<p style="margin:0 0 10px">Shorter slugs are easier to share, but removing too many small words can make them ambiguous. Edit the output before publishing.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does this check for duplicate slugs?</h3>
+<p style="margin:0 0 10px">No. Uniqueness is a content-system concern; this page only transforms a string.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Slug Generator: three related pages</h2>
+<p style="margin:0 0 12px">You just produced a URL-safe string on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/duplicate-line-remover/">Duplicate Line Remover</a></li>
+<li><a href="/tools/number-to-words/">Number to Words</a></li>
+<li><a href="/tools/html-entity/">HTML Entity Converter</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/text/">Text &amp; Code Tools Guide</a></li>
+<li><a href="/guides/developer-tools-that-save-time/">8 Developer Tools That Save Real Time</a></li>
+<li><a href="/guides/best-free-background-removers/">Best Free Background Removers Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A value you can reproduce on Slug Generator</h2><p style="margin:0 0 12px">`How to Read a DNS Lookup!` becomes `how-to-read-a-dns-lookup`; punctuation is dropped, spaces become hyphens and repeated separators collapse.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Slug Generator stops being exact</h2><p style="margin:0 0 12px">Only ASCII letters, digits and hyphens survive. Non-Latin scripts are transliterated or removed depending on the browser, so do not rely on it for CJK permalinks.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Slug Generator: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Title</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Slug</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>How to Read a DNS Lookup!</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>how-to-read-a-dns-lookup</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>A  B</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>a-b</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Turn headlines into clean, URL-safe slugs with optional lowercasing and separator choice. Paste a, The same exit also shows up in <a href="/dns/">DNS lookup</a>; the query never leaves your browser.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function sRun(){
+  var v=document.getElementById('sIn').value;
+  var sep=document.getElementById('sSep').value;
+  var c=document.getElementById('sCase').value;
+  var s=v.trim();
+  if(c==='lower')s=s.toLowerCase();
+  s=s.replace(/[''`"]/g,'')
+     .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}\s_-]/gu,'')
+     .replace(/\s+/g,sep)
+     .replace(new RegExp('['+sep+']{2,}','g'),sep)
+     .replace(new RegExp('^'+sep+'+|'+sep+'+$','g'),'');
+  document.getElementById('sOut').textContent=s;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('sRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('sRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('sRun'&&typeof window['sRun']==='function'){window['sRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{sRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

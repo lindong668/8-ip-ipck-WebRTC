@@ -1,0 +1,31 @@
+v1.31 部署说明 · 25 条整改
+============================
+包：hub_v1.31_25条整改_直接覆盖仓库.zip
+全量核对包：hub_v1.31_真正全量源码包_含IP离线库_给TRAE核.zip（含 435 MB IP 库，给 TRAE 用）
+
+【部署前】
+1. 整包覆盖进 8-ip-ipck-WebRTC 仓库根目录（全选、覆盖选「是」）
+2. 整个 src/ 一起提交：本版改了 src/index.js、src/ipck-handler.js
+3. **别用 git add -A**：先看 git status --short，D 开头行数必须为 0，
+   中文乱码 ?? 文件先清掉；三个 .github/workflows/*.yml 必须都在
+4. 别清空 assets/、别删 assets/geo/（精简包里是 README 占位，仓库里是完整库）
+5. 本地先跑：python3 tools/check_release.py  → 必须 RESULT: PASS
+
+【推完验证（6 条，可直接复制）】
+curl -s https://hub.piccalc.com/version.txt
+  → BUILD_ID=HUB-V131-20261203 / GEO_VERSION / GEO_ROWS / BUILD_SHA，且 Cache-Control: no-store
+curl -sI https://hub.piccalc.com/geo/dict.json          → 404
+curl -s "https://hub.piccalc.com/api/lookup?ip=8.8.8.8" → 200，fields.country=US（证明内部读取没被 404 影响）
+curl -sI -H "Accept: text/html" https://hub.piccalc.com/tools/bmi-calculator   → 301 → /tools/bmi-calculator/
+curl -sI -H "Accept: text/html" https://hub.piccalc.com/network/ip             → 301 → /network/ip/
+curl -sI https://hub.piccalc.com/ | findstr /i content-type                    → text/html; charset=utf-8
+
+【不用动】
+- 211 条 301：两个 CF 账号的 Worker 独立，URL 集合没变，不用重新部署、不用重做包
+- GSC：sitemap 仍 232 条，不用重交；「更改地址 / 网址转移」工具仍别提交
+- 旧站 4 个 GSC 资源已删，不用恢复
+
+【下月自动更新】
+.github/workflows/dbip-monthly.yml 每月 1 号 UTC 06:07 从 DB-IP rolling latest
+重建 assets/geo → 端到端校验 → commit/push → Workers Builds 部署；失败自动回滚上一版。
+更新后 /version.txt 的 GEO_VERSION / GEO_ROWS 会自己变，不用改代码。

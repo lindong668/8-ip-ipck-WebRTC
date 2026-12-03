@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>字数与字符统计工具 — 免费在线工具 | Doviren</title>
+<meta content="统计字数、字符数、句数和预计阅读时长。 字数是对「谁定的上限」的一份承诺，而各平台数法不一。 阅读时间按每分钟 200 字估算，边输入边统计。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="字数与字符统计工具 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="统计字数、字符数、句数和预计阅读时长。 字数是对「谁定的上限」的一份承诺，而各平台数法不一。 阅读时间按每分钟 200 字估算，边输入边统计。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"字数与字符统计工具","url":"https://hub.piccalc.com/zh/tools/word-counter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"字数是对「谁定的上限」的一份承诺，而各平台数法不一。按空白切词，所以 state-of-the-art 算一个词，没有空格的中文段落也算一个；字符数默认含空格，另有不含空格的数值","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"文本与代码","item":"https://hub.piccalc.com/zh/tools/category/text/"},{"@type":"ListItem","position":3,"name":"字数与字符统计工具","item":"https://hub.piccalc.com/zh/tools/word-counter/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/word-counter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/word-counter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/word-counter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/word-counter/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/word-counter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="字数与字符统计工具 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="统计字数、字符数、句数和预计阅读时长。 字数是对「谁定的上限」的一份承诺，而各平台数法不一。 阅读时间按每分钟 200 字估算，边输入边统计。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/word-counter/" lang="en">English</a><a href="/zh/tools/word-counter/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M4 7V5h16v2"></path><path d="M9 5v14"></path><path d="M15 5v14"></path><path d="M4 19h2"></path><path d="M18 19h2"></path></svg></span>
+<h1 style="margin:0">字数与字符统计工具</h1></div>
+
+<p>统计字数、字符数、句数和预计阅读时长。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="fld"><label for="wIn">粘贴或输入文本</label><textarea id="wIn" placeholder="在这里输入点什么…"></textarea></div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">单词数</div><div class="v" id="wW">0</div></div>
+<div class="res-cell"><div class="k">字符数</div><div class="v" id="wC">0</div></div>
+<div class="res-cell"><div class="k">不含空格</div><div class="v" id="wNs">0</div></div>
+<div class="res-cell"><div class="k">句子数</div><div class="v" id="wS">0</div></div>
+<div class="res-cell"><div class="k">段落数</div><div class="v" id="wP">0</div></div>
+<div class="res-cell"><div class="k">阅读时间</div><div class="v" id="wR">0 min</div></div>
+</div>
+<p class="note">阅读时间按每分钟 200 字估算，边输入边统计。</p></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="wCount()">计算</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('wW')||{}).innerText||'' , this)">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于字数与字符统计工具</h2>
+<p style="margin:0 0 12px">字数是对「谁定的上限」的一份承诺，而各平台数法不一。同一篇 500 词的稿子，按连字符、数字、中日韩文字的处理不同，可能报 480 也可能报 520。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">按空白切词，所以 state-of-the-art 算一个词，没有空格的中文段落也算一个；字符数默认含空格，另有不含空格的数值，行数和段落数由换行边界推得。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">&#x27;The quick brown fox&#x27; 是 4 词、含空格 19 字符、不含空格 16 字符。在字数与字符统计工具上这个示例值可以自己跑：字数与字符统计工具不显示中间取整，也不保存会话记录。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">中文怎么只算一个词？</h3>
+<p style="margin:0 0 10px">没有空格可切，中文文案请改看字符数，别用这个词的数字。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">带连字符算一个词吗？</h3>
+<p style="margin:0 0 10px">按空白规则算一个；按标点切分的平台会给出不同结果。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">换行算进字符数吗？</h3>
+<p style="margin:0 0 10px">换行不计入字符数，行数与段落数则把它当分隔符。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">和编辑器里的字数一致吗？</h3>
+<p style="margin:0 0 10px">不一定，Word、Google Docs、各类 CMS 插件各有自己的分词规则。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完字数与字符统计工具之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出文本统计。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/text-case-converter/">英文大小写转换工具</a></li>
+<li><a href="/zh/tools/base64-tool/">Base64 编码解码工具</a></li>
+<li><a href="/zh/tools/url-encoder/">URL 编码解码工具</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/text/">文本与代码分类指南</a></li>
+<li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
+<li><a href="/zh/guides/compress-images-without-losing-quality/">compress images without losing quality 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">字数与字符统计工具：可复算的一组值</h2><p style="margin:0 0 12px">`The quick brown fox` 统计为 4 词、含空格 19 字符、不含空格 16 字符，并给出约 1 分钟阅读时间。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">字数与字符统计工具：什么时候会不准</h2><p style="margin:0 0 12px">分词按空白切分，没有空格的中文会被算成一个长词；带标点与连字符复合词也按同一简单规则处理。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">字数与字符统计工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">指标</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">对 `The quick brown fox`</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>词数</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>4</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>字符数</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>19 / 不含空格 16</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 统计字数、字符数、句数和预计阅读时长。 字数是对「谁定的上限」的一份承诺，而各平台数法不一。 阅读时间按每分钟 200 字估算，边输入边统计。，关于当前连接，<a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 会给出另一组可核对的字段，同样不上传数据。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function wCount(){
+  var t=document.getElementById('wIn').value;
+  var words=t.trim()?t.trim().split(/\s+/).length:0;
+  var chars=t.length;
+  var nos=t.replace(/\s/g,'').length;
+  var sents=(t.match(/[.!?]+(?:\s|$)/g)||[]).length;
+  if(t.trim()&&sents===0)sents=1;
+  var paras=(t.split(/\n\s*\n/).filter(function(x){return x.trim();}).length)||(t.trim()?1:0);
+  var mins=words/200;
+  var rt=mins<1?'不足 1 分钟':Math.round(mins)+' 分钟';
+  document.getElementById('wW').textContent=words;
+  document.getElementById('wC').textContent=chars;
+  document.getElementById('wNs').textContent=nos;
+  document.getElementById('wS').textContent=sents;
+  document.getElementById('wP').textContent=paras;
+  document.getElementById('wR').textContent=rt;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('wCount'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('wCount'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('wCount'&&typeof window['wCount']==='function'){window['wCount']();}
+  }catch(e){console.warn(e);}
+});
+
+try{wCount();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

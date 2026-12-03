@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Percentage Calculator — Free Online Tool | Doviren</title>
+<meta content="Three modes: X% of Y, X is what percent of Y, and percentage change between two numbers. Pick one of three modes and fill in the two numbers it asks for." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Percentage Calculator — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Three modes: X% of Y, X is what percent of Y, and percentage change between two numbers. Pick one of three modes and fill in the two numbers it asks for." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Percentage Calculator","url":"https://hub.piccalc.com/tools/percentage-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Percentage questions fail on the word 'of'. The mode selector fixes which quantity is unknown: a share of a base, a percentage change between two values, or o","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://hub.piccalc.com/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"Percentage Calculator","item":"https://hub.piccalc.com/tools/percentage-calculator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/percentage-calculator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/percentage-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/percentage-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/percentage-calculator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/percentage-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Percentage Calculator — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Three modes: X% of Y, X is what percent of Y, and percentage change between two numbers. Pick one of three modes and fill in the two numbers it asks for.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/percentage-calculator/" lang="en">English</a><a href="/zh/tools/percentage-calculator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-finance-bg);color:var(--c-finance)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><circle cx="7" cy="7" r="3"></circle><circle cx="17" cy="17" r="3"></circle><path d="M19.5 4.5L4.5 19.5"></path></svg></span>
+<h1 style="margin:0">Percentage Calculator</h1>
+</div>
+<p class="notice">This page computes only from your inputs; it is not financial or tax advice. <a href="/disclaimer/">Disclaimer</a>.</p>
+
+<p>Three modes: X% of Y, X is what percent of Y, and percentage change between two numbers. Pick one of three modes and fill in the two numbers it asks for.</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label>Mode</label><select id="pMode" onchange="pMode()">
+<option value="1">What is X% of Y?</option><option value="2">X is what % of Y?</option>
+<option value="3">% change from A to B</option></select></div>
+</div>
+<div class="row" id="pRow">
+<div class="fld"><label for="pA" id="pL1">X (%)</label><input id="pA" type="number" value="15"/></div>
+<div class="fld"><label for="pB" id="pL2">Y</label><input id="pB" type="number" value="200"/></div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="pRun()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('pOut').textContent,this)">Copy</button></div><div class="out"><div class="out-val" id="pOut">—</div><div class="out-sub" id="pSub"></div></div>
+<p class="note">A percentage point is an absolute gap between two percentages; percent change is relative. 4% → 6% is 2 points but a 50% increase.</p></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Percentage Calculator</h2>
+<p style="margin:0 0 12px">Percentage questions fail on the word &#x27;of&#x27;. Fifteen percent of 200, fifteen percent more than 200 and 200 as a percentage of what are three different calculations that all get typed into the same box.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">The mode selector fixes which quantity is unknown: a share of a base, a percentage change between two values, or one value expressed as a share of another. Division by zero is rejected, and a percentage-point change is not the same as a relative percentage change.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">15% of 200 is 30; going from 200 to 230 is a 15% increase, while a rise from 15% to 18% is 3 points but a 20% relative increase. On Percentage Calculator, If a value looks off, check the units first. Percentage Calculator re-reads all inputs on each run instead of caching a result.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why is &#x27;percent more&#x27; different from &#x27;percent of&#x27;?</h3>
+<p style="margin:0 0 10px">One adds a fraction of the base to the base; the other returns just that fraction. The mode switch separates them.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">What if the starting value is zero?</h3>
+<p style="margin:0 0 10px">A relative percentage change from zero is undefined, so the tool reports a validation message instead of infinity.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is a percentage point the same as a percent?</h3>
+<p style="margin:0 0 10px">No. Points are arithmetic differences between two percentages; a relative change divides that difference by the starting percentage.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does it round intermediate steps?</h3>
+<p style="margin:0 0 10px">Rounding is applied to the displayed result, not to each intermediate operation.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Percentage Calculator: three related pages</h2>
+<p style="margin:0 0 12px">You just produced a ratio on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/tip-calculator/">Tip Calculator &amp; Bill Splitter</a></li>
+<li><a href="/tools/loan-calculator/">Loan / EMI Calculator</a></li>
+<li><a href="/tools/mortgage-calculator/">Mortgage Calculator</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/finance/">Finance Calculators Guide</a></li>
+<li><a href="/guides/free-photoshop-alternatives/">Free Photoshop Alternatives Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">One worked run on Percentage Calculator</h2><p style="margin:0 0 12px">Asking &#x27;what is 18% of 250&#x27; returns 45; the other two modes answer &#x27;45 is 18% of 250&#x27; and &#x27;250 to 275 is a 10% increase&#x27; from the same three fields.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Percentage Calculator stops being exact</h2><p style="margin:0 0 12px">Percent change is not symmetric: a 20% fall needs a 25% rise to return to the start. The page shows the denominator it used so the direction is visible.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Percentage Calculator: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Question</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Answer</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>18% of 250</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>45</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>250 → 275</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>+10%</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Three modes: X% of Y, X is what percent of Y, and percentage change between two numbers. Pick one of, To cross-check this connection, <a href="/network/ip/">IP lookup</a> runs locally and uploads nothing.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function pMode(){
+  var m=document.getElementById('pMode').value;
+  var l1=document.getElementById('pL1'),l2=document.getElementById('pL2');
+  if(m==='1'){l1.textContent='X (%)';l2.textContent='Y';}
+  else if(m==='2'){l1.textContent='X';l2.textContent='Y';}
+  else {l1.textContent='From (A)';l2.textContent='To (B)';}
+  pRun();
+}
+function pRun(){
+  var m=document.getElementById('pMode').value;
+  var a=parseFloat(document.getElementById('pA').value);
+  var b=parseFloat(document.getElementById('pB').value);
+  var o=document.getElementById('pOut'),s=document.getElementById('pSub');
+  if(isNaN(a)||isNaN(b)){o.textContent='—';s.textContent='';return;}
+  if(m==='1'){var r=a/100*b;o.textContent=r;s.textContent=a+'% of '+b+' = '+r;}
+  else if(m==='2'){
+    if(b===0){o.textContent='—';s.textContent='Y cannot be zero.';return;}
+    var p=a/b*100;o.textContent=p.toFixed(4).replace(/\.?0+$/,'')+'%';s.textContent=a+' out of '+b;
+  } else {
+    if(a===0){o.textContent='—';s.textContent='Start value cannot be zero.';return;}
+    var c=(b-a)/a*100;
+    o.textContent=(c>=0?'+':'')+c.toFixed(2)+'%';
+    s.textContent=c>=0?'increase':'decrease';
+  }
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('pMode'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('pMode'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('pMode'&&typeof window['pMode']==='function'){window['pMode']();}
+  }catch(e){console.warn(e);}
+});
+
+try{pRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

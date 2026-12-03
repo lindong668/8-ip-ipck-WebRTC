@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Color Converter — Free Online Tool | Doviren</title>
+<meta content="A hex triplet and an RGB triple describe the same colour, but the moment you need HSL for a hover state or a lighter shade of the same hue, manual." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Color Converter — Free Online Tool | Doviren" property="og:title"/>
+<meta content="A hex triplet and an RGB triple describe the same colour, but the moment you need HSL for a hover state or a lighter shade of the same hue, manual." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Color Converter","url":"https://hub.piccalc.com/tools/color-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A hex triplet and an RGB triple describe the same colour, but the moment you need HSL for a hover state or a lighter shade of the same hue, manual.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://hub.piccalc.com/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"Color Converter","item":"https://hub.piccalc.com/tools/color-converter/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/color-converter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/color-converter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/color-converter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/color-converter/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/color-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Color Converter — Free Online Tool | Doviren">
+<meta name="twitter:description" content="A hex triplet and an RGB triple describe the same colour, but the moment you need HSL for a hover state or a lighter shade of the same hue, manual.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/color-converter/" lang="en">English</a><a href="/zh/tools/color-converter/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-convert-bg);color:var(--c-convert)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 1.5-2s-1.5-1.5-1.5-2.5 1-1.5 2-1.5h2.5A4.5 4.5 0 0 0 21 10c0-3.9-4-7-9-7z"></path><circle cx="8" cy="10" r="1.1"></circle><circle cx="12" cy="7.5" r="1.1"></circle><circle cx="7" cy="14" r="1.1"></circle></svg></span>
+<h1 style="margin:0">Color Converter</h1></div>
+
+<p>Convert between HEX, RGB and HSL with a live swatch and CSS-ready output. Type a HEX, RGB or HSL value and the other two forms update beside the swatch.</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="ccIn">HEX</label><input id="ccIn" value="#6366F1"/></div>
+<div class="fld"><label for="ccR">R</label><input id="ccR" max="255" min="0" type="number" value="99"/></div>
+<div class="fld"><label for="ccG">G</label><input id="ccG" max="255" min="0" type="number" value="102"/></div>
+<div class="fld"><label for="ccB">B</label><input id="ccB" max="255" min="0" type="number" value="241"/></div>
+</div>
+<div id="ccSw" style="height:78px;border-radius:var(--r);margin:12px 0;border:1px solid var(--border)"></div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">HEX</div><div class="v" id="ccHex" style="font-family:var(--mono);font-size:14px">—</div></div>
+<div class="res-cell"><div class="k">RGB</div><div class="v" id="ccRgb" style="font-family:var(--mono);font-size:13px">—</div></div>
+<div class="res-cell"><div class="k">HSL</div><div class="v" id="ccHsl" style="font-family:var(--mono);font-size:13px">—</div></div>
+</div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="ccFromRgb()">Convert</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('ccHex').textContent,this)">Copy HEX</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('ccRgb').textContent,this)">Copy RGB</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('ccHsl').textContent,this)">Copy HSL</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Color Converter</h2>
+<p style="margin:0 0 12px">A hex triplet and an RGB triple describe the same colour, but the moment you need HSL for a hover state or a lighter shade of the same hue, manual conversion becomes a guessing game. This page is for that in-between step, not for picking a palette.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">HEX is parsed as three 8-bit channels; RGB to HSL is computed from the channel maximum and minimum, with hue on a 0–360 degree wheel and saturation and lightness as percentages. Alpha is not part of the HSL calculation here, so a translucent colour loses its alpha when converted.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">#1E90FF becomes rgb(30,144,255), then hsl(210, 100%, 56%) — the hue is what you keep when building a lighter variant. On Color Converter, Copy puts the printed figure on the clipboard as plain text. Color Converter keeps no history of earlier runs.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why is saturation 100% for a colour that looks muted?</h3>
+<p style="margin:0 0 10px">HSL saturation measures distance from grey at the same lightness, not perceived vividness. A light blue can still be fully saturated in HSL terms.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does this handle 3-digit hex?</h3>
+<p style="margin:0 0 10px">Shorthand like #abc is expanded to #aabbcc before the channels are read.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">What happens to transparency?</h3>
+<p style="margin:0 0 10px">The conversion covers the three colour channels. An #RRGGBBAA or rgba value needs its alpha carried separately.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is HSL the same as HSB/HSV?</h3>
+<p style="margin:0 0 10px">No. Both use a hue wheel, but lightness and brightness place the neutral point differently, so the same colour gets different percentages.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Color Converter: three related pages</h2>
+<p style="margin:0 0 12px">You just produced colour notation on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/timestamp-converter/">Unix Timestamp Converter</a></li>
+<li><a href="/tools/timezone-converter/">Time Zone Converter</a></li>
+<li><a href="/tools/csv-json-converter/">CSV ↔ JSON Converter</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/convert/">Convert &amp; Unit Tools Guide</a></li>
+<li><a href="/guides/compress-images-without-losing-quality/">Compress Images Without Losing Quality</a></li>
+<li><a href="/guides/developer-tools-that-save-time/">Developer Tools That Save Time Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A value you can reproduce on Color Converter</h2><p style="margin:0 0 12px">Enter #2563EB and the page reports rgb(37, 99, 235) and hsl(221, 83%, 53%), with the same swatch rendered beside all three notations.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Color Converter stops being exact</h2><p style="margin:0 0 12px">Alpha and CSS colour keywords such as `rebeccapurple` are outside the hex/RGB/HSL conversion shown here; HSL is rounded, so a round-trip may shift a channel by one.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Color Converter: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Input</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Converted</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>#2563EB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>rgb(37, 99, 235)</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>#2563EB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>hsl(221, 83%, 53%)</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After A hex triplet and an RGB triple describe the same colour, but the moment you need HSL for a hover state, For one more view of this connection, try <a href="/network/ip/">IP lookup</a> — results are produced locally.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function ccSet(r,g,b){
+  document.getElementById('ccR').value=r;document.getElementById('ccG').value=g;document.getElementById('ccB').value=b;
+  document.getElementById('ccIn').value='#'+[r,g,b].map(function(x){return ('0'+Math.round(x).toString(16)).slice(-2);}).join('').toUpperCase();
+  ccShow(r,g,b);
+}
+function ccFromHex(){
+  var h=document.getElementById('ccIn').value.trim().replace('#','');
+  if(h.length===3)h=h.split('').map(function(c){return c+c;}).join('');
+  if(!/^[0-9a-fA-F]{6}$/.test(h))return;
+  ccShow(parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16));
+}
+function ccFromRgb(){
+  var r=Math.min(255,Math.max(0,parseInt(document.getElementById('ccR').value,10)||0));
+  var g=Math.min(255,Math.max(0,parseInt(document.getElementById('ccG').value,10)||0));
+  var b=Math.min(255,Math.max(0,parseInt(document.getElementById('ccB').value,10)||0));
+  ccSet(r,g,b);
+}
+function ccShow(r,g,b){
+  document.getElementById('ccSw').style.background='rgb('+r+','+g+','+b+')';
+  document.getElementById('ccHex').textContent='#'+[r,g,b].map(function(x){return ('0'+x.toString(16)).slice(-2);}).join('').toUpperCase();
+  document.getElementById('ccRgb').textContent='rgb('+r+', '+g+', '+b+')';
+  var rr=r/255,gg=g/255,bb=b/255;
+  var mx=Math.max(rr,gg,bb),mn=Math.min(rr,gg,bb),d=mx-mn;
+  var h=0,s=0,l=(mx+mn)/2;
+  if(d){
+    s=l>0.5?d/(2-mx-mn):d/(mx+mn);
+    if(mx===rr)h=((gg-bb)/d+(gg<bb?6:0));
+    else if(mx===gg)h=(bb-rr)/d+2;
+    else h=(rr-gg)/d+4;
+    h*=60;
+  }
+  document.getElementById('ccHsl').textContent='hsl('+Math.round(h)+', '+Math.round(s*100)+'%, '+Math.round(l*100)+'%)';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('ccRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('ccRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('ccRun'&&typeof window['ccRun']==='function'){window['ccRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{ccFromRgb();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

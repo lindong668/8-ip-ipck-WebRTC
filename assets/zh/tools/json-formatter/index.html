@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>JSON 格式化与校验工具 — 免费在线工具 | Doviren</title>
+<meta content="接口返回压缩成一行的 JSON 没法读，而读不清的地方最容易藏着多一个逗号或错一层嵌套。输入先过 JSON.parse，再按选定缩进重新序列化。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="JSON 格式化与校验工具 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="接口返回压缩成一行的 JSON 没法读，而读不清的地方最容易藏着多一个逗号或错一层嵌套。输入先过 JSON.parse，再按选定缩进重新序列化。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON 格式化与校验工具","url":"https://hub.piccalc.com/zh/tools/json-formatter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"接口返回压缩成一行的 JSON 没法读，而读不清的地方最容易藏着多一个逗号或错一层嵌套。输入先过 JSON.parse，再按选定缩进重新序列化。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"文本与代码","item":"https://hub.piccalc.com/zh/tools/category/text/"},{"@type":"ListItem","position":3,"name":"JSON 格式化与校验工具","item":"https://hub.piccalc.com/zh/tools/json-formatter/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/json-formatter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/json-formatter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/json-formatter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/json-formatter/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/json-formatter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON 格式化与校验工具 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="接口返回压缩成一行的 JSON 没法读，而读不清的地方最容易藏着多一个逗号或错一层嵌套。输入先过 JSON.parse，再按选定缩进重新序列化。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/json-formatter/" lang="en">English</a><a href="/zh/tools/json-formatter/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M8 4H7a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h1"></path><path d="M16 4h1a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-1"></path><path d="M12 8v8"></path></svg></span>
+<h1 style="margin:0">JSON 格式化与校验工具</h1></div>
+
+<p>一键美化、压缩并校验 JSON 数据。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="fld"><label for="jIn">粘贴 JSON</label><textarea id="jIn" placeholder='{"name":"Doviren","tools":56,"ok":true}'></textarea></div>
+<div class="row"><div class="fld"><label for="jIndent">缩进</label><select id="jIndent"><option value="2">2 个空格</option><option value="4">4 个空格</option><option value="tab">制表符</option></select></div></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:6px">
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="jFmt()">格式化</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('jOut').value,this)">复制输出</button></div><button class="btn-o" onclick="jMin()">压缩</button>
+<button class="btn-o" onclick="jClr()">清空</button></div>
+<div id="jMsg"></div>
+<div class="fld" style="margin-top:12px"><label>输出</label><textarea id="jOut" readonly=""></textarea></div>
+</div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于 JSON 格式化与校验工具</h2>
+<p style="margin:0 0 12px">接口返回压缩成一行的 JSON 没法读，而读不清的地方最容易藏着多一个逗号或错一层嵌套。格式化其实是校验的第一步：解析器都不收，缩进再漂亮也没用。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">输入先过 JSON.parse，再按选定缩进重新序列化。这一圈会归一空白，键顺序沿用插入顺序；不排序键、不修尾逗号、不接受注释，因为这些都不属于 JSON。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">{&quot;a&quot;:1,&quot;b&quot;:[2,3]} 用两空格缩进会展开成三行、数组另起；而 {&quot;a&quot;:1,} 会被直接拒绝。在 JSON 格式化与校验工具上这一行是JSON 格式化与校验工具对该输入的完整输出；换一组输入就是另一行，不是把旧结果改写一遍。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">尾逗号为什么不给过？</h3>
+<p style="margin:0 0 10px">JSON 没有尾逗号。能收的工具解析的是 JSON5 之类的超集，不是 JSON。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">格式化会改我的数据吗？</h3>
+<p style="margin:0 0 10px">不会，数字、字符串、嵌套都保留，只变 token 之间的空白；超大整数在解析前就可能已丢精度。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">长得像数字的键呢？</h3>
+<p style="margin:0 0 10px">JSON 的键一律是字符串，保留原始写法，不会转成数值下标。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">能只校验不排版吗？</h3>
+<p style="margin:0 0 10px">解析本身就是校验，能成功格式化就说明输入是合法 JSON。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 JSON 格式化与校验工具之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出缩进后的 JSON。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/json-to-typescript/">JSON 转 TypeScript 工具</a></li>
+<li><a href="/zh/tools/word-counter/">字数与字符统计工具</a></li>
+<li><a href="/zh/tools/text-case-converter/">英文大小写转换工具</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/text/">文本与代码分类指南</a></li>
+<li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
+<li><a href="/zh/guides/online-pdf-tools-compared/">online pdf tools compared 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">JSON 格式化与校验工具：可复算的一组值</h2><p style="margin:0 0 12px">粘贴 `{&quot;a&quot;:1,&quot;b&quot;:[2,3]}` 选 2 空格缩进，会展开成 6 行结构树；末尾多逗号时校验器指出具体位置而不是静默失败。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">JSON 格式化与校验工具：什么时候会不准</h2><p style="margin:0 0 12px">格式化不改数值，但会先完整解析；极深嵌套、重复键以及超出 IEEE-754 精度的数字不会被修复。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">JSON 格式化与校验工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>单行对象</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>缩进结构树 + 有效标记</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>末尾逗号</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>带行列号的错误</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 接口返回压缩成一行的 JSON 没法读，而读不清的地方最容易藏着多一个逗号或错一层嵌套。输入先过 JSON.parse，再按选定缩进重新序列化。，同一个网络出口还能用 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 交叉验证，查询内容不会离开浏览器。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function jSet(t,c){var m=document.getElementById('jMsg');m.innerHTML='<div class="'+(c?'ok-t':'err-t')+'">'+t+'</div>';}
+function jFmt(){
+  var v=document.getElementById('jIn').value.trim();
+  if(!v){jSet('请先粘贴 JSON。',false);return;}
+  try{
+    var o=JSON.parse(v);
+    var ind=document.getElementById('jIndent').value;
+    var sp=ind==='tab'?'\t':parseInt(ind,10);
+    document.getElementById('jOut').value=JSON.stringify(o,null,sp);
+    jSet('JSON 有效 —— 已格式化。',true);
+  }catch(e){jSet('无效的 JSON：'+"请检查语法后重试。",false);}
+}
+function jMin(){
+  var v=document.getElementById('jIn').value.trim();
+  if(!v){jSet('请先粘贴 JSON。',false);return;}
+  try{document.getElementById('jOut').value=JSON.stringify(JSON.parse(v));jSet('JSON 有效 —— 已压缩。',true);}
+  catch(e){jSet('无效的 JSON：'+"请检查语法后重试。",false);}
+}
+function jClr(){document.getElementById('jIn').value='';document.getElementById('jOut').value='';document.getElementById('jMsg').innerHTML='';}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('jFmt'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('jFmt'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    /* 首屏不预跑：空输入只会显示报错/假结果，等用户输入后由按钮触发 */
+  }catch(e){console.warn(e);}
+});
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

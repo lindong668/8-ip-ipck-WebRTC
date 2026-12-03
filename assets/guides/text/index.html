@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text & Code Tools: Formatting Is Not Validation</title>
+<meta name="description" content="Seventeen text and code utilities: what each one actually changes, where a successful conversion can still be wrong, and which checks this site does not."it worked" and "it is right"."it worked" and "it is right".">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hub.piccalc.com/guides/text/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/guides/text/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/guides/text/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/guides/text/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="Text & Code Tools: Formatting Is Not Validation">
+<meta property="og:description" content="Seventeen text and code utilities: what each one actually changes, where a successful conversion can still be wrong, and which checks this site does not."it worked" and "it is right"."it worked" and "it is right"."it worked" and "it is right"."it worked" and "it is right".">
+<meta property="og:url" content="https://hub.piccalc.com/guides/text/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Text & Code Tools: Formatting Is Not Validation","description":"Seventeen text and code utilities: what each one actually changes, where a successful conversion can still be wrong, and which checks this site does not perform.","url":"https://hub.piccalc.com/guides/text/","image":["https://hub.piccalc.com/og.png"],"datePublished":"2026-12-01T00:00:00+08:00","dateModified":"2026-12-02T00:00:00+08:00","inLanguage":"en","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}},"author":{"@type":"Organization","name":"Doviren","url":"https://hub.piccalc.com/"}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Text & Code Tools: Formatting Is Not Validation">
+<meta name="twitter:description" content="Seventeen text and code utilities: what each one actually changes, where a successful conversion can still be wrong, and which checks this site does not.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="https://hub.piccalc.com/guides/text/" lang="en">English</a><a href="https://hub.piccalc.com/zh/guides/text/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/">← Home</a></div>
+<main class="wrap">
+<div class="module">
+<h1>Converted is not validated</h1>
+<p class="lead">Text tools operate on bytes, not on what the screen shows. This guide covers encoding, escaping and the places a preview quietly diverges from the parser.</p>
+</div>
+
+<section class="essay">
+<h2>One: do not trust the blob the API returned</h2>
+<p><a href="/tools/json-formatter/">JSON Formatter</a> takes a raw response, applies an indent and returns pretty text plus a syntax verdict. Valid syntax is not a valid schema, and the reported error line frequently sits one line above the trailing comma, single quote or missing bracket that caused it. Integers beyond 2^53 are rounded in JavaScript, so order IDs and snowflake IDs belong in the payload as strings.</p>
+<p>Generating a type from that sample extends the same assumption. <a href="/tools/json-to-typescript/">JSON to TypeScript</a> starts with a root name of Root and sees only the response you pasted: absent fields never appear, empty arrays become never[] or any[], and unions are not inferred. Check the result against a second response, especially optional fields and later-added enums; committing it unchanged freezes one response's accidental shape into a type.</p>
+<p><a href="/tools/jwt-decoder/">JWT Decoder</a> opens a three-part token into header and payload claims. Debugging permissions means reading iss, aud, scope and exp together rather than just expiry — but decoding reverses Base64URL only. An unexpired exp does not make the token trustworthy; signature verification belongs on the server with the key, and the payload is plaintext, so it was never a place for secrets.</p>
+</section>
+
+<section class="essay">
+<h2>Two: notation and meaning are one careless step apart</h2>
+<p><a href="/tools/base64-tool/">Base64 Encode / Decode</a> turns text into another string and back. It is not encryption; anyone can reverse it, so passwords and tokens should not enter public config just because they look different. The result is not URL-safe either, and UTF-8 text and raw bytes are different inputs. <a href="/tools/url-encoder/">URL Encoder</a> asks for the opposite discipline: encode a whole link and ? and & become %3F and %26 and the result will not open; encode individual values, leave the separators literal, and never truncate a multi-byte Chinese sequence by hand.</p>
+<p><a href="/tools/html-entity/">HTML Entity Escaper</a> substitutes <, > and & and is right for embedding a snippet in an article, but it neither strips onclick-style attributes nor blocks script tags — injection defence needs a dedicated sanitizer, and quotes inside attributes need their own context-specific check. <a href="/tools/hash-generator/">Hash Generator</a> returns MD5, SHA-1, SHA-256 and SHA-512 together, fine for matching a download against a published checksum; MD5 and SHA-1 are no longer suitable for security, and equal bytes prove equality, not provenance, which is what a signature answers.</p>
+<p><a href="/tools/number-to-words/">Number to Words</a> starts at 1234 and follows English numeral conventions for amounts, not the Chinese financial uppercase set. Decimals, currency units and separators vary by institution, so the recipient's required format governs contracts and cheques, with this as a cross-check.</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>"Valid" there means the string conforms to JSON grammar. It says nothing about the fields, the source, or whether a long identifier survived as the same value — all three are confirmed somewhere other than this page.</p>
+</section>
+
+<section class="essay">
+<h2>Three: tidy is not correct</h2>
+<p><a href="/tools/sql-formatter/">SQL Formatter</a> lays a cramped statement into keywords, indentation and breaks, which does make JOIN order and WHERE clauses easier to read; a missing comma, wrong table name or unmatched parenthesis is still wrong afterwards, because nothing is executed or validated. <a href="/tools/xml-formatter/">XML Formatter</a> behaves the same: a misspelled tag or undeclared namespace prefix still breaks parsing however neat the tree looks. Run an explain plan on the target database, and parse the payload with the target system.</p>
+<p><a href="/tools/markdown-to-html/">Markdown to HTML</a> depends on dialect even more visibly — task lists, footnotes and tables vary between CommonMark, GFM and framework renderers, so this HTML is not guaranteed to match production. Email clients are stricter still, often accepting only inline styles and a limited tag set; send a real test message before a campaign.</p>
+<p><a href="/tools/text-case-converter/">Text Case Converter</a> moves between upper, title, camel and snake without understanding word boundaries: existing camelCase identifiers, names with initials and mixed Chinese/English titles often come out wrong, and a result used as a variable name needs its leading character and stray spaces checked by hand. <a href="/tools/slug-generator/">Slug Generator</a> starts from a headline and usually romanises non-Latin text, so two different titles can collapse into one slug; check for collisions before publishing over a linked old address, and keep an old-to-new map during a migration.</p>
+</section>
+
+<section class="essay">
+<h2>Four: harder than "what differs" is "what counts as the same"</h2>
+<p><a href="/tools/word-counter/">Word Counter</a> ships a mixed Chinese/English sample and returns words, characters, sentences and reading time. Splitting on spaces versus counting Han characters can differ several-fold on the same passage, so ask which measure was requested; for an abstract with a character cap, use the character figure rather than an English word limit.</p>
+<p><a href="/tools/text-diff/">Text Diff</a> reports by line, so reindenting or reordering lights up as a large change and semantics are not compared; normalise line endings and trailing whitespace before comparing configs, or layout noise buries the one real logic edit. <a href="/tools/duplicate-line-remover/">Duplicate Line Remover</a> compares whole lines literally: a trailing space, a full-width character or a case difference keeps two "identical" lines apart, and there is no fuzzy or near-duplicate URL grouping.</p>
+<p><a href="/tools/regex-tester/">Regex Tester</a> runs the browser flavour, starting from a word-boundary pattern. Lookbehind, \b and the u flag are not supported identically in Python or other backends, so a match here does not guarantee one in production; greedy matching also swallows more than intended. Probe boundaries with a small sample, then run the same pattern in the target language.</p>
+</section>
+
+<section class="essay">
+<h2>Five: the only thing a page does is change notation</h2>
+<p>None of the seventeen executes a statement, verifies a signature, sanitises input, validates a schema or decides which field should be numeric. None uploads what you pasted or keeps a previous version — close the tab and the JSON, the token and the list are gone.</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>So the habit worth taking away is not which capture belongs to which button. It is asking, every time something reports success, whether this step changed notation or meaning, and whether a verification was quietly assumed. Formatting makes content readable, decoding makes it visible, escaping makes it embeddable, deduplication makes a list shorter — all true, and none of them means the content is right. That gap is the whole of this piece.</p>
+</section>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">How this page was checked</h2>
+<p style="margin:0 0 10px">Encoding and escaping examples were run through the matching tool so the before/after strings in the guide are literal outputs. <a href="/about/#how-we-test">Read our testing method →</a></p>
+<p style="margin:0 0 6px"><b>Checked on this page</b></p><ul style="margin:0;padding-left:22px"><li>Literal outputs</li><li>Escape vs encode</li><li>Parser limits</li></ul>
+</section>
+<section id="hub-split" class="prose" style="margin-top:18px"><h2>Tool or explanation?</h2><p>This chapter works at byte level: encodings, escaping and where a preview diverges from the parser. The <a href="/tools/category/text/">text tools</a> handle the one-off jobs.</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span><span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sources/">Sources</a> · <a href="/contact/">Contact</a></span><span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

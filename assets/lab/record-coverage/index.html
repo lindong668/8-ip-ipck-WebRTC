@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which DNS record types actually answer — Doviren</title>
+<meta name="description" content="Measured answer rates for A, AAAA, MX, TXT, NS, SOA and CNAME across ten domains and eight public resolvers.">
+<link rel="canonical" href="https://hub.piccalc.com/lab/record-coverage/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/record-coverage/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/record-coverage/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/record-coverage/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="Which DNS record types actually answer — Doviren">
+<meta property="og:description" content="Measured answer rates for A, AAAA, MX, TXT, NS, SOA and CNAME across ten domains and eight public resolvers.">
+<meta property="og:url" content="https://hub.piccalc.com/lab/record-coverage/">
+<meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-record-coverage.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Which DNS record types actually answer — Doviren","description":"Measured answer rates for A, AAAA, MX, TXT, NS, SOA and CNAME across ten domains and eight public resolvers.","url":"https://hub.piccalc.com/lab/record-coverage/","temporalCoverage":"2026-12-02","inLanguage":"en","creator":{"@type":"Organization","name":"Doviren"},"license":"https://creativecommons.org/licenses/by/4.0/","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02/.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02/.json"}]}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Which DNS record types actually answer — Doviren">
+<meta name="twitter:description" content="Measured answer rates for A, AAAA, MX, TXT, NS, SOA and CNAME across ten domains and eight public resolvers.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/lab/record-coverage/" lang="en">English</a><a href="/zh/lab/record-coverage/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
+<p class="lab-back"><a href="/lab/">← Measurement lab</a> · <a href="/">Home</a></p>
+<h1>Which DNS record types actually answer</h1>
+<div class="lab-answer">A answered on 79 of 79 successful queries (100.0%). CNAME answered on none of them. That is not a broken resolver: all ten names in this sample are apex domains, and an apex name normally has no CNAME to return.</div>
+<h2>Answer rate by record type</h2>
+<p>A query counts as answered only when the answer section contains at least one record of the requested type. Timeouts are excluded from the denominator; the raw CSV keeps them as explicit rows.</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/lab/lab-record-coverage.png" alt="record-coverage — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>Article illustration</b> · Drawn from the Which DNS record types act measurements published on this page. Click to enlarge in place — no separate image URL.</figcaption>
+</figure>
+<div class="lab-scroll"><table class="labtable "><thead><tr><th>Type</th><th>Answered</th><th>Successful queries</th><th>Rate</th></tr></thead><tbody><tr><td>A</td><td>79</td><td>79</td><td>100.0%</td></tr><tr><td>AAAA</td><td>52</td><td>75</td><td>69.3%</td></tr><tr><td>MX</td><td>53</td><td>77</td><td>68.8%</td></tr><tr><td>TXT</td><td>43</td><td>74</td><td>58.1%</td></tr><tr><td>NS</td><td>61</td><td>76</td><td>80.3%</td></tr><tr><td>SOA</td><td>57</td><td>70</td><td>81.4%</td></tr><tr><td>CNAME</td><td>0</td><td>68</td><td>0.0%</td></tr></tbody></table></div>
+<h2>Per-domain matrix</h2>
+<p>Each cell is answered / successful queries across the eight resolvers. The pattern is uneven by design: some zones publish no AAAA, some publish no TXT, and an apex name has no CNAME.</p><div class="lab-scroll"><table class="labtable "><thead><tr><th>Domain</th><th>A</th><th>AAAA</th><th>MX</th><th>TXT</th><th>NS</th><th>SOA</th><th>CNAME</th></tr></thead><tbody><tr><td>example.com</td><td>8/8</td><td>8/8</td><td>8/8</td><td>8/8</td><td>8/8</td><td>8/8</td><td>0/7</td></tr><tr><td>cloudflare.com</td><td>8/8</td><td>8/8</td><td>7/7</td><td>4/8</td><td>8/8</td><td>8/8</td><td>0/8</td></tr><tr><td>wikipedia.org</td><td>8/8</td><td>8/8</td><td>0/8</td><td>0/8</td><td>0/8</td><td>1/7</td><td>0/7</td></tr><tr><td>github.com</td><td>8/8</td><td>0/8</td><td>8/8</td><td>4/8</td><td>7/7</td><td>6/6</td><td>0/7</td></tr><tr><td>python.org</td><td>8/8</td><td>6/6</td><td>7/7</td><td>3/7</td><td>7/7</td><td>7/7</td><td>0/6</td></tr><tr><td>mozilla.org</td><td>8/8</td><td>7/7</td><td>7/7</td><td>3/7</td><td>7/7</td><td>6/6</td><td>0/6</td></tr><tr><td>baidu.com</td><td>8/8</td><td>0/8</td><td>8/8</td><td>7/7</td><td>8/8</td><td>7/7</td><td>0/8</td></tr><tr><td>qq.com</td><td>8/8</td><td>0/7</td><td>8/8</td><td>7/7</td><td>8/8</td><td>7/7</td><td>0/7</td></tr><tr><td>piccalc.com</td><td>8/8</td><td>8/8</td><td>0/8</td><td>7/7</td><td>8/8</td><td>7/7</td><td>0/6</td></tr><tr><td>hub.piccalc.com</td><td>7/7</td><td>7/7</td><td>0/8</td><td>0/7</td><td>0/7</td><td>0/7</td><td>0/6</td></tr></tbody></table></div>
+<h2>Reading the zero under CNAME</h2>
+<p>CNAME is an alias record. <code>www.example.com</code> may point at another name, but <code>example.com</code> itself must carry SOA and NS records and cannot be a CNAME under the standard zone rules. Asking ten apex names for CNAME therefore mostly returns NOERROR with an empty or unrelated answer — which is exactly what this run recorded.</p><p>If you want to see a CNAME chain, query the hostname that is actually an alias, not the bare domain. The lookup tool on this site accepts any name and any of these types.</p>
+<h2>Coverage is not availability</h2>
+<p>A missing TXT record means the zone does not publish one, not that the domain is broken. These rates describe this ten-domain sample on 2026-12-02 only; they are not internet-wide statistics. <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a>. Related: <a href="/lab/mx-lookup/">MX records are not website addresses</a>, <a href="/lab/txt-records/">What TXT records really contain</a>.</p>
+<div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/type-mismatch/">The odd rows, published →</a></div>
+
+<section class="v131-labtool prose" style="margin-top:18px">
+<h2>Check your own connection</h2><p>Measured answer rates for A, AAAA, MX, TXT, NS, SOA and CNAME across ten domains and eight public. For the record-coverage batch, These rows come from plain UDP/53 queries. To check your own connection, use <a href="/dns/">DNS lookup</a>、<a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a>; none uploads what you query.</p></section>
+
+<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "Which DNS record types actua" are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;Which DNS record types actua&rdquo;, the specifications above cover the fields used; this page's own measurements and collection limits are stated in the body and do not replace those specs.</p></section>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sources/">Sources</a> · <a href="/contact/">Contact</a></span>
+<span class="tiny">An empty CNAME answer for an apex name is the expected result.</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

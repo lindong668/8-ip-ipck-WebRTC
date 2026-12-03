@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>JSON to TypeScript Converter — Free Online Tool | Doviren</title>
+<meta content="Generate TypeScript interfaces from any JSON sample, including nested objects and arrays. A single null sample carries no type information." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="JSON to TypeScript Converter — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Generate TypeScript interfaces from any JSON sample, including nested objects and arrays. A single null sample carries no type information." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON to TypeScript Converter","url":"https://hub.piccalc.com/tools/json-to-typescript/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turning a sample JSON payload into an interface saves typing, but a sample is not a schema. Types are inferred from the values present: strings, numbers, bool","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"JSON to TypeScript Converter","item":"https://hub.piccalc.com/tools/json-to-typescript/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/json-to-typescript/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/json-to-typescript/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/json-to-typescript/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/json-to-typescript/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/json-to-typescript/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON to TypeScript Converter — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Generate TypeScript interfaces from any JSON sample, including nested objects and arrays. A single null sample carries no type information.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/json-to-typescript/" lang="en">English</a><a href="/zh/tools/json-to-typescript/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6"></path><path d="M9 17h3"></path><path d="M17 13l3 3-3 3"></path></svg></span>
+<h1 style="margin:0">JSON to TypeScript Converter</h1></div>
+
+<p>Generate TypeScript interfaces from any JSON sample, including nested objects and arrays. Paste a JSON sample to generate interfaces for nested objects and arrays.</p></div>
+<div class="panel"><div class="fld"><label for="tsIn">Paste JSON</label><textarea id="tsIn" placeholder='{"user":{"id":1,"name":"Ada","tags":["a","b"]},"ok":true}'></textarea></div>
+<div class="fld"><label for="tsName">Root interface name</label><input id="tsName" value="Root"/></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="tsGen()">Generate</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('tsOut').value,this)">Copy</button></div>
+<div class="fld" style="margin-top:12px"><label>TypeScript</label><textarea id="tsOut" readonly="" style="min-height:180px"></textarea></div>
+</div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About JSON to TypeScript Converter</h2>
+<p style="margin:0 0 12px">Turning a sample JSON payload into an interface saves typing, but a sample is not a schema. A field that happens to be null in one response becomes a guess here, and that guess is exactly what breaks when the API returns a number later.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Types are inferred from the values present: strings, numbers, booleans, arrays and nested objects, with arrays typed by their first element. Optionality is not inferred from a single example, so every key is emitted as required unless the source itself varies.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">{&quot;id&quot;:1,&quot;tags&quot;:[&quot;a&quot;],&quot;user&quot;:{&quot;name&quot;:&quot;Ana&quot;}} yields a root interface plus a nested User interface, with tags: string[]. On JSON to TypeScript Converter, That figure is the tool's full output for these inputs. JSON to TypeScript Converter shows no intermediate rounding and keeps no session log.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why is my nullable field typed as any or never?</h3>
+<p style="margin:0 0 10px">A single null sample carries no type information. Merge several representative responses into the input before generating.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Are keys quoted when they are not valid identifiers?</h3>
+<p style="margin:0 0 10px">Yes. Keys with spaces or hyphens are emitted with quotes so the output stays valid TypeScript.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does it produce enums or unions?</h3>
+<p style="margin:0 0 10px">No. Inference stays structural; a field seen with both string and number values needs a union you add yourself.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Can I rename the root interface?</h3>
+<p style="margin:0 0 10px">Set the root name in the form. Nested interface names are derived from their keys.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After JSON to TypeScript Converter: three related pages</h2>
+<p style="margin:0 0 12px">You just produced inferred types on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/word-counter/">Word &amp; Character Counter</a></li>
+<li><a href="/tools/text-case-converter/">Text Case Converter</a></li>
+<li><a href="/tools/base64-tool/">Base64 Encode / Decode</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/text/">Text &amp; Code Tools Guide</a></li>
+<li><a href="/guides/developer-tools-that-save-time/">8 Developer Tools That Save Real Time</a></li>
+<li><a href="/guides/generate/">Generate Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Checked input to output on JSON to TypeScript Converter</h2><p style="margin:0 0 12px">`{&quot;id&quot;:1,&quot;name&quot;:&quot;Ada&quot;,&quot;tags&quot;:[&quot;x&quot;]}` becomes an interface with `id: number`, `name: string` and `tags: string[]`, with nested objects emitted as their own types.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where JSON to TypeScript Converter stops being exact</h2><p style="margin:0 0 12px">Type inference reads the first value it sees per key. Mixed arrays, nullable fields and `null` in the first row produce a broad `any` or `null` rather than a guessed union.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">JSON to TypeScript Converter: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">JSON value</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Inferred type</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 / &quot;Ada&quot; / true</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>number / string / boolean</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>[&quot;x&quot;]</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>string[]</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Generate TypeScript interfaces from any JSON sample, including nested objects and arrays. A single null, To cross-check this connection, <a href="/network/webrtc/">WebRTC leak test</a> runs locally and uploads nothing.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function tsKey(k){return /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k)?k:JSON.stringify(k);}
+function tsType(v,d){
+  d=d||0;
+  var ind=new Array(d+1).join('  '), ind2=new Array(d+2).join('  ');
+  if(v===null)return 'null';
+  if(Array.isArray(v)){return v.length?tsType(v[0],d)+'[]':'unknown[]';}
+  var t=typeof v;
+  if(t==='number')return 'number';
+  if(t==='boolean')return 'boolean';
+  if(t==='string')return 'string';
+  if(t==='object'){
+    var k=Object.keys(v);
+    if(!k.length)return 'Record<string, unknown>';
+    var s='{\n';
+    for(var i=0;i<k.length;i++){s+=ind2+tsKey(k[i])+': '+tsType(v[k[i]],d+1)+';\n';}
+    return s+ind+'}';
+  }
+  return 'unknown';
+}
+function tsGen(){
+  var v=document.getElementById('tsIn').value.trim();
+  var nm=(document.getElementById('tsName').value.trim()||'Root').replace(/[^A-Za-z0-9_]/g,'')||'Root';
+  try{
+    var o=JSON.parse(v);
+    var body=tsType(o,0);
+    var out;
+    if(o!==null&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length){
+      out='interface '+nm+' '+body+'\n';
+    }else{
+      out='type '+nm+' = '+body+';\n';
+    }
+    document.getElementById('tsOut').value=out;
+  }catch(e){document.getElementById('tsOut').value='Invalid JSON: '+e.message;}
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('tsGen'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('tsGen'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('tsGen'&&typeof window['tsGen']==='function'){window['tsGen']();}
+  }catch(e){console.warn(e);}
+});
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

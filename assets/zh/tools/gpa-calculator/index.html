@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>GPA 平均绩点计算器 — 免费在线工具 | Doviren</title>
+<meta content="按 4.0 标准计算加权与累计 GPA。 每行一视同仁，是最快算错的办法。 绩点按页面显示的那套量表取，加减档按展示值处理，不自行假设。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="GPA 平均绩点计算器 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="按 4.0 标准计算加权与累计 GPA。 每行一视同仁，是最快算错的办法。 绩点按页面显示的那套量表取，加减档按展示值处理，不自行假设。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GPA 平均绩点计算器","url":"https://hub.piccalc.com/zh/tools/gpa-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"GPA 的问题几乎都出在权重：4 学分的 A 比 1 学分的 A 拉得多，已有累计 GPA 还得按产生它的学分加权。每行贡献「绩点 × 学分」，已有 GPA 贡献「原 GPA ×","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"健康与生活","item":"https://hub.piccalc.com/zh/tools/category/health/"},{"@type":"ListItem","position":3,"name":"GPA 平均绩点计算器","item":"https://hub.piccalc.com/zh/tools/gpa-calculator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/gpa-calculator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/gpa-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/gpa-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/gpa-calculator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/gpa-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPA 平均绩点计算器 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="按 4.0 标准计算加权与累计 GPA。 每行一视同仁，是最快算错的办法。 绩点按页面显示的那套量表取，加减档按展示值处理，不自行假设。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/gpa-calculator/" lang="en">English</a><a href="/zh/tools/gpa-calculator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-health-bg);color:var(--c-health)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"></path><path d="M7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"></path><path d="M21 9v5"></path></svg></span>
+<h1 style="margin:0">GPA 平均绩点计算器</h1>
+</div>
+<p class="notice">这页只按输入参数算数，不含费率、税费或机构口径，不构成理财或税务建议。 <a href="/zh/disclaimer/">免责声明</a>。</p>
+
+<p>按 4.0 标准计算加权与累计 GPA。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div id="gpRows"></div>
+<button class="btn-o" onclick="gpAdd()" style="margin-top:8px">+ 添加课程</button>
+<div class="row" style="margin-top:14px">
+<div class="fld"><label for="gpPrev">原有 GPA（可选）</label><input id="gpPrev" placeholder="e.g. 3.40" step="0.01" type="number"/></div>
+<div class="fld"><label for="gpPrevC">已修学分</label><input id="gpPrevC" placeholder="e.g. 60" type="number"/></div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="gpRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('gpOut').textContent,this)">复制</button></div>
+<div class="out" style="margin-top:12px"><div class="out-val" id="gpOut">—</div><div class="out-sub" id="gpSub"></div></div></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于 GPA 平均绩点计算器</h2>
+<p style="margin:0 0 12px">GPA 的问题几乎都出在权重：4 学分的 A 比 1 学分的 A 拉得多，已有累计 GPA 还得按产生它的学分加权。每行一视同仁，是最快算错的办法。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">每行贡献「绩点 × 学分」，已有 GPA 贡献「原 GPA × 原学分」，最后除以总学分。绩点按页面显示的那套量表取，加减档按展示值处理，不自行假设。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">原有 3.20／30 学分，再加一门 3 学分拿 A（4.0）：(96+12)/33 = 3.27。在 GPA 平均绩点计算器上点「复制」把数字以纯文本带走。GPA 平均绩点计算器不保留上一次的运行记录。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">退课、通过制课程算吗？</h3>
+<p style="margin:0 0 10px">只有带绩点的行进分子。通过制通常不带绩点，是否计入学分要看本校规定。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">怎么几乎没动？</h3>
+<p style="margin:0 0 10px">一门课摊到已修的大量学分上权重本来就小，算式没出错。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">用 4.0 还是 4.3 量表？</h3>
+<p style="margin:0 0 10px">以表单里显示的那套为准；荣誉课程加权量表的学校要换自己的绩点映射。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">不填已有学分行吗？</h3>
+<p style="margin:0 0 10px">可以，留空就只按列出的这几行算一个 GPA。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 GPA 平均绩点计算器之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出加权绩点。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/age-calculator/">年龄计算器</a></li>
+<li><a href="/zh/tools/bmi-calculator/">BMI 身体质量指数计算器</a></li>
+<li><a href="/zh/tools/date-difference/">日期间隔计算器</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/health/">健康与生活分类指南</a></li>
+<li><a href="/zh/guides/health/">health 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">GPA 平均绩点计算器：输入到输出核对</h2><p style="margin:0 0 12px">按 4.0 制，两个 A（各 3 学分）加一个 B（4 学分）得到 3.60：36 个绩点除以 10 个修读学分。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">GPA 平均绩点计算器：什么时候会不准</h2><p style="margin:0 0 12px">各校对加减分、重修、通过/不通过课程的规定不同；本页只算简单加权 4.0，不模拟教务政策。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">GPA 平均绩点计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">课程</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">GPA</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2×A(3) + 1×B(4)</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>3.60</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>再加 1×A(4)</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>3.71</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 按 4.0 标准计算加权与累计 GPA。 每行一视同仁，是最快算错的办法。 绩点按页面显示的那套量表取，加减档按展示值处理，不自行假设。，需要确认出口信息时，<a href="/zh/dns/">DNS 查询</a> 是紧挨着的一步；整个过程留在本地。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+var gpN=0;
+var GP_SCALE=[['A+',4.0],['A',4.0],['A-',3.7],['B+',3.3],['B',3.0],['B-',2.7],['C+',2.3],['C',2.0],['C-',1.7],['D+',1.3],['D',1.0],['F',0.0]];
+function gpAdd(){
+  var box=document.getElementById('gpRows');
+  var d=document.createElement('div');
+  d.className='row';
+  var opts=GP_SCALE.map(function(g){return '<option value="'+g[1]+'">'+g[0]+'</option>';}).join('');
+  d.innerHTML='<div class="fld"><label>成绩</label><select onchange="gpRun()">'+opts+'</select></div>'
+    +'<div class="fld"><label>学分</label><input type="number" value="3"></div>'
+    +'<div class="fld" style="flex:0 0 auto;min-width:auto"><label>&nbsp;</label><button class="btn-o" onclick="this.closest(\'.row\').remove();gpRun()">✕</button></div>';
+  box.appendChild(d);gpRun();
+}
+function gpRun(){
+  var rows=document.querySelectorAll('#gpRows .row');
+  var pts=0,cred=0;
+  rows.forEach(function(r){
+    var g=parseFloat(r.querySelector('select').value)||0;
+    var c=parseFloat(r.querySelector('input').value)||0;
+    pts+=g*c;cred+=c;
+  });
+  var pg=parseFloat(document.getElementById('gpPrev').value);
+  var pc=parseFloat(document.getElementById('gpPrevC').value);
+  var cum=null;
+  if(!isNaN(pg)&&!isNaN(pc)&&pc>0){
+    cum=(pts+pg*pc)/(cred+pc);
+  }
+  var o=document.getElementById('gpOut'),s=document.getElementById('gpSub');
+  if(!cred){o.textContent='—';s.textContent='请至少添加一门课程。';return;}
+  var gpa=pts/cred;
+  o.textContent=gpa.toFixed(2);
+  s.textContent='本学期：'+cred+' 学分';
+  if(cum!==null)s.textContent+=' · 累计：'+cum.toFixed(2)+' 共 '+(cred+pc)+' 学分';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('gpInit'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('gpInit'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('gpInit'&&typeof window['gpInit']==='function'){window['gpInit']();}
+  }catch(e){console.warn(e);}
+});
+
+try{gpRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

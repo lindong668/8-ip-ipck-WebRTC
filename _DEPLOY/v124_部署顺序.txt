@@ -1,0 +1,18 @@
+v1.24 部署顺序（照这个走，别跳）
+=====================================
+1. 解压 zip，里面直接是仓库内容。全选覆盖到 8-ip-ipck-WebRTC。
+   不要清空 assets/，不要删 assets/geo/（435 MB 离线库在仓库里）。
+2. git status 必须看到 wrangler.toml、assets/、tools/、_DEPLOY/、_VERIFY/ 一片改动。
+   若显示 nothing to commit：说明覆盖到了外层文件夹，重新按「解压后里面的内容」覆盖。
+3. git add -A && git commit -m "v1.24 measurement lab" && git push
+4. 等 CF Workers Builds 变绿。改了 wrangler.toml 会触发一次纯上传部署，属正常。
+5. 验证线上：
+   https://hub.piccalc.com/lab/
+   https://hub.piccalc.com/lab/public-resolvers/
+   https://hub.piccalc.com/about/   （应有「Network measurements」章节）
+   https://hub.piccalc.com/sitemap.xml   （232 条，逐条 lastmod）
+   首页统计行「560 real UDP/53 queries...」应为清晰白字。
+6. GitHub 上若有 CF 自动 PR（修 wrangler.toml）：关闭，不要合并。
+   CF 设置页黄条在构建完成后刷新即消；若仍显示，是缓存提示，不影响部署。
+7. 301 仍压着：_DEPLOY/301_CF导入_仅en-zh.csv 未导入、未启用任何规则。
+   等大站版定稿、URL 冻结后再配。

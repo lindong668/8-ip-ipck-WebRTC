@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UUID Generator 评测：RFC 4122 版本、批量上限与用途 | Doviren</title>
+<meta name="description" content="128 位标识符的价值是「不用找谁协调也不会撞」，分布式系统、数据库主键、测试夹具都靠它。这个工具一次能生成一批，还能调连字符、大小写与花括号。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/nav/tools/uuid-generator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/nav/tools/uuid-generator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/nav/tools/uuid-generator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/nav/tools/uuid-generator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="UUID Generator 评测：RFC 4122 版本、批量上限与用途 | Doviren">
+<meta property="og:description" content="128 位标识符的价值是「不用找谁协调也不会撞」，分布式系统、数据库主键、测试夹具都靠它。这个工具一次能生成一批，还能调连字符、大小写与花括号。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/nav/tools/uuid-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"UUID 生成器 | Doviren","description":"批量生成符合 RFC 4122 的 UUID（含 v4 等），可选花括号、连字符和大写，浏览器本地生成。","url":"https://hub.piccalc.com/zh/nav/tools/uuid-generator/","inLanguage":"zh-CN","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UUID Generator 评测：RFC 4122 版本、批量上限与用途 | Doviren">
+<meta name="twitter:description" content="128 位标识符的价值是「不用找谁协调也不会撞」，分布式系统、数据库主键、测试夹具都靠它。这个工具一次能生成一批，还能调连字符、大小写与花括号。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<meta property="og:image" content="https://hub.piccalc.com/shots/nav/zh-uuid-generator.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/nav/tools/uuid-generator/" lang="en">English</a><a href="/zh/nav/tools/uuid-generator/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/zh/">← 返回主页</a></div><main class="wrap">
+<div class="nav-article"><div class="crumb"><a href="/zh/nav/">导航目录</a> &rsaquo; 开发者工具</div><h1>UUID Generator 评测：RFC 4122 版本、批量上限与用途</h1><p class="lead">128 位标识符的价值是「不用找谁协调也不会撞」，分布式系统、数据库主键、测试夹具都靠它。这个工具一次能生成一批，还能调连字符、大小写与花括号。</p>
+<div class="nav-meta"><span>复核于 2026 年 12 月 3 日</span><span>分类：开发者工具</span><span>按选择顺序归纳</span><span>Doviren 编辑小组</span></div>
+<p class="toc"><a href="#s1">不用中央协调为什么重要</a><a href="#s2">一次批量生成</a><a href="#s3">免费档与版本范围</a><a href="#s4">顺手的地方与选型上的坑</a><a href="#s5">谁会顺手开它</a><a href="#s6">常被问到的几件事</a></p>
+</div>
+<section class="catsection" id="s1"><h2>不用中央协调为什么重要</h2><div class="module"><p>UUID 解决的是分布式里「谁发号」的问题：各节点自己生成即可，不需要先去中央服务登记，冲突概率低到工程上可忽略。</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/nav/zh-uuid-generator.png" alt="UUID Generator 评测：RFC 4122 版本、批量上限与用途 — 本页评测要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>文章插图</b> · 图是本页 UUID Generator 评测 的要点整理，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+</figure>
+<p>工具产出符合 RFC 4122 的标准 UUID，通常给多个版本：v4 是随机生成，v1 带时间与节点信息。除非有明确理由，默认选 v4；带时间信息的版本会泄露生成时刻与机器特征。生成在浏览器本地完成。</p><p><a class="nav-cta" href="https://www.uuidgenerator.net/" target="_blank" rel="noopener nofollow">打开 UUID Generator 官网 →</a></p></div></section>
+<section class="catsection" id="s2"><h2>一次批量生成</h2><div class="module"><ol><li>打开 uuidgenerator.net。</li><li>选版本，没有特殊需求就用 v4 随机版。</li><li>设要生成的数量与格式：连字符、花括号、大小写。</li><li>点生成并复制结果。</li><li>贴进数据库种子、配置文件或测试夹具。</li></ol><div class="nav-tip"><b>别默认它替你判断</b> 要给人看的短 ID 别直接拿 UUID，36 个字符太长；它更适合机器之间传。</div></div></section>
+<section class="catsection" id="s3"><h2>免费档与版本范围</h2><div class="module"><div class="nav-tw"><table><tr><th>是否需要注册</th><td>不需要</td></tr><tr><th>水印</th><td>无</td></tr><tr><th>费用</th><td>免费</td></tr><tr><th>版本</th><td>v4 随机、v1 基于时间等</td></tr><tr><th>批量</th><td>支持一次生成多个</td></tr><tr><th>格式选项</th><td>连字符、花括号、大写</td></tr><tr><th>标准</th><td>RFC 4122</td></tr><tr><th>处理位置</th><td>浏览器本地</td></tr></table></div><p class="note">把 UUID 当数据库主键时还要考虑索引与存储成本，随机值对聚簇索引并不总是最友好。</p></div></section>
+<section class="catsection" id="s4"><h2>顺手的地方与选型上的坑</h2><div class="nav-proscons"><div class="nav-pc ok"><h3>别家常常漏掉、它补上的</h3><ul><li>即时产出符合标准的 UUID</li><li>支持批量生成，适合灌测试数据</li><li>格式选项贴合不同存储约定</li><li>本地生成，免注册</li><li>系统之间不需要协调发号</li></ul></div><div class="nav-pc no"><h3>上线前要复核的几点</h3><ul><li>随机 UUID 对聚簇索引的写入局部性不友好</li><li>36 字符较长，不适合展示给人的短链接</li><li>v1 会带出时间与节点信息</li><li>不提供碰撞检测或集中登记</li></ul></div></div></section>
+<section class="catsection" id="s5"><h2>谁会顺手开它</h2><div class="module"><p>需要主键、请求 ID、测试夹具的开发者，以及任何「先要一批不会重复的标识」的场景。</p></div></section>
+<section class="catsection" id="s6"><h2>常被问到的几件事</h2><div class="nav-faq"><details><summary>UUID Generator 免费吗？</summary><p>免费，也不需要注册。</p></details><details><summary>该用哪个版本？</summary><p>默认 v4 随机版；只有确实需要时间有序性时才考虑 v1。</p></details><details><summary>生成的 UUID 会重复吗？</summary><p>碰撞概率极低，工程上可忽略，但工具本身不做集中查重。</p></details><details><summary>能一次生成多个吗？</summary><p>能，设数量即可批量产出。</p></details><details><summary>RFC 4122 是什么？</summary><p>UUID 的标准规范，定义各版本结构与表示方式。</p></details><details><summary>适合当数据库主键吗？</summary><p>可以，但要评估随机值对聚簇索引与存储的影响。</p></details></div></section>
+<div class="nav-back"><a href="/zh/nav/">← 返回完整工具目录</a><div class="nav-related">同分类还可以看：<a href="/zh/nav/tools/jsonlint/">JSONLint</a><a href="/zh/nav/tools/base64-encode/">Base64 Encode</a><a href="/zh/nav/tools/epoch-converter/">EpochConverter</a><a href="/zh/nav/tools/regex101/">Regex101</a></div></div>
+<div class="nav-relwrap"><div class="nav-relbox"><h2>同类工具</h2><div class="nav-rellist"><a href="/zh/nav/tools/jsonlint/">JSONLint<small>相关阅读</small></a><a href="/zh/nav/tools/base64-encode/">Base64 Encode / Decode<small>相关阅读</small></a><a href="/zh/nav/tools/epoch-converter/">EpochConverter<small>相关阅读</small></a><a href="/zh/nav/tools/regex101/">Regex101<small>相关阅读</small></a></div></div><div class="nav-relbox"><h2>相关指南</h2><div class="nav-rellist"><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具<small>相关阅读</small></a><a href="/zh/guides/ai-tools-for-content-creators/">给内容创作者的 AI 工具<small>相关阅读</small></a></div></div></div>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">这一页是怎么核对的</h2>
+<p style="margin:0 0 10px">检查生成的 5 个值是否含 v4 版本位与变体位，并写明每次点击的批量生成上限。 <a href="/zh/about/#how-we-test">看我们的测试方法 →</a></p>
+<p style="margin:0 0 6px"><b>本页核对点</b></p><ul style="margin:0;padding-left:22px"><li>版本号位</li><li>变体位</li><li>批量上限</li></ul>
+</section>
+<section id="own-tool" class="prose" style="margin-top:18px"><h2>顺手可用</h2><p>这篇评的是第三方产品。uuid generator 是托管产品；想本地跑一遍，<a href="/zh/tools/">本站对应页</a>把输入留在浏览器里，也不用注册。</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

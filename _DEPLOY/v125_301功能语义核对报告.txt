@@ -1,0 +1,146 @@
+301 功能语义核对报告（v1.25 · 2026-12-02）
+核对目标：旧 URL 是什么功能页，301 到新 URL 必须还是同一个功能页。
+UI 换皮不算问题；IP 查询不能跳到 WebRTC，密码工具不能跳到 UUID。
+
+================================================================
+一、结论
+================================================================
+211 条逐条核对：**功能语义一致 211 / 211，串页 0**。
+
+三层实据，不是看路径猜：
+  1) 功能键：源路径末段 slug 与落地页 slug 逐条比对（去语言前缀、
+     去目录、别名归一）
+  2) 实读 h1：源站 7 号包 / 4 号包的 HTML 与 hub 落地页 HTML 逐条抽
+     <h1> 比对（去品牌后缀 Utilixo / Doviren）
+  3) 动态页：读 v1.25 `src/index.js` 的 `ipckPath()` 反向映射 +
+     8 号原包 `src/i18n.js` 的 STRUCTURES 定义 + hubMod 子导航，
+     确认每个 URL 渲染的是哪个功能页
+
+================================================================
+二、用户点名的 56 个工具页：112 条，零串页
+================================================================
+`box.599568.xyz/tools/*.html` 与 `/zh/tools/*.html`
+  → `hub.piccalc.com/tools/*/` 与 `/zh/tools/*/`
+
+112 条源/目标 h1 **逐字一致 112/112**（去掉品牌后缀后）。
+抽样：
+
+  旧 URL                                  源 h1               → 落地页 h1              落地 URL
+  /tools/password-generator.html          Password Generator   → Password Generator    /tools/password-generator/
+  /tools/uuid-generator.html              UUID Generator       → UUID Generator        /tools/uuid-generator/
+  /tools/base64-tool.html                 Base64 Encode/Decode → Base64 Encode/Decode  /tools/base64-tool/
+  /tools/bmi-calculator.html              BMI Calculator       → BMI Calculator        /tools/bmi-calculator/
+  /tools/favicon-generator.html           Favicon Generator    → Favicon Generator     /tools/favicon-generator/
+  /zh/tools/password-generator.html       密码生成器            → 密码生成器             /zh/tools/password-generator/
+
+即：密码工具回来还是密码工具，UUID 回来还是 UUID，
+不存在「密码 → UUID」「BMI → 房贷」这类错配。
+
+注意区分两条同 slug 但不同性质的路径（不是错配，是两类页）：
+  /tools/uuid-generator/          = 本站真工具（有输入框，能生成）
+  /nav/tools/uuid-generator/      = 第三方 UUID Generator 评测（有 Open 官网按钮）
+旧 `nav.599568.xyz/tools/uuid-generator.html` 落到后者，正确。
+
+================================================================
+三、IP 查询 / WebRTC 泄露 / DNS：35 条，功能一一对应
+================================================================
+反向映射写在 v1.25 `src/index.js` 第 11–18 行：
+    /network/        → 8号 /en/              （总览 Network Overview）
+    /network/ip/     → 8号 /en/ip-lookup/    （IP 归属查询）
+    /network/webrtc/ → 8号 /en/webrtc-leak/ （WebRTC 泄露查询）
+    /zh/network/...  → 8号 /zh/...           （中文对应页）
+8 号原包 `src/i18n.js` 的 7 个 STRUCTURES：
+    overview / ip(ip-lookup) / rtc(webrtc-leak) / about / privacy / terms / data-rights
+hub 顶栏与模块头也实读确认子页顺序：
+    总览 · IP 归属 · WebRTC 泄露 / Overview · IP Lookup · WebRTC Leak
+
+IP 站 15 条（原 3 + 本轮补 12）：
+
+  旧 URL                                   → 落地 URL                    功能
+  ipck.piccalc.com/                        → /network/                   网络总览
+  ipck.piccalc.com/en/                     → /network/                   网络总览（英）
+  ipck.piccalc.com/en/ip-lookup/           → /network/ip/                IP 归属查询
+  ipck.piccalc.com/en/webrtc-leak/         → /network/webrtc/            WebRTC 泄露查询
+  ipck.piccalc.com/zh/                     → /zh/network/                网络总览（中）
+  ipck.piccalc.com/zh/ip-lookup/           → /zh/network/ip/             IP 归属查询（中）
+  ipck.piccalc.com/zh/webrtc-leak/         → /zh/network/webrtc/         WebRTC 泄露查询（中）
+  ipck.piccalc.com/{en,zh}/{about,privacy,terms,data-rights}/
+                                           → /{zh/,}对应法务页            法务页（8 条）
+
+DNS 站 20 条：
+  dns.599568.xyz/、/en、/en/              → /dns/          DNS 查询页（英）
+  dns.599568.xyz/zh-CN/                   → /zh/dns/       DNS 查询页（中）
+  /about* /privacy* /terms* /contact*     → 对应法务页      合规别名合并
+  /guide、/guide.html                     → /guides/dns/   DNS 使用指南
+
+**没有出现「IP 查询 → WebRTC」「WebRTC → DNS」这类串页。**
+
+================================================================
+四、本轮补漏 12 条（重要）
+================================================================
+原 199 条清单里 ipck.piccalc.com 只列了 3 条（/、/zh/ip-lookup/、/zh/），
+但 8 号原站真实有 14 个 URL。也就是说：
+
+  **WebRTC 泄露查询页的旧 URL 一条都没被 301 覆盖**，
+  英文 IP 归属页也没覆盖。这些旧 URL 若旧站还在线返回 200，
+  就会和新站构成「同一功能两个可索引 URL」，且旧信号搬不过来。
+
+本轮按功能一一对应补齐 12 条（清单 199 → **211**）：
+  /en/  /en/ip-lookup/  /en/webrtc-leak/  /en/about/  /en/privacy/
+  /en/terms/  /en/data-rights/  /zh/webrtc-leak/  /zh/about/
+  /zh/privacy/  /zh/terms/  /zh/data-rights/
+
+12 个落地页全部实读存在、canonical 自指，离线自检 211 条 PASS。
+`verify_301.py` 的预期条数已从 199 改成 211。
+
+================================================================
+五、其余分组（都是同功能，标题写法不同而已）
+================================================================
+  B 第三方评测 20 条：slug 一致、产品名一致（19/20 逐字含产品名）。
+    唯一例外 `calchub.html`：源 h1「CalcHub」→ 落地 h1「LendMath — …」，
+    这是你要求过的房贷站改名同步，仍是同一个评测页，不是串页。
+    v1.23 起所有评测 h1 都加了「— 格式支持 / 免费额度」之类区分词，
+    产品名仍在前半段。
+
+  C 工具分类 10 条：convert / finance / generate / health / text → 同名分类页。
+  D 分类指南 10 条：源 h1 是「Complete guide to Converters」之类，
+    落地 h1 改成 v1.15 起的文章式标题（「同一个数，换一套尺子就不一样了」），
+    但 slug 与主题完全对应：convert=单位换算、finance=财务、generate=生成、
+    health=健康、text=文本。不是换功能，是换写法。
+  E 长文指南 6 条：slug 一一对应。
+  H 合规页 15 条：about / privacy / terms / contact / disclaimer / data-rights
+    各自多对一合并（旧站裸别名 → 全站统一页），语义一致。
+  I 首页 3 条：旧工具站首页 → hub 首页；旧导航站首页 → /nav/；
+    旧 IP 站根 → /network/（不指整站首页，note 已标注）。
+
+逐条明细见 `_DEPLOY/v125_301功能语义核对_逐条.csv`（211 行，含源/目标 h1）。
+
+================================================================
+六、已知未覆盖（如实说，不擅自铺）
+================================================================
+DNS 站原支持 34 语言 × 6 页 ≈ 204 个 URL，211 条清单只覆盖了
+英文查询页、中文查询页、以及英文裸别名（about/privacy/terms/contact/guide）。
+其余语言（pt、es、fr、de…）的 `/<code>/`、`/<code>/guide/` 等旧 URL
+**没有被 301 覆盖**。它们不是错配，是「漏」。
+
+两个处理选项，由你定：
+  A 保守（当前）：先上 211 条，观察 4~8 周；旧域上未映射的路径返回 404/410
+  B 全量：按 `dns-handler.js` 的 `PAGES` × `LANGS` 生成剩余约 160 条，
+    逐条映射到对应 hub 页（中英之外的语言在 hub 没有镜像，
+    只能统一落到 /dns/ 或 /zh/dns/，会形成新的多对一，需你点头）
+
+用户已明确「保守修、不要一下铺太多」，所以本轮**没有做 B**。
+
+================================================================
+七、落地文件（站体零改动，不用重新打包部署）
+================================================================
+  301_CF上传用_无表头.csv              ← 导 CF 用这一份（211 行，无表头）
+  301_CF导入_仅en-zh.csv               ← 带表头，验收脚本读这份
+  301_待配置清单_仅en-zh.csv           ← 全量 211 条 + note
+  verify_301.py                        ← 离线 / 在线验收（EXPECTED=211）
+  v125_301功能语义核对_逐条.csv        ← 211 行逐条功能证据
+  v125_301功能语义核对报告.txt          ← 本文件
+  v125_301落地_操作说明.txt            ← CF 后台步骤（已同步 211 条口径）
+
+离线自检：211 条 / 全 301 / 重复源 0 / 自环 0 / 目标页未落地 0 /
+          canonical 未自指 0 / 其他旧页硬跳首页 0 → **PASS**

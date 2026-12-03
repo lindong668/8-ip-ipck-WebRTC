@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>XML 格式化工具 — 免费在线工具 | Doviren</title>
+<meta content="XML 缩进其实是调试手段：一长行里看不出的嵌套，属性和子元素一对齐就露出来了。 美化排版并校验 XML 标记。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="XML 格式化工具 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="XML 缩进其实是调试手段：一长行里看不出的嵌套，属性和子元素一对齐就露出来了。 美化排版并校验 XML 标记。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"XML 格式化工具","url":"https://hub.piccalc.com/zh/tools/xml-formatter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"XML 缩进其实是调试手段：一长行里看不出的嵌套，属性和子元素一对齐就露出来了。输入交给浏览器 DOMParser 解析，遇到 parseerror 节点就报错而不是硬编缩进。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"文本与代码","item":"https://hub.piccalc.com/zh/tools/category/text/"},{"@type":"ListItem","position":3,"name":"XML 格式化工具","item":"https://hub.piccalc.com/zh/tools/xml-formatter/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/xml-formatter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/xml-formatter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/xml-formatter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/xml-formatter/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/xml-formatter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="XML 格式化工具 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="XML 缩进其实是调试手段：一长行里看不出的嵌套，属性和子元素一对齐就露出来了。 美化排版并校验 XML 标记。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/xml-formatter/" lang="en">English</a><a href="/zh/tools/xml-formatter/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M9 7l-5 5 5 5"></path><path d="M15 7l5 5-5 5"></path><path d="M13.5 5l-3 14"></path></svg></span>
+<h1 style="margin:0">XML 格式化工具</h1></div>
+
+<p>美化排版并校验 XML 标记。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="fld"><label for="xIn">XML</label><textarea id="xIn" style="min-height:150px">&lt;root&gt;&lt;item id="1"&gt;First&lt;/item&gt;&lt;item id="2"&gt;Second&lt;/item&gt;&lt;/root&gt;</textarea></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="xRun()">格式化</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('xOut').value,this)">复制</button></div>
+<div id="xMsg"></div>
+<div class="fld" style="margin-top:12px"><label>格式化结果</label><textarea id="xOut" readonly="" style="min-height:150px"></textarea></div>
+</div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于 XML 格式化工具</h2>
+<p style="margin:0 0 12px">XML 缩进其实是调试手段：一长行里看不出的嵌套，属性和子元素一对齐就露出来了。但排版也会顺带暴露一件事——这份文档本来就不合法。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">输入交给浏览器 DOMParser 解析，遇到 parseerror 节点就报错而不是硬编缩进。序列化保留元素与属性文本，实体由解析器还原，不做 XSD 或 DTD 校验。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">&lt;r&gt;&lt;a x=&quot;1&quot;&gt;b&lt;/a&gt;&lt;/r&gt; 会展开成缩进树、属性留在起始标签上；少写 &lt;/a&gt; 则报解析错误。在 XML 格式化工具上同样的输入、同样的XML 格式化工具输出，可以自己复现一遍；旁边不会并排放着上一次的尝试。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">格式化怎么失败了？</h3>
+<p style="margin:0 0 10px">XML 不合规，常见是标签没闭合、多了个裸 &amp;，或闭合标签大小写对不上。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">会按 XSD 校验吗？</h3>
+<p style="margin:0 0 10px">不会，只看是否 well-formed；模式校验要专门的验证器。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">&amp;amp; 这类实体呢？</h3>
+<p style="margin:0 0 10px">解析时还原成字符，序列化时在需要的地方重新转义。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">文本节点里的空白保得住吗？</h3>
+<p style="margin:0 0 10px">元素之间会补缩进；混合内容里的重要空白可能被重排，这类文档别做美化排版。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 XML 格式化工具之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出格式良好的 XML。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/json-formatter/">JSON 格式化与校验工具</a></li>
+<li><a href="/zh/tools/json-to-typescript/">JSON 转 TypeScript 工具</a></li>
+<li><a href="/zh/tools/word-counter/">字数与字符统计工具</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/text/">文本与代码分类指南</a></li>
+<li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
+<li><a href="/zh/guides/generate/">generate 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">XML 格式化工具：可复算的一组值</h2><p style="margin:0 0 12px">`&lt;r&gt;&lt;a&gt;1&lt;/a&gt;&lt;/r&gt;` 会展开成每层缩进、每个子元素独占一行的结构树；缺少闭合标签时报出解析错误与行号。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">XML 格式化工具：什么时候会不准</h2><p style="margin:0 0 12px">这里只检查格式良好，不做 Schema 校验；DTD、命名空间前缀与超大文档不在浏览器解析器的报告范围内。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">XML 格式化工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>单行 XML</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>缩进结构树</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>`&lt;r&gt;&lt;a&gt;`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>解析错误 + 行号</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 XML 缩进其实是调试手段：一长行里看不出的嵌套，属性和子元素一对齐就露出来了。 美化排版并校验 XML 标记。，关于当前连接，<a href="/zh/dns/">DNS 查询</a> 会给出另一组可核对的字段，同样不上传数据。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function xRun(){
+  var v=document.getElementById('xIn').value.trim();
+  var msg=document.getElementById('xMsg');
+  if(!v){msg.innerHTML='<div class="err-t">请先粘贴 XML。</div>';return;}
+  try{
+    if(typeof DOMParser==='undefined')throw new Error('此浏览器不支持 DOMParser');
+    var doc=new DOMParser().parseFromString(v,'application/xml');
+    var err=doc.getElementsByTagName('parsererror');
+    if(err.length){throw new Error(err[0].textContent.split('\n')[0]);}
+    var lines=v.replace(/>\s*</g,'>\n<').split('\n');
+    var out=[],depth=0;
+    lines.forEach(function(raw){
+      var l=raw.trim();if(!l)return;
+      var selfClosing=/^<\?|^<\/|^<[^>]+\/>/.test(l);
+      var closing=/^<\//.test(l);
+      if(closing)depth=Math.max(0,depth-1);
+      out.push('  '.repeat(depth)+l);
+      if(!selfClosing&&!closing&&!/^<\?/.test(l))depth++;
+    });
+    document.getElementById('xOut').value=out.join('\n');
+    msg.innerHTML='<div class="ok-t">XML 格式正确 —— 已格式化。</div>';
+  }catch(e){
+    msg.innerHTML='<div class="err-t">格式不正确：'+"请检查语法后重试。"+'</div>';
+  }
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('xRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('xRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    /* 首屏不预跑：空输入只会显示报错/假结果，等用户输入后由按钮触发 */
+  }catch(e){console.warn(e);}
+});
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

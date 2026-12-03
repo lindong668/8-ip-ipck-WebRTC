@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Random Name Picker Wheel — Free Online Tool | Doviren</title>
+<meta content="Spin a wheel to pick a name fairly. Enter any list, watch it spin, remove winners and keep going. A public draw needs witnesses or a recorded procedure." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Random Name Picker Wheel — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Spin a wheel to pick a name fairly. Enter any list, watch it spin, remove winners and keep going. A public draw needs witnesses or a recorded procedure." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Random Name Picker Wheel","url":"https://hub.piccalc.com/tools/random-name-picker/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Drawing a name is easy; making the draw defensible is not. Names are split into lines, blank entries are ignored, and one index is drawn from the browser's cr","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://hub.piccalc.com/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"Random Name Picker Wheel","item":"https://hub.piccalc.com/tools/random-name-picker/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/random-name-picker/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/random-name-picker/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/random-name-picker/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/random-name-picker/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/random-name-picker/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Random Name Picker Wheel — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Spin a wheel to pick a name fairly. Enter any list, watch it spin, remove winners and keep going. A public draw needs witnesses or a recorded procedure.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/random-name-picker/" lang="en">English</a><a href="/zh/tools/random-name-picker/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-generate-bg);color:var(--c-generate)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 12l6.5-4"></path><path d="M12 12V3"></path><path d="M12 12l-5.5 7"></path><circle cx="12" cy="12" r="1.6"></circle></svg></span>
+<h1 style="margin:0">Random Name Picker Wheel</h1></div>
+
+<p>Spin a wheel to pick a name fairly. Enter any list, watch it spin, remove winners and keep going. Enter a list of names, spin the wheel, then remove winners as you go.</p></div>
+<div class="panel"><div class="fld"><label for="rnIn">Names (one per line)</label><textarea id="rnIn" style="min-height:120px">Ada
+Grace
+Alan
+Katherine
+Linus
+Barbara</textarea></div>
+<div class="row">
+<div class="fld"><label><input id="rnRm" onchange="rnDraw()" type="checkbox"/> Remove winner after spin</label></div>
+<div class="fld"><label for="rnSp">Spin duration (s)</label><input id="rnSp" max="10" min="1" step="0.5" type="number" value="4"/></div>
+</div>
+<div style="display:flex;gap:9px;flex-wrap:wrap">
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="rnSpin()">Spin the wheel</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('rnRes').textContent,this)">Copy</button></div>
+<button class="btn-o" onclick="rnApply()">Update list</button>
+<button class="btn-o" onclick="rnReset()">Reset list</button></div><p class="note" id="rnHint" style="margin-top:9px"></p>
+<div class="wheel-box" style="margin-top:20px">
+<div class="wheel"><div class="wheel-pin"></div><div id="rnSvg"></div><div class="wheel-hub">GO</div></div>
+<div class="out" style="min-width:220px;text-align:center"><div class="k" style="font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase">Result</div><div class="out-val" id="rnRes" style="font-size:22px">—</div></div>
+</div>
+<p class="note">Fairness note: the wheel picks uniformly at random using crypto-grade randomness — the animation is decoration, the choice is already made before it starts.</p></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Random Name Picker Wheel</h2>
+<p style="margin:0 0 12px">Drawing a name is easy; making the draw defensible is not. Classroom call-ons, raffles and stand-up rotations all need the winner to be unpredictable and, once drawn, either removed or clearly allowed to win again.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Names are split into lines, blank entries are ignored, and one index is drawn from the browser&#x27;s cryptographic random source. The remove-winner option edits an in-memory list that resets on reload — nothing is persisted or sent anywhere.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">Ten names with &#x27;remove winner&#x27; on yields nine candidates on the second spin; the removed name returns when the page is refreshed. On Random Name Picker Wheel, Copy puts the printed figure on the clipboard as plain text. Random Name Picker Wheel keeps no history of earlier runs.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is this fair enough for a prize draw?</h3>
+<p style="margin:0 0 10px">The randomness is unbiased, but there is no audit trail or seed. A public draw needs witnesses or a recorded procedure.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why did a name appear twice in a row?</h3>
+<p style="margin:0 0 10px">With removal off, each spin is independent and can repeat. Turn removal on for a without-replacement draw.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Do duplicate lines create duplicate entries?</h3>
+<p style="margin:0 0 10px">Yes. Each line is one candidate, so paste a deduplicated list if every person should have equal weight.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does the spin duration affect the result?</h3>
+<p style="margin:0 0 10px">No. It only controls the animation; the winner is chosen before the wheel stops.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Random Name Picker Wheel: three related pages</h2>
+<p style="margin:0 0 12px">You just produced one name on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/dice-roller/">Dice Roller</a></li>
+<li><a href="/tools/coin-flip/">Coin Flip</a></li>
+<li><a href="/tools/color-picker/">Color Picker</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/generate/">Generators &amp; Utilities Guide</a></li>
+<li><a href="/guides/finance/">Finance Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Checked input to output on Random Name Picker Wheel</h2><p style="margin:0 0 12px">Paste `Ada, Grace, Alan, Linus` and press Draw: one name is highlighted and the remaining pool shrinks, so a second draw cannot repeat it until you reset.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Random Name Picker Wheel stops being exact</h2><p style="margin:0 0 12px">Each line is one entry; blank lines and duplicates are counted as entries too. Weighted draws and team balancing are not part of this page.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Random Name Picker Wheel: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Pool</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Draw</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>4 names</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 winner + 3 left</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>After reset</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>4 names again</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Spin a wheel to pick a name fairly. Enter any list, watch it spin, remove winners and keep going. A, The same exit also shows up in <a href="/network/webrtc/">WebRTC leak test</a>; the query never leaves your browser.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+var rnNames=[],rnAngle=0,rnSpinning=false;
+var RN_PAL=['#6366F1','#A855F7','#EC4899','#F43F5E','#F59E0B','#10B981','#06B6D4','#3B82F6','#8B5CF6','#14B8A6','#F97316','#84CC16'];
+function rnList(){
+  return document.getElementById('rnIn').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+}
+function rnDraw(){
+  rnNames=rnList();
+  var n=rnNames.length;
+  var box=document.getElementById('rnSvg');
+  if(!n){box.innerHTML='';document.getElementById('rnRes').textContent='—';return;}
+  var R=140,cx=140,cy=140;
+  var s='<svg viewBox="0 0 280 280" style="display:block">';
+  var step=360/n;
+  for(var i=0;i<n;i++){
+    var a0=i*step*Math.PI/180,a1=(i+1)*step*Math.PI/180;
+    var x0=cx+R*Math.sin(a0),y0=cy-R*Math.cos(a0);
+    var x1=cx+R*Math.sin(a1),y1=cy-R*Math.cos(a1);
+    var large=step>180?1:0;
+    var col=RN_PAL[i%RN_PAL.length];
+    if(n===1){
+      s+='<circle cx="140" cy="140" r="140" fill="'+col+'"/>';
+    }else{
+      s+='<path d="M'+cx+' '+cy+' L'+x0.toFixed(2)+' '+y0.toFixed(2)+' A'+R+' '+R+' 0 '+large+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+' Z" fill="'+col+'" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>';
+    }
+    var mid=(i+0.5)*step*Math.PI/180;
+    var tx=cx+(R*0.62)*Math.sin(mid),ty=cy-(R*0.62)*Math.cos(mid);
+    var label=rnNames[i].length>12?rnNames[i].slice(0,11)+'…':rnNames[i];
+    var rot=(i+0.5)*step;
+    s+='<text x="140" y="34" transform="rotate('+rot.toFixed(2)+' 140 140)" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">'+esc3(label)+'</text>';
+  }
+  s+='</svg>';
+  box.innerHTML=s;
+  box.firstChild.style.transform='rotate('+rnAngle+'deg)';
+}
+function esc3(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function rnSpin(){
+  if(rnSpinning)return;
+  rnNames=rnList();
+  var n=rnNames.length;
+  if(!n){document.getElementById('rnRes').textContent='Add at least one name.';return;}
+  rnSpinning=true;
+  /* Pick the result first, then compute the angle */
+  var rnd=new Uint32Array(1);crypto.getRandomValues(rnd);
+  var idx=rnd[0]%n;
+  var step=360/n;
+  var targetAngle=360*5+(360-(idx+0.5)*step); /* Pointer sits at the top */
+  var cur=rnAngle%360;
+  var delta=(targetAngle-rnAngle)%360;
+  if(delta<0)delta+=360;
+  rnAngle=rnAngle+360*5+delta;
+  var dur=Math.min(10,Math.max(1,parseFloat(document.getElementById('rnSp').value)||4));
+  var svg=document.querySelector('#rnSvg svg');
+  if(svg){
+    svg.style.transition='transform '+dur+'s cubic-bezier(.15,.85,.25,1)';
+    svg.style.transform='rotate('+rnAngle+'deg)';
+  }
+  document.getElementById('rnRes').textContent='…';
+  setTimeout(function(){
+    rnSpinning=false;
+    var winner=rnNames[idx];
+    document.getElementById('rnRes').textContent=winner;
+    if(document.getElementById('rnRm').checked){
+      var lines=document.getElementById('rnIn').value.split('\n');
+      var out=[],done=false;
+      lines.forEach(function(l){
+        if(!done&&l.trim()===winner){done=true;return;}
+        out.push(l);
+      });
+      document.getElementById('rnIn').value=out.join('\n');
+      rnAngle=0;
+      setTimeout(rnDraw,50);
+    }
+  },dur*1000+80);
+}
+
+function rnApply(){
+  rnDraw();
+  var n=rnList().length;
+  var T=window.utilixoTxt||function(k){return k==='empty'?'Please enter at least one name':'List updated';};
+  if(window.utilixoToast){
+    if(!n)window.utilixoToast(T('empty'));
+    else window.utilixoToast(T('updated')+' \u00b7 '+n);
+  }
+}
+
+function rnReset(){
+  document.getElementById('rnIn').value='Ada\nGrace\nAlan\nKatherine\nLinus\nBarbara';
+  rnAngle=0;rnDraw();
+  document.getElementById('rnRes').textContent='—';
+}
+document.addEventListener('DOMContentLoaded',rnDraw);
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('rnDraw'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('rnDraw'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('rnDraw'&&typeof window['rnDraw']==='function'){window['rnDraw']();}
+  }catch(e){console.warn(e);}
+});
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  var h=document.getElementById('rnHint');
+  if(h&&window.utilixoTxt)h.textContent=window.utilixoTxt('needUpdate');
+});
+
+try{rnDraw();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

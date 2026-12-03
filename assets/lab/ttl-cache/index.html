@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The same record, different remaining TTLs — Doviren</title>
+<meta name="description" content="A measurement of how remaining DNS TTL for one identical record varies between eight public resolvers, with the raw per-query data.">
+<link rel="canonical" href="https://hub.piccalc.com/lab/ttl-cache/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/ttl-cache/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/ttl-cache/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/ttl-cache/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="The same record, different remaining TTLs — Doviren">
+<meta property="og:description" content="A measurement of how remaining DNS TTL for one identical record varies between eight public resolvers, with the raw per-query data.">
+<meta property="og:url" content="https://hub.piccalc.com/lab/ttl-cache/">
+<meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-ttl-cache.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"The same record, different remaining TTLs — Doviren","description":"A measurement of how remaining DNS TTL for one identical record varies between eight public resolvers, with the raw per-query data.","url":"https://hub.piccalc.com/lab/ttl-cache/","temporalCoverage":"2026-12-02","inLanguage":"en","creator":{"@type":"Organization","name":"Doviren"},"license":"https://creativecommons.org/licenses/by/4.0/","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02/.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02/.json"}]}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The same record, different remaining TTLs — Doviren">
+<meta name="twitter:description" content="A measurement of how remaining DNS TTL for one identical record varies between eight public resolvers, with the raw per-query data.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/lab/ttl-cache/" lang="en">English</a><a href="/zh/lab/ttl-cache/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
+<p class="lab-back"><a href="/lab/">← Measurement lab</a> · <a href="/">Home</a></p>
+<h1>The same record, different remaining TTLs</h1>
+<div class="lab-answer">TTL in a DNS answer is a countdown, not a property of the zone. Across 53 domain/type groups with at least four responding resolvers, 45 showed different remaining TTLs for the same record. The widest gap we saw was 85645 seconds.</div>
+<h2>Widest gaps in this run</h2>
+<p>For each group, every resolver was asked the same question at roughly the same time. The low and high columns are the smallest and largest remaining TTL actually returned.</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/lab/lab-ttl-cache.png" alt="ttl-cache — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>Article illustration</b> · Drawn from the The same record, different measurements published on this page. Click to enlarge in place — no separate image URL.</figcaption>
+</figure>
+<div class="lab-scroll"><table class="labtable "><thead><tr><th>Domain</th><th>Type</th><th>Resolvers</th><th>Lowest TTL</th><th>Highest TTL</th><th>Spread (s)</th></tr></thead><tbody><tr><td>qq.com</td><td>NS</td><td>8</td><td>748</td><td>86393</td><td>85645</td></tr><tr><td>cloudflare.com</td><td>NS</td><td>8</td><td>879</td><td>86400</td><td>85521</td></tr><tr><td>example.com</td><td>NS</td><td>8</td><td>1230</td><td>85894</td><td>84664</td></tr><tr><td>piccalc.com</td><td>NS</td><td>8</td><td>2763</td><td>86400</td><td>83637</td></tr><tr><td>python.org</td><td>NS</td><td>7</td><td>3245</td><td>86400</td><td>83155</td></tr><tr><td>baidu.com</td><td>NS</td><td>8</td><td>1354</td><td>81581</td><td>80227</td></tr></tbody></table></div>
+<h2>One record, eight clocks</h2>
+<p><code>qq.com</code> NS came back with these remaining TTLs:</p><div class="lab-scroll"><table class="labtable "><thead><tr><th>Resolver IP</th><th>Remaining TTL (s)</th></tr></thead><tbody><tr><td>8.8.8.8</td><td>14178</td></tr><tr><td>1.1.1.1</td><td>84588</td></tr><tr><td>1.0.0.1</td><td>79187</td></tr><tr><td>9.9.9.9</td><td>32742</td></tr><tr><td>208.67.222.222</td><td>86393</td></tr><tr><td>223.5.5.5</td><td>748</td></tr><tr><td>119.29.29.29</td><td>3600</td></tr><tr><td>114.114.114.114</td><td>781</td></tr></tbody></table></div><p>Nothing about the record itself changed between those answers. Each resolver had refreshed its cache at a different moment, so each handed back a different point in the same countdown.</p>
+<h2>Why a lookup tool cannot show you the authoritative TTL</h2>
+<p>A resolver that just cached a record reports a value close to the zone TTL. One near the end of its cache reports a small number. If you are debugging "how long until my change is visible", the number you get from a public resolver describes that resolver's cache, not your zone. Ask the authoritative nameserver directly for the zone value.</p><p>This is also why 8.8.8.8 and 114.114.114.114 both appear in the table above: 45 of the 53 groups with enough responses disagreed.</p>
+<h2>Method and limits</h2>
+<p>Single UDP/53 probe per combination, 2026-12-02, no EDNS0. TTLs were read from the answer section of the first response; no follow-up queries were made to watch the countdown. <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a>. See also <a href="/lab/public-resolvers/">Eight public resolvers, measured</a>.</p>
+<div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/record-coverage/">Which types answer →</a></div>
+
+<section class="v131-labtool prose" style="margin-top:18px">
+<h2>Check your own connection</h2><p>A measurement of how remaining DNS TTL for one identical record varies between eight public resolvers. For the ttl-cache batch, Before applying these findings to your network, run <a href="/dns/">DNS lookup</a>、<a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — all three stay local.</p></section>
+
+<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "The same record, different r" are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;The same record, different r&rdquo;, the specifications above cover the fields used; this page's own measurements and collection limits are stated in the body and do not replace those specs.</p></section>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sources/">Sources</a> · <a href="/contact/">Contact</a></span>
+<span class="tiny">A TTL is a countdown; the zone value lives on the authoritative server.</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

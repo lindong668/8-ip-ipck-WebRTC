@@ -1,0 +1,4648 @@
+{
+  "total": 464,
+  "pass": 464,
+  "fail": 0,
+  "bad": [],
+  "all": [
+    {
+      "path": "/contact/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Contact Doviren — corrections and data requests | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/data-rights/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Your data rights — access, erasure and correction | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Free Online Tools, My IP & DNS Lookup | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/about/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "About | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/guides/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Guides to tools, file limits and DNS records | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/guides/ai-tools-for-content-creators/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "AI Tools For Content Creators — Practical Comparison",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/disclaimer/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Disclaimer — limits of IP, DNS and WebRTC results | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/guides/convert/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "The same quantity, measured with a different ruler | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/guides/developer-tools-that-save-time/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "8 Developer Tools That Save Real Time",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/dns/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "DNS Lookup: A, AAAA, MX, TXT and CNAME | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/guides/best-free-background-removers/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Free Background Removers Compared",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/guides/free-photoshop-alternatives/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Free Photoshop Alternatives That Run in Your Browser (2026)",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/guides/generate/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "What happens after you click Generate | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/guides/compress-images-without-losing-quality/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Compress Images Without Losing Quality",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/guides/dns/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "How to read a DNS lookup | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/guides/text/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Text & Code Tools: Formatting Is Not Validation",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/lab/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Network measurement lab — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/guides/finance/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Finance Calculators: Reading The Number Behind It",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/guides/health/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "An estimate is not a diagnosis | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/guides/online-pdf-tools-compared/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Online PDF Tools Compared",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/lab/type-mismatch/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "When a DNS answer is not the type you asked for — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/lab/public-resolvers/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Eight public DNS resolvers, measured — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/lab/record-coverage/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Which DNS record types actually answer — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/lab/ttl-cache/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "The same record, different remaining TTLs — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Third-Party Tool Directory — 20 Full Reviews | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/lab/aaaa-vs-a/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "A, AAAA, and why one domain is many addresses — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/lab/mx-lookup/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "MX records are not website addresses — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/cloudconvert/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "CloudConvert Review — Formats And Free Tier",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/chatpdf/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "ChatPDF Review — Page-Cited Answers and Free Quota",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/lab/txt-records/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "What DNS TXT records really contain — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/base64-encode/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Base64 Encode Review — Text, Images and Data URI Limits",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/favicon-io/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Favicon.io Review — Three Modes and Export Sizes",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/epoch-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "EpochConverter Review — Seconds, Milliseconds and Zones",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/convert-case/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Convert Case Review — Text Case Tools",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/calchub/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "LendMath Review — Nine Finance Calculators",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/paraphraser/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Paraphraser.io Review — Rewrite Modes and Word Caps",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/jsonlint/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "JSONLint Review — Parser Errors and Line Numbers",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/convertio/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Convertio Review — File Conversion Limits",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/firefly/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Adobe Firefly Review — Free Credits",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/regex101/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Regex101 Review — Engines and the Explanation Panel",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/ilovepdf/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "iLovePDF Review — Free PDF Tools",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/pdf24/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "PDF24 Review — Offline And Online PDF Tools",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/piccalc/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "PicCalc Review — 24 In-Browser Image Tools",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/uuid-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "UUID Generator Review — RFC 4122 Versions and Bulk Caps",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/remove-bg/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Remove.bg Review — Edge Quality and Credit Pricing",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/photopea/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Photopea Review — Free Browser Photo Editor",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/tinypng/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "TinyPNG Review — Quantisation and Monthly Limits",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/privacy/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Privacy | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/smallpdf/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Smallpdf Review — Free PDF Limits",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/network/webrtc/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "WebRTC Leak Test — Check IP Exposure | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "56 free browser tools — no sign-up, no upload | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/network/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Network Status and My IP Lookup — Free Check | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/sources/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Data sources — DB-IP Lite and GeoNames | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/network/ip/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "What Is My IP? IP Lookup and Geolocation | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/terms/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Terms of use — informational results | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/age-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Age Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/calorie-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Calorie & TDEE Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/category/health/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Health & Everyday — 8 Free Tools | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/box-shadow-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "CSS Box-Shadow Generator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/base64-tool/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Base64 Encode / Decode — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/category/convert/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Converters — 10 Free Tools | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/bmi-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "BMI Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/category/generate/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Generators — 12 Free Tools | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/color-picker/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Color Picker — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/category/text/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Text & Code — 17 Free Tools | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/date-difference/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Date Difference Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/category/finance/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Finance — 9 Free Tools | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/color-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Color Converter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/coin-flip/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Coin Flip — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/compound-interest/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Compound Interest Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/duplicate-line-remover/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Duplicate Line Remover — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/data-storage-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Data Storage Converter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/hash-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Hash Generator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/csv-json-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "CSV ↔ JSON Converter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/dice-roller/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Dice Roller — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/due-date-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Pregnancy Due Date Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/discount-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Discount Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/json-formatter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "JSON Formatter & Validator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/favicon-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Favicon Generator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/grade-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Grade Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/gpa-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "GPA Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/lorem-ipsum/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Lorem Ipsum Generator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/html-entity/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "HTML Entity Converter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/image-to-base64/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Image to Base64 — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/json-to-typescript/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "JSON to TypeScript Converter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/number-base-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Number Base Converter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/image-compressor/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Image Compressor — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/loan-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Loan / EMI Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/markdown-to-html/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 2,
+      "title": "Markdown to HTML — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/jwt-decoder/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "JWT Decoder — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/mortgage-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Mortgage Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/qr-code-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "QR Code Generator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/number-to-words/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Number to Words — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/salary-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Salary & Hourly Converter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/percentage-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Percentage Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/meta-tag-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Meta Tag Generator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/sql-formatter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "SQL Formatter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/roi-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "ROI & Break-even Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/password-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Password Generator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/random-name-picker/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Random Name Picker Wheel — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/timestamp-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Unix Timestamp Converter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/speed-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Speed Converter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/regex-tester/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Regex Tester — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/sleep-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Sleep Cycle Calculator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/url-encoder/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "URL Encoder / Decoder — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/time-card-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Time Card & Work Hours Calculator | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/slug-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Slug Generator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/text-case-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Text Case Converter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/text-diff/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Text Diff Checker — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/timezone-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Time Zone Converter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/yaml-json-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "YAML ↔ JSON Converter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/unit-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Unit Converter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/tip-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Tip Calculator & Bill Splitter | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/uuid-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "UUID Generator — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/data-rights/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "你的数据权利 — 访问、删除与纠错 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/xml-formatter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "XML Formatter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/tools/word-counter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Word & Character Counter — Free Online Tool | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "免费在线工具、我的 IP 与 DNS 查询 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/ai-tools-for-content-creators/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "给内容创作者的 AI 工具：它到底擅长哪一段 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/contact/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "联系 Doviren — 纠错与数据请求 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/developer-tools-that-save-time/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "8 个真能省时间的开发者在线工具，一个都不用装 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/about/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "关于 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/disclaimer/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "免责声明 — IP、DNS 与 WebRTC 结果的边界 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "工具指南、文件限额与 DNS 记录解读 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/generate/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "按一下生成之后，谁负责 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/dns/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "DNS 记录查询 — A、AAAA、MX、TXT、CNAME | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/best-free-background-removers/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "5 款免费去背景工具对照：你该用哪一个 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/convert/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "同一个数，换一套尺子就不一样了 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "网络实测实验室 — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/free-photoshop-alternatives/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "浏览器里的免费 Photoshop 替代：哪些活真能接 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/dns/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "DNS 查询结果该怎么读 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/compress-images-without-losing-quality/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "图片压缩怎么不掉画质：从格式到步骤 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/type-mismatch/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "DNS 应答类型与查询类型不一致 — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/text/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "内容没变，不代表意思没变 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/health/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "身体给的是区间，不是判决 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/finance/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "一笔钱从报价到到手，中间会被哪几个口径改掉 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "第三方工具导航目录 · 20 篇完整评测 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/public-resolvers/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "八个公共 DNS 解析器实测 — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/record-coverage/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "哪些 DNS 记录类型真会应答 — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/online-pdf-tools-compared/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Smallpdf、iLovePDF、PDF24：免费在线 PDF 工具怎么选 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/aaaa-vs-a/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "A、AAAA，以及一个域名为什么有很多地址 — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/mx-lookup/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "MX 记录不是网站地址 — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/cloudconvert/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "CloudConvert 实测：能调编码、分辨率与码率的在线转换，免费按分钟计 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/ttl-cache/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "同一条记录，不同的剩余 TTL — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/txt-records/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "DNS TXT 记录里到底装了什么 — Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/chatpdf/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "ChatPDF 实测：把长 PDF 变成能追问的对话，答案带页码引用 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/favicon-io/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Favicon.io 实测：文字、图片或 emoji 一键生成整套站点图标 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/base64-encode/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Base64 编码与解码：文本、图片互转与 data URI 完整说明 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/calchub/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "LendMath 实测：房贷、APR、信用卡与汇率计算器，结果旁边印着公式 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/paraphraser/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Paraphraser.io 实测：分档改写的英文润色工具，输出要当草稿看 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/epoch-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "EpochConverter 实测：Unix 时间戳与日期互转，先分清秒还是毫秒 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/convert-case/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Convert Case 实测：大小写、驼峰、下划线一次转完的本地文本工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/convertio/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Convertio 实测：300 多种格式、自带 OCR 的在线转换，免费档卡文件大小 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/firefly/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Adobe Firefly 实测：用授权素材训练的生成式 AI，免费靠月度点数 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/regex101/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Regex101 实测：边写边解释每个 token，还能切换 PCRE、JS、Python 引擎 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/jsonlint/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "JSONLint 实测：把「解析失败」定位到第几行第几个字符 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/ilovepdf/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "iLovePDF 实测：合并、拆分、压缩、转换，多数功能免登录就能用 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/pdf24/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "PDF24 实测：不注册、不计数、无水印，还给了完全离线的桌面版 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/uuid-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "UUID Generator 实测：批量生成 RFC 4122 标识符，v1 与 v4 怎么选 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/piccalc/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "PicCalc 实测：24 个图片工具全在浏览器里跑，照片不上传 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/photopea/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Photopea 实测：浏览器里那台 Photoshop，能直接打开 PSD、XD、Figma 文件 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/remove-bg/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Remove.bg 实测：五秒抠出透明背景，免费下载只有预览尺寸 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/privacy/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "隐私政策 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/tinypng/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "TinyPNG 实测：靠量化把 PNG/JPG 压掉 50–70%，透明通道还在 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/smallpdf/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Smallpdf 实测：界面最顺手的 PDF 工具箱，免费档按每天任务数计 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/network/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "网络状态自查 — 查我的 IP 与 WebRTC | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/network/webrtc/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "WebRTC 泄露检测 — 检查暴露的 IP | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/age-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "年龄计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/sources/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "数据来源与许可 — DB-IP Lite 与 GeoNames | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/calorie-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "卡路里与每日消耗计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "56 个免费浏览器工具 — 换算、计算与生成 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/network/ip/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "我的 IP 地址查询 — IP 归属与地理位置 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/base64-tool/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Base64 编码解码工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/category/health/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "健康生活 — 8 个工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/terms/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "使用条款 — 参考性结果与允许用途 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/box-shadow-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "CSS 阴影生成器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/color-picker/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "取色器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/category/convert/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "单位换算 — 10 个工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/category/generate/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "生成工具 — 12 个工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/bmi-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "BMI 身体质量指数计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/date-difference/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "日期间隔计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/category/text/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "文本与代码 — 17 个工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/category/finance/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "财务计算 — 9 个工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/color-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "颜色转换器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/duplicate-line-remover/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "重复行去重工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/compound-interest/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "复利计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/coin-flip/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "抛硬币 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/data-storage-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "数据存储单位换算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/hash-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "哈希值生成器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/csv-json-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "CSV 与 JSON 互转工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/due-date-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "预产期计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/dice-roller/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "骰子模拟器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/json-formatter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "JSON 格式化与校验工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/grade-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "成绩计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/discount-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "折扣计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/favicon-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "网站图标生成器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/html-entity/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "HTML 实体转换工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/image-to-base64/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "图片转 Base64 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/gpa-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "GPA 平均绩点计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/lorem-ipsum/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "占位文本生成器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/json-to-typescript/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "JSON 转 TypeScript 工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/loan-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "贷款与月供计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/number-base-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "进制转换器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/image-compressor/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "图片压缩工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/markdown-to-html/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 2,
+      "title": "Markdown 转 HTML — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/mortgage-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "房贷计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/qr-code-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "二维码生成器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/jwt-decoder/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "JWT 解析工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/number-to-words/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "数字转英文单词 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/percentage-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "百分比计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/meta-tag-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Meta 标签生成器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/salary-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "时薪年薪换算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/sql-formatter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "SQL 格式化工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/random-name-picker/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "随机点名转盘 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/roi-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "投资回报与盈亏平衡计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/password-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "密码生成器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/sleep-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "睡眠周期计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/timestamp-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "Unix 时间戳转换器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/regex-tester/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "正则表达式测试工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/speed-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "速度换算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/text-case-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "英文大小写转换工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/time-card-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "工时计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/url-encoder/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "URL 编码解码工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/slug-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "URL 别名生成器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/timezone-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "时区转换器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/yaml-json-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "YAML 与 JSON 互转工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/unit-converter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "单位换算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/text-diff/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "文本差异对比工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/uuid-generator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "UUID 生成器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/xml-formatter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "XML 格式化工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/tip-calculator/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "小费与账单分摊计算器 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/word-counter/",
+      "viewport": "desktop",
+      "status": 200,
+      "h1": 1,
+      "title": "字数与字符统计工具 — 免费在线工具 | Doviren",
+      "sw": 1280,
+      "iw": 1280,
+      "errs": []
+    },
+    {
+      "path": "/data-rights/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Your data rights — access, erasure and correction | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Free Online Tools, My IP & DNS Lookup | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/contact/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Contact Doviren — corrections and data requests | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/about/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "About | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/disclaimer/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Disclaimer — limits of IP, DNS and WebRTC results | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/guides/ai-tools-for-content-creators/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "AI Tools For Content Creators — Practical Comparison",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/guides/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Guides to tools, file limits and DNS records | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/guides/best-free-background-removers/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Free Background Removers Compared",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/guides/convert/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "The same quantity, measured with a different ruler | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/guides/developer-tools-that-save-time/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "8 Developer Tools That Save Real Time",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/dns/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "DNS Lookup: A, AAAA, MX, TXT and CNAME | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/guides/free-photoshop-alternatives/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Free Photoshop Alternatives That Run in Your Browser (2026)",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/guides/dns/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "How to read a DNS lookup | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/guides/compress-images-without-losing-quality/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Compress Images Without Losing Quality",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/guides/generate/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "What happens after you click Generate | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/guides/text/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Text & Code Tools: Formatting Is Not Validation",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/guides/health/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "An estimate is not a diagnosis | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/lab/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Network measurement lab — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/guides/finance/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Finance Calculators: Reading The Number Behind It",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/lab/record-coverage/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Which DNS record types actually answer — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/lab/public-resolvers/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Eight public DNS resolvers, measured — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/guides/online-pdf-tools-compared/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Online PDF Tools Compared",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/lab/type-mismatch/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "When a DNS answer is not the type you asked for — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/lab/aaaa-vs-a/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "A, AAAA, and why one domain is many addresses — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/lab/mx-lookup/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "MX records are not website addresses — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Third-Party Tool Directory — 20 Full Reviews | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/lab/ttl-cache/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "The same record, different remaining TTLs — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/base64-encode/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Base64 Encode Review — Text, Images and Data URI Limits",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/cloudconvert/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "CloudConvert Review — Formats And Free Tier",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/chatpdf/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "ChatPDF Review — Page-Cited Answers and Free Quota",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/lab/txt-records/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "What DNS TXT records really contain — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/convert-case/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Convert Case Review — Text Case Tools",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/favicon-io/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Favicon.io Review — Three Modes and Export Sizes",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/epoch-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "EpochConverter Review — Seconds, Milliseconds and Zones",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/calchub/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "LendMath Review — Nine Finance Calculators",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/firefly/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Adobe Firefly Review — Free Credits",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/paraphraser/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Paraphraser.io Review — Rewrite Modes and Word Caps",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/jsonlint/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "JSONLint Review — Parser Errors and Line Numbers",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/convertio/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Convertio Review — File Conversion Limits",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/pdf24/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "PDF24 Review — Offline And Online PDF Tools",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/regex101/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Regex101 Review — Engines and the Explanation Panel",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/piccalc/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "PicCalc Review — 24 In-Browser Image Tools",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/ilovepdf/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "iLovePDF Review — Free PDF Tools",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/remove-bg/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Remove.bg Review — Edge Quality and Credit Pricing",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/uuid-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "UUID Generator Review — RFC 4122 Versions and Bulk Caps",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/tinypng/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "TinyPNG Review — Quantisation and Monthly Limits",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/photopea/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Photopea Review — Free Browser Photo Editor",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/privacy/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Privacy | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/nav/tools/smallpdf/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Smallpdf Review — Free PDF Limits",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/network/webrtc/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "WebRTC Leak Test — Check IP Exposure | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "56 free browser tools — no sign-up, no upload | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/network/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Network Status and My IP Lookup — Free Check | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/sources/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Data sources — DB-IP Lite and GeoNames | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/age-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Age Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/calorie-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Calorie & TDEE Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/network/ip/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "What Is My IP? IP Lookup and Geolocation | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/category/health/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Health & Everyday — 8 Free Tools | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/box-shadow-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "CSS Box-Shadow Generator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/base64-tool/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Base64 Encode / Decode — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/terms/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Terms of use — informational results | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/color-picker/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Color Picker — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/category/generate/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Generators — 12 Free Tools | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/category/convert/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Converters — 10 Free Tools | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/date-difference/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Date Difference Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/color-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Color Converter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/category/text/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Text & Code — 17 Free Tools | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/data-storage-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Data Storage Converter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/duplicate-line-remover/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Duplicate Line Remover — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/bmi-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "BMI Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/compound-interest/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Compound Interest Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/hash-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Hash Generator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/category/finance/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Finance — 9 Free Tools | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/due-date-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Pregnancy Due Date Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/json-formatter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "JSON Formatter & Validator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/coin-flip/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Coin Flip — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/dice-roller/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Dice Roller — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/grade-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Grade Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/lorem-ipsum/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Lorem Ipsum Generator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/favicon-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Favicon Generator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/image-to-base64/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Image to Base64 — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/csv-json-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "CSV ↔ JSON Converter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/number-base-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Number Base Converter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/loan-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Loan / EMI Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/html-entity/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "HTML Entity Converter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/discount-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Discount Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/mortgage-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Mortgage Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/json-to-typescript/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "JSON to TypeScript Converter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/qr-code-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "QR Code Generator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/gpa-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "GPA Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/percentage-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Percentage Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/markdown-to-html/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 2,
+      "title": "Markdown to HTML — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/image-compressor/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Image Compressor — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/salary-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Salary & Hourly Converter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/roi-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "ROI & Break-even Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/number-to-words/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Number to Words — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/jwt-decoder/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "JWT Decoder — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/sql-formatter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "SQL Formatter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/timestamp-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Unix Timestamp Converter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/speed-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Speed Converter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/meta-tag-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Meta Tag Generator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/random-name-picker/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Random Name Picker Wheel — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/url-encoder/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "URL Encoder / Decoder — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/time-card-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Time Card & Work Hours Calculator | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/password-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Password Generator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/sleep-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Sleep Cycle Calculator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/yaml-json-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "YAML ↔ JSON Converter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/unit-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Unit Converter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/text-case-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Text Case Converter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/regex-tester/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Regex Tester — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/data-rights/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "你的数据权利 — 访问、删除与纠错 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/xml-formatter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "XML Formatter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/timezone-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Time Zone Converter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/slug-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Slug Generator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/ai-tools-for-content-creators/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "给内容创作者的 AI 工具：它到底擅长哪一段 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/contact/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "联系 Doviren — 纠错与数据请求 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/text-diff/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Text Diff Checker — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/uuid-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "UUID Generator — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "工具指南、文件限额与 DNS 记录解读 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/developer-tools-that-save-time/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "8 个真能省时间的开发者在线工具，一个都不用装 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/generate/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "按一下生成之后，谁负责 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "免费在线工具、我的 IP 与 DNS 查询 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/tip-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Tip Calculator & Bill Splitter | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/convert/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "同一个数，换一套尺子就不一样了 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/disclaimer/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "免责声明 — IP、DNS 与 WebRTC 结果的边界 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "网络实测实验室 — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/tools/word-counter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Word & Character Counter — Free Online Tool | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/free-photoshop-alternatives/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "浏览器里的免费 Photoshop 替代：哪些活真能接 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/best-free-background-removers/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "5 款免费去背景工具对照：你该用哪一个 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/type-mismatch/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "DNS 应答类型与查询类型不一致 — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/about/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "关于 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/text/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "内容没变，不代表意思没变 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/dns/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "DNS 查询结果该怎么读 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "第三方工具导航目录 · 20 篇完整评测 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/dns/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "DNS 记录查询 — A、AAAA、MX、TXT、CNAME | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/record-coverage/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "哪些 DNS 记录类型真会应答 — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/health/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "身体给的是区间，不是判决 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/compress-images-without-losing-quality/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "图片压缩怎么不掉画质：从格式到步骤 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/cloudconvert/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "CloudConvert 实测：能调编码、分辨率与码率的在线转换，免费按分钟计 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/aaaa-vs-a/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "A、AAAA，以及一个域名为什么有很多地址 — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/public-resolvers/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "八个公共 DNS 解析器实测 — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/chatpdf/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "ChatPDF 实测：把长 PDF 变成能追问的对话，答案带页码引用 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/favicon-io/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Favicon.io 实测：文字、图片或 emoji 一键生成整套站点图标 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/finance/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "一笔钱从报价到到手，中间会被哪几个口径改掉 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/mx-lookup/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "MX 记录不是网站地址 — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/epoch-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "EpochConverter 实测：Unix 时间戳与日期互转，先分清秒还是毫秒 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/paraphraser/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Paraphraser.io 实测：分档改写的英文润色工具，输出要当草稿看 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/base64-encode/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Base64 编码与解码：文本、图片互转与 data URI 完整说明 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/guides/online-pdf-tools-compared/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Smallpdf、iLovePDF、PDF24：免费在线 PDF 工具怎么选 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/regex101/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Regex101 实测：边写边解释每个 token，还能切换 PCRE、JS、Python 引擎 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/jsonlint/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "JSONLint 实测：把「解析失败」定位到第几行第几个字符 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/convert-case/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Convert Case 实测：大小写、驼峰、下划线一次转完的本地文本工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/ttl-cache/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "同一条记录，不同的剩余 TTL — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/piccalc/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "PicCalc 实测：24 个图片工具全在浏览器里跑，照片不上传 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/uuid-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "UUID Generator 实测：批量生成 RFC 4122 标识符，v1 与 v4 怎么选 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/lab/txt-records/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "DNS TXT 记录里到底装了什么 — Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/firefly/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Adobe Firefly 实测：用授权素材训练的生成式 AI，免费靠月度点数 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/tinypng/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "TinyPNG 实测：靠量化把 PNG/JPG 压掉 50–70%，透明通道还在 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/privacy/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "隐私政策 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/calchub/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "LendMath 实测：房贷、APR、信用卡与汇率计算器，结果旁边印着公式 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/pdf24/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "PDF24 实测：不注册、不计数、无水印，还给了完全离线的桌面版 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/age-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "年龄计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/remove-bg/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Remove.bg 实测：五秒抠出透明背景，免费下载只有预览尺寸 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/convertio/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Convertio 实测：300 多种格式、自带 OCR 的在线转换，免费档卡文件大小 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/network/webrtc/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "WebRTC 泄露检测 — 检查暴露的 IP | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/calorie-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "卡路里与每日消耗计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/ilovepdf/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "iLovePDF 实测：合并、拆分、压缩、转换，多数功能免登录就能用 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "56 个免费浏览器工具 — 换算、计算与生成 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/category/health/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "健康生活 — 8 个工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/network/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "网络状态自查 — 查我的 IP 与 WebRTC | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/photopea/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Photopea 实测：浏览器里那台 Photoshop，能直接打开 PSD、XD、Figma 文件 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/box-shadow-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "CSS 阴影生成器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/color-picker/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "取色器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/sources/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "数据来源与许可 — DB-IP Lite 与 GeoNames | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/nav/tools/smallpdf/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Smallpdf 实测：界面最顺手的 PDF 工具箱，免费档按每天任务数计 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/date-difference/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "日期间隔计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/base64-tool/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Base64 编码解码工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/category/generate/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "生成工具 — 12 个工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/duplicate-line-remover/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "重复行去重工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/category/convert/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "单位换算 — 10 个工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/color-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "颜色转换器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/network/ip/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "我的 IP 地址查询 — IP 归属与地理位置 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/terms/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "使用条款 — 参考性结果与允许用途 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/hash-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "哈希值生成器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/category/text/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "文本与代码 — 17 个工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/data-storage-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "数据存储单位换算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/json-formatter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "JSON 格式化与校验工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/due-date-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "预产期计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/bmi-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "BMI 身体质量指数计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/compound-interest/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "复利计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/lorem-ipsum/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "占位文本生成器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/grade-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "成绩计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/category/finance/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "财务计算 — 9 个工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/dice-roller/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "骰子模拟器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/number-base-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "进制转换器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/image-to-base64/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "图片转 Base64 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/favicon-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "网站图标生成器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/coin-flip/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "抛硬币 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/qr-code-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "二维码生成器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/loan-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "贷款与月供计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/html-entity/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "HTML 实体转换工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/csv-json-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "CSV 与 JSON 互转工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/salary-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "时薪年薪换算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/mortgage-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "房贷计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/json-to-typescript/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "JSON 转 TypeScript 工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/discount-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "折扣计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/sql-formatter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "SQL 格式化工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/percentage-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "百分比计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/markdown-to-html/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 2,
+      "title": "Markdown 转 HTML — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/gpa-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "GPA 平均绩点计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/timestamp-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Unix 时间戳转换器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/roi-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "投资回报与盈亏平衡计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/number-to-words/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "数字转英文单词 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/image-compressor/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "图片压缩工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/jwt-decoder/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "JWT 解析工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/url-encoder/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "URL 编码解码工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/random-name-picker/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "随机点名转盘 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/speed-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "速度换算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/meta-tag-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "Meta 标签生成器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/yaml-json-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "YAML 与 JSON 互转工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/time-card-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "工时计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/sleep-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "睡眠周期计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/password-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "密码生成器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/unit-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "单位换算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/text-case-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "英文大小写转换工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/xml-formatter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "XML 格式化工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/regex-tester/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "正则表达式测试工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/timezone-converter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "时区转换器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/slug-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "URL 别名生成器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/uuid-generator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "UUID 生成器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/text-diff/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "文本差异对比工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/tip-calculator/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "小费与账单分摊计算器 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    },
+    {
+      "path": "/zh/tools/word-counter/",
+      "viewport": "mobile",
+      "status": 200,
+      "h1": 1,
+      "title": "字数与字符统计工具 — 免费在线工具 | Doviren",
+      "sw": 375,
+      "iw": 375,
+      "errs": []
+    }
+  ]
+}

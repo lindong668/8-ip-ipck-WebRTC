@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A、AAAA，以及一个域名为什么有很多地址 — Doviren</title>
+<meta name="description" content="实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/lab/aaaa-vs-a/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/aaaa-vs-a/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/aaaa-vs-a/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/aaaa-vs-a/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="A、AAAA，以及一个域名为什么有很多地址 — Doviren">
+<meta property="og:description" content="实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/lab/aaaa-vs-a/">
+<meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-aaaa-vs-a.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"A、AAAA，以及一个域名为什么有很多地址 — Doviren","description":"实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同问题。","url":"https://hub.piccalc.com/zh/lab/aaaa-vs-a/","mainEntityOfPage":"https://hub.piccalc.com/zh/lab/aaaa-vs-a/","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}},"image":"https://hub.piccalc.com/og.png"}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A、AAAA，以及一个域名为什么有很多地址 — Doviren">
+<meta name="twitter:description" content="实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/aaaa-vs-a/" lang="en">English</a><a href="/zh/lab/aaaa-vs-a/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a> · <a href="/zh/">返回主页</a></p>
+<h1>A、AAAA，以及一个域名为什么有很多地址</h1>
+<div class="lab-answer">A 在成功查询里应答 100.0%，AAAA 是 69.3%。而且一个名字很少只对应一个地址：本轮 &lt;code&gt;wikipedia.org&lt;/code&gt; 在不同解析器上共出现 7 个不同的 A 值——负载均衡与基于 DNS 的调度本来就会给不同调用方不同地址。</div>
+<h2>每个域名出现过的不同 A 值</h2>
+<p>汇总该名字所有成功的 A 应答。样例列只是其中一个值，不是「那个」地址。</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/lab/lab-aaaa-vs-a.png" alt="aaaa-vs-a — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>文章插图</b> · 图取自本页公布的 A、AAAA，以及一个域名为什么有很多地址 实测数据，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+</figure>
+<div class="lab-scroll"><table class="labtable "><thead><tr><th>域名</th><th>不同 A 值个数</th><th>其中一个观测值</th></tr></thead><tbody><tr><td>wikipedia.org</td><td>7</td><td>199.16.158.182</td></tr><tr><td>github.com</td><td>5</td><td>140.82.121.3</td></tr><tr><td>python.org</td><td>4</td><td>151.101.0.223</td></tr><tr><td>baidu.com</td><td>4</td><td>110.242.74.102</td></tr><tr><td>qq.com</td><td>3</td><td>113.108.81.189</td></tr><tr><td>example.com</td><td>2</td><td>104.20.23.154</td></tr><tr><td>cloudflare.com</td><td>2</td><td>104.16.132.229</td></tr><tr><td>piccalc.com</td><td>2</td><td>104.21.78.98</td></tr><tr><td>hub.piccalc.com</td><td>2</td><td>104.21.78.98</td></tr><tr><td>mozilla.org</td><td>1</td><td>35.190.14.201</td></tr></tbody></table></div>
+<h2>两种记录，两个地址族</h2>
+<p>A 放 32 位 IPv4 地址，AAAA 放 128 位 IPv6 地址；双栈区域会同时发布。解析器按客户端所问的类型返回，客户端再决定先试哪一族——有可用 IPv6 路径时通常优先 IPv6。</p><p>本轮成功的 AAAA 查询里，含匹配 AAAA 应答的占 69.3%。这个数字描述的是这十个域名，不是全网 IPv6 普及率。</p>
+<h2>「一个域名的 IP」到底指什么</h2>
+<p>上面那张表就是实际答案：一个名字对应一组地址，会随地理位置、缓存状态、服务商和时间变化。拿自己看到的和别人看到的比对时，要把解析器和时间戳也一起比，光比主机名不够。</p><p>这也是 IP 查询与 DNS 查询回答不同问题的原因：前者描述你已经拿到的那个地址，后者问的是这个名字此刻指向哪些地址。</p>
+<h2>双栈排障时怎么用</h2>
+<p>同一个名字同时有 A 和 AAAA，不等于两条链路都通。表里按域名列出的不同地址个数能帮你判断是不是 CDN 或轮询：地址多、且不同解析器看到的不完全一样，通常是 Anycast 或调度，不是配置错乱。若用户侧 IPv6 不通，先分别查 A 与 AAAA，再确认本地是否真的有 IPv6 出口。另外别拿 IP 归属页的结果当域名解析答案——前者描述一个已经拿到的地址，后者才回答「这个名字此刻指向哪些地址」。</p>
+<h2>两种都查一次</h2>
+<p>在查询工具里对同一个名字分别查 A 和 AAAA 再比。<a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/network/">IP 查询 →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · 相关：<a href="/zh/lab/public-resolvers/">八个公共解析器实测</a>、<a href="/zh/lab/record-coverage/">哪些记录类型真会应答</a>。</p>
+<div class="labcta"><a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/lab/">回到实验室目录 →</a></div>
+
+<section class="v131-labtool prose" style="margin-top:18px">
+<h2>自己动手复核</h2><p>实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同。. 本页「aaaa-vs-a」这一组数据里，本页的数据来自明文 UDP/53 查询。想看自己这次连接，可以用 <a href="/zh/dns/">DNS 查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a>；三者都不上传查询内容。</p></section>
+
+<section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「A、AAAA，以及一个域名为什么有很多地址」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「A、AAAA，以及一个域名为什么有很多地址」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> · <a href="/zh/privacy/">隐私</a> · <a href="/zh/terms/">条款</a> · <a href="/zh/sources/">数据来源</a> · <a href="/zh/contact/">联系</a></span>
+<span class="tiny">一个名字对应一组地址，不是一个固定地址。</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

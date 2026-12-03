@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一条记录，不同的剩余 TTL — Doviren</title>
+<meta name="description" content="同一条 qq.com 的 NS 记录，在 8 个公共解析器上剩余 TTL 差多少？这一页把逐行读数摊开，并说明为什么缓存未过期也会算出不同结果。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/lab/ttl-cache/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/ttl-cache/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/ttl-cache/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/ttl-cache/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="同一条记录，不同的剩余 TTL — Doviren">
+<meta property="og:description" content="同一条 qq.com 的 NS 记录，在 8 个公共解析器上剩余 TTL 差多少？这一页把逐行读数摊开，并说明为什么缓存未过期也会算出不同结果。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/lab/ttl-cache/">
+<meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-ttl-cache.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"同一条记录，不同的剩余 TTL — Doviren","description":"同一条 qq.com 的 NS 记录在 8 个解析器上剩余 TTL 差多少？53 组里有 45 组分歧，最大差距逐组列清；并说明公共解析器为什么给不了权威 TTL，改动生效该问谁。","url":"https://hub.piccalc.com/zh/lab/ttl-cache/","temporalCoverage":"2026-12-02","inLanguage":"zh-CN","creator":{"@type":"Organization","name":"Doviren"},"license":"https://creativecommons.org/licenses/by/4.0/","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02/.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02/.json"}]}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="同一条记录，不同的剩余 TTL — Doviren">
+<meta name="twitter:description" content="同一条 qq.com 的 NS 记录，在 8 个公共解析器上剩余 TTL 差多少？这一页把逐行读数摊开，并说明为什么缓存未过期也会算出不同结果。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/ttl-cache/" lang="en">English</a><a href="/zh/lab/ttl-cache/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a> · <a href="/zh/">返回主页</a></p>
+<h1>同一条记录，不同的剩余 TTL</h1>
+<div class="lab-answer">DNS 应答里的 TTL 是倒计时的剩余值，不是区域文件里写死的那个数。至少有四个解析器应答的 53 组「域名＋类型」里，45 组对同一条记录给出了不同的剩余 TTL，本轮最大差距 85645 秒。</div>
+<h2>本轮差距最大的几组</h2>
+<p>每组都在同一时段向所有解析器问了同一个问题。最低、最高两列是实际收到的剩余 TTL 端点。</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/lab/lab-ttl-cache.png" alt="ttl-cache — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>文章插图</b> · 图取自本页公布的 同一条记录，不同的剩余 TTL 实测数据，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+</figure>
+<div class="lab-scroll"><table class="labtable "><thead><tr><th>域名</th><th>类型</th><th>解析器数</th><th>最低 TTL</th><th>最高 TTL</th><th>差值（秒）</th></tr></thead><tbody><tr><td>qq.com</td><td>NS</td><td>8</td><td>748</td><td>86393</td><td>85645</td></tr><tr><td>cloudflare.com</td><td>NS</td><td>8</td><td>879</td><td>86400</td><td>85521</td></tr><tr><td>example.com</td><td>NS</td><td>8</td><td>1230</td><td>85894</td><td>84664</td></tr><tr><td>piccalc.com</td><td>NS</td><td>8</td><td>2763</td><td>86400</td><td>83637</td></tr><tr><td>python.org</td><td>NS</td><td>7</td><td>3245</td><td>86400</td><td>83155</td></tr><tr><td>baidu.com</td><td>NS</td><td>8</td><td>1354</td><td>81581</td><td>80227</td></tr></tbody></table></div>
+<h2>一条记录，八个时钟</h2>
+<p><code>qq.com</code> 的 NS 记录，各解析器返回的剩余 TTL 是：</p><div class="lab-scroll"><table class="labtable "><thead><tr><th>解析器 IP</th><th>剩余 TTL（秒）</th></tr></thead><tbody><tr><td>8.8.8.8</td><td>14178</td></tr><tr><td>1.1.1.1</td><td>84588</td></tr><tr><td>1.0.0.1</td><td>79187</td></tr><tr><td>9.9.9.9</td><td>32742</td></tr><tr><td>208.67.222.222</td><td>86393</td></tr><tr><td>223.5.5.5</td><td>748</td></tr><tr><td>119.29.29.29</td><td>3600</td></tr><tr><td>114.114.114.114</td><td>781</td></tr></tbody></table></div><p>记录本身在这些应答之间没有变化。各解析器刷新缓存的时刻不同，于是交回的是同一个倒计时上的不同刻度。</p>
+<h2>为什么查询工具给不了你权威 TTL</h2>
+<p>刚缓存到记录的解析器，返回值接近区域 TTL；缓存快到期的，返回的就是一个小数字。如果你在排查「改动多久能生效」，从公共解析器读到的数字描述的是它自己的缓存，不是你的区域设置；区域值要直接向权威 nameserver 查。</p><p>这也是上表里 8.8.8.8 与 114.114.114.114 会同时出现的原因：53 组里有 45 组出现了分歧。</p>
+<h2>排查改动生效时间时怎么用</h2>
+<p>改完一条记录后，最常问的是「还要等多久全网看到」。公共解析器返回的剩余 TTL 只描述它自己缓存里那份还能活多久，不是你在区域文件里写的那个值；刚刷新的接近原值，快到期的就是个很小的数。所以排查顺序应该是：先向权威 nameserver 直接查区域 TTL，再用这张表理解为什么不同工具报出不同数字。把两者混在一起，会误以为改动没生效，其实只是递归缓存还在倒计时。</p>
+<h2>方法与局限</h2>
+<p>每个组合一次明文 UDP/53 探测，2026-12-02，不带 EDNS0；TTL 取首个应答的 answer 段，没有再发后续查询去观察倒计时。<a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a>。另见 <a href="/zh/lab/public-resolvers/">八个公共解析器实测</a>。</p>
+<div class="labcta"><a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/lab/record-coverage/">哪些类型会应答 →</a></div>
+
+<section class="v131-labtool prose" style="margin-top:18px">
+<h2>自己动手复核</h2><p>同一条 qq.com 的 NS 记录，在 8 个公共解析器上剩余 TTL 差多少？这一页把逐行读数摊开，并说明为什么缓存未过期也会算出不同结果。. 本页「ttl-cache」这一组数据里，如果你怀疑自己的出口不同，<a href="/zh/dns/">DNS 查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 提供三个本地复核入口，不会保存查询。</p></section>
+
+<section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「同一条记录，不同的剩余 TTL」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「同一条记录，不同的剩余 TTL」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> · <a href="/zh/privacy/">隐私</a> · <a href="/zh/terms/">条款</a> · <a href="/zh/sources/">数据来源</a> · <a href="/zh/contact/">联系</a></span>
+<span class="tiny">TTL 是倒计时；区域值要去权威服务器查。</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

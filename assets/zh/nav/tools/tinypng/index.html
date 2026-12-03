@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyPNG 评测：量化压缩、色带与月度限额 | Doviren</title>
+<meta name="description" content="页面速度审计挂了，多数人第一反应就是打开它。它不靠把 JPEG 一味调糊来减重，而是做颜色量化，通常能省下一半到七成体积，肉眼几乎看不出差别。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/nav/tools/tinypng/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/nav/tools/tinypng/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/nav/tools/tinypng/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/nav/tools/tinypng/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="TinyPNG 评测：量化压缩、色带与月度限额 | Doviren">
+<meta property="og:description" content="页面速度审计挂了，多数人第一反应就是打开它。它不靠把 JPEG 一味调糊来减重，而是做颜色量化，通常能省下一半到七成体积，肉眼几乎看不出差别。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/nav/tools/tinypng/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TinyPNG | Doviren","description":"通过减少颜色数据压缩 PNG 和 JPEG，通常能小 50–70%，肉眼差别不大。页面加载慢时，开发者常先来找它。","url":"https://hub.piccalc.com/zh/nav/tools/tinypng/","inLanguage":"zh-CN","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TinyPNG 评测：量化压缩、色带与月度限额 | Doviren">
+<meta name="twitter:description" content="页面速度审计挂了，多数人第一反应就是打开它。它不靠把 JPEG 一味调糊来减重，而是做颜色量化，通常能省下一半到七成体积，肉眼几乎看不出差别。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<meta property="og:image" content="https://hub.piccalc.com/shots/nav/zh-tinypng.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/nav/tools/tinypng/" lang="en">English</a><a href="/zh/nav/tools/tinypng/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/zh/">← 返回主页</a></div><main class="wrap">
+<div class="nav-article"><div class="crumb"><a href="/zh/nav/">导航目录</a> &rsaquo; 图像与媒体</div><h1>TinyPNG 评测：量化压缩、色带与月度限额</h1><p class="lead">页面速度审计挂了，多数人第一反应就是打开它。它不靠把 JPEG 一味调糊来减重，而是做颜色量化，通常能省下一半到七成体积，肉眼几乎看不出差别。</p>
+<div class="nav-meta"><span>复核于 2026 年 12 月 3 日</span><span>分类：图像与媒体</span><span>依据逐项实测记录</span><span>Doviren 编辑小组</span></div>
+<p class="toc"><a href="#s1">量化为什么不容易掉画质</a><a href="#s2">一批图怎么过</a><a href="#s3">免费档按批次数</a><a href="#s4">省流量的收益与要看一眼的地方</a><a href="#s5">谁会把它接进构建</a><a href="#s6">常被问到的几件事</a></p>
+</div>
+<section class="catsection" id="s1"><h2>量化为什么不容易掉画质</h2><div class="module"><p>做法叫量化：减少图片里实际用到的颜色数，而不是简单降质量参数，所以 PNG 的透明通道能保留，这一步是朴素转 JPEG 会直接毁掉的。</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/nav/zh-tinypng.png" alt="TinyPNG 评测：量化压缩、色带与月度限额 — 本页评测要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>文章插图</b> · 图是本页 TinyPNG 评测 的要点整理，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+</figure>
+<p>一张 1.8MB 的主视觉压完可能只剩 550KB 左右，对首屏加载影响很直接。网页版免注册，另有 API 可接进构建与 CI 流程。</p><p><a class="nav-cta" href="https://tinypng.com/" target="_blank" rel="noopener nofollow">打开 TinyPNG 官网 →</a></p></div></section>
+<section class="catsection" id="s2"><h2>一批图怎么过</h2><div class="module"><ol><li>打开 tinypng.com。</li><li>一次拖入免费档允许数量内的 PNG、JPG、WebP。</li><li>等每张处理完，通常几秒。</li><li>看每张报告的节省百分比，逐张下载。</li><li>上线前把结果和原图放到 100% 缩放比一下，尤其渐变和大片纯色。</li></ol><div class="nav-tip"><b>先做个小检查</b> 有细腻渐变或大面积天空的图最容易看出色带，压完务必放大对比再替换。</div></div></section>
+<section class="catsection" id="s3"><h2>免费档按批次数</h2><div class="module"><div class="nav-tw"><table><tr><th>是否需要注册</th><td>网页工具不需要</td></tr><tr><th>水印</th><td>无</td></tr><tr><th>免费档</th><td>每批可处理张数有限；API 另有额度</td></tr><tr><th>典型节省</th><td>体积减少 50–70%</td></tr><tr><th>支持格式</th><td>PNG、JPEG、WebP</td></tr><tr><th>透明通道</th><td>PNG 保留</td></tr><tr><th>附加</th><td>API、Photoshop 插件</td></tr></table></div><p class="note">免费批次数与 API 额度会调整，接进自动化流程前确认当期限制。</p></div></section>
+<section class="catsection" id="s4"><h2>省流量的收益与要看一眼的地方</h2><div class="nav-proscons"><div class="nav-pc ok"><h3>效率提升最明显的地方</h3><ul><li>体积降幅大而画质损失很小</li><li>保留 PNG 透明通道</li><li>网页版免注册</li><li>逐张显示具体节省百分比</li><li>有 API 适合构建与 CI 流水线</li></ul></div><div class="nav-pc no"><h3>对素材和环境的挑剔</h3><ul><li>免费档限制每批张数</li><li>渐变与大色块图可能出现可见色带</li><li>在线版仍需上传文件</li><li>批量自动化要另看 API 额度</li></ul></div></div></section>
+<section class="catsection" id="s5"><h2>谁会把它接进构建</h2><div class="module"><p>优化页面速度的开发者、给站点准备素材的设计师，以及被图片体积拖慢加载的人。</p></div></section>
+<section class="catsection" id="s6"><h2>常被问到的几件事</h2><div class="nav-faq"><details><summary>TinyPNG 会降画质吗？</summary><p>会有轻微损失，但靠颜色量化而非粗暴降质，多数图肉眼难辨。</p></details><details><summary>透明通道还在吗？</summary><p>在，PNG 的透明度会保留。</p></details><details><summary>免费能压几张？</summary><p>网页版按每批张数限制，具体数值以官网当期说明为准。</p></details><details><summary>能压 WebP 吗？</summary><p>可以，支持 PNG、JPEG 与 WebP。</p></details><details><summary>有 API 吗？</summary><p>有，适合接进自动化优化流程。</p></details><details><summary>照片也适用吗？</summary><p>适用，但大片渐变或天空更容易出现色带，建议压后对比。</p></details></div></section>
+<div class="nav-back"><a href="/zh/nav/">← 返回完整工具目录</a><div class="nav-related">同分类还可以看：<a href="/zh/nav/tools/photopea/">Photopea</a><a href="/zh/nav/tools/convertio/">Convertio</a><a href="/zh/nav/tools/piccalc/">PicCalc</a><a href="/zh/nav/tools/remove-bg/">Remove.bg</a><a href="/zh/nav/tools/cloudconvert/">CloudConvert</a></div></div>
+<div class="nav-relwrap"><div class="nav-relbox"><h2>同类工具</h2><div class="nav-rellist"><a href="/zh/nav/tools/photopea/">Photopea<small>相关阅读</small></a><a href="/zh/nav/tools/remove-bg/">Remove.bg<small>相关阅读</small></a><a href="/zh/nav/tools/convertio/">Convertio<small>相关阅读</small></a><a href="/zh/nav/tools/favicon-io/">Favicon.io<small>相关阅读</small></a></div></div><div class="nav-relbox"><h2>相关指南</h2><div class="nav-rellist"><a href="/zh/guides/compress-images-without-losing-quality/">图片压缩不失真<small>相关阅读</small></a><a href="/zh/guides/best-free-background-removers/">免费去背景工具对照<small>相关阅读</small></a></div></div></div>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">这一页是怎么核对的</h2>
+<p style="margin:0 0 10px">同一张 PNG 上传两次，确认每月 500 张是按文件还是按批次计数，并记录每次压缩后的体积。 <a href="/zh/about/#how-we-test">看我们的测试方法 →</a></p>
+<p style="margin:0 0 6px"><b>本页核对点</b></p><ul style="margin:0;padding-left:22px"><li>每月图片计数</li><li>压缩前后体积</li><li>二次压缩损失</li></ul>
+</section>
+<section id="own-tool" class="prose" style="margin-top:18px"><h2>顺手可用</h2><p>这篇评的是第三方产品。TinyPNG 是托管服务；想让图片不离开本机就压一遍，<a href="/zh/tools/image-compressor/">本站对应页</a>把输入留在浏览器里，也不用注册。</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

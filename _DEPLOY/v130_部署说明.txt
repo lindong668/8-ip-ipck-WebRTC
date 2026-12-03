@@ -1,0 +1,79 @@
+v1.30 部署说明 · 独立全维排查整改
+==================================
+
+【一句话】整包覆盖，整个 src/ 一起提交。URL 集合没变，211 条 301 不用重做、
+两个 CF 账号的 301 Worker 不用动、GSC 不用重交 sitemap、「更改地址」不提交。
+
+【这轮改了什么】（不依赖豆包/TRAE，自建 12 维度审计查出来的）
+- 8 号 handler 广告 / gtag 死代码清零（线上本就不注入，功能零变化）
+- meta-tag-generator head 里 JS 模板残片修对，JS 字面量拆开
+- 全站 235 页 og:title / twitter:title 与 title 同源；英文分类页 title 补品牌
+- 20 篇评测页 × 中英 own-tool 段逐产品定制（原来 40 页同一句、链接全指向图片压缩页）
+- 5 分类页 × 中英、5 篇指南 × 中英共用骨架逐页改写
+- 8 个动态页静态壳 LD url 归位到各自 canonical
+- Worker 统一加 3 个安全头（X-Content-Type-Options / Referrer-Policy / X-Frame-Options）
+- 中文 desc 全站收到 55–80 字完整句；3 个 lab 页补长
+- 7 页 Article LD 补 author/image；guides 索引补 H2；terms 补中性说明；法务/network 壳去复用
+- 清掉 _VERIFY 历史存档，只留本轮证据
+
+【没改、也不该改】
+- sitemap 232 loc / 0 lastmod（你定的口径；本次改 200+ 页会被 40 条闸挡住）
+- 工具页不灌到 800 词（中位 613 词）
+- HTML 外壳不加 s-maxage；/dns/ 内联不外置
+- dns-handler.js 2.26 MB 34 语言字典（8 号原结构，拆了会动功能，如实保留）
+- 211 条 301 一个字节没动
+
+【部署步骤】
+1. 解压，全选包内所有文件，粘贴进仓库根目录 8-ip-ipck-WebRTC，覆盖选「是」。
+   - 必须整个 src/ 一起提交（改了 src/index.js 与 src/dns-handler.js）。
+   - 别清空 assets/，别删 assets/geo/、assets/shots/。
+   - .github/workflows/ 三个文件在包里，覆盖后 git status 不该出现 D 开头的行。
+2. ★ 覆盖前先看 git status --short：
+   若还有 D .github/workflows/... 或一堆 ?? 乱码文件名，
+   先把包整包覆盖进来（会恢复 workflow），再删掉 ?? 乱码文件，
+   确认 D 行数 = 0，然后才 add / commit / push main。
+3. 等 Workers Builds 变绿。wrangler.toml 配置没改（只动过注释），
+   仍是 name = '8-ip-ipck-webrtc' 单引号行；CF 自动开的修复 PR 照旧关掉别合。
+
+【可选】覆盖后、git add 之前跑一次 tools\stamp_sitemap.bat。
+本次改了 200+ 页会被 MAX_STAMP=40 闸挡住、一条 lastmod 都不写 —— 预期行为。
+忘了跑不影响收录。
+
+【怎么确认线上是这版】（别用 ?cb=，CF 忽略查询串）
+   curl -s https://hub.piccalc.com/version.txt
+     -> BUILD_ID=HUB-V128-20261203，无 ACTIVE_WORKFLOWS
+   curl -I https://hub.piccalc.com/
+     -> X-Content-Type-Options: nosniff
+        Referrer-Policy: strict-origin-when-cross-origin
+        X-Frame-Options: SAMEORIGIN
+   curl -I https://hub.piccalc.com/assets/network-runtime/en-ip.js
+     -> Cache-Control: public, max-age=86400, must-revalidate
+   curl -I https://hub.piccalc.com/api/health
+     -> 仍是 no-store（隐私承诺没动）
+   curl -I https://hub.piccalc.com/ipck-旧地址抽查
+     -> 301 仍在；两个 CF 账号的 Worker 不用重新部署
+
+【离线自检】
+   python3 tools/v127_verify_static.py      -> RESULT: PASS
+   python3 _VERIFY/../tools/...（本轮证据已放 _VERIFY/，直接看 json）
+
+【301 / GSC】
+- 232 条 URL 没变；211 条旧站 301 的 182 个去重目标本轮 Worker 逐条复跑全 200。
+- GSC 已提交的 hub sitemap 不用重交；「更改地址 / 网址转移」仍不要提交。
+- 301 留满 180 天起、建议一年，旧域续费一年。
+
+【下一步】这版先上线、拿给豆包核；确认没有新 P0，再按每批 20–30 页加矩阵。
+
+
+【追加·截图位置整改 2026-12-03】
+112 个工具页的界面截图已从 H1 下方挪到文章区，并加「不可输入」徽标。
+真工具 DOM 一个字节没动。部署时这 112 个 HTML 一起覆盖即可。
+若只想打这个小补丁，用单独发的「截图位置整改_112页补丁.zip」。
+线上生效需重新 push；URL/301/GSC 都不变。
+
+
+【追加 v2·示例插图整改 2026-12-03】
+112 张截图已重绘（顶部「示例图·不可输入」带 + 底部 ①②③ 功能指引带，980x880）；
+页面里缩成桌面 320px 左图右文、手机堆叠的小插图，点图片可放大查看原图。
+改动文件：112 个工具页 HTML + assets/shots/en|zh/*.png + assets/assets/hub.css。
+真工具 DOM 一个字节未动。部署时这几样一起覆盖；URL/301/GSC 都不变。

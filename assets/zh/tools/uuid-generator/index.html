@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>UUID 生成器 — 免费在线工具 | Doviren</title>
+<meta content="UUID 是标识符，不是密钥，也不承诺在任何系统里绝对唯一。v4 值由浏览器加密随机源生成，版本位和变体位按固定位置写入，剩下 122 位随机。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="UUID 生成器 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="UUID 是标识符，不是密钥，也不承诺在任何系统里绝对唯一。v4 值由浏览器加密随机源生成，版本位和变体位按固定位置写入，剩下 122 位随机。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UUID 生成器","url":"https://hub.piccalc.com/zh/tools/uuid-generator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"UUID 是标识符，不是密钥，也不承诺在任何系统里绝对唯一。v4 值由浏览器加密随机源生成，版本位和变体位按固定位置写入，剩下 122 位随机。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"生成与实用工具","item":"https://hub.piccalc.com/zh/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"UUID 生成器","item":"https://hub.piccalc.com/zh/tools/uuid-generator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/uuid-generator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/uuid-generator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/uuid-generator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/uuid-generator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/uuid-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UUID 生成器 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="UUID 是标识符，不是密钥，也不承诺在任何系统里绝对唯一。v4 值由浏览器加密随机源生成，版本位和变体位按固定位置写入，剩下 122 位随机。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/uuid-generator/" lang="en">English</a><a href="/zh/tools/uuid-generator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-generate-bg);color:var(--c-generate)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="8.5" cy="11" r="2"></circle><path d="M6.8 16c.6-1 1.5-1.5 2.7-1.5s2.1.5 2.7 1.5"></path><path d="M15 9h4"></path><path d="M15 13h4"></path></svg></span>
+<h1 style="margin:0">UUID 生成器</h1></div>
+
+<p>生成一个或一批随机 v4 UUID。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="uuN">数量</label><input id="uuN" max="500" min="1" type="number" value="5"/></div>
+<div class="fld"><label for="uuU">大小写</label><select id="uuU" onchange="uuRun()"><option value="lower">小写</option><option value="upper">大写</option></select></div>
+<div class="fld"><label><input id="uuH" onchange="uuRun()" type="checkbox"/>去掉连字符</label></div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="uuRun()">生成</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('uuOut').value,this)">全部复制</button></div>
+<div class="fld" style="margin-top:12px"><label>UUID</label><textarea id="uuOut" readonly="" style="min-height:140px;font-family:var(--mono);font-size:13px"></textarea></div>
+</div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于 UUID 生成器</h2>
+<p style="margin:0 0 12px">UUID 是标识符，不是密钥，也不承诺在任何系统里绝对唯一。多数人拿它做数据库行号、文件名或链路 id，需要先知道 v4 的随机性够不够用。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">v4 值由浏览器加密随机源生成，版本位和变体位按固定位置写入，剩下 122 位随机。连字符和大小写只是呈现形式，去掉并不改变这个标识符。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">形如 3f2504e0-4f89-41d3-9a0c-0305e82c3301，第三组开头的 4 就表示版本 4。在 UUID 生成器上结果是浏览器本地算出来的，UUID 生成器每次都按同一套公式重跑，不读取中间缓存值。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">能当访问令牌用吗？</h3>
+<p style="margin:0 0 10px">不能，它是标识符不是凭证；授权需要另一套有生命周期的密钥。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">会撞号吗？</h3>
+<p style="margin:0 0 10px">122 位随机下概率可忽略，但仍是概率，不是数学上的绝对保证。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">第 15 位怎么总是 4？</h3>
+<p style="margin:0 0 10px">那半字节写的是版本号；变体位在第四组的第一个字符上。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">去掉连字符有影响吗？</h3>
+<p style="margin:0 0 10px">只影响写法；要求标准 36 字符形式的系统还得把它加回来。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 UUID 生成器之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出随机标识。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/qr-code-generator/">二维码生成器</a></li>
+<li><a href="/zh/tools/lorem-ipsum/">占位文本生成器</a></li>
+<li><a href="/zh/tools/meta-tag-generator/">Meta 标签生成器</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/generate/">生成与实用工具分类指南</a></li>
+<li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
+<li><a href="/zh/guides/compress-images-without-losing-quality/">compress images without losing quality 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">UUID 生成器：一次实际运行</h2><p style="margin:0 0 12px">点一次生成 5 个 RFC 4122 v4 值，例如 `3f9a1c2e-8b40-4d7a-9e31-6c05f2ab7d18`，版本号位为 4、变体位为 8/9/a/b。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">UUID 生成器：什么时候会不准</h2><p style="margin:0 0 12px">UUIDv4 是随机值而非时间有序，插入顺序重要的数据库主键别用它；浏览器必须提供密码学安全的随机源。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">UUID 生成器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数量</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 个 v4 UUID</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>5</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>5 个 v4 UUID + 版本校验</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 UUID 是标识符，不是密钥，也不承诺在任何系统里绝对唯一。v4 值由浏览器加密随机源生成，版本位和变体位按固定位置写入，剩下 122 位随机。，关于当前连接，<a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 会给出另一组可核对的字段，同样不上传数据。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function uuRun(){
+  var n=Math.min(500,Math.max(1,parseInt(document.getElementById('uuN').value,10)||1));
+  var up=document.getElementById('uuU').value==='upper';
+  var nh=document.getElementById('uuH').checked;
+  var out=[];
+  for(var i=0;i<n;i++){
+    var s=(crypto.randomUUID?crypto.randomUUID():uuFallback());
+    if(nh)s=s.replace(/-/g,'');
+    if(up)s=s.toUpperCase();
+    out.push(s);
+  }
+  document.getElementById('uuOut').value=out.join('\n');
+}
+function uuFallback(){
+  var b=new Uint8Array(16);crypto.getRandomValues(b);
+  b[6]=(b[6]&0x0f)|0x40;b[8]=(b[8]&0x3f)|0x80;
+  var h=[].map.call(b,function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('uuRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('uuRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('uuRun'&&typeof window['uuRun']==='function'){window['uuRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{uuRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What DNS TXT records really contain — Doviren</title>
+<meta name="description" content="Real TXT answers from a ten-domain measurement: SPF policies, site-verification tokens and other machine-readable strings.">
+<link rel="canonical" href="https://hub.piccalc.com/lab/txt-records/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/txt-records/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/txt-records/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/txt-records/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="What DNS TXT records really contain — Doviren">
+<meta property="og:description" content="Real TXT answers from a ten-domain measurement: SPF policies, site-verification tokens and other machine-readable strings.">
+<meta property="og:url" content="https://hub.piccalc.com/lab/txt-records/">
+<meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-txt-records.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"What DNS TXT records really contain — Doviren","description":"Real TXT answers from a ten-domain measurement: SPF policies, site-verification tokens and other machine-readable strings.","url":"https://hub.piccalc.com/lab/txt-records/","mainEntityOfPage":"https://hub.piccalc.com/lab/txt-records/","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"en","author":{"@type":"Organization","name":"Doviren"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}},"image":"https://hub.piccalc.com/og.png"}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What DNS TXT records really contain — Doviren">
+<meta name="twitter:description" content="Real TXT answers from a ten-domain measurement: SPF policies, site-verification tokens and other machine-readable strings.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/lab/txt-records/" lang="en">English</a><a href="/zh/lab/txt-records/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
+<p class="lab-back"><a href="/lab/">← Measurement lab</a> · <a href="/">Home</a></p>
+<h1>What DNS TXT records really contain</h1>
+<div class="lab-answer">TXT is the zone's drawer for machine-readable text. In this run it held SPF policies such as &lt;code&gt;v=spf1 -all&lt;/code&gt;, a &lt;code&gt;google-site-verification=&lt;/code&gt; token, and short opaque verification strings. None of them are prose written for a person to read.</div>
+<h2>TXT values we received</h2>
+<p>One genuine TXT answer per domain from the 2026-12-02 measurement, truncated for display. The JSON keeps longer values in full.</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/lab/lab-txt-records.png" alt="txt-records — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>Article illustration</b> · Drawn from the What DNS TXT records reall measurements published on this page. Click to enlarge in place — no separate image URL.</figcaption>
+</figure>
+<div class="lab-scroll"><table class="labtable "><thead><tr><th>Domain</th><th>Value (display-truncated)</th><th>TTL</th></tr></thead><tbody><tr><td>baidu.com</td><td>google-site-verification=GHb98-6msqyx_qqjGl5eRatD3QTHyVB6-xQ3gJB5UwM</td><td>7200</td></tr><tr><td>cloudflare.com</td><td>MS=ms70274184</td><td>300</td></tr><tr><td>example.com</td><td>_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9</td><td>300</td></tr><tr><td>github.com</td><td>MS=ms44452932</td><td>300</td></tr><tr><td>mozilla.org</td><td>MS=ms14343235</td><td>60</td></tr><tr><td>piccalc.com</td><td>v=spf1 -all</td><td>300</td></tr><tr><td>python.org</td><td>libera-1298aas</td><td>300</td></tr><tr><td>qq.com</td><td>v=spf1 include:spf.mail.qq.com ~all</td><td>424</td></tr></tbody></table></div>
+<h2>One string, several unrelated jobs</h2>
+<p>SPF uses TXT to list which hosts may send mail for a domain. Domain ownership checks put a token there so a provider can confirm control. DKIM public keys and DMARC policies use the same mechanism under their own prefixes. The record type does not distinguish them; the string inside does.</p><p><code>v=spf1 -all</code> is a complete, valid policy meaning "no host is authorised to send mail for this domain" — short does not mean unfinished.</p>
+<h2>Why a TXT lookup can come back empty</h2>
+<p>58.1% of successful TXT queries in this run contained a matching TXT answer. A domain with no SPF, no verification token and no DMARC simply has nothing to publish, and a NOERROR response with no TXT is the correct result. An empty answer is data, not an error.</p>
+<h2>Inspecting your own domain</h2>
+<p>Use the lookup tool with type TXT and read every string separately: a zone commonly publishes several TXT records at once. <a href="/dns/">Open DNS lookup →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · related: <a href="/lab/mx-lookup/">MX records are not website addresses</a>, <a href="/lab/record-coverage/">Which record types actually answer</a>.</p>
+<div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/aaaa-vs-a/">Why one name is many IPs →</a></div>
+
+<section class="v131-labtool prose" style="margin-top:18px">
+<h2>Check your own connection</h2><p>Real TXT answers from a ten-domain measurement: SPF policies, site-verification tokens and other. For the txt-records batch, Before applying these findings to your network, run <a href="/dns/">DNS lookup</a>、<a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — all three stay local.</p></section>
+
+<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "What DNS TXT records really " are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;What DNS TXT records really &rdquo;, the specifications above cover the fields used; this page's own measurements and collection limits are stated in the body and do not replace those specs.</p></section>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sources/">Sources</a> · <a href="/contact/">Contact</a></span>
+<span class="tiny">Short strings can still be complete policies; long ones are not prose.</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八个公共 DNS 解析器实测 — Doviren</title>
+<meta name="description" content="同一出口下实测 8 个公共解析器对 example.com 的 A 查询时延中位数，以及 560 次查询各自成功还是超时；逐次原始行公开。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/lab/public-resolvers/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/public-resolvers/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/public-resolvers/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/public-resolvers/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="八个公共 DNS 解析器实测 — Doviren">
+<meta property="og:description" content="同一出口下实测 8 个公共解析器对 example.com 的 A 查询时延中位数，以及 560 次查询各自成功还是超时；逐次原始行公开。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/lab/public-resolvers/">
+<meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-public-resolvers.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"八个公共 DNS 解析器实测 — Doviren","description":"同一出口下实测 8 个公共解析器对 example.com 的 A 查询时延中位数，以及 560 次查询各自成功还是超时；逐次原始行公开。时延是这条路径的性质，不是服务商速度榜。","url":"https://hub.piccalc.com/zh/lab/public-resolvers/","temporalCoverage":"2026-12-02","inLanguage":"zh-CN","creator":{"@type":"Organization","name":"Doviren"},"license":"https://creativecommons.org/licenses/by/4.0/","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02/.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02/.json"}]}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="八个公共 DNS 解析器实测 — Doviren">
+<meta name="twitter:description" content="同一出口下实测 8 个公共解析器对 example.com 的 A 查询时延中位数，以及 560 次查询各自成功还是超时；逐次原始行公开。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/public-resolvers/" lang="en">English</a><a href="/zh/lab/public-resolvers/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a> · <a href="/zh/">返回主页</a></p>
+<h1>八个公共 DNS 解析器实测</h1>
+<div class="lab-answer">在发起探测的这个出口上，最快的解析器 A 探测中位数 8.4 毫秒，最慢的 227.7 毫秒，相差 27.1 倍；519 次查询里有 560 次收到应答、41 次超时，而且超时并不是平均分布的。</div>
+<h2>A 探测时延中位数与完成情况</h2>
+<p>每个解析器对 <code>example.com</code> 发三次 A 查询，取中位数；完成列统计的是该解析器在七种记录类型上的全部 70 次查询。</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/lab/lab-public-resolvers.png" alt="public-resolvers — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>文章插图</b> · 图取自本页公布的 八个公共 DNS 解析器实测 实测数据，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+</figure>
+<div class="lab-scroll"><table class="labtable "><thead><tr><th>解析器</th><th>IP</th><th>中位数 ms</th><th>收到应答</th><th>超时</th></tr></thead><tbody><tr><td>DNSPod</td><td>119.29.29.29</td><td>8.4</td><td>70 / 70</td><td>0</td></tr><tr><td>AliDNS</td><td>223.5.5.5</td><td>9.9</td><td>68 / 70</td><td>2</td></tr><tr><td>114DNS</td><td>114.114.114.114</td><td>28.3</td><td>47 / 70</td><td>23</td></tr><tr><td>Cloudflare secondary</td><td>1.0.0.1</td><td>51.0</td><td>70 / 70</td><td>0</td></tr><tr><td>Cloudflare 1.1.1.1</td><td>1.1.1.1</td><td>52.1</td><td>70 / 70</td><td>0</td></tr><tr><td>Google Public DNS</td><td>8.8.8.8</td><td>167.5</td><td>66 / 70</td><td>4</td></tr><tr><td>Quad9</td><td>9.9.9.9</td><td>211.5</td><td>64 / 70</td><td>6</td></tr><tr><td>OpenDNS</td><td>208.67.222.222</td><td>227.7</td><td>64 / 70</td><td>6</td></tr></tbody></table></div>
+<h2>超时集中在少数解析器上</h2>
+<p>超时本身也是结果，不是空行。共 41 次探测在 1.6 秒内没有回来，其中 114DNS 占了 23 次。</p><div class="lab-scroll"><table class="labtable "><thead><tr><th>解析器</th><th>IP</th><th>超时次数</th></tr></thead><tbody><tr><td>114DNS</td><td>114.114.114.114</td><td>23</td></tr><tr><td>Quad9</td><td>9.9.9.9</td><td>6</td></tr><tr><td>OpenDNS</td><td>208.67.222.222</td><td>6</td></tr><tr><td>Google Public DNS</td><td>8.8.8.8</td><td>4</td></tr><tr><td>AliDNS</td><td>223.5.5.5</td><td>2</td></tr></tbody></table></div>
+<h2>给自己选解析器时怎么用</h2>
+<p>别把这张表当成推荐榜单。它记录的是发起探测那台机器到 8 个公共 IP 的这一条路径：哪个节点近、当时缓存冷热、有没有丢包，都会写进中位数。真要给自己的电脑或路由器选，把脚本复制到那台机器上跑一次，用生成的 CSV 比这里的表更准。表里「超时」列值得先扫一眼——一台解析器偶尔慢和反复不应答，是两种完全不同的问题，前者可能只是排队，后者会直接让某些查询落空。</p>
+<h2>这个差距能说明什么、不能说明什么</h2>
+<p>排序只代表这一个出口、这一个时刻：DNSPod 是 8.4 毫秒，OpenDNS 是 227.7 毫秒。Anycast 会把同一个 IP 从别的网络导向不同节点，缓存冷热也可能让下一轮顺序反过来，所以它不是解析器固有的速度榜。</p><p>要给自己的机器选解析器，就在那台机器上重跑一次，一条命令就会生成新的 CSV。</p>
+<h2>复现</h2>
+<pre class="labcode"><code>python3 tools/collect_dns.py   # 生成 assets/lab/data/measurement-YYYY-MM-DD.csv</code></pre><p>原始行：<a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a>。相关：<a href="/zh/lab/ttl-cache/">同一条记录，不同的 TTL</a>、<a href="/zh/lab/type-mismatch/">应答类型与查询类型不一致</a>。</p>
+<div class="labcta"><a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/lab/ttl-cache/">为什么 TTL 会不一样 →</a></div>
+
+<section class="v131-labtool prose" style="margin-top:18px">
+<h2>自己动手复核</h2><p>同一出口下实测 8 个公共解析器对 example.com 的 A 查询时延中位数，以及 560 次查询各自成功还是超时；逐次原始行公开。. 本页「public-resolvers」这一组数据里，这些行记录的是一次实测。<a href="/zh/dns/">DNS 查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 能让你对自己当前的网络做同样的核对。</p></section>
+
+<section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「八个公共 DNS 解析器实测」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「八个公共 DNS 解析器实测」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> · <a href="/zh/privacy/">隐私</a> · <a href="/zh/terms/">条款</a> · <a href="/zh/sources/">数据来源</a> · <a href="/zh/contact/">联系</a></span>
+<span class="tiny">这里的时延是路径特性，不是服务商的速度榜。</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

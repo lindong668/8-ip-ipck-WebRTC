@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regex101 评测：引擎选择、解释面板与匹配调试 | Doviren</title>
+<meta name="description" content="正则表达式难读往往更胜过难写。它一边高亮命中，一边把模式拆成逐个 token 解释；更关键的是能选引擎，避免「这里测得通、代码里不匹配」这类口味错配。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/nav/tools/regex101/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/nav/tools/regex101/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/nav/tools/regex101/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/nav/tools/regex101/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="Regex101 评测：引擎选择、解释面板与匹配调试 | Doviren">
+<meta property="og:description" content="正则表达式难读往往更胜过难写。它一边高亮命中，一边把模式拆成逐个 token 解释；更关键的是能选引擎，避免「这里测得通、代码里不匹配」这类口味错配。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/nav/tools/regex101/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Regex101 | Doviren","description":"把正则和样例文本放一起，实时高亮匹配，另有逐步解释面板和多种引擎可选。它解决的是「读」，不只是「写」。","url":"https://hub.piccalc.com/zh/nav/tools/regex101/","inLanguage":"zh-CN","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Regex101 评测：引擎选择、解释面板与匹配调试 | Doviren">
+<meta name="twitter:description" content="正则表达式难读往往更胜过难写。它一边高亮命中，一边把模式拆成逐个 token 解释；更关键的是能选引擎，避免「这里测得通、代码里不匹配」这类口味错配。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<meta property="og:image" content="https://hub.piccalc.com/shots/nav/zh-regex101.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/nav/tools/regex101/" lang="en">English</a><a href="/zh/nav/tools/regex101/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/zh/">← 返回主页</a></div><main class="wrap">
+<div class="nav-article"><div class="crumb"><a href="/zh/nav/">导航目录</a> &rsaquo; 开发者工具</div><h1>Regex101 评测：引擎选择、解释面板与匹配调试</h1><p class="lead">正则表达式难读往往更胜过难写。它一边高亮命中，一边把模式拆成逐个 token 解释；更关键的是能选引擎，避免「这里测得通、代码里不匹配」这类口味错配。</p>
+<div class="nav-meta"><span>复核于 2026 年 12 月 3 日</span><span>分类：开发者工具</span><span>按实际限制标注</span><span>Doviren 编辑小组</span></div>
+<p class="toc"><a href="#s1">解释面板解决了什么</a><a href="#s2">从选引擎到读解释</a><a href="#s3">免费档与引擎范围</a><a href="#s4">看得见的好处与它不替你做的事</a><a href="#s5">谁会一直开着它</a><a href="#s6">常被问到的几件事</a></p>
+</div>
+<section class="catsection" id="s1"><h2>解释面板解决了什么</h2><div class="module"><p>多数工具只告诉你有没有匹配，这里会把每个组成部分讲清楚，量词、分组、断言、回溯各自干什么，一眼能看出来。</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/nav/zh-regex101.png" alt="Regex101 评测：引擎选择、解释面板与匹配调试 — 本页评测要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>文章插图</b> · 图是本页 Regex101 评测 的要点整理，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+</figure>
+<p>支持 PCRE（PHP）、JavaScript、Python、Go 等多个引擎。同一条表达式在不同语言里行为并不完全一致，先选对目标语言再写，能省掉大量莫名奇妙的线上问题。还提供代码生成、保存模式和单元测试。</p><p><a class="nav-cta" href="https://regex101.com/" target="_blank" rel="noopener nofollow">打开 Regex101 官网 →</a></p></div></section>
+<section class="catsection" id="s2"><h2>从选引擎到读解释</h2><div class="module"><ol><li>打开 regex101.com。</li><li>先选与你目标语言一致的引擎。</li><li>在表达式栏写模式。</li><li>把样本文本贴进测试区，看实时高亮命中了哪些。</li><li>读右侧解释面板逐段核对，必要时用调试器看回溯过程。</li></ol><div class="nav-tip"><b>这里要慢一点</b> 线上出问题时，先把代码里那门语言的引擎选上再贴表达式，别默认用第一个。</div></div></section>
+<section class="catsection" id="s3"><h2>免费档与引擎范围</h2><div class="module"><div class="nav-tw"><table><tr><th>是否需要注册</th><td>不需要；账号用于保存模式</td></tr><tr><th>水印</th><td>无</td></tr><tr><th>费用</th><td>免费</td></tr><tr><th>引擎</th><td>PCRE、JavaScript、Python、Go 等</td></tr><tr><th>关键能力</th><td>实时匹配高亮、逐 token 解释、调试器</td></tr><tr><th>附加</th><td>代码生成、保存模式、单元测试</td></tr><tr><th>处理位置</th><td>浏览器本地</td></tr></table></div><p class="note">引擎版本与语法支持会更新，涉及生产规则时以目标语言运行时的实际行为为准。</p></div></section>
+<section class="catsection" id="s4"><h2>看得见的好处与它不替你做的事</h2><div class="nav-proscons"><div class="nav-pc ok"><h3>这些细节做得不错</h3><ul><li>解释面板把难读的模式拆开讲</li><li>多引擎避免口味错配的 bug</li><li>实时高亮看清到底命中了什么</li><li>调试器能暴露灾难性回溯</li><li>能生成可直接用的代码片段</li></ul></div><div class="nav-pc no"><h3>这些情况建议换工具</h3><ul><li>只解释与测试，不保证业务规则本身正确</li><li>引擎细节差异仍需自己懂一点</li><li>复杂模式的性能问题要结合真实数据量判断</li></ul></div></div></section>
+<section class="catsection" id="s5"><h2>谁会一直开着它</h2><div class="module"><p>写或调正则的开发者、清洗文本的数据分析人员，以及接手一段看不懂的遗留表达式的人。</p></div></section>
+<section class="catsection" id="s6"><h2>常被问到的几件事</h2><div class="nav-faq"><details><summary>Regex101 免费吗？</summary><p>免费，免注册；账号用于保存模式。</p></details><details><summary>支持哪些引擎？</summary><p>PCRE、JavaScript、Python、Go 等多个。</p></details><details><summary>为什么这里能用、代码里不行？</summary><p>多半是引擎口味不同，先选与代码一致的语言再验。</p></details><details><summary>解释面板是什么？</summary><p>把表达式拆成 token 逐个说明作用的侧栏。</p></details><details><summary>能查慢正则吗？</summary><p>能，调试器可看出灾难性回溯等性能问题。</p></details><details><summary>能保存模式吗？</summary><p>可以，登录后可保存，也支持代码生成与单元测试。</p></details></div></section>
+<div class="nav-back"><a href="/zh/nav/">← 返回完整工具目录</a><div class="nav-related">同分类还可以看：<a href="/zh/nav/tools/jsonlint/">JSONLint</a><a href="/zh/nav/tools/base64-encode/">Base64 Encode</a><a href="/zh/nav/tools/epoch-converter/">EpochConverter</a><a href="/zh/nav/tools/uuid-generator/">UUID Generator</a><a href="/zh/nav/tools/paraphraser/">Paraphraser.io</a></div></div>
+<div class="nav-relwrap"><div class="nav-relbox"><h2>同类工具</h2><div class="nav-rellist"><a href="/zh/nav/tools/jsonlint/">JSONLint<small>相关阅读</small></a><a href="/zh/nav/tools/base64-encode/">Base64 Encode / Decode<small>相关阅读</small></a><a href="/zh/nav/tools/epoch-converter/">EpochConverter<small>相关阅读</small></a><a href="/zh/nav/tools/uuid-generator/">UUID Generator<small>相关阅读</small></a></div></div><div class="nav-relbox"><h2>相关指南</h2><div class="nav-rellist"><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具<small>相关阅读</small></a><a href="/zh/guides/ai-tools-for-content-creators/">给内容创作者的 AI 工具<small>相关阅读</small></a></div></div></div>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">这一页是怎么核对的</h2>
+<p style="margin:0 0 10px">同一模式分别在 JavaScript 与 PCRE 方言下运行，评测因此能指出后行断言的差异。 <a href="/zh/about/#how-we-test">看我们的测试方法 →</a></p>
+<p style="margin:0 0 6px"><b>本页核对点</b></p><ul style="margin:0;padding-left:22px"><li>方言切换</li><li>后行断言</li><li>解释面板</li></ul>
+</section>
+<section id="own-tool" class="prose" style="margin-top:18px"><h2>顺手可用</h2><p>这篇评的是第三方产品。Regex101 是带账号的完整调试器；只想就地试一次匹配，<a href="/zh/tools/regex-tester/">本站对应页</a>把输入留在浏览器里，也不用注册。</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>贷款与月供计算器 — 免费在线工具 | Doviren</title>
+<meta content="等额本息每月金额一样，里面的构成却一直在变：前期几乎全是利息，后期几乎全是本金。 只看月供就看不见这个形状，所以缩短期限看着没贵多少，却能省下一大截利息。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="贷款与月供计算器 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="等额本息每月金额一样，里面的构成却一直在变：前期几乎全是利息，后期几乎全是本金。 只看月供就看不见这个形状，所以缩短期限看着没贵多少，却能省下一大截利息。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"贷款与月供计算器","url":"https://hub.piccalc.com/zh/tools/loan-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"等额本息每月金额一样，里面的构成却一直在变：前期几乎全是利息，后期几乎全是本金。月供按标准摊还公式 P × r / (1 − (1+r)^−n) 计算，r 是月利率、n 是月数；","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"财务计算","item":"https://hub.piccalc.com/zh/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"贷款与月供计算器","item":"https://hub.piccalc.com/zh/tools/loan-calculator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/loan-calculator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/loan-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/loan-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/loan-calculator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/loan-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="贷款与月供计算器 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="等额本息每月金额一样，里面的构成却一直在变：前期几乎全是利息，后期几乎全是本金。 只看月供就看不见这个形状，所以缩短期限看着没贵多少，却能省下一大截利息。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/loan-calculator/" lang="en">English</a><a href="/zh/tools/loan-calculator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-finance-bg);color:var(--c-finance)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M7 8h10"></path><path d="M7 12h3"></path><path d="M12 12h3"></path><path d="M7 16h3"></path><path d="M12 16h3"></path></svg></span>
+<h1 style="margin:0">贷款与月供计算器</h1>
+</div>
+<p class="notice">这页只按输入参数算数，不含费率、税费或机构口径，不构成理财或税务建议。 <a href="/zh/disclaimer/">免责声明</a>。</p>
+
+<p>计算月供、总利息与完整还款计划。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="lAmt">贷款金额</label><input id="lAmt" type="number" value="25000"/></div>
+<div class="fld"><label for="lRate">年利率（APR %）</label><input id="lRate" step="0.01" type="number" value="6.9"/></div>
+<div class="fld"><label for="lYrs">期限（年）</label><input id="lYrs" type="number" value="5"/></div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="lRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('lPmt')||{}).innerText||'' , this)">复制</button></div>
+<div class="res-grid" style="margin-top:14px">
+<div class="res-cell"><div class="k">月供</div><div class="v" id="lPmt">—</div></div>
+<div class="res-cell"><div class="k">总利息</div><div class="v" id="lInt">—</div></div>
+<div class="res-cell"><div class="k">总还款额</div><div class="v" id="lTot">—</div></div>
+</div>
+<div id="lTbl" style="margin-top:16px"></div></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于贷款与月供计算器</h2>
+<p style="margin:0 0 12px">等额本息每月金额一样，里面的构成却一直在变：前期几乎全是利息，后期几乎全是本金。只看月供就看不见这个形状，所以缩短期限看着没贵多少，却能省下一大截利息。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">月供按标准摊还公式 P × r / (1 − (1+r)^−n) 计算，r 是月利率、n 是月数；总利息等于月供乘期数减本金。税费、保险、手续费、提前还款违约金都不在算式里。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">2 万、年化 6.5%、5 年，月供约 391.3，总利息约 3,478。在贷款与月供计算器上数值看着不对时先查单位。贷款与月供计算器每次重新读取全部输入，不缓存上一次的结果。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">APR 就是月利率吗？</h3>
+<p style="margin:0 0 10px">这里把 APR 除以 12 得到 r。名义 APR 按月复利，与实际年利率略有差别。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">银行给的月供怎么不一样？</h3>
+<p style="margin:0 0 10px">对方可能含费用、保险，或用了不同的复利口径、把金额取整到整元。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">每月多还会怎样？</h3>
+<p style="margin:0 0 10px">本页只算固定计划。提前还款会缩短期限、减少总利息，需要另跑一次摊还表。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">利率 0 还有月供吗？</h3>
+<p style="margin:0 0 10px">有，本金除以月数即可；为零的是利息，不是分期额。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完贷款与月供计算器之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出还款明细。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/mortgage-calculator/">房贷计算器</a></li>
+<li><a href="/zh/tools/compound-interest/">复利计算器</a></li>
+<li><a href="/zh/tools/discount-calculator/">折扣计算器</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/finance/">财务计算分类指南</a></li>
+<li><a href="/zh/guides/generate/">generate 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">贷款与月供计算器：输入到输出核对</h2><p style="margin:0 0 12px">借款 20,000、年利率 6%、36 期，月供约 608、总利息约 1,900，还款明细逐期分列本金与利息。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">贷款与月供计算器：什么时候会不准</h2><p style="margin:0 0 12px">这是固定利率等额本息估算；浮动利率、手续费、保险与提前还款违约金未纳入，末期金额可能因取整略有差异。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">贷款与月供计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">期数</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">月供</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>36 期</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 608</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>60 期</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 387</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 等额本息每月金额一样，里面的构成却一直在变：前期几乎全是利息，后期几乎全是本金。 只看月供就看不见这个形状，所以缩短期限看着没贵多少，却能省下一大截利息。，同一个网络出口还能用 <a href="/zh/dns/">DNS 查询</a> 交叉验证，查询内容不会离开浏览器。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+/* Standard amortization: M = P*i*(1+i)^n / ((1+i)^n - 1), i = monthly rate */
+function fPmt(P,annualPct,years){
+  var n=Math.round(years*12), i=annualPct/100/12;
+  if(n<=0)return 0;
+  if(i===0)return P/n;
+  var f=Math.pow(1+i,n);
+  return P*i*f/(f-1);
+}
+function fMoney(x,cur){
+  cur=cur||'¥';
+  return (x<0?'-':'')+cur+Math.abs(x).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function fAmort(P,annualPct,years){
+  var n=Math.round(years*12), i=annualPct/100/12;
+  var m=fPmt(P,annualPct,years), bal=P, rows=[], ti=0;
+  for(var k=1;k<=n&&k<=600;k++){
+    var int_=bal*i, prin=m-int_;
+    if(prin>bal)prin=bal;
+    ti+=int_; bal-=prin;
+    rows.push({k:k,pmt:m,int_:int_,prin:prin,bal:Math.max(0,bal)});
+    if(bal<=0.005)break;
+  }
+  return {rows:rows,totalInterest:ti,monthly:m};
+}
+function lRun(){
+  var P=parseFloat(document.getElementById('lAmt').value);
+  var r=parseFloat(document.getElementById('lRate').value);
+  var y=parseFloat(document.getElementById('lYrs').value);
+  if(!(P>0)||isNaN(r)||!(y>0)){document.getElementById('lPmt').textContent='—';return;}
+  var a=fAmort(P,r,y);
+  document.getElementById('lPmt').textContent=fMoney(a.monthly);
+  document.getElementById('lInt').textContent=fMoney(a.totalInterest);
+  document.getElementById('lTot').textContent=fMoney(P+a.totalInterest);
+  var rows=a.rows;
+  var h='<div class="panel"><div class="panel-t">还款计划（前 24 个月）</div><div style="max-height:360px;overflow:auto"><table class="tbl"><thead><tr><th>期数</th><th>月供</th><th>利息</th><th>本金</th><th>余额</th></tr></thead><tbody>';
+  for(var i=0;i<Math.min(24,rows.length);i++){
+    var x=rows[i];
+    h+='<tr><td>'+x.k+'</td><td>'+fMoney(x.pmt)+'</td><td>'+fMoney(x.int_)+'</td><td>'+fMoney(x.prin)+'</td><td>'+fMoney(x.bal)+'</td></tr>';
+  }
+  h+='</tbody></table></div>';
+  if(rows.length>24)h+='<p class="note">显示前 24 项，共 '+rows.length+' 个月。</p>';
+  h+='</div>';
+  document.getElementById('lTbl').innerHTML=h;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('lRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('lRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('lRun'&&typeof window['lRun']==='function'){window['lRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{lRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

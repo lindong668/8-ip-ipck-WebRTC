@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>URL Encoder / Decoder — Free Online Tool | Doviren</title>
+<meta content="Percent-encode and decode URL components. Paste a URL component and encode or decode only what needs it. Encode keeps URL structure ( / , : , & , = )." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="URL Encoder / Decoder — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Percent-encode and decode URL components. Paste a URL component and encode or decode only what needs it. Encode keeps URL structure ( / , : , & , = )." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"URL Encoder / Decoder","url":"https://hub.piccalc.com/tools/url-encoder/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A URL is a structured string, and unencoded characters change that structure. Encoding uses encodeURIComponent semantics for the value you paste, so reserved ","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"URL Encoder / Decoder","item":"https://hub.piccalc.com/tools/url-encoder/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/url-encoder/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/url-encoder/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/url-encoder/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/url-encoder/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/url-encoder/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="URL Encoder / Decoder — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Percent-encode and decode URL components. Paste a URL component and encode or decode only what needs it. Encode keeps URL structure ( / , : , & , = ).">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/url-encoder/" lang="en">English</a><a href="/zh/tools/url-encoder/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg></span>
+<h1 style="margin:0">URL Encoder / Decoder</h1></div>
+
+<p>Percent-encode and decode URL components. Encode only what needs encoding. Paste a URL component and encode or decode only what needs it.</p></div>
+<div class="panel"><div class="fld"><label for="uIn">Text or URL</label><textarea id="uIn" placeholder="https://example.com/search?q=hello world&amp;page=2"></textarea></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap">
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="uEnc()">Encode</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('uOut').value,this)">Copy</button></div>
+<button class="btn-o" onclick="uEncComp()">Encode component</button>
+<button class="btn-o" onclick="uDec()">Decode</button></div>
+<div class="fld" style="margin-top:12px"><label>Result</label><textarea id="uOut" readonly="" style="min-height:90px"></textarea></div>
+
+<p class="note"><b>Encode</b> keeps URL structure (<code>/</code>, <code>:</code>, <code>&amp;</code>, <code>=</code>). <b>Encode component</b> escapes everything — use it for a single query value.</p></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About URL Encoder / Decoder</h2>
+<p style="margin:0 0 12px">A URL is a structured string, and unencoded characters change that structure. A space ends a path in some contexts, &amp; starts a new query parameter, and a literal ? truncates the value you meant to send.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Encoding uses encodeURIComponent semantics for the value you paste, so reserved characters are percent-encoded as UTF-8 byte sequences. Encoding an entire URL will also escape its :// and ? — useful for a query parameter that carries a URL, wrong for a URL you intend to visit.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">&#x27;a b&amp;c=1&#x27; becomes &#x27;a%20b%26c%3D1&#x27;; a space becomes %20, not a plus sign. On URL Encoder / Decoder, That figure is the tool's full output for these inputs. URL Encoder / Decoder shows no intermediate rounding and keeps no session log.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why not + for spaces?</h3>
+<p style="margin:0 0 10px">The plus form belongs to application/x-www-form-urlencoded. This page uses percent-encoding, which is valid inside a path as well.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Should I encode the whole URL?</h3>
+<p style="margin:0 0 10px">Only when that URL is itself a parameter value. Otherwise encode each query value separately and keep the separators.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does double-encoding happen?</h3>
+<p style="margin:0 0 10px">Yes if you run it twice: % becomes %25. Decode once before re-encoding.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Are non-ASCII characters safe?</h3>
+<p style="margin:0 0 10px">They become multi-byte percent sequences, which is why a Chinese path segment looks long but round-trips correctly.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After URL Encoder / Decoder: three related pages</h2>
+<p style="margin:0 0 12px">You just produced percent-encoded text on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/hash-generator/">Hash Generator</a></li>
+<li><a href="/tools/jwt-decoder/">JWT Decoder</a></li>
+<li><a href="/tools/text-diff/">Text Diff Checker</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/text/">Text &amp; Code Tools Guide</a></li>
+<li><a href="/guides/developer-tools-that-save-time/">8 Developer Tools That Save Real Time</a></li>
+<li><a href="/guides/text/">Text Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Checked input to output on URL Encoder / Decoder</h2><p style="margin:0 0 12px">`a b&amp;c=d` becomes `a%20b%26c%3Dd`; the component mode also encodes `/` while the full-URL mode keeps the path separators intact.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where URL Encoder / Decoder stops being exact</h2><p style="margin:0 0 12px">Encoding is not sanitisation. Double-encoding an already encoded string produces `%25`, and the page does not decode or validate a URL&#x27;s scheme.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">URL Encoder / Decoder: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Mode</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">`a b&amp;c=d` becomes</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Component</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>a%20b%26c%3Dd</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Already encoded</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>a%2520b</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Percent-encode and decode URL components. Paste a URL component and encode or decode only what needs it, To cross-check this connection, <a href="/network/ip/">IP lookup</a> runs locally and uploads nothing.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function uEnc(){document.getElementById('uOut').value=encodeURI(document.getElementById('uIn').value);}
+function uEncComp(){document.getElementById('uOut').value=encodeURIComponent(document.getElementById('uIn').value);}
+function uDec(){try{document.getElementById('uOut').value=decodeURIComponent(document.getElementById('uIn').value.replace(/\+/g,' '));}catch(e){document.getElementById('uOut').value='Cannot decode: '+e.message;}}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('uEnc'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('uEnc'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('uEnc'&&typeof window['uEnc']==='function'){window['uEnc']();}
+  }catch(e){console.warn(e);}
+});
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

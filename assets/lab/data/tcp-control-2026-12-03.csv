@@ -1,0 +1,81 @@
+transport,resolver,resolver_name,domain,qtype,status,rtt_ms,rcode,ancount,answer_types,first_value,requested_type_present
+udp,8.8.8.8,Google Public DNS,wikipedia.org,MX,ok,8.7,0,1,A,31.13.94.41,no-requested-type
+udp,8.8.8.8,Google Public DNS,wikipedia.org,TXT,ok,9.2,0,1,A,31.13.94.49,no-requested-type
+udp,8.8.8.8,Google Public DNS,wikipedia.org,NS,ok,4.9,0,1,A,31.13.73.9,no-requested-type
+udp,8.8.8.8,Google Public DNS,wikipedia.org,CNAME,ok,9.1,0,1,A,199.16.158.12,no-requested-type
+udp,8.8.8.8,Google Public DNS,wikipedia.org,SOA,ok,8.4,0,1,A,157.240.17.35,no-requested-type
+udp,1.1.1.1,Cloudflare,wikipedia.org,MX,ok,8.7,0,1,A,31.13.94.37,no-requested-type
+udp,1.1.1.1,Cloudflare,wikipedia.org,TXT,ok,5.3,0,1,A,31.13.88.26,no-requested-type
+udp,1.1.1.1,Cloudflare,wikipedia.org,NS,ok,8.7,0,1,A,31.13.94.10,no-requested-type
+udp,1.1.1.1,Cloudflare,wikipedia.org,CNAME,ok,5.3,0,1,A,199.59.148.229,no-requested-type
+udp,1.1.1.1,Cloudflare,wikipedia.org,SOA,ok,8.4,0,1,A,31.13.94.49,no-requested-type
+udp,1.0.0.1,Cloudflare secondary,wikipedia.org,MX,ok,5.6,0,1,A,199.16.158.12,no-requested-type
+udp,1.0.0.1,Cloudflare secondary,wikipedia.org,TXT,ok,5.6,0,1,A,31.13.94.41,no-requested-type
+udp,1.0.0.1,Cloudflare secondary,wikipedia.org,NS,ok,4.9,0,1,A,31.13.88.26,no-requested-type
+udp,1.0.0.1,Cloudflare secondary,wikipedia.org,CNAME,ok,9.2,0,1,A,31.13.94.49,no-requested-type
+udp,1.0.0.1,Cloudflare secondary,wikipedia.org,SOA,ok,5.2,0,1,A,199.59.148.96,no-requested-type
+udp,9.9.9.9,Quad9,wikipedia.org,MX,ok,9.1,0,1,A,199.59.148.96,no-requested-type
+udp,9.9.9.9,Quad9,wikipedia.org,TXT,ok,5.8,0,1,A,157.240.17.35,no-requested-type
+udp,9.9.9.9,Quad9,wikipedia.org,NS,ok,8.2,0,1,A,31.13.106.4,no-requested-type
+udp,9.9.9.9,Quad9,wikipedia.org,CNAME,ok,9.5,0,1,A,31.13.112.9,no-requested-type
+udp,9.9.9.9,Quad9,wikipedia.org,SOA,ok,5.4,0,1,A,199.16.158.182,no-requested-type
+udp,208.67.222.222,OpenDNS,wikipedia.org,MX,ok,4.9,0,1,A,31.13.88.26,no-requested-type
+udp,208.67.222.222,OpenDNS,wikipedia.org,TXT,ok,5.3,0,1,A,31.13.94.36,no-requested-type
+udp,208.67.222.222,OpenDNS,wikipedia.org,NS,ok,8.2,0,1,A,31.13.112.9,no-requested-type
+udp,208.67.222.222,OpenDNS,wikipedia.org,CNAME,ok,5.0,0,1,A,31.13.94.49,no-requested-type
+udp,208.67.222.222,OpenDNS,wikipedia.org,SOA,ok,8.5,0,1,A,31.13.68.169,no-requested-type
+udp,223.5.5.5,AliDNS,wikipedia.org,MX,timeout,1602.0,,,,,timeout
+udp,223.5.5.5,AliDNS,wikipedia.org,TXT,timeout,1600.9,,,,,timeout
+udp,223.5.5.5,AliDNS,wikipedia.org,NS,ok,34.7,2,0,,,no-requested-type
+udp,223.5.5.5,AliDNS,wikipedia.org,CNAME,ok,30.3,2,0,,,no-requested-type
+udp,223.5.5.5,AliDNS,wikipedia.org,SOA,ok,1054.1,0,0,,,no-requested-type
+udp,119.29.29.29,DNSPod,wikipedia.org,MX,ok,22.2,0,0,,,no-requested-type
+udp,119.29.29.29,DNSPod,wikipedia.org,TXT,ok,25.2,0,0,,,no-requested-type
+udp,119.29.29.29,DNSPod,wikipedia.org,NS,ok,25.0,0,0,,,no-requested-type
+udp,119.29.29.29,DNSPod,wikipedia.org,CNAME,ok,21.8,0,0,,,no-requested-type
+udp,119.29.29.29,DNSPod,wikipedia.org,SOA,ok,19.3,0,0,,,no-requested-type
+udp,114.114.114.114,114DNS,wikipedia.org,MX,ok,147.7,2,0,,,no-requested-type
+udp,114.114.114.114,114DNS,wikipedia.org,TXT,ok,131.5,2,0,,,no-requested-type
+udp,114.114.114.114,114DNS,wikipedia.org,NS,ok,152.0,2,0,,,no-requested-type
+udp,114.114.114.114,114DNS,wikipedia.org,CNAME,ok,131.3,2,0,,,no-requested-type
+udp,114.114.114.114,114DNS,wikipedia.org,SOA,ok,111.2,2,0,,,no-requested-type
+tcp,8.8.8.8,Google Public DNS,wikipedia.org,MX,error:ConnectionResetError,4.6,,,,,error:ConnectionResetError
+tcp,8.8.8.8,Google Public DNS,wikipedia.org,TXT,error:ConnectionResetError,4.3,,,,,error:ConnectionResetError
+tcp,8.8.8.8,Google Public DNS,wikipedia.org,NS,error:ConnectionResetError,1.0,,,,,error:ConnectionResetError
+tcp,8.8.8.8,Google Public DNS,wikipedia.org,CNAME,error:ConnectionResetError,4.2,,,,,error:ConnectionResetError
+tcp,8.8.8.8,Google Public DNS,wikipedia.org,SOA,error:OSError,3.9,,,,,error:OSError
+tcp,1.1.1.1,Cloudflare,wikipedia.org,MX,error:ConnectionResetError,3.6,,,,,error:ConnectionResetError
+tcp,1.1.1.1,Cloudflare,wikipedia.org,TXT,error:ConnectionResetError,1.7,,,,,error:ConnectionResetError
+tcp,1.1.1.1,Cloudflare,wikipedia.org,NS,error:OSError,2.6,,,,,error:OSError
+tcp,1.1.1.1,Cloudflare,wikipedia.org,CNAME,error:ConnectionResetError,2.4,,,,,error:ConnectionResetError
+tcp,1.1.1.1,Cloudflare,wikipedia.org,SOA,error:ConnectionResetError,2.2,,,,,error:ConnectionResetError
+tcp,1.0.0.1,Cloudflare secondary,wikipedia.org,MX,error:OSError,0.8,,,,,error:OSError
+tcp,1.0.0.1,Cloudflare secondary,wikipedia.org,TXT,error:ConnectionResetError,1.6,,,,,error:ConnectionResetError
+tcp,1.0.0.1,Cloudflare secondary,wikipedia.org,NS,error:ConnectionResetError,3.3,,,,,error:ConnectionResetError
+tcp,1.0.0.1,Cloudflare secondary,wikipedia.org,CNAME,error:ConnectionResetError,3.2,,,,,error:ConnectionResetError
+tcp,1.0.0.1,Cloudflare secondary,wikipedia.org,SOA,error:ConnectionResetError,2.6,,,,,error:ConnectionResetError
+tcp,9.9.9.9,Quad9,wikipedia.org,MX,error:ConnectionResetError,2.5,,,,,error:ConnectionResetError
+tcp,9.9.9.9,Quad9,wikipedia.org,TXT,error:ConnectionResetError,3.5,,,,,error:ConnectionResetError
+tcp,9.9.9.9,Quad9,wikipedia.org,NS,error:ConnectionResetError,2.9,,,,,error:ConnectionResetError
+tcp,9.9.9.9,Quad9,wikipedia.org,CNAME,error:ConnectionResetError,2.1,,,,,error:ConnectionResetError
+tcp,9.9.9.9,Quad9,wikipedia.org,SOA,error:ConnectionResetError,2.9,,,,,error:ConnectionResetError
+tcp,208.67.222.222,OpenDNS,wikipedia.org,MX,error:ConnectionResetError,4.2,,,,,error:ConnectionResetError
+tcp,208.67.222.222,OpenDNS,wikipedia.org,TXT,error:OSError,2.4,,,,,error:OSError
+tcp,208.67.222.222,OpenDNS,wikipedia.org,NS,error:ConnectionResetError,3.2,,,,,error:ConnectionResetError
+tcp,208.67.222.222,OpenDNS,wikipedia.org,CNAME,error:ConnectionResetError,3.0,,,,,error:ConnectionResetError
+tcp,208.67.222.222,OpenDNS,wikipedia.org,SOA,error:ConnectionResetError,4.5,,,,,error:ConnectionResetError
+tcp,223.5.5.5,AliDNS,wikipedia.org,MX,error:ConnectionResetError,3.3,,,,,error:ConnectionResetError
+tcp,223.5.5.5,AliDNS,wikipedia.org,TXT,error:ConnectionResetError,3.0,,,,,error:ConnectionResetError
+tcp,223.5.5.5,AliDNS,wikipedia.org,NS,error:ConnectionResetError,2.6,,,,,error:ConnectionResetError
+tcp,223.5.5.5,AliDNS,wikipedia.org,CNAME,error:ConnectionResetError,4.2,,,,,error:ConnectionResetError
+tcp,223.5.5.5,AliDNS,wikipedia.org,SOA,error:ConnectionResetError,3.7,,,,,error:ConnectionResetError
+tcp,119.29.29.29,DNSPod,wikipedia.org,MX,error:OSError,2.2,,,,,error:OSError
+tcp,119.29.29.29,DNSPod,wikipedia.org,TXT,error:ConnectionResetError,3.0,,,,,error:ConnectionResetError
+tcp,119.29.29.29,DNSPod,wikipedia.org,NS,error:ConnectionResetError,3.7,,,,,error:ConnectionResetError
+tcp,119.29.29.29,DNSPod,wikipedia.org,CNAME,error:ConnectionResetError,1.8,,,,,error:ConnectionResetError
+tcp,119.29.29.29,DNSPod,wikipedia.org,SOA,error:ConnectionResetError,1.1,,,,,error:ConnectionResetError
+tcp,114.114.114.114,114DNS,wikipedia.org,MX,error:ConnectionResetError,2.4,,,,,error:ConnectionResetError
+tcp,114.114.114.114,114DNS,wikipedia.org,TXT,error:ConnectionResetError,0.9,,,,,error:ConnectionResetError
+tcp,114.114.114.114,114DNS,wikipedia.org,NS,error:ConnectionResetError,3.4,,,,,error:ConnectionResetError
+tcp,114.114.114.114,114DNS,wikipedia.org,CNAME,error:ConnectionResetError,3.1,,,,,error:ConnectionResetError
+tcp,114.114.114.114,114DNS,wikipedia.org,SOA,error:ConnectionResetError,2.1,,,,,error:ConnectionResetError

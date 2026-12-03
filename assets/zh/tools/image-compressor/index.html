@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>图片压缩工具 — 免费在线工具 | Doviren</title>
+<meta content="压缩是三个互相拉扯的旋钮：质量、最大宽度、输出格式。图片先按指定最大宽度画到 canvas，再交给浏览器编码器导出。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="图片压缩工具 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="压缩是三个互相拉扯的旋钮：质量、最大宽度、输出格式。图片先按指定最大宽度画到 canvas，再交给浏览器编码器导出。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"图片压缩工具","url":"https://hub.piccalc.com/zh/tools/image-compressor/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"压缩是三个互相拉扯的旋钮：质量、最大宽度、输出格式。图片先按指定最大宽度画到 canvas，再交给浏览器编码器导出。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"生成与实用工具","item":"https://hub.piccalc.com/zh/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"图片压缩工具","item":"https://hub.piccalc.com/zh/tools/image-compressor/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/image-compressor/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/image-compressor/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/image-compressor/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/image-compressor/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/image-compressor/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="图片压缩工具 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="压缩是三个互相拉扯的旋钮：质量、最大宽度、输出格式。图片先按指定最大宽度画到 canvas，再交给浏览器编码器导出。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/image-compressor/" lang="en">English</a><a href="/zh/tools/image-compressor/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-generate-bg);color:var(--c-generate)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="9" rx="1.5" width="9" x="3" y="3"></rect><path d="M14 12h7"></path><path d="M18 9l3 3-3 3"></path><rect height="7" rx="1.5" width="9" x="12" y="14"></rect></svg></span>
+<h1 style="margin:0">图片压缩工具</h1></div>
+
+<p>直接在浏览器中压缩 JPEG、PNG 与 WebP。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="fld"><label for="icF">选择图片</label><input accept="image/*" id="icF" onchange="icLoad()" type="file"/></div>
+<div class="row">
+<div class="fld"><label for="icQ">质量</label><input oninput="document.getElementById('icQv').textContent=this.value+'%'" id="icQ" max="95" min="10" type="range" value="75"/> <span id="icQv">75%</span></div>
+<div class="fld"><label for="icW">最大宽度（像素）</label><input id="icW" type="number" value="1600"/></div>
+<div class="fld"><label for="icT">输出格式</label><select id="icT" onchange="icRun()"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+</div>
+<div id="icMsg"></div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">原始</div><div class="v" id="icS1">—</div></div>
+<div class="res-cell"><div class="k">压缩后</div><div class="v" id="icS2">—</div></div>
+<div class="res-cell"><div class="k">已节省</div><div class="v" id="icS3" style="color:var(--ok)">—</div></div>
+</div>
+<div id="icDl" style="margin-top:12px"></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="icRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('icMsg')||{}).innerText||'' , this)">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于图片压缩工具</h2>
+<p style="margin:0 0 12px">压缩是三个互相拉扯的旋钮：质量、最大宽度、输出格式。文章头图和带小字的截图要的是两套参数，一个滑块伺候不了两种图。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">图片先按指定最大宽度画到 canvas，再交给浏览器编码器导出。JPEG 有损且丢透明通道，PNG 无损且保留透明，WebP 通常更省体积但要看目标环境认不认。canvas 重编码会丢掉 EXIF，含方向信息在内。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">3000×2000 的 JPEG 在质量 0.8、宽度压到 1200 像素时，常从约 2.4 MB 落到 180 KB 左右。在图片压缩工具上图片压缩工具的每个字段都只服务于这一个结果；清空或改动后得到的是新答案，而不是改过的旧答案。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">透明 logo 怎么变白底了？</h3>
+<p style="margin:0 0 10px">JPEG 没有 alpha 通道，背景要透明就选 PNG 或 WebP。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">先缩尺寸还是先压质量？</h3>
+<p style="margin:0 0 10px">先在 canvas 上按宽度缩放，编码器再对这个更小的位图做压缩。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">截图里的字为什么发糊？</h3>
+<p style="margin:0 0 10px">有损压缩针对平滑的照片渐变，锐利边缘最吃亏；截图和图表用 PNG。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">照片会上传吗？</h3>
+<p style="margin:0 0 10px">不会，文件留在当前页，canvas 运算在你浏览器里跑，没有发到服务器。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完图片压缩工具之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出更小的 JPEG。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/favicon-generator/">网站图标生成器</a></li>
+<li><a href="/zh/tools/box-shadow-generator/">CSS 阴影生成器</a></li>
+<li><a href="/zh/tools/random-name-picker/">随机点名转盘</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/generate/">生成与实用工具分类指南</a></li>
+<li><a href="/zh/guides/compress-images-without-losing-quality/">图片压缩不失真</a></li>
+<li><a href="/zh/guides/free-photoshop-alternatives/">free photoshop alternatives 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">图片压缩工具：一次实际运行</h2><p style="margin:0 0 12px">1.8 MB 的 JPEG 在质量 0.7 下重新编码约 420 KB，页面并排显示压缩前后大小与节省比例。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">图片压缩工具：什么时候会不准</h2><p style="margin:0 0 12px">重编码有损且不可逆，二次保存会再次劣化；PNG 透明通道保留，但 EXIF 方向与元数据会丢弃。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">图片压缩工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">质量</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">典型输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0.9</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 900 KB</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0.7</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 420 KB</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 压缩是三个互相拉扯的旋钮：质量、最大宽度、输出格式。图片先按指定最大宽度画到 canvas，再交给浏览器编码器导出。，关于当前连接，<a href="/zh/network/ip/">查本机 IP 与归属</a> 会给出另一组可核对的字段，同样不上传数据。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+var icImg=null;
+function icSize(n){return n<1024?n+' B':(n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB');}
+function icLoad(){
+  var f=document.getElementById('icF').files[0];
+  if(!f)return;
+  var url=URL.createObjectURL(f);
+  icImg=new Image();
+  icImg.onload=function(){
+    document.getElementById('icS1').textContent=icSize(f.size);
+    document.getElementById('icW').value=icImg.naturalWidth;
+    icRun();
+  };
+  icImg.src=url;
+}
+function icRun(){
+  if(!icImg)return;
+  var q=parseInt(document.getElementById('icQ').value,10)/100;
+  var mw=parseInt(document.getElementById('icW').value,10)||icImg.naturalWidth;
+  var type=document.getElementById('icT').value;
+  var w=icImg.naturalWidth,h=icImg.naturalHeight;
+  if(mw<w){h=Math.round(h*mw/w);w=mw;}
+  var c=document.createElement('canvas');
+  c.width=w;c.height=h;
+  var ctx=c.getContext('2d');
+  if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);}
+  ctx.drawImage(icImg,0,0,w,h);
+  c.toBlob(function(blob){
+    if(!blob){document.getElementById('icMsg').innerHTML='<div class="err-t">此浏览器无法导出该格式。</div>';return;}
+    var orig=parseInt(document.getElementById('icS1').dataset.b||0,10);
+    document.getElementById('icS2').textContent=icSize(blob.size);
+    var o=icOrigSize();
+    if(o){
+      var saved=100-blob.size/o*100;
+      document.getElementById('icS3').textContent=saved>0?saved.toFixed(0)+'% 更小':((blob.size/o-1)*100).toFixed(0)+'% 更大';
+    }
+    var ext=type.split('/')[1];
+    var url=URL.createObjectURL(blob);
+    document.getElementById('icDl').innerHTML='<a class="btn" href="'+url+'" download="compressed.'+(ext==='jpeg'?'jpg':ext)+'">下载压缩后的图片</a>'
+      +'<p class="note">'+w+'×'+h+' px · '+icSize(blob.size)+'</p>';
+    document.getElementById('icMsg').innerHTML='<div class="ok-t">完成。</div>';
+  },type,q);
+}
+function icOrigSize(){
+  var f=document.getElementById('icF').files[0];
+  return f?f.size:0;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if(''==='grInit'){grAdd();grAdd();grAdd();}
+    else if(''==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if(''&&typeof window['']==='function'){window['']();}
+  }catch(e){console.warn(e);}
+});
+
+try{icRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

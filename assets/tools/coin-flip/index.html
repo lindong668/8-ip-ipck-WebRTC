@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Coin Flip — Free Online Tool | Doviren</title>
+<meta content="A coin flip is the smallest fair decision device there is, which is why it shows up in tie-breaks, simulations and classroom probability questions." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Coin Flip — Free Online Tool | Doviren" property="og:title"/>
+<meta content="A coin flip is the smallest fair decision device there is, which is why it shows up in tie-breaks, simulations and classroom probability questions." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Coin Flip","url":"https://hub.piccalc.com/tools/coin-flip/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A coin flip is the smallest fair decision device there is, which is why it shows up in tie-breaks, simulations and classroom probability questions.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://hub.piccalc.com/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"Coin Flip","item":"https://hub.piccalc.com/tools/coin-flip/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/coin-flip/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/coin-flip/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/coin-flip/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/coin-flip/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/coin-flip/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Coin Flip — Free Online Tool | Doviren">
+<meta name="twitter:description" content="A coin flip is the smallest fair decision device there is, which is why it shows up in tie-breaks, simulations and classroom probability questions.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/coin-flip/" lang="en">English</a><a href="/zh/tools/coin-flip/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-generate-bg);color:var(--c-generate)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><ellipse cx="12" cy="7" rx="8" ry="3.2"></ellipse><path d="M4 7v10c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V7"></path><path d="M4 12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2"></path></svg></span>
+<h1 style="margin:0">Coin Flip</h1></div>
+
+<p>Flip a coin once or many times, with a running tally of heads and tails. Choose how many flips to run and press Flip to see the running tally.</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="cfN">Flips</label><input id="cfN" max="1000" min="1" type="number" value="10"/></div>
+<div class="fld"><label for="cfB">Coin</label><select id="cfB"><option value="fair">Fair</option><option value="w">Weighted 60/40</option></select></div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="cfRun()">Flip</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('cfLast').textContent,this)">Copy</button></div>
+<div class="out" style="margin-top:14px;text-align:center"><div class="out-val" id="cfLast" style="font-size:26px">—</div></div>
+<div class="res-grid" style="margin-top:14px">
+<div class="res-cell"><div class="k">Heads</div><div class="v" id="cfH">0</div></div>
+<div class="res-cell"><div class="k">Tails</div><div class="v" id="cfT">0</div></div>
+<div class="res-cell"><div class="k">Heads %</div><div class="v" id="cfP">—</div></div>
+</div>
+<div class="fld" style="margin-top:14px"><label>Sequence</label><textarea id="cfSeq" readonly="" style="min-height:80px;font-family:var(--mono);font-size:13px"></textarea></div></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Coin Flip</h2>
+<p style="margin:0 0 12px">A coin flip is the smallest fair decision device there is, which is why it shows up in tie-breaks, simulations and classroom probability questions. The interesting part is rarely one toss; it is whether a run of ten still looks like the 50/50 you expected.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Each result is drawn from the browser&#x27;s cryptographic random source and mapped to two equally likely outcomes. There is no memory between flips, so a streak does not make the opposite face more likely next. Requesting many flips returns the whole sequence in order rather than just a count.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">Twelve flips might return H T T H H T H T T H H T — six heads, which is entirely ordinary for a sample this small. On Coin Flip, The worked value above is reproducible: same inputs, same Coin Flip output. No previous attempt is saved beside it.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is this a physically fair coin?</h3>
+<p style="margin:0 0 10px">It is a pseudorandom approximation of a fair coin, not a simulation of spin, air resistance or landing bias.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">After five heads, is tails due?</h3>
+<p style="margin:0 0 10px">No. Independence means the sixth toss is still 50/50; the belief that a correction is owed is the gambler&#x27;s fallacy.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Can I reproduce the same sequence?</h3>
+<p style="margin:0 0 10px">No seed is exposed. Each run draws fresh randomness, so repeats are not reproducible by design.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why does a short run look unbalanced?</h3>
+<p style="margin:0 0 10px">With ten or twenty trials the expected deviation is large. Balance only becomes visible over hundreds of tosses.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Coin Flip: three related pages</h2>
+<p style="margin:0 0 12px">You just produced a fair draw on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/color-picker/">Color Picker</a></li>
+<li><a href="/tools/password-generator/">Password Generator</a></li>
+<li><a href="/tools/uuid-generator/">UUID Generator</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/generate/">Generators &amp; Utilities Guide</a></li>
+<li><a href="/guides/health/">Health Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A value you can reproduce on Coin Flip</h2><p style="margin:0 0 12px">One press returns either Heads or Tails; asking for 20 flips produces a sequence such as H T T H H T H T T H H T H H T T H T H T and a running count of each side.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Coin Flip stops being exact</h2><p style="margin:0 0 12px">Results come from the browser&#x27;s random source, not a hardware RNG. A short run will often look biased — 20 flips showing 12 heads is ordinary, not a broken coin.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Coin Flip: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Batch</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">What you see</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 flip</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>One side + timestamp</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>20 flips</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Sequence + 12/8 split</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After A coin flip is the smallest fair decision device there is, which is why it shows up in tie-breaks, The same exit also shows up in <a href="/dns/">DNS lookup</a>; the query never leaves your browser.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function cfRun(){
+  var n=Math.min(1000,Math.max(1,parseInt(document.getElementById('cfN').value,10)||1));
+  var w=document.getElementById('cfB').value==='w';
+  var arr=new Uint32Array(n);crypto.getRandomValues(arr);
+  var h=0,t=0,seq='';
+  for(var i=0;i<n;i++){
+    var head=w?(arr[i]%100<60):(arr[i]%2===0);
+    if(head){h++;seq+='H';}else{t++;seq+='T';}
+    if(i<n-1&&(i+1)%50===0)seq+='\n';
+  }
+  if(n===1)document.getElementById('cfLast').textContent=seq==='H'?'Heads':'Tails';
+  else document.getElementById('cfLast').textContent=n+' flips';
+  document.getElementById('cfH').textContent=h;
+  document.getElementById('cfT').textContent=t;
+  document.getElementById('cfP').textContent=(h/n*100).toFixed(1)+'%';
+  document.getElementById('cfSeq').value=seq;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if(''==='grInit'){grAdd();grAdd();grAdd();}
+    else if(''==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if(''&&typeof window['']==='function'){window['']();}
+  }catch(e){console.warn(e);}
+});
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

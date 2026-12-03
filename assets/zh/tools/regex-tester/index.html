@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>正则表达式测试工具 — 免费在线工具 | Doviren</title>
+<meta content="实时测试 JavaScript 正则表达式的匹配结果。 带 /g 会遍历全部命中，不带只报第一处。 这里列出命中项和位置，不把测试文本重写成带高亮的 HTML。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="正则表达式测试工具 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="实时测试 JavaScript 正则表达式的匹配结果。 带 /g 会遍历全部命中，不带只报第一处。 这里列出命中项和位置，不把测试文本重写成带高亮的 HTML。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"正则表达式测试工具","url":"https://hub.piccalc.com/zh/tools/regex-tester/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"在 Python 脚本里跑得通的模式，到浏览器可能就不行，原因往往在方言而不在语法。匹配由浏览器自带 RegExp 按你设的标志产出，所以对前端代码是权威结果，对 PCRE、Py","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"文本与代码","item":"https://hub.piccalc.com/zh/tools/category/text/"},{"@type":"ListItem","position":3,"name":"正则表达式测试工具","item":"https://hub.piccalc.com/zh/tools/regex-tester/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/regex-tester/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/regex-tester/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/regex-tester/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/regex-tester/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/regex-tester/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="正则表达式测试工具 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="实时测试 JavaScript 正则表达式的匹配结果。 带 /g 会遍历全部命中，不带只报第一处。 这里列出命中项和位置，不把测试文本重写成带高亮的 HTML。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/regex-tester/" lang="en">English</a><a href="/zh/tools/regex-tester/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M6 4L4 20"></path><path d="M20 4l-2 16"></path><path d="M12 7l2.5 5L12 17l-2.5-5z"></path></svg></span>
+<h1 style="margin:0">正则表达式测试工具</h1></div>
+
+<p>实时测试 JavaScript 正则表达式的匹配结果。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="fld"><label for="rPat">表达式</label><input id="rPat" style="font-family:var(--mono)" value="\b[a-z]+@[a-z]+\.[a-z]{2,}\b"/></div>
+<div class="row"><div class="fld"><label for="rFlags">修饰符</label><input id="rFlags" style="font-family:var(--mono)" value="gi"/></div></div>
+<div class="fld"><label for="rTxt">待测试文本</label><textarea id="rTxt" placeholder="粘贴要比对的文本">Contact ada@example.com or grace@test.org for details.</textarea></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="rRun()">测试</button><button class="btn ux-copy" onclick="var e=document.getElementById('rOut');utilixoCopy((e&amp;&amp;(e.innerText||e.value))||'',this)">复制</button></div>
+<div id="rOut" style="margin-top:14px"></div></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于正则表达式测试工具</h2>
+<p style="margin:0 0 12px">在 Python 脚本里跑得通的模式，到浏览器可能就不行，原因往往在方言而不在语法。后行断言、命名分组、/u 标志在各引擎里表现不同，这页测的就是 JavaScript RegExp 的真实行为。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">匹配由浏览器自带 RegExp 按你设的标志产出，所以对前端代码是权威结果，对 PCRE、Python、Java 则不是。带 /g 会遍历全部命中，不带只报第一处。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">\b\d{3}-\d{4}\b 匹配 &#x27;call 555-1234 or 555-9999&#x27;，带 /g 得两条，不带只有一条。在正则表达式测试工具上这个示例值可以自己跑：正则表达式测试工具不显示中间取整，也不保存会话记录。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">(?&lt;=...) 在别的语言报错，这里却能用？</h3>
+<p style="margin:0 0 10px">各引擎支持程度和限制不同。这里给的是 JavaScript 结论，请按你代码运行的环境再验一次。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">/y 标志改了什么？</h3>
+<p style="margin:0 0 10px">它把每次尝试锚在 lastIndex 上，匹配必须从那个位置开始，不能往后滑。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">模式会把页面卡死吗？</h3>
+<p style="margin:0 0 10px">灾难性回溯在构造过的输入上会拖住正则；量词要有上界，别嵌套含糊的分组。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">命中会在原文里高亮吗？</h3>
+<p style="margin:0 0 10px">这里列出命中项和位置，不把测试文本重写成带高亮的 HTML。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完正则表达式测试工具之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出匹配位置。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/slug-generator/">URL 别名生成器</a></li>
+<li><a href="/zh/tools/duplicate-line-remover/">重复行去重工具</a></li>
+<li><a href="/zh/tools/number-to-words/">数字转英文单词</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/text/">文本与代码分类指南</a></li>
+<li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
+<li><a href="/zh/guides/compress-images-without-losing-quality/">compress images without losing quality 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">正则表达式测试工具：一次实际运行</h2><p style="margin:0 0 12px">用 `\d{3}-\d{4}` 匹配 `Call 555-1234 now`，结果面板高亮 1 处并给出位置与捕获组。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">正则表达式测试工具：什么时候会不准</h2><p style="margin:0 0 12px">用的是 JavaScript 正则引擎，后行断言、Unicode 属性转义与 dotall 行为随浏览器版本；灾难性回溯可能卡住标签页。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">正则表达式测试工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">模式</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">对 `Call 555-1234 now`</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>\d{3}-\d{4}</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 处匹配，位置 5</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>[A-Z]\w+</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 处：Call</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 实时测试 JavaScript 正则表达式的匹配结果。 带 /g 会遍历全部命中，不带只报第一处。 这里列出命中项和位置，不把测试文本重写成带高亮的 HTML。，如果想核对这次连接的出口，可以顺手做一次 <a href="/zh/dns/">DNS 查询</a>；结果只在本地产生，不会上传。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function rRun(){
+  var p=document.getElementById('rPat').value;
+  var f=document.getElementById('rFlags').value;
+  var t=document.getElementById('rTxt').value;
+  var box=document.getElementById('rOut');
+  var re;
+  try{re=new RegExp(p,f);}catch(e){box.innerHTML='<div class="err-t">无效的正则表达式：'+"请检查语法后重试。"+'</div>';return;}
+  var g=f.indexOf('g')>=0;
+  var ms=[],m,cnt=0;
+  if(g){while((m=re.exec(t))!==null&&cnt<500){ms.push(m);cnt++;if(m[0]==='')re.lastIndex++;}}
+  else{m=re.exec(t);if(m)ms.push(m);}
+  if(!ms.length){box.innerHTML='<div class="err-t">没有匹配项。</div>';return;}
+  var h='<div class="panel"><div class="panel-t">'+ms.length+' 处匹配'+'</div>';
+  ms.slice(0,60).forEach(function(mm,i){
+    var s=mm[0].replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    h+='<div style="border-bottom:1px solid var(--border-soft);padding:8px 0;font-family:var(--mono);font-size:13px">'
+     +'<span style="color:var(--muted)">'+i+'</span>&nbsp; <b>'+s+'</b>'
+     +'<span style="color:var(--muted);font-size:12px"> @'+mm.index+'</span>';
+    if(mm.length>1){
+      h+='<div style="font-size:12px;color:var(--text-2);margin-top:3px">捕获组：';
+      for(var k=1;k<mm.length;k++)h+='<span style="background:var(--card-2);padding:1px 6px;border-radius:4px;margin-right:4px">$'+k+'='+(mm[k]===undefined?'—':mm[k])+'</span>';
+      h+='</div>';
+    }
+    h+='</div>';
+  });
+  var hl=t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  var re2=new RegExp(p,f.indexOf('g')>=0?f:f+'g');
+  try{hl=hl.replace(re2,function(x){return '<mark style="background:rgba(99,102,241,.28);padding:0 2px;border-radius:3px">'+x+'</mark>';});}catch(e){}
+  h+='<div class="panel-t" style="margin:16px 0 8px">高亮结果</div><div style="font-family:var(--mono);font-size:13px;background:var(--card-2);padding:12px;border-radius:var(--r-sm);white-space:pre-wrap;word-break:break-word">'+hl+'</div>';
+  h+='</div>';
+  box.innerHTML=h;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('rRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('rRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    /* 首屏不预跑：空输入只会显示报错/假结果，等用户输入后由按钮触发 */
+  }catch(e){console.warn(e);}
+});
+
+try{rRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

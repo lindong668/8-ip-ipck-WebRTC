@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network measurement lab — Doviren</title>
+<meta name="description" content="A reproducible measurement of eight public DNS resolvers across ten domains and seven record types, with the raw data published alongside every conclusion.">
+<link rel="canonical" href="https://hub.piccalc.com/lab/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="Network measurement lab — Doviren">
+<meta property="og:description" content="A reproducible measurement of eight public DNS resolvers across ten domains and seven record types, with the raw data published alongside every conclusion.">
+<meta property="og:url" content="https://hub.piccalc.com/lab/">
+<meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-overview.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Network measurement lab — Doviren","description":"A reproducible measurement of eight public DNS resolvers across ten domains and seven record types, with the raw data published alongside every conclusion.","url":"https://hub.piccalc.com/lab/","inLanguage":"en","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Network measurement lab — Doviren">
+<meta name="twitter:description" content="A reproducible measurement of eight public DNS resolvers across ten domains and seven record types, with the raw data published alongside every conclusion.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/lab/" lang="en">English</a><a href="/zh/lab/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
+
+<h1>Network measurement lab</h1>
+<div class="lab-answer">We ran 560 plain UDP/53 queries from a single egress on 2026-12-02. 519 came back, 41 timed out, and 24 returned an answer section that did not contain the record type we asked for. The full per-query CSV and JSON are published here, so every number below can be checked.</div>
+<h2>What was measured</h2>
+<p>Each of 8 resolvers was asked for A, AAAA, MX, TXT, NS, SOA, CNAME on 10 domains: example.com, cloudflare.com, wikipedia.org, github.com and six more. One probe per combination, no retries, no EDNS0, no DNSSEC validation. Latency is a separate set of three A probes per resolver for <code>example.com</code>, reported as a median.</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/lab/lab-overview.png" alt="index.html — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>Article illustration</b> · Drawn from the Network measurement lab measurements published on this page. Click to enlarge in place — no separate image URL.</figcaption>
+</figure>
+<div class="lab-scroll"><table class="labtable "><thead><tr><th>Observation</th><th>Measured</th></tr></thead><tbody><tr><td>560 queries</td><td>519 returned a response, 41 timed out</td></tr><tr><td>8 resolvers</td><td>median A-probe latency 8.4–227.7 ms from one egress</td></tr><tr><td>7 record types</td><td>A answered every time; CNAME answered none of the apex names</td></tr><tr><td>45 of 53 groups</td><td>the same record carried a different remaining TTL across resolvers</td></tr><tr><td>24 anomalies</td><td>responses whose answer section did not contain the requested type</td></tr></tbody></table></div>
+<h2>The seven reports</h2>
+<ul class="lablist"><li><a href="/lab/public-resolvers/">Eight public resolvers, measured</a></li><li><a href="/lab/ttl-cache/">The same record, different TTLs</a></li><li><a href="/lab/record-coverage/">Which record types actually answer</a></li><li><a href="/lab/type-mismatch/">When the answer is not the type you asked for</a></li><li><a href="/lab/mx-lookup/">MX records are not website addresses</a></li><li><a href="/lab/txt-records/">What TXT records really contain</a></li><li><a href="/lab/aaaa-vs-a/">A, AAAA, and why one domain is many addresses</a></li></ul><p>Each report answers one question with its own slice of the same raw data. None of them repeat a shared template.</p>
+<h2>How to check us</h2>
+<p>The numbers are generated by <code>tools/collect_dns.py</code> and injected into these pages by <code>tools/build_lab.py</code>. Nothing is typed in by hand.</p><pre class="labcode"><code>python3 tools/collect_dns.py
+python3 tools/build_lab.py</code></pre><p><a href="/lab/data/measurement-2026-12-02.csv">Per-query CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">Full JSON including every answer record</a>.</p>
+<h2>Where this does not apply</h2>
+<p>One egress, one point in time, plain UDP. Anycast routing, ECS, cache warmth and local filtering all change results. A reading here is an observation from 2026-12-02, not a global ranking of resolvers and not a claim about any network other than the one that ran the probe.</p><p>This batch was run from a mainland-China network egress. Plain UDP/53 on that egress may be subject to local network intervention, so a different egress or a different transport can return different rows. We state the vantage point instead of folding that uncertainty into a ranking.</p>
+<h2>Data version and the next run</h2>
+<p>The published batch is 2026-12-02 (<code>/lab/data/measurement-2026-12-02.csv</code> and <code>.json</code>), and the 2026-12-03 transport control is in <code>/lab/data/tcp-control-2026-12-03.csv</code> and <code>.json</code>. A weekly workflow now runs every Monday at 03:00 UTC (11:00 Beijing); the manual workflow is still available for an ad-hoc run. Each run writes files named for its own date, labels its egress separately and leaves older batches untouched — the next scheduled collection is Monday 2026-12-07. Pages are republished only when a batch really exists, never to refresh a lastmod.</p>
+<div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/public-resolvers/">Start with the resolver table →</a></div>
+
+<section class="v131-labtool prose" style="margin-top:18px">
+<h2>Check your own connection</h2><p>A reproducible measurement of eight public DNS resolvers across ten domains and seven record types, with. For the index batch, Before applying these findings to your network, run <a href="/dns/">DNS lookup</a>、<a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — all three stay local.</p></section>
+
+<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "Network measurement lab" are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;Network measurement lab&rdquo;, the specifications above cover the fields used; this page's own measurements and collection limits are stated in the body and do not replace those specs.</p></section>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sources/">Sources</a> · <a href="/contact/">Contact</a></span>
+<span class="tiny">One egress, one run, every raw row kept — including the awkward ones.</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

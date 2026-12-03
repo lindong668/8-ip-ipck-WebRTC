@@ -1,0 +1,34 @@
+v1.25 部署顺序（照做，别跳）
+
+1. 解压 hub_v1.25_上线审核整改_直接覆盖仓库.zip，全选覆盖仓库根目录。
+   这轮 src/ 有改动（ui.js / render.js / client.js / dns-handler.js / index.js），
+   必须整个 src/ 一起提交，不能只覆盖 assets/。
+   新增目录：assets/flags/（247 个 SVG）、.github/workflows/dns-measure-manual.yml、
+   tools/rebuild_lab_pages.py、tools/v125_*。
+
+2. git status 应看到：src/ 多处修改、assets/ 大量修改（顶栏第 5 项）、
+   新增 assets/404.html、assets/flags/、tools/ 新脚本、_VERIFY/ 新报告与截图。
+   wrangler.toml 已是 `name = '8-ip-ipck-webrtc'`（单引号、无注释），不要改它。
+   GitHub 上若还挂着 CF 自动开的「修复 wrangler.toml」PR，直接关掉、别合并，
+   否则又在同一行撞冲突。
+
+3. push main → 等 Workers Builds 变绿 → 刷新 CF 构建设置页，那条黄色
+   「请更新你的存储库中的 wrangler.toml」才会重判消失（页面缓存可能要再刷一次）。
+
+4. 线上抽验（带 ?cb= 随机数跳缓存）：
+   · /zz-404-xxxxx        → 404 + 有内容的「Page not found」页，不是 0 字节白页
+   · /zh/zzz-404          → 404 + 中文「页面不存在」
+   · /flags/cn.svg        → 200 image/svg+xml
+   · /network/ip/ 源码搜 IPCK_FLAGS → 0；HTML 约 170 KB（改前 1.86 MB）
+   · /dns/ 底部             → 「We measured this — see the raw data」+ 3 条 /lab/ 链接
+   · /zh/lab/ttl-cache/    → 第二张表 8 行，含 114.114.114.114
+   · /nav/tools/piccalc/   → description 不再重复截断
+   · /sitemap.xml          → 232 条，每条带 lastmod
+
+5. GSC 可以提交一次新 sitemap、用网址检查抽查几条旧 URL 的重定向状态；
+   「更改地址」工具仍先别提交（4 源→1 目标逐页合并，工具只认域名级整体搬家）。
+
+6. 301 仍压着：按你说的「大站版做完再上」。这份包只新增 16 个 lab URL、
+   没改任何已有 URL，199 条映射目标页仍全部落地，定稿后直接导 CF Bulk Redirects 即可。
+
+不要清空 assets/，不要删 assets/geo/（435 MB 库在 8 号原仓库）。

@@ -1,0 +1,44 @@
+v1.26 · 0 档 + 1 档整改 · 直接覆盖仓库
+========================================
+
+【这版改了什么】
+- 0 档：12 条零入链补齐、核心页 title/desc 重写、JSON-LD URL 补尾斜杠、
+  英文 11 页短 desc 补写、More tools 模板块 112 页逐页化、/lab 自动周更 workflow +
+  历史批次与下次采集时间、同出口 UDP/TCP 真实对照数据与报告章节。
+- 1 档：56 工具页 × 中英补真实输入→输出 / 边界条件 / 速查表，
+  5 分类页 × 中英补横向对比与选型建议，20 评测 + 12 指南 × 中英补「怎么测的」。
+- 顺手修：中英指南索引 5 张卡片里残留的旧站导航文字（共 10 处）。
+
+【部署步骤】
+1. 解压后全选覆盖仓库（顶层是 assets/ src/ tools/ .github/ _DEPLOY/ _VERIFY/ wrangler.toml）。
+2. git status 应看到大片 modified → git add -A → git commit → git push main。
+3. 等 Cloudflare Workers Builds 变绿，刷新 CF 设置页，黄色一致性警告应消失。
+   wrangler.toml 已是：name = '8-ip-ipck-webrtc'（单引号、无行尾注释）。
+   若 GitHub 上还挂着 CF 自动开的修复 PR，直接关掉别合并，避免同一行冲突。
+4. 抽查线上三处：
+   - /tools/ 页底部出现「Browse all 56 tools by category」5 个分类入口；
+   - /tools/bmi-calculator/ 出现「BMI Calculator: a value you can reproduce」等新章节；
+   - /lab/type-mismatch/ 出现「Same-egress transport control: UDP/53 vs TCP/53」表格。
+5. GSC 提交一次 https://hub.piccalc.com/sitemap.xml（232 条，不带 lastmod）。
+   本版不动任何 URL，Googlebot 自己会重抓其余改动，不需要逐页请求收录。
+   sitemap 不带 lastmod 不影响收录：这列在协议里本来就可选，Google 按自己抓到的
+   时间判断新鲜度。以后每周真改几页时，workflow 会自动给那几页写上当天日期，
+   日期与 git 提交时间逐条对得上。详见 _DEPLOY/lastmod_策略说明.md。
+
+【红线 / 别动】
+- 别清空 assets/，别删 assets/geo/（离线库分片）。
+- 别把本包部署到两个 301 Worker 上；301 规则已生效，不用重新部署。
+- GSC「更改地址 / 网址转移」工具不要提交：4 源→1 目标的逐页合并，工具只认域名级整体搬家。
+- 旧站 GSC 资源已删不影响跳转；301 至少留 180 天、建议满一年，旧域续费一年。
+- 品牌 Doviren 仍占位，ads.txt 在但广告脚本一个没上。
+
+【本版没做，别找】
+- 海外出口对照（无第二出口，TCP/53 被重置与 DoH 403 都如实写进页面）。
+- 新增 URL / 改 canonical / 动 src 与 8 号 handler / 动 301 清单 / YMYL noindex /
+  扩到 80 条评测 / 铺侧翼矩阵 / 引用 92 张历史截图。
+
+【验证】
+- 470 次真实 Chromium 点测：PASS 454 / FAIL 0 / SKIP 16（8 个 Worker 动态壳 ×2 视口）。
+- JS 错误 0、整页横向溢出 0、低对比度文字 0、表格横滚异常 0。
+- JSON-LD 失败 0、canonical 斜杠异常 0、死链 0、零入链 0、短 desc 0、title>60 为 0。
+- 详细数字见 _VERIFY/v126_验收报告.md 与 _VERIFY/v126_浏览器点测.json。

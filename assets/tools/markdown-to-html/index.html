@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Markdown to HTML — Free Online Tool | Doviren</title>
+<meta content="Markdown is a compact way to write structure, but the moment you paste the output into a CMS you discover that &#x27;supported&#x27; means different things t." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Markdown to HTML — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Markdown is a compact way to write structure, but the moment you paste the output into a CMS you discover that &#x27;supported&#x27; means different things t." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Markdown to HTML","url":"https://hub.piccalc.com/tools/markdown-to-html/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Markdown is a compact way to write structure, but the moment you paste the output into a CMS you discover that 'supported' means different things to.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"Markdown to HTML","item":"https://hub.piccalc.com/tools/markdown-to-html/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/markdown-to-html/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/markdown-to-html/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/markdown-to-html/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/markdown-to-html/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/markdown-to-html/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Markdown to HTML — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Markdown is a compact way to write structure, but the moment you paste the output into a CMS you discover that &#x27;supported&#x27; means different things t.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/markdown-to-html/" lang="en">English</a><a href="/zh/tools/markdown-to-html/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M4 4h16v12H4z"></path><path d="M4 8h16"></path><path d="M12 16v5"></path><path d="M9 19l3 2 3-2"></path></svg></span>
+<h1 style="margin:0">Markdown to HTML</h1></div>
+
+<p>Convert Markdown to clean HTML with a live preview. Supports headings, lists, code, links and emphasis. Write Markdown on the left and read the rendered HTML and preview on the right.</p></div>
+<div class="panel"><div class="fld"><label for="mIn">Markdown</label><textarea id="mIn" style="min-height:150px"># Heading
+
+Some **bold** and *italic* text.
+
+- First item
+- Second item
+
+`inline code` and a [link](https://example.com).</textarea></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="mRun()">Convert</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('mOut').value,this)">Copy HTML</button></div>
+<div class="row" style="margin-top:14px">
+<div class="fld"><label>HTML</label><textarea id="mOut" readonly="" style="min-height:150px"></textarea></div>
+<div class="fld"><label>Preview</label><div class="panel" id="mPrev" style="margin:0;min-height:150px;font-size:14px"></div></div>
+</div>
+</div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Markdown to HTML</h2>
+<p style="margin:0 0 12px">Markdown is a compact way to write structure, but the moment you paste the output into a CMS you discover that &#x27;supported&#x27; means different things to different parsers. This page is for checking what a given snippet actually becomes before it hits a template.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Headings, lists, links, emphasis, inline code, fenced code blocks and blockquotes are converted to their HTML equivalents. Raw HTML inside the source is escaped rather than executed, and the converter does not implement every extension such as tables, footnotes or task lists.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">&#x27;## Title&#x27; plus &#x27;- one&#x27; becomes &lt;h2&gt;Title&lt;/h2&gt; and &lt;ul&gt;&lt;li&gt;one&lt;/li&gt;&lt;/ul&gt; in the output pane. On Markdown to HTML, That figure is the tool's full output for these inputs. Markdown to HTML shows no intermediate rounding and keeps no session log.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why did my &lt;script&gt; tag show as text?</h3>
+<p style="margin:0 0 10px">Embedded HTML is escaped on purpose. Letting Markdown pass raw markup through would turn a preview into an injection surface.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Are GitHub-style tables supported?</h3>
+<p style="margin:0 0 10px">Not here. Tables, strikethrough and task-list checkboxes belong to specific Markdown flavours and are left unconverted.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does the output include a full HTML document?</h3>
+<p style="margin:0 0 10px">No. It is a fragment ready to paste inside an existing page structure.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why does a single newline not create a new paragraph?</h3>
+<p style="margin:0 0 10px">CommonMark needs a blank line between paragraphs. A soft line break stays inside the same paragraph.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Markdown to HTML: three related pages</h2>
+<p style="margin:0 0 12px">You just produced rendered markup on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/sql-formatter/">SQL Formatter</a></li>
+<li><a href="/tools/xml-formatter/">XML Formatter</a></li>
+<li><a href="/tools/json-formatter/">JSON Formatter &amp; Validator</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/text/">Text &amp; Code Tools Guide</a></li>
+<li><a href="/guides/developer-tools-that-save-time/">8 Developer Tools That Save Real Time</a></li>
+<li><a href="/guides/generate/">Generate Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Checked input to output on Markdown to HTML</h2><p style="margin:0 0 12px">Typing `## Title` and `- item` produces `&lt;h2&gt;Title&lt;/h2&gt;` and `&lt;ul&gt;&lt;li&gt;item&lt;/li&gt;&lt;/ul&gt;` in the preview pane while the source stays editable on the left.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Markdown to HTML stops being exact</h2><p style="margin:0 0 12px">Raw HTML inside Markdown is passed through, so do not render untrusted input with this page. Tables, footnotes and GitHub-flavoured task lists are not implemented.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Markdown to HTML: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Markdown</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">HTML</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>## Title</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>&lt;h2&gt;Title&lt;/h2&gt;</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>**bold**</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>&lt;strong&gt;bold&lt;/strong&gt;</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Markdown is a compact way to write structure, but the moment you paste the output into a CMS you, To cross-check this connection, <a href="/dns/">DNS lookup</a> runs locally and uploads nothing.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function mEsc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function mInline(s){
+  s=mEsc(s);
+  s=s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  s=s.replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>');
+  s=s.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>');
+  return s;
+}
+function mRun(){
+  var lines=document.getElementById('mIn').value.split('\n');
+  var out=[],inUl=false,inOl=false,inCode=false,inP=false;
+  function closeAll(){
+    if(inUl){out.push('</ul>');inUl=false;}
+    if(inOl){out.push('</ol>');inOl=false;}
+    if(inP){out.push('</p>');inP=false;}
+  }
+  for(var i=0;i<lines.length;i++){
+    var l=lines[i];
+    if(/^```/.test(l.trim())){
+      closeAll();
+      if(inCode){out.push('</code></pre>');inCode=false;}else{out.push('<pre><code>');inCode=true;}
+      continue;
+    }
+    if(inCode){out.push(mEsc(l));continue;}
+    var h=l.match(/^(#{1,6})\s+(.*)$/);
+    if(h){closeAll();var lv=h[1].length;out.push('<h'+lv+'>'+mInline(h[2])+'</h'+lv+'>');continue;}
+    if(/^\s*[-*+]\s+/.test(l)){
+      if(inP){out.push('</p>');inP=false;}
+      if(!inUl){closeAll();out.push('<ul>');inUl=true;}
+      out.push('<li>'+mInline(l.replace(/^\s*[-*+]\s+/,''))+'</li>');continue;
+    }
+    if(/^\s*\d+\.\s+/.test(l)){
+      if(inP){out.push('</p>');inP=false;}
+      if(!inOl){closeAll();out.push('<ol>');inOl=true;}
+      out.push('<li>'+mInline(l.replace(/^\s*\d+\.\s+/,''))+'</li>');continue;
+    }
+    if(!l.trim()){closeAll();continue;}
+    if(!inP){closeAll();out.push('<p>');inP=true;}
+    out.push(mInline(l));
+  }
+  closeAll();
+  if(inCode)out.push('</code></pre>');
+  var h=out.join('\n');
+  document.getElementById('mOut').value=h;
+  document.getElementById('mPrev').innerHTML=h;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('mRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('mRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('mRun'&&typeof window['mRun']==='function'){window['mRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{mRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

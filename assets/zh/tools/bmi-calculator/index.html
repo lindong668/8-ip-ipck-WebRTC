@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>BMI 身体质量指数计算器 — 免费在线工具 | Doviren</title>
+<meta content="BMI 用体重除以身高的平方，所以体重变 10%，数字动的幅度大约是身高变 10% 的两倍。区间采用 WHO 面向 20 岁以上成人的分类。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="BMI 身体质量指数计算器 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="BMI 用体重除以身高的平方，所以体重变 10%，数字动的幅度大约是身高变 10% 的两倍。区间采用 WHO 面向 20 岁以上成人的分类。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BMI 身体质量指数计算器","url":"https://hub.piccalc.com/zh/tools/bmi-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"BMI 用体重除以身高的平方，所以体重变 10%，数字动的幅度大约是身高变 10% 的两倍。区间采用 WHO 面向 20 岁以上成人的分类。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"健康与生活","item":"https://hub.piccalc.com/zh/tools/category/health/"},{"@type":"ListItem","position":3,"name":"BMI 身体质量指数计算器","item":"https://hub.piccalc.com/zh/tools/bmi-calculator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/bmi-calculator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/bmi-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/bmi-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/bmi-calculator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/bmi-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BMI 身体质量指数计算器 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="BMI 用体重除以身高的平方，所以体重变 10%，数字动的幅度大约是身高变 10% 的两倍。区间采用 WHO 面向 20 岁以上成人的分类。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/bmi-calculator/" lang="en">English</a><a href="/zh/tools/bmi-calculator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-health-bg);color:var(--c-health)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M8 13a4 4 0 0 1 8 0"></path><path d="M12 13v3"></path><path d="M7 8h4"></path></svg></span>
+<h1 style="margin:0">BMI 身体质量指数计算器</h1>
+</div>
+<p class="notice">这页只做算术，不构成医疗或健康建议；结果旁边的适用边界请一并读。 <a href="/zh/disclaimer/">免责声明</a>。</p>
+
+<p>支持公制与英制，并给出体型分类。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="bmU">单位</label><select id="bmU" onchange="bmU()"><option value="m">公制（公斤 / 厘米）</option><option value="i">英制（磅 / 英尺+英寸）</option></select></div>
+</div>
+<div class="row" id="bmMetric">
+<div class="fld"><label for="bmKg">体重（公斤）</label><input id="bmKg" type="number" value="72"/></div>
+<div class="fld"><label for="bmCm">身高（厘米）</label><input id="bmCm" type="number" value="175"/></div>
+</div>
+<div class="row" id="bmImp" style="display:none">
+<div class="fld"><label for="bmLb">体重（磅）</label><input id="bmLb" type="number" value="160"/></div>
+<div class="fld"><label for="bmFt">身高（英尺）</label><input id="bmFt" type="number" value="5"/></div>
+<div class="fld"><label for="bmIn">身高（英寸）</label><input id="bmIn" type="number" value="9"/></div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="bmRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('bmV').textContent,this)">复制</button></div><div class="out" style="margin-top:12px"><div class="out-val" id="bmV">—</div><div class="out-sub" id="bmC"></div></div>
+<div id="bmR" style="margin-top:12px"></div>
+<p class="note">BMI 只是筛查参考，不是诊断结论，也无法区分肌肉和脂肪。</p></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于 BMI 身体质量指数计算器</h2>
+<p style="margin:0 0 12px">BMI 用体重除以身高的平方，所以体重变 10%，数字动的幅度大约是身高变 10% 的两倍。它是筛查值不是诊断：肌肉量大的运动员会偏高，肌肉流失的老年人会偏低。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">区间采用 WHO 面向 20 岁以上成人的分类。英制输入先换算成公斤和米再做除法，结果保留一位小数；儿童青少年要按年龄性别查百分位曲线，本页不提供。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">72 公斤、175 厘米得到 23.5，落在 18.5–24.9 区间；该身高对应的健康体重约 56.7～76.2 公斤。在 BMI 身体质量指数计算器上点「复制」把数字以纯文本带走。BMI 身体质量指数计算器不保留上一次的运行记录。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">为什么医生给的说法不一样？</h3>
+<p style="margin:0 0 10px">临床判断还会看腰围、肌肉量和病史，这里只是比值，不等于健康评估。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">能给小孩用吗？</h3>
+<p style="margin:0 0 10px">不能。儿童 BMI 要对照年龄性别百分位，不是本页这套固定成人界值。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">公制和英制哪个更准？</h3>
+<p style="margin:0 0 10px">一样准，都会先换到同一套单位。唯一会出错的是把磅和厘米混着填。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">超过 25 就一定超重吗？</h3>
+<p style="margin:0 0 10px">那只是人群统计上的界值，体成分差异很大，同一个数字可能对应完全不同的人。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 BMI 身体质量指数计算器之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出体重指数筛查。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/date-difference/">日期间隔计算器</a></li>
+<li><a href="/zh/tools/calorie-calculator/">卡路里与每日消耗计算器</a></li>
+<li><a href="/zh/tools/due-date-calculator/">预产期计算器</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/health/">健康与生活分类指南</a></li>
+<li><a href="/zh/guides/text/">text 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">BMI 身体质量指数计算器：输入到输出核对</h2><p style="margin:0 0 12px">默认值 72 kg、175 cm 得到 23.5 与 WHO「正常范围」，并给出该身高约 56.7–76.2 kg 的健康体重区间。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">BMI 身体质量指数计算器：什么时候会不准</h2><p style="margin:0 0 12px">不适用于儿童青少年：他们要按年龄性别百分位曲线判读；肌肉量大的人数值也会偏高，但并不代表脂肪增加。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">BMI 身体质量指数计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">单位</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">同一人的结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>公制：72 kg / 175 cm</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>23.5 · 正常范围</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>英制：160 lb / 5 ft 9 in</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>23.6 · 正常范围</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 BMI 用体重除以身高的平方，所以体重变 10%，数字动的幅度大约是身高变 10% 的两倍。区间采用 WHO 面向 20 岁以上成人的分类。，同一个网络出口还能用 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 交叉验证，查询内容不会离开浏览器。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function bmU(){
+  var i=document.getElementById('bmU').value==='i';
+  document.getElementById('bmMetric').style.display=i?'none':'flex';
+  document.getElementById('bmImp').style.display=i?'flex':'none';
+  bmRun();
+}
+function bmRun(){
+  var u=document.getElementById('bmU').value;
+  var kg,inch;
+  if(u==='m'){
+    kg=parseFloat(document.getElementById('bmKg').value)||0;
+    var cm=parseFloat(document.getElementById('bmCm').value)||0;
+    inch=cm/2.54;
+  }else{
+    var lb=parseFloat(document.getElementById('bmLb').value)||0;
+    var ft=parseFloat(document.getElementById('bmFt').value)||0;
+    var inch2=parseFloat(document.getElementById('bmIn').value)||0;
+    kg=lb*0.45359237; inch=ft*12+inch2;
+  }
+  if(!(kg>0)||!(inch>0)){document.getElementById('bmV').textContent='—';return;}
+  var bmi=kg/Math.pow(inch*0.0254,2);
+  document.getElementById('bmV').textContent=bmi.toFixed(1);
+  var c,col;
+  if(bmi<18.5){c='偏瘦';col='var(--primary)';}
+  else if(bmi<25){c='正常范围';col='var(--ok)';}
+  else if(bmi<30){c='超重';col='var(--warn)';}
+  else {c='肥胖';col='var(--err)';}
+  document.getElementById('bmC').innerHTML='<b style="color:'+col+'">'+c+'</b>';
+  var hm=inch*0.0254;
+  var lo=18.5*hm*hm, hi=24.9*hm*hm;
+  var s=u==='m'?' kg':' lb';
+  if(u!=='m'){lo=lo/0.45359237;hi=hi/0.45359237;}
+  document.getElementById('bmR').innerHTML='<p class="note">该身高的健康范围：'+lo.toFixed(1)+' – '+hi.toFixed(1)+s+'.</p>';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('bmRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('bmRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('bmRun'&&typeof window['bmRun']==='function'){window['bmRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{bmRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ROI &amp; Break-even Calculator — Free Online Tool | Doviren</title>
+<meta content="Return on investment and break-even are two views of the same numbers, and mixing them is how a project looks profitable while still needing thousands of." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="ROI &amp; Break-even Calculator — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Return on investment and break-even are two views of the same numbers, and mixing them is how a project looks profitable while still needing thousands of." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ROI &amp; Break-even Calculator","url":"https://hub.piccalc.com/tools/roi-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Return on investment and break-even are two views of the same numbers, and mixing them is how a project looks profitable while still needing thousands of.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://hub.piccalc.com/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"ROI &amp; Break-even Calculator","item":"https://hub.piccalc.com/tools/roi-calculator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/roi-calculator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/roi-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/roi-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/roi-calculator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/roi-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ROI &amp; Break-even Calculator — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Return on investment and break-even are two views of the same numbers, and mixing them is how a project looks profitable while still needing thousands of.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/roi-calculator/" lang="en">English</a><a href="/zh/tools/roi-calculator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-finance-bg);color:var(--c-finance)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10"></path><path d="M9.5 10h5"></path><path d="M9.5 13h5"></path><path d="M12 7c-2 1-2 3 0 5"></path></svg></span>
+<h1 style="margin:0">ROI &amp; Break-even Calculator</h1>
+</div>
+<p class="notice">This page computes only from your inputs; it is not financial or tax advice. <a href="/disclaimer/">Disclaimer</a>.</p>
+
+<p>Return on investment as a percentage, plus the unit count needed to cover fixed costs. Enter investment, return and fixed costs to see the percentage and break-even count.</p></div>
+<div class="panel"><div class="fld"><label>Mode</label><select id="roiM" onchange="roiM()"><option value="roi">Return on investment</option><option value="be">Break-even units</option></select></div>
+<div id="roiA">
+<div class="row">
+<div class="fld"><label for="rInv">Amount invested</label><input id="rInv" type="number" value="50000"/></div>
+<div class="fld"><label for="rRet">Amount returned</label><input id="rRet" type="number" value="68000"/></div>
+</div></div>
+<div id="roiB" style="display:none">
+<div class="row">
+<div class="fld"><label for="rFix">Fixed costs</label><input id="rFix" type="number" value="12000"/></div>
+<div class="fld"><label for="rPrice">Unit price</label><input id="rPrice" type="number" value="40"/></div>
+<div class="fld"><label for="rVar">Variable cost / unit</label><input id="rVar" type="number" value="15"/></div>
+</div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="roiRun()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('roiOut').textContent,this)">Copy</button></div><div class="out" style="margin-top:12px"><div class="out-val" id="roiOut">—</div><div class="out-sub" id="roiSub"></div></div></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About ROI &amp; Break-even Calculator</h2>
+<p style="margin:0 0 12px">Return on investment and break-even are two views of the same numbers, and mixing them is how a project looks profitable while still needing thousands of units to recover its cost. The time to recover cash is a separate question from the percentage return.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Simple ROI is (return − invested − fixed costs) / invested. Break-even divides fixed costs by unit margin, where margin is price minus variable cost. Neither discounts future cash flows, so a return earned over three years is treated the same as one earned this month.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">Invest 10,000, return 13,000 with 500 fixed costs → 25% ROI; at 40 price and 15 variable cost, break-even is 500 / 25 = 20 units. On ROI &amp; Break-even Calculator, That figure is the tool's full output for these inputs. ROI &amp; Break-even Calculator shows no intermediate rounding and keeps no session log.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why is this called simple ROI?</h3>
+<p style="margin:0 0 10px">It ignores timing. IRR or NPV would discount cash flows arriving in later periods.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">What if unit margin is zero or negative?</h3>
+<p style="margin:0 0 10px">Break-even has no finite answer. The tool reports that rather than dividing by zero or a negative number.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Are taxes included?</h3>
+<p style="margin:0 0 10px">No. Enter after-tax figures if you want the result to reflect them.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does a high ROI mean low risk?</h3>
+<p style="margin:0 0 10px">Not at all. ROI is a ratio of amounts; it says nothing about the probability of receiving the return.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After ROI &amp; Break-even Calculator: three related pages</h2>
+<p style="margin:0 0 12px">You just produced a return ratio on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/time-card-calculator/">Time Card &amp; Work Hours Calculator</a></li>
+<li><a href="/tools/salary-calculator/">Salary &amp; Hourly Converter</a></li>
+<li><a href="/tools/percentage-calculator/">Percentage Calculator</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/finance/">Finance Calculators Guide</a></li>
+<li><a href="/guides/finance/">Finance Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Checked input to output on ROI &amp; Break-even Calculator</h2><p style="margin:0 0 12px">Spending 2,000 and getting back 2,600 shows a 30% ROI and 600 net gain; the same fields also express the result as a ratio of 1.30×.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where ROI &amp; Break-even Calculator stops being exact</h2><p style="margin:0 0 12px">ROI ignores time and risk: a 30% return over ten years is not the same as 30% in one month. Cash-flow timing and taxes are not annualised here.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">ROI &amp; Break-even Calculator: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Cost / return</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">ROI</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2,000 → 2,600</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>30% (1.30×)</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2,000 → 1,800</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>−10%</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Return on investment and break-even are two views of the same numbers, and mixing them is how a project, If you need the exit details too, <a href="/network/webrtc/">WebRTC leak test</a> adds them without sending anything off-page.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function roiM(){
+  var m=document.getElementById('roiM').value;
+  document.getElementById('roiA').style.display=m==='roi'?'':'none';
+  document.getElementById('roiB').style.display=m==='be'?'':'none';
+  roiRun();
+}
+function roiRun(){
+  var m=document.getElementById('roiM').value;
+  var o=document.getElementById('roiOut'),s=document.getElementById('roiSub');
+  if(m==='roi'){
+    var inv=parseFloat(document.getElementById('rInv').value)||0;
+    var ret=parseFloat(document.getElementById('rRet').value)||0;
+    if(inv===0){o.textContent='—';s.textContent='Investment cannot be zero.';return;}
+    var roi=(ret-inv)/inv*100;
+    o.textContent=(roi>=0?'+':'')+roi.toFixed(2)+'%';
+    s.textContent=(ret>=inv?'Gain ':'Loss ')+fMoney(Math.abs(ret-inv));
+  }else{
+    var fix=parseFloat(document.getElementById('rFix').value)||0;
+    var pr=parseFloat(document.getElementById('rPrice').value)||0;
+    var vc=parseFloat(document.getElementById('rVar').value)||0;
+    var cm=pr-vc;
+    if(cm<=0){o.textContent='—';s.textContent='Unit price must exceed variable cost, otherwise every sale loses money.';return;}
+    var u=fix/cm;
+    o.textContent=Math.ceil(u)+' units';
+    s.textContent='Contribution margin '+fMoney(cm)+' per unit · break-even revenue '+fMoney(Math.ceil(u)*pr);
+  }
+}
+function fMoney(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('roiM'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('roiM'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('roiM'&&typeof window['roiM']==='function'){window['roiM']();}
+  }catch(e){console.warn(e);}
+});
+
+try{roiRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

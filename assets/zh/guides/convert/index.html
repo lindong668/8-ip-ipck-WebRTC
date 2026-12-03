@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一个数，换一套尺子就不一样了 | Doviren</title>
+<meta name="description" content="从加仑到 GiB、从 Unix 秒到毫秒、从 CSV 到 JSON：十个换算页面其实都在处理同一件事——量没变，量它的尺子变了。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hub.piccalc.com/zh/guides/convert/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/guides/convert/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/guides/convert/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/guides/convert/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="同一个数，换一套尺子就不一样了 | Doviren">
+<meta property="og:description" content="从加仑到 GiB、从 Unix 秒到毫秒、从 CSV 到 JSON：十个换算页面其实都在处理同一件事——量没变，量它的尺子变了。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/guides/convert/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"同一个数，换一套尺子就不一样了 | Doviren","description":"从加仑到 GiB、从 Unix 秒到毫秒、从 CSV 到 JSON：十个换算页面其实都在处理同一件事——量没变，量它的尺子变了。","mainEntityOfPage":"https://hub.piccalc.com/zh/guides/convert/","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}},"image":["https://hub.piccalc.com/og.png"],"datePublished":"2026-12-01T00:00:00+08:00","dateModified":"2026-12-02T00:00:00+08:00"}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="同一个数，换一套尺子就不一样了 | Doviren">
+<meta name="twitter:description" content="从加仑到 GiB、从 Unix 秒到毫秒、从 CSV 到 JSON：十个换算页面其实都在处理同一件事——量没变，量它的尺子变了。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="https://hub.piccalc.com/guides/convert/" lang="en">English</a><a href="https://hub.piccalc.com/zh/guides/convert/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/zh/">← 返回主页</a></div>
+<main class="wrap">
+<div class="module">
+<h1>同一个数，换一套尺子就不一样了</h1>
+<p class="lead">换算的难点不在算术，而在动手之前选对定义。这一篇顺着两个换算器合理给出不同答案的地方往下讲。</p>
+</div>
+
+<section class="essay">
+<h2>一、先认尺子，再填数</h2>
+<p>进口设备铭牌写加仑、海外食谱写加仑，两个加仑不是一回事：美制约 3.785 升，英制约 4.546 升。<a href="/zh/tools/unit-converter/">单位换算器</a>把「类别」「从」「目标单位」分成三格，默认留着 1，可它不会替你判断手上那个加仑是哪国的。选错了不报错，只给一个看着合理的数——这正是换算类工具最该被提防的地方：它信任你填进去的口径。</p>
+<p>存储是同一类误会，只是更安静。厂商按 1000 进位标 1 TB，操作系统按 1024 进位显示约 931 GiB，两边都没算错。<a href="/zh/tools/data-storage-converter/">数据存储换算器</a>把进制基准单独摆成一栏，就是为了让「差了多少」有个说法。估算一批图片要占多少空间时先定基准，否则同一份文件在两份报表里会差出一截，而那个差额不会以任何错误提示出现。</p>
+<p>速度那格则要求先想清楚自己量的是什么。<a href="/zh/tools/speed-converter/">速度换算器</a>默认 100，能把 mph 和 km/h 对上，可跑步机上的「每公里几分钟」是时间除以距离，贴进来得不到有意义的结果。风速、车速、船速共用一些单位名，先确认数字属于哪一类，比事后怀疑算术划算。</p>
+</section>
+
+<section class="essay">
+<h2>二、数字换载体时，悄悄变了什么</h2>
+<p>有些换算连「量」都不换，只换写法，却照样能骗人。<a href="/zh/tools/number-base-converter/">进制转换器</a>把 0xFF 同时摊成二进制、八进制、十进制和十六进制，调试位掩码时看的就是低八位；前导零不参与数值，贴 0255 和贴 255 是同一个数，屏幕上多出来的位数往往是补零对齐，不是数变大了。</p>
+<p>颜色也一样。<a href="/zh/tools/color-converter/">颜色转换器</a>默认摆着 #6366F1，设计交接时把它写成 rgb(99, 102, 241) 给前端，或者转成 HSL 微调明暗，HEX 大小写完全不影响颜色。但 HSL 里那个「亮度」不是人眼感受到的亮度，拿它判断正文小字能不能看清，会得出过于乐观的结论；可访问性得另按 WCAG 的数值算。</p>
+<p>格式互转丢的就不是位数而是类型了。<a href="/zh/tools/csv-json-converter/">CSV / JSON 转换器</a>按你选的分隔符机械切分，地址里带逗号、备注里带换行而源文件没加引号，整片列会串位——「字段全挤在一格」多半该回去修源文件，不是转换逻辑坏了。<a href="/zh/tools/yaml-json-converter/">YAML / JSON 转换器</a>更隐蔽：裸写的 yes、没加引号的日期、锚点与别名，转成 JSON 后可能从字符串变成布尔，含义跟着走样。Kubernetes 或 CI 配置转完，最稳的做法是让目标系统自己再解析一遍。</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>图里那个 1 是页面自带的示例值。真要查「一加仑等于多少升」，先定美制还是英制再换掉它，顺序反了，后面每一步都只是在把错的口径算得更整齐。</p>
+</section>
+
+<section class="essay">
+<h2>三、图片进了文本，体积就不再是原来的体积</h2>
+<p><a href="/zh/tools/image-to-base64/">图片转 Base64</a>做的事很单纯：把一张本地小图标编成一串能直接拼进 data URI 的文本。内联进 CSS 能省一次请求，但编码后体积大约涨三分之一。把几 MB 的照片贴进模板导致页面变卡，不是编码的错，是压根不该内联那么大的东西；照片该先走<a href="/zh/tools/image-compressor/">图片压缩器</a>瘦身，图标才适合直接进样式表。这一组里两个页面看起来方向相反，其实都在回答同一个问题：这份字节最终要被谁、以什么形式读。</p>
+</section>
+
+<section class="essay">
+<h2>四、时间是最会骗人的那一维</h2>
+<p><a href="/zh/tools/timestamp-converter/">时间戳转换器</a>收 1767225600 这样的数，得先选秒还是毫秒。接口文档给十三位、日志给十位，把毫秒当秒填，日期直接跑到几十年后。数位数比盯着结果猜快得多；时间戳本身不带时区，页面上显示的是按你选的口径读出来的那一刻。</p>
+<p>要把那一刻落到某个具体城市，得再走<a href="/zh/tools/timezone-converter/">时区转换器</a>。它默认从 12:00 起，但「下周三中午」必须带上日期：同一个时区在夏令时生效的那几个月会偏移一小时，只填钟点会把跨时区会议约到对方的前一小时。海外服务器告警若带 Unix 时间戳，先用时间戳那页对齐，再来看这里的钟点，比两头猜稳。</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>这两页经常要连着用，却都不替对方记住上一步的结果。把前一个数抄过来再填一次，是刻意的：时间换算里没有「上次算到哪」，也就不存在一份过期却被当成最新的中间状态。</p>
+</section>
+
+<section class="essay">
+<h2>五、没写进来的那一步</h2>
+<p>十个页面都只做一步。单位换算器不负责把配速翻成时速，进制转换器不解释每一位在设备里代表什么，YAML 转换不保证类型语义等价，时区换算不替你记夏令时规则从哪年生效。它们也不连外网、不存填过的值，关掉标签那些数字就没了。</p>
+<p>所以用法其实可以倒过来：先把手里那份单据的口径抄清楚——哪套进位、哪国加仑、秒还是毫秒、带不带日期、源文件有没有引号——再挑对应那一格填一次。对不上时先怀疑尺子，别急着怀疑算术。这一整篇说的就是这一件事：量没变，变的是量它的那把尺，而尺从来不由工具替你选。</p>
+</section>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">这一页是怎么核对的</h2>
+<p style="margin:0 0 10px">示例直接沿用换算页打印的精确系数，指南与工具不会出现两套数字。 <a href="/zh/about/#how-we-test">看我们的测试方法 →</a></p>
+<p style="margin:0 0 6px"><b>本页核对点</b></p><ul style="margin:0;padding-left:22px"><li>精确系数</li><li>单位对</li><li>取整</li></ul>
+</section>
+<section id="hub-split" class="prose" style="margin-top:18px"><h2>找工具还是找解释</h2><p>这一篇讲的是定义本身：为什么加仑不等于加仑，两个都诚实的换算器为什么会给出不同答案。只想拿数字，就打开<a href="/zh/tools/category/convert/">换算工具列表</a>。</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span><span><a href="/zh/about/">关于</a> · <a href="/zh/privacy/">隐私</a> · <a href="/zh/terms/">条款</a> · <a href="/zh/sources/">数据来源</a> · <a href="/zh/contact/">联系</a></span><span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

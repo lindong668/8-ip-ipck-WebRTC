@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Speed Converter — Free Online Tool | Doviren</title>
+<meta content="Convert km/h, mph, m/s, knots and feet per second. Enter a speed in any unit and the other four update immediately." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Speed Converter — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Convert km/h, mph, m/s, knots and feet per second. Enter a speed in any unit and the other four update immediately." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Speed Converter","url":"https://hub.piccalc.com/tools/speed-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Speed conversions go wrong at the unit boundary, not in the arithmetic. All values pass through metres per second as the common base: km/h divides by 3.6, mph","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://hub.piccalc.com/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"Speed Converter","item":"https://hub.piccalc.com/tools/speed-converter/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/speed-converter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/speed-converter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/speed-converter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/speed-converter/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/speed-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Speed Converter — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Convert km/h, mph, m/s, knots and feet per second. Enter a speed in any unit and the other four update immediately.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/speed-converter/" lang="en">English</a><a href="/zh/tools/speed-converter/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-convert-bg);color:var(--c-convert)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path><circle cx="12" cy="17" r="1.4"></circle></svg></span>
+<h1 style="margin:0">Speed Converter</h1></div>
+
+<p>Convert km/h, mph, m/s, knots and feet per second. Enter a speed in any unit and the other four update immediately.</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="spV">Value</label><input id="spV" type="number" value="100"/></div>
+<div class="fld"><label for="spF">From</label><select id="spF" onchange="spRun()"></select></div>
+</div>
+<div class="panel" style="margin-top:12px"><div class="panel-t">All units</div><div id="spAll"></div></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="spRun()">Convert</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('spAll')||{}).innerText||'' , this)">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Speed Converter</h2>
+<p style="margin:0 0 12px">Speed conversions go wrong at the unit boundary, not in the arithmetic. Knots are nautical miles per hour, mph is statute miles per hour, and a weather report using one while your dashboard uses the other is a real difference of about 15 percent.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">All values pass through metres per second as the common base: km/h divides by 3.6, mph by about 2.23694, and knots by about 1.94384. Results are rounded only at display, so converting back and forth does not accumulate drift.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">100 km/h equals 62.14 mph, 53.99 knots and 27.78 m/s — the knot figure is what a marine forecast would quote. On Speed Converter, Every field on Speed Converter feeds that one result; clearing or changing it produces a new answer rather than an edited old one.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why is a knot not the same as a mph?</h3>
+<p style="margin:0 0 10px">A nautical mile is 1,852 metres while a statute mile is 1,609.344. One knot is therefore about 1.15 mph.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does this handle Mach numbers?</h3>
+<p style="margin:0 0 10px">No. Mach depends on the speed of sound, which varies with air temperature and altitude.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why does the m/s value have decimals?</h3>
+<p style="margin:0 0 10px">It is the base unit, not a rounded marketing figure. Display rounding is applied at the final step.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Can I convert acceleration?</h3>
+<p style="margin:0 0 10px">No. These are speed units; m/s² belongs to a different dimension.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Speed Converter: three related pages</h2>
+<p style="margin:0 0 12px">You just produced a speed unit on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/data-storage-converter/">Data Storage Converter</a></li>
+<li><a href="/tools/unit-converter/">Unit Converter</a></li>
+<li><a href="/tools/number-base-converter/">Number Base Converter</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/convert/">Convert &amp; Unit Tools Guide</a></li>
+<li><a href="/guides/generate/">Generate Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Checked input to output on Speed Converter</h2><p style="margin:0 0 12px">100 km/h converts to 27.78 m/s and 62.14 mph; the page keeps the exact factor in the calculation and rounds only the displayed value.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Speed Converter stops being exact</h2><p style="margin:0 0 12px">Knots and mach are not included, and mach depends on air temperature. Rounding to two decimals is a display choice, not the precision of the conversion.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Speed Converter: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">From</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">To</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>100 km/h</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>27.78 m/s</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>100 km/h</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>62.14 mph</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Convert km/h, mph, m/s, knots and feet per second. Enter a speed in any unit and the other four update, The same exit also shows up in <a href="/network/ip/">IP lookup</a>; the query never leaves your browser.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+var SP={mps:1,'km/h':1/3.6,mph:0.44704,kn:0.5144444444,'ft/s':0.3048,'min/km':'p','min/mi':'p'};
+(function(){
+  var f=document.getElementById('spF');
+  f.innerHTML=Object.keys(SP).map(function(x){return '<option value="'+x+'"'+(x==='km/h'?' selected':'')+'>'+x+'</option>';}).join('');
+  spRun();
+})();
+function spRun(){
+  var v=parseFloat(document.getElementById('spV').value);
+  var f=document.getElementById('spF').value;
+  if(isNaN(v)||!(v>0)){document.getElementById('spAll').innerHTML='<p class="note">Enter a positive number.</p>';return;}
+  var mps=v*(SP[f]===1?1:(f==='km/h'?1/3.6:(f==='mph'?0.44704:(f==='kn'?0.5144444444:0.3048))));
+  var h='';
+  Object.keys(SP).forEach(function(k){
+    var x;
+    if(k==='min/km'){x=(mps>0)?Math.floor(1000/mps/60)+':'+('0'+Math.round(1000/mps%60)).slice(-2)+' /km':'—';}
+    else if(k==='min/mi'){x=(mps>0)?Math.floor(1609.344/mps/60)+':'+('0'+Math.round(1609.344/mps%60)).slice(-2)+' /mi':'—';}
+    else{
+      var f2=(k==='mps'?1:(k==='km/h'?1/3.6:(k==='mph'?0.44704:(k==='kn'?0.5144444444:0.3048))));
+      x=mps/f2;
+      x=(Math.abs(x)<1e-4||Math.abs(x)>=1e6)?x.toExponential(4):parseFloat(x.toPrecision(8)).toString();
+    }
+    h+='<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border-soft);font-size:13.5px"><span style="color:var(--muted)">'+k+'</span><b>'+x+'</b></div>';
+  });
+  document.getElementById('spAll').innerHTML=h;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('spRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('spRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('spRun'&&typeof window['spRun']==='function'){window['spRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{spRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

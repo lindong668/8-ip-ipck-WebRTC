@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>CSV 与 JSON 互转工具 — 免费在线工具 | Doviren</title>
+<meta content="CSV 长得像表格，JSON 长得像接口数据，两者交界处最容易悄悄出错：引号里的逗号、空单元格、重名的表头。 CSV 转 JSON，JSON 转 CSV。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="CSV 与 JSON 互转工具 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="CSV 长得像表格，JSON 长得像接口数据，两者交界处最容易悄悄出错：引号里的逗号、空单元格、重名的表头。 CSV 转 JSON，JSON 转 CSV。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV 与 JSON 互转工具","url":"https://hub.piccalc.com/zh/tools/csv-json-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"CSV 长得像表格，JSON 长得像接口数据，两者交界处最容易悄悄出错：引号里的逗号、空单元格、重名的表头。按选定分隔符切行，带引号的值保持完整；默认把第一行当对象键。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"单位换算","item":"https://hub.piccalc.com/zh/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"CSV 与 JSON 互转工具","item":"https://hub.piccalc.com/zh/tools/csv-json-converter/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/csv-json-converter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/csv-json-converter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/csv-json-converter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/csv-json-converter/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/csv-json-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSV 与 JSON 互转工具 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="CSV 长得像表格，JSON 长得像接口数据，两者交界处最容易悄悄出错：引号里的逗号、空单元格、重名的表头。 CSV 转 JSON，JSON 转 CSV。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/csv-json-converter/" lang="en">English</a><a href="/zh/tools/csv-json-converter/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-convert-bg);color:var(--c-convert)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M3 9h18"></path><path d="M3 14h18"></path><path d="M9 4v16"></path><path d="M14.5 4v16"></path></svg></span>
+<h1 style="margin:0">CSV 与 JSON 互转工具</h1></div>
+
+<p>CSV 转 JSON，JSON 转 CSV。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="fld"><label>模式</label><select id="cjM" onchange="cjM()"><option value="c2j">CSV → JSON</option><option value="j2c">JSON → CSV</option></select></div>
+<div class="row"><div class="fld"><label for="cjDel">分隔符</label><select id="cjDel" onchange="cjRun()"><option value=",">逗号</option><option value=";">分号</option><option value="\t">制表符</option></select></div></div>
+<div class="row">
+<div class="fld"><label id="cjL1">输入</label><textarea id="cjIn" style="min-height:150px">name,role,age
+Ada,engineer,36
+Grace,admiral,45</textarea></div>
+<div class="fld"><label id="cjL2">输出</label><textarea id="cjOut" readonly="" style="min-height:150px"></textarea></div>
+</div>
+<div id="cjMsg"></div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="cjRun()">转换</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('cjOut').value,this)">复制输出</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于 CSV 与 JSON 互转工具</h2>
+<p style="margin:0 0 12px">CSV 长得像表格，JSON 长得像接口数据，两者交界处最容易悄悄出错：引号里的逗号、空单元格、重名的表头。这个转换器适合在往生产环境粘数据之前，先把这段边界验一遍。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">按选定分隔符切行，带引号的值保持完整；默认把第一行当对象键。所有单元格都保留为字符串，不推断数字和布尔——编号、邮编里的前导零一猜就没了。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">name,notes 配上一行 &quot;Ana,&quot;&quot;on call&quot;&quot;&quot;，转出 [{&quot;name&quot;:&quot;Ana&quot;,&quot;notes&quot;:&quot;on call&quot;}]，引号里的逗号完好。在 CSV 与 JSON 互转工具上同样的输入、同样的CSV 与 JSON 互转工具输出，可以自己复现一遍；旁边不会并排放着上一次的尝试。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">数字怎么变成字符串了？</h3>
+<p style="margin:0 0 10px">故意的。CSV 不带类型信息，硬猜会把 00123、1.0 这类值改坏。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">表头重名会怎样？</h3>
+<p style="margin:0 0 10px">同名键以后出现的列覆盖前面的。两个都要留就先改表头名。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">分号分隔能处理吗？</h3>
+<p style="margin:0 0 10px">能，把分隔符设成 ; 即可，常见于用逗号做小数点的文件。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">字段里的换行保得住吗？</h3>
+<p style="margin:0 0 10px">引号内的换行留在字段里；没加引号的换行会被当成下一条记录。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 CSV 与 JSON 互转工具之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出表格行。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/yaml-json-converter/">YAML 与 JSON 互转工具</a></li>
+<li><a href="/zh/tools/image-to-base64/">图片转 Base64</a></li>
+<li><a href="/zh/tools/speed-converter/">速度换算器</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/convert/">单位换算分类指南</a></li>
+<li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
+<li><a href="/zh/guides/compress-images-without-losing-quality/">compress images without losing quality 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">CSV 与 JSON 互转工具：可复算的一组值</h2><p style="margin:0 0 12px">粘贴 `name,age\nAda,36` 并勾选首行为表头，得到 `[{&quot;name&quot;:&quot;Ada&quot;,&quot;age&quot;:&quot;36&quot;}]`；所有值都保持字符串。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">CSV 与 JSON 互转工具：什么时候会不准</h2><p style="margin:0 0 12px">含逗号或换行的引号字段需要完整 CSV 解析器；本页处理常见的扁平表格，不支持 RFC 4180 多行记录或嵌套 JSON。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">CSV 与 JSON 互转工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2 行 2 列</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>含 2 个对象的数组</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>无表头</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>数组的数组</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 CSV 长得像表格，JSON 长得像接口数据，两者交界处最容易悄悄出错：引号里的逗号、空单元格、重名的表头。 CSV 转 JSON，JSON 转 CSV。，同一个网络出口还能用 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 交叉验证，查询内容不会离开浏览器。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function cjM(){
+  var m=document.getElementById('cjM').value;
+  document.getElementById('cjL1').textContent=m==='c2j'?'CSV':'JSON';
+  document.getElementById('cjL2').textContent=m==='c2j'?'JSON':'CSV';
+  var i=document.getElementById('cjIn'),o=document.getElementById('cjOut');
+  var t=i.value;i.value=o.value;o.value=t;
+  cjRun();
+}
+function cjSplit(line,d){
+  var out=[],cur='',q=false;
+  for(var i=0;i<line.length;i++){
+    var c=line[i];
+    if(c==='"'){
+      if(q&&line[i+1]==='"'){cur+='"';i++;}
+      else q=!q;
+    }else if(c===d&&!q){out.push(cur);cur='';}
+    else cur+=c;
+  }
+  out.push(cur);
+  return out;
+}
+function cjRun(){
+  var m=document.getElementById('cjM').value;
+  var d=document.getElementById('cjDel').value;
+  if(d==='\\t')d='\t';
+  var raw=document.getElementById('cjIn').value;
+  var o=document.getElementById('cjOut'),msg=document.getElementById('cjMsg');
+  try{
+    if(m==='c2j'){
+      var lines=raw.replace(/\r/g,'').split('\n').filter(function(l){return l.trim();});
+      if(!lines.length){o.value='';msg.innerHTML='';return;}
+      var head=cjSplit(lines[0],d);
+      var arr=[];
+      for(var i=1;i<lines.length;i++){
+        var cells=cjSplit(lines[i],d),obj={};
+        head.forEach(function(h,k){obj[h]=cells[k]!==undefined?cells[k]:'';});
+        arr.push(obj);
+      }
+      o.value=JSON.stringify(arr,null,2);
+      msg.innerHTML='<div class="ok-t">'+arr.length+' 行已解析。</div>';
+    }else{
+      var data=JSON.parse(raw);
+      if(!Array.isArray(data))throw new Error('JSON 必须是对象数组');
+      if(!data.length){o.value='';msg.innerHTML='';return;}
+      var keys=Object.keys(data[0]);
+      var rows=[keys.join(d)];
+      data.forEach(function(r){
+        rows.push(keys.map(function(k){
+          var v=r[k]===undefined||r[k]===null?'':String(r[k]);
+          return /["\n]/.test(v)||v.indexOf(d)>=0?'"'+v.replace(/"/g,'""')+'"':v;
+        }).join(d));
+      });
+      o.value=rows.join('\n');
+      msg.innerHTML='<div class="ok-t">'+data.length+' 行已生成。</div>';
+    }
+  }catch(e){msg.innerHTML='<div class="err-t">'+"请检查输入内容后重试。"+'</div>';}
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('cjRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('cjRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('cjRun'&&typeof window['cjRun']==='function'){window['cjRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{cjRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

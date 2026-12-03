@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+
+
+<meta content="https://hub.piccalc.com/shots/nav/en-jsonlint.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Doviren" property="og:image:alt"/>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>JSONLint Review — Parser Errors and Line Numbers</title>
+<meta name="description" content="JSONLint is the fastest way to find out why your JSON will not parse. JSONLint points at the exact position and usually describes what it expected instead.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+
+
+
+
+
+<meta property="og:type" content="article">
+
+<meta property="og:title" content="JSONLint Review — Parser Errors and Line Numbers">
+<meta property="og:description" content="JSONLint is the fastest way to find out why your JSON will not parse. JSONLint points at the exact position and usually describes what it expected instead.">
+
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hub.piccalc.com/nav/"},{"@type":"ListItem","position":3,"name":"JSONLint: JSON Validator and Formatter for Developers","item":"https://hub.piccalc.com/nav/tools/jsonlint/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://hub.piccalc.com/nav/tools/jsonlint/","name":"JSONLint: JSON Validator and Formatter for Developers","description":"JSONLint validates JSON and reports the exact line of a syntax error, then pretty-prints or minifies it. Free, no registration, runs in the browser.","inLanguage":"en","isPartOf":{"@type":"WebSite","url":"https://hub.piccalc.com/","name":"Doviren"}}</script>
+
+
+<link rel="canonical" href="https://hub.piccalc.com/nav/tools/jsonlint/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/nav/tools/jsonlint/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/nav/tools/jsonlint/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/nav/tools/jsonlint/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/nav/tools/jsonlint/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSONLint Review — Parser Errors and Line Numbers">
+<meta name="twitter:description" content="JSONLint is the fastest way to find out why your JSON will not parse. JSONLint points at the exact position and usually describes what it expected instead.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/nav/tools/jsonlint/" lang="en">English</a><a href="/zh/nav/tools/jsonlint/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/">← Home</a></div><main class="wrap">
+
+<div class="crumb"><a href="/nav/">Directory</a> &rsaquo; Developer Utilities</div>
+<h1>JSONLint Review — Parser Behaviour and Line Numbers</h1>
+<div class="meta"><span>Reviewed 2026-12-03</span><span>Category: Developer Utilities</span><span>Checked: JSONLint Review · How To Use It</span><span>Doviren editorial team</span></div>
+<p class="lede">JSONLint is the fastest way to find out why your JSON will not parse. Paste it in, and instead of a vague error from your application you get the specific line and character where the syntax breaks.</p>
+<div class="toc"><b>On this page</b><a href="#what-it-is">What It Is</a> <a href="#how-to-use-it">How To Use It</a> <a href="#free-plan-details">Free Plan Details</a> <a href="#strengths-and-limitations">Strengths And Limitations</a> <a href="#who-should-use-it">Who Should Use It</a> <a href="#faq">FAQ</a></div>
+<h2 id="what-it-is">What It Is</h2>
+<p>JSON syntax errors are notoriously annoying because the failure message from a parser is often useless — "unexpected token" without telling you where. JSONLint points at the exact position and usually describes what it expected instead.</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/nav/en-jsonlint.png" alt="JSONLint Review — Parser Behaviour and Line Numbers — review highlights from this page, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>Article illustration</b> · A summary of JSONLint Review — Parser B from this review. Click to enlarge in place — no separate image URL.</figcaption>
+</figure>
+
+<p>It catches the mistakes that actually happen in practice: trailing commas after the last array element, single quotes instead of double, unescaped characters inside strings, comments (which JSON does not permit), and mismatched brackets.</p>
+<p>Once valid, you can pretty-print with proper indentation or minify to a single line for shipping. It runs in the browser with no registration.</p><p><a class="cta" href="https://jsonlint.com/" target="_blank" rel="noopener nofollow">Open JSONLint &rarr;</a></p>
+<h2 id="how-to-use-it">How To Use It</h2>
+<ol><li>Go to jsonlint.com</li><li>Paste your JSON into the editor, or load it from a URL.</li><li>Click Validate. If it fails, read the reported line number and error description.</li><li>Fix the issue — trailing commas, quote style and unescaped characters are the usual culprits.</li><li>Re-validate, then copy the pretty-printed or minified output.</li></ol><div class="nav-tip"><b>Where it usually breaks</b> The line number points to where the parser gave up; the real mistake is often the trailing comma on the line before it.</div>
+<h2 id="free-plan-details">Free Plan Details</h2>
+<div class="tw"><table><tr><th>Registration</th><td>Not required</td></tr><tr><th>Watermark</th><td>None</td></tr><tr><th>Cost</th><td>Free</td></tr><tr><th>Functions</th><td>Validate, format/pretty-print, minify</td></tr><tr><th>Error reporting</th><td>Exact line and position with description</td></tr><tr><th>Input</th><td>Paste, upload or load from URL</td></tr><tr><th>Processing</th><td>Browser-side</td></tr></table></div><p class="note"><strong>Parser version matters:</strong> Which syntax the validator accepts depends on its parser version; check the current behaviour if you rely on trailing commas or comments.</p>
+<h2 id="strengths-and-limitations">Strengths And Limitations</h2>
+<div class="proscons"><div class="pc ok"><h3>What works well</h3><ul><li>Pinpoints the exact line of a syntax error</li><li>Catches the mistakes that actually occur: trailing commas, quote style, unescaped characters</li><li>Pretty-print and minify in one place</li><li>No registration, works immediately</li><li>Fast even on large documents</li></ul></div><div class="pc no"><h3>Limitations</h3><ul><li>Validation only — it does not check your JSON against a schema</li><li>No comparison or diff between two documents</li><li>Very large files can be slow to render</li><li>No saved history without an account</li></ul></div></div>
+<h2 id="who-should-use-it">Who Should Use It</h2>
+<p>Developers debugging API responses, anyone hand-writing config files, and students learning JSON syntax. If a JSON file refuses to load, this is the first place to paste it.</p>
+<h2 id="faq">Frequently Asked Questions</h2>
+<div class="faq"><details><summary>Is JSONLint free?</summary><p>Yes, validation and formatting are free with no registration required.</p></details><details><summary>Does it tell me where the error is?</summary><p>Yes — it reports the line and position of the syntax error along with a description of what it expected.</p></details><details><summary>What errors does it catch?</summary><p>Trailing commas, single quotes, unescaped characters, comments, mismatched brackets and other invalid syntax.</p></details><details><summary>Can it minify JSON?</summary><p>Yes, it can both pretty-print with indentation and minify to a single line.</p></details><details><summary>Does it validate against a schema?</summary><p>No, it checks syntax only. Schema validation needs a different tool.</p></details><details><summary>Is my data uploaded?</summary><p>Validation runs in the browser, but avoid pasting sensitive credentials into any online tool as a habit.</p></details></div><div class="back">
+<a href="/nav/">&larr; Back to the full tool directory</a>
+<div class="related">Browse more tools: <a href="/nav/tools/regex101/">Regex101</a> <a href="/nav/tools/base64-encode/">Base64 Encode</a> <a href="/nav/tools/epoch-converter/">EpochConverter</a> <a href="/nav/tools/uuid-generator/">UUID Generator</a> </div>
+</div>
+<div class="rel-wrap"><div class="rel-box"><h2>More Developer Utilities</h2><div class="rel-list"><a href="/nav/tools/base64-encode/">Base64 Encode / Decode<small>Full review & how to use</small></a><a href="/nav/tools/epoch-converter/">EpochConverter<small>Full review & how to use</small></a><a href="/nav/tools/regex101/">Regex101<small>Full review & how to use</small></a><a href="/nav/tools/uuid-generator/">UUID Generator<small>Full review & how to use</small></a></div></div><div class="rel-box"><h2>Related Guides</h2><div class="rel-list"><a href="/guides/developer-tools-that-save-time/">Developer Tools That Save Time<small>In-depth comparison guide</small></a><a href="/guides/ai-tools-for-content-creators/">AI Tools for Content Creators<small>In-depth comparison guide</small></a></div></div></div>
+
+
+
+
+
+
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">How this page was checked</h2>
+<p style="margin:0 0 10px">A trailing comma, an unquoted key and a duplicate key were each pasted in; the review records which of the three the validator actually catches. <a href="/about/#how-we-test">Read our testing method →</a></p>
+<p style="margin:0 0 6px"><b>Checked on this page</b></p><ul style="margin:0;padding-left:22px"><li>Trailing comma</li><li>Unquoted key</li><li>Duplicate key</li></ul>
+</section>
+<section id="own-tool" class="prose" style="margin-top:18px"><h2>Also on this site</h2><p>This is a review of a third-party product. Jsonlint is a hosted product; for a local pass, <a href="/tools/">our equivalent page</a> keeps the input in the browser and needs no account.</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

@@ -1,0 +1,490 @@
+
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f6f8fb;color:#16202c;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif}
+a{color:#0b6b63;text-decoration:none}a:hover{text-decoration:underline}
+.hubbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 20px;background:#0e2b2a;color:#fff}
+.hubbar .brand{font-weight:700;font-size:19px;color:#7fe3c4;letter-spacing:.4px}
+.hubnav{display:flex;gap:16px;flex-wrap:wrap;flex:1}
+.hubnav a{color:#dceae7;font-size:14px}
+.hubcrumb{background:#f2f7f5;border-bottom:1px solid #dbe7e3;padding:7px 20px;font-size:13px}
+.hubcrumb a{color:#1c6b63;font-weight:600}
+.modstat{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+.modstat span{background:#eef6f3;border:1px solid #d9e8e3;border-radius:20px;padding:4px 11px;font-size:12px;color:#2c4b47}
+.modhelp{font-size:14px;color:#3c5551;line-height:1.75;margin:10px 0 0}
+.lang{position:relative;margin-left:auto}
+.lang summary{cursor:pointer;list-style:none;padding:5px 12px;border:1px solid #3d5b58;border-radius:7px;font-size:14px;color:#eaf5f2}
+.lang summary::-webkit-details-marker{display:none}
+.langmenu{position:absolute;right:0;top:38px;background:#fff;border:1px solid #d8e2e0;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14);min-width:130px;z-index:999!important}
+/* v1.8：7 号原包 .hdr 是 sticky + z-index:60，原 .langmenu z-index:20 会被页头挡住，
+   展开后的「中文 / English」根本点不到。提到 999 并加 !important 压过原包内联样式。 */
+.langmenu a{display:block;padding:9px 14px;color:#16202c;font-size:14px}
+.langmenu a:hover{background:#eef7f4;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+.hero{padding:26px 0 10px}.hero h1{font-size:30px;line-height:1.35;margin:0 0 12px}
+.lead{font-size:17px;color:#46586a;max-width:760px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}
+.hubcard{display:block;background:#fff;border:1px solid #e2e9ee;border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(16,40,60,.05);transition:transform .15s,box-shadow .15s}
+.hubcard:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,40,60,.11)}
+.hubcard h2{margin:0 0 8px;font-size:19px;color:#0e2b2a}.hubcard p{margin:0 0 12px;color:#4a5b6b;font-size:14.5px}
+.hubcard span{font-size:14px;font-weight:600}
+.note{margin-top:26px;padding:18px 20px;background:#eef5f3;border-radius:10px;font-size:14.5px}
+.note h2{font-size:17px;margin:0 0 8px}
+.module{background:#fff;border:1px solid #e2e9ee;border-radius:12px;padding:22px;margin:18px 0}
+.module h1,.module h2{color:#0e2b2a}
+.catsection{margin:22px 0}
+.catsection h2{font-size:20px;color:#0e2b2a;margin:0 0 12px}
+.cardgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cardgrid a.card{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #e2e9ee;
+  border-radius:10px;padding:12px;text-decoration:none;color:#16202c;min-width:0}
+.cardgrid a.card:hover{border-color:#3d5b58;box-shadow:0 4px 16px rgba(14,43,42,.08)}
+.cardgrid a.card .ic{flex:0 0 34px;width:34px;height:34px;border-radius:8px;display:grid;place-items:center}
+.cardgrid a.card .ic svg{width:19px;height:19px}
+.cardgrid a.card span:not(.ic){min-width:0}
+.cardgrid a.card strong,.cardgrid a.card b{display:block;font-size:14px;color:#0e2b2a}
+.cardgrid a.card small,.cardgrid a.card em{display:block;font-size:12px;color:#5b6b78;font-style:normal;margin-top:3px}
+.cardgrid a.card .t{display:block;font-weight:600;font-size:14px;color:#0e2b2a;line-height:1.4}
+.cardgrid a.card .d{display:block;font-size:12px;color:#5b6b78;line-height:1.5;margin-top:3px}
+.cardgrid a.card .card-tx{display:block;min-width:0}
+.cardgrid a.card .card-t{display:block;font-weight:600;font-size:14px;color:#0e2b2a;line-height:1.4}
+.cardgrid a.card .card-d{display:block;font-size:12px;color:#5b6b78;line-height:1.5;margin-top:3px}
+.cardgrid a.hubcard h3{font-size:15px;margin:0}
+.cardgrid a.hubcard p{font-size:12px;color:#5b6b78;margin:5px 0 0;line-height:1.5}
+.cardgrid a.hubcard span{display:block;font-size:12px;color:#3d5b58;margin-top:7px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.toc a{font-size:12px;color:#3d5b58;border:1px solid #d9e5e2;border-radius:20px;padding:3px 10px;text-decoration:none}
+.origbody{background:#fff;border:1px solid #e2e9ee;border-radius:12px;padding:20px;font-size:14px;line-height:1.7}
+.origbody h3,.origbody h2{color:#0e2b2a;font-size:17px;margin:18px 0 8px}
+.origbody p,.origbody li{color:#33454f}
+.origbody table{display:block;max-width:100%;overflow-x:auto}
+.origbody a{color:#1c6b63}
+
+.toolist{columns:2;column-gap:28px;padding-left:20px;font-size:14.5px}
+.toolist li{margin:3px 0;break-inside:avoid}
+.attr,.mail{background:#eef5f3;padding:10px 14px;border-radius:8px;font-size:14px}
+code{background:#eef1f4;padding:1px 5px;border-radius:4px;font-size:13px}
+.hubfoot{background:#0e2b2a;color:#b9cfca;padding:22px 20px;font-size:13.5px;display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:8px 20px}
+.hubfoot a{color:#9fe0cd}.hubfoot .tiny{width:100%;text-align:center;opacity:.75;font-size:12.5px}
+main h1{font-size:27px;color:#0e2b2a}main h2{font-size:19px;margin-top:24px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #dde5e9;padding:7px 10px;text-align:left}
+input,select,button,textarea{font:inherit;padding:7px 10px;border:1px solid #cbd7dd;border-radius:7px;max-width:100%}
+img{max-width:100%}
+@media(max-width:680px){
+  /* 所有卡片网格手机端一律一排两个，不放大卡片 */
+  .grid4,.grid,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .hubcard{padding:12px;border-radius:10px}
+  .hubcard h2{font-size:15px;margin:0 0 6px}
+  .hubcard p{font-size:12.5px;line-height:1.5;margin:0 0 8px}
+  .hubcard span{font-size:12px}
+  /* 归档工具页沿用 box 原 .card，窄屏压缩成两列不撑破 */
+  .grid > .card,.tiles > .tile{padding:10px!important;gap:8px!important}
+  .ic{width:30px!important;height:30px!important;border-radius:9px!important}
+  .ic svg{width:16px!important;height:16px!important}
+  .card-t{font-size:12.5px!important}
+  .card-d{font-size:11px!important;line-height:1.45!important}
+  .res{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .toolist{columns:2;column-gap:14px;font-size:12.5px;padding-left:16px}
+  .wrap,.module,.panel{max-width:100%}
+  .cardgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .wrap,.module,.panel,.card{overflow-wrap:break-word;word-break:break-word}
+  .cardgrid a.card{padding:9px;gap:7px}
+  .cardgrid a.card .ic{flex-basis:28px;width:28px;height:28px}
+  .cardgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .cardgrid a.card{padding:9px;gap:7px}
+  .cardgrid a.card .ic{flex-basis:28px;width:28px;height:28px}
+  pre,code{overflow-wrap:anywhere}
+}
+@media(max-width:520px){
+  .wrap{padding:18px 14px 40px}.hero h1{font-size:23px}
+  .note{padding:14px 16px;font-size:13.5px}.note h2{font-size:15px}
+  .hubbar{gap:10px;padding:10px 14px}.hubnav{gap:10px}.hubnav a{font-size:13px}
+  .lang{margin-left:0}
+  .hubfoot a{display:inline-block;margin-right:0}
+}
+
+
+/* ===== v1.10：二级页「返回主页」与主内容左对齐（不再飘在整页左上角）===== */
+.hubcrumb{background:transparent;border-bottom:0;max-width:980px;width:100%;box-sizing:border-box;margin:0 auto;padding:14px 20px 0;font-size:13px;text-align:left}
+@media(max-width:520px){.hubcrumb{padding:12px 14px 0}main.wrap[style]{padding-left:14px!important;padding-right:14px!important}}
+/* ===== v1.10：首页合规页脚居中，不再单独堆在左下角 ===== */
+.hubfoot.homecenter{justify-content:center;text-align:center;gap:8px 16px}
+.hubfoot.homecenter .tiny{text-align:center}
+
+
+/* ===== v1.10：分类标题后面挂本类指南（小链接，不占卡片）===== */
+.catguide{display:inline-block;margin-left:12px;font-size:12.5px;font-weight:600;color:#1c6b63;vertical-align:middle;white-space:nowrap}
+@media(max-width:520px){.catguide{display:block;margin:4px 0 0 0}}
+/* ===== v1.10：工具页底部「更多阅读」紧凑列表，不堆卡片 ===== */
+.moreread{margin:30px 0 4px;padding:16px 18px;background:#f7faf9;border:1px solid #e2e9ee;border-radius:10px}
+.moreread h2{font-size:15px;margin:0 0 10px;color:#0e2b2a}
+.moreread ul{margin:0;padding-left:18px;columns:2;column-gap:26px}
+.moreread li{font-size:13px;line-height:1.9;break-inside:avoid}
+.moreread a{color:#1c6b63}
+@media(max-width:520px){.moreread ul{columns:1}.moreread{padding:13px 14px}}
+
+
+
+
+
+/* ===== v1.11：全站页脚硬居中（压过任何归档/内联覆盖）===== */
+footer.hubfoot,footer.hubfoot.homecenter{justify-content:center!important;align-items:center!important;text-align:center!important}
+footer.hubfoot .tiny{width:100%!important;text-align:center!important}
+footer.hubfoot a{text-align:center!important}
+
+
+/* ===== v1.11：指南页逐工具详解 + 实操截图 ===== */
+.guidetoc{margin:26px 0 8px;padding:18px 20px;background:#f7faf9;border:1px solid #e2e9ee;border-radius:10px}
+.guidetoc h2{font-size:16px;margin:0 0 10px}
+.guidetoc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+.guidetoc li{font-size:13.5px;line-height:1.95;break-inside:avoid}
+.guidetoc a{color:#1c6b63}
+.toolguide{margin:30px 0 0;padding:22px 0 0;border-top:1px solid #e6ecea}
+.toolguide h2{font-size:20px;color:#0e2b2a;margin:0 0 12px}
+.toolguide p{font-size:14.5px;line-height:1.9;color:#31423f;margin:0 0 12px}
+.toolguide strong{color:#0e2b2a}
+.toolguide code{background:#eef4f2;padding:1px 5px;border-radius:4px;font-size:.9em;word-break:break-all}
+
+
+
+.toolink a{color:#1c6b63;font-weight:600;text-decoration:none}
+.guideend{margin:34px 0 8px;padding:18px 20px;background:#f2f8f6;border-radius:10px}
+.guideend h2{font-size:17px;margin:0 0 8px}
+.guideend p{font-size:14px;line-height:1.85;margin:0;color:#31423f}
+@media(max-width:520px){.guidetoc ol{columns:1}.toolguide{padding-top:16px}.toolguide h2{font-size:18px}}
+
+
+
+/* ===== v1.12：截图缩成小配图，文字为主，点开看全图 ===== */
+figure.shot{max-width:560px;margin:14px 0 18px;padding:8px;background:#fff;border:1px solid #dfe8e5;border-radius:9px}
+figure.shot a{display:block;overflow:hidden;border-radius:6px;border:1px solid #eef2f1}
+figure.shot img{display:block;width:100%;height:230px;object-fit:cover;object-position:center 34%;background:#fff}
+figure.shot figcaption{font-size:12.5px;color:#6a7d78;margin-top:7px;line-height:1.65}
+figure.shot a:hover{outline:2px solid #1c6b63}
+.toolguide p{font-size:15px;line-height:1.95;margin:0 0 14px}
+@media(max-width:520px){figure.shot img{height:170px}}
+
+
+/* ===== v1.13：图片同页展开，不再用 <a href> 生成独立图片 URL ===== */
+figure.shot a{display:none}
+figure.shot details.shotbox{margin:0}
+figure.shot details.shotbox summary{list-style:none;cursor:zoom-in;display:block;position:relative;
+  overflow:hidden;border-radius:6px;border:1px solid #eef2f1}
+figure.shot details.shotbox summary::-webkit-details-marker{display:none}
+figure.shot details.shotbox summary::marker{content:""}
+figure.shot details.shotbox[open] summary{cursor:zoom-out;border-color:#cfe0db}
+figure.shot details.shotbox[open] img{height:auto;max-height:none;object-fit:contain;
+  object-position:top center;background:#fff}
+figure.shot .shotzoom{position:absolute;right:8px;bottom:8px;background:rgba(12,48,44,.82);
+  color:#fff;font-size:11.5px;line-height:1;padding:6px 9px;border-radius:5px;letter-spacing:.02em}
+figure.shot details.shotbox[open] .shotzoom{background:rgba(12,48,44,.6)}
+
+
+/* v1.14：展开控件只留一个符号，不写任何跨节相同的文字 */
+figure.shot .shotzoom{font-size:0;background:rgba(12,48,44,.82);color:#fff;
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  position:absolute;right:8px;bottom:8px}
+figure.shot .shotzoom::after{content:"\2197";font-size:15px;line-height:1}
+figure.shot details[open] .shotzoom::after{content:"\2198"}
+figure.shot figcaption{display:none}
+figure.shot p{display:none}
+
+/* v1.16 nav directory & full-review components */
+.nav-hero{max-width:980px;margin:0 auto 18px;padding:0 14px}
+.nav-hero h1{font-size:30px;margin:0 0 10px}
+.nav-hero p{color:#445;margin:0 0 12px;line-height:1.75}
+.nav-badges{display:flex;gap:8px;flex-wrap:wrap}
+.nav-badges span{background:#e8f2ee;color:#175c46;border-radius:999px;padding:4px 11px;font-size:13px}
+.nav-feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:980px;margin:0 auto 18px;padding:0 14px}
+.nav-feat-item{background:linear-gradient(150deg,#f2faf6,#eef5f2);border:1px solid #cfe4da;border-radius:14px;padding:16px}
+.nav-feat-item h3{margin:6px 0 8px;font-size:18px}
+.nav-feat-item p{font-size:14px;line-height:1.7;color:#445;margin:0 0 12px}
+.nav-kick{color:#177a58;font-size:12px;letter-spacing:.04em}
+.nav-anchors{display:flex;gap:8px;flex-wrap:wrap;max-width:980px;margin:0 auto 22px;padding:0 14px}
+.nav-anchors a{border:1px solid #cfe0f0;border-radius:999px;padding:6px 13px;font-size:13px;color:#26567e;text-decoration:none}
+.nav-anchors a:hover{background:#eaf3fb}
+.nav-sec{max-width:980px;margin:0 auto 30px;padding:0 14px}
+.nav-sec h2{font-size:22px;border-left:4px solid #177a58;padding-left:10px;margin:0 0 6px}
+.nav-sec>p{color:#556;line-height:1.7;margin:0 0 14px}
+.nav-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nav-item{border:1px solid #dfe8e5;border-radius:12px;padding:14px;background:#fff}
+.nav-item h3{margin:0 0 7px;font-size:16px}
+.nav-item h3 a{color:#175c46;text-decoration:none}
+.nav-item p{font-size:13.5px;color:#556;line-height:1.65;margin:0 0 12px}
+.nav-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav-row a{font-size:13px;text-decoration:none;border-radius:7px;padding:6px 11px}
+.nav-cta{background:#177a58;color:#fff;display:inline-block;border-radius:8px;padding:8px 14px;text-decoration:none;font-size:14px}
+.nav-cta:hover{background:#0f5f43}
+.nav-open{background:#e8f2ee;color:#175c46;border:1px solid #cfe4da}
+.nav-rev{background:#eef3f8;color:#26567e;border:1px solid #d4e2ee}
+.nav-guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nav-guide{border:1px solid #dfe8e5;border-radius:12px;padding:14px;text-decoration:none;color:inherit;background:#fff}
+.nav-guide h3{font-size:15px;margin:6px 0;color:#175c46}
+.nav-guide p{font-size:13px;color:#556;line-height:1.65;margin:0}
+.nav-info{max-width:980px;margin:0 auto 24px;padding:0 14px}
+.nav-info h2{font-size:20px;margin:0 0 8px}
+.nav-info p{line-height:1.8;color:#445}
+.nav-article{max-width:980px;margin:0 auto 16px;padding:0 14px}
+.nav-article h1{font-size:30px;margin:0 0 10px}
+.nav-article .lead{font-size:16px;line-height:1.8;color:#334;margin:0 0 12px}
+.nav-meta{display:flex;gap:12px;flex-wrap:wrap;color:#6a7;font-size:12.5px;margin-bottom:12px}
+.nav-toc{display:flex;gap:9px;flex-wrap:wrap;background:#f2f7f5;border:1px solid #dceae4;border-radius:10px;padding:11px 13px;margin:0 0 18px}
+.nav-toc a{font-size:13px;color:#175c46;text-decoration:none}
+p.toc{display:flex;gap:9px;flex-wrap:wrap;background:#f2f7f5;border:1px solid #dceae4;border-radius:10px;padding:11px 13px;margin:0 0 18px}
+p.toc a{font-size:13px;color:#175c46;text-decoration:none}
+.nav-tw{overflow-x:auto;margin-bottom:12px}
+.nav-tw table{border-collapse:collapse;width:100%;font-size:14px}
+.nav-tw th,.nav-tw td{border:1px solid #dde7e3;padding:9px 11px;text-align:left;vertical-align:top}
+.nav-tw th{background:#f1f6f4;width:32%;font-weight:600;color:#245}
+.nav-proscons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 auto 18px;max-width:980px;padding:0 14px}
+.nav-pc{border-radius:12px;padding:14px}
+.nav-pc.ok{background:#f0f8f3;border:1px solid #cbe8d6}
+.nav-pc.no{background:#fff7f2;border:1px solid #f0daca}
+.nav-pc h3{font-size:15px;margin:0 0 8px}
+.nav-pc ul{margin:0;padding-left:18px}
+.nav-pc li{font-size:13.5px;line-height:1.7;margin-bottom:5px}
+.nav-faq{max-width:980px;margin:0 auto 18px;padding:0 14px}
+.nav-faq details{border:1px solid #dfe8e5;border-radius:10px;padding:10px 13px;margin-bottom:8px;background:#fff}
+.nav-faq summary{cursor:pointer;font-weight:600;font-size:14px;color:#245}
+.nav-faq details p{margin:8px 0 0;font-size:13.5px;line-height:1.75;color:#445}
+.nav-tip{background:#fff9e9;border-left:3px solid #e0b45c;padding:9px 12px;font-size:13.5px;line-height:1.7;margin-top:12px}
+.nav-back,.nav-relwrap{max-width:980px;margin:0 auto 20px;padding:0 14px}
+.nav-back a{color:#175c46;text-decoration:none;font-size:14px}
+.nav-related{font-size:13px;color:#556;margin-top:9px;line-height:1.9}
+.nav-related a{color:#26567e;margin-right:9px}
+.nav-relwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nav-relbox{border:1px solid #dfe8e5;border-radius:12px;padding:13px;background:#fff}
+.nav-relbox h2{font-size:15px;margin:0 0 9px;color:#175c46}
+.nav-rellist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nav-rellist a{font-size:13px;color:#26567e;text-decoration:none}
+.nav-rellist small{display:block;color:#889;font-size:11.5px}
+/* 英文页沿用原包组件类名，统一到 hub 视觉 */
+.toc{display:flex;gap:9px;flex-wrap:wrap;background:#f2f7f5;border:1px solid #dceae4;border-radius:10px;padding:11px 13px;margin:0 auto 18px;max-width:980px}
+.toc a{font-size:13px;color:#175c46;text-decoration:none}
+.toc b{font-size:13px;color:#245}
+.meta{display:flex;gap:12px;flex-wrap:wrap;color:#6a7;font-size:12.5px;max-width:980px;margin:0 auto 12px;padding:0 14px}
+.lede{font-size:16px;line-height:1.8;color:#334;max-width:980px;margin:0 auto 12px;padding:0 14px}
+h1,h2{color:#173}
+.proscons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:980px;margin:0 auto 18px;padding:0 14px}
+.pc{border-radius:12px;padding:14px}.pc.ok{background:#f0f8f3;border:1px solid #cbe8d6}.pc.no{background:#fff7f2;border:1px solid #f0daca}
+.faq{max-width:980px;margin:0 auto 18px;padding:0 14px}
+.faq details{border:1px solid #dfe8e5;border-radius:10px;padding:10px 13px;margin-bottom:8px;background:#fff}
+.faq summary{cursor:pointer;font-weight:600;font-size:14px;color:#245}
+.tw{overflow-x:auto;max-width:980px;margin:0 auto 12px;padding:0 14px}
+.tw table{border-collapse:collapse;width:100%;font-size:14px}
+.tw th,.tw td{border:1px solid #dde7e3;padding:9px 11px;text-align:left}
+.tw th{background:#f1f6f4;width:32%}
+.cta{background:#177a58;color:#fff;display:inline-block;border-radius:8px;padding:8px 14px;text-decoration:none;font-size:14px}
+.back,.rel-wrap{max-width:980px;margin:0 auto 18px;padding:0 14px}
+.crumb,.hubcrumb{color:#667;font-size:13px}
+@media(max-width:680px){
+.nav-feat,.nav-grid,.nav-guides,.nav-proscons,.proscons,.nav-relwrap,.nav-rellist{grid-template-columns:1fr}
+.nav-hero h1,.nav-article h1{font-size:24px}
+.nav-tw table,.tw table{font-size:13px}
+}
+
+/* ===== v1.17：返回条与主内容文字左边缘对齐；自家站按钮贴底等高 ===== */
+/* 桌面：wrap 左内边距 20 + 主内容块左内边距 14 = 34，链接文字与 H1/卡片文字同起点 */
+.hubcrumb{padding-left:34px}
+/* 两张突出卡改成纵向弹性布局，按钮统一推到卡片底部，不再跟着描述长短一高一低 */
+.nav-feat-item,.nav-item{display:flex;flex-direction:column}
+.nav-feat-item .nav-row,.nav-item .nav-row{margin-top:auto;padding-top:12px}
+/* 手机：wrap 左内边距 14 + 主内容块左内边距 14 = 28 */
+@media(max-width:680px){.hubcrumb{padding-left:28px}}
+/* v1.17 module 精确：归档卡片内边距 22px，比 nav 页多 8px；现代浏览器下再补 9px 做到 0 差，
+   不支持 :has() 的老 Safari 退回上面 34/28，仍比改前好 14px，不会坏 */
+body:has(main > .module:first-child) .hubcrumb{padding-left:43px}
+@media(max-width:680px){body:has(main > .module:first-child) .hubcrumb{padding-left:37px}}
+
+/* 英文评测页 / 404 页：h1 是 main 直接子元素，补 14px 与返回条、正文同起点 */
+main.wrap > h1{margin-left:14px}
+
+/* v1.18 对照指南完整内容与导航目录底部提示 */
+.nav-note{max-width:980px;margin:0 auto 24px;padding:14px 20px;background:#f6faf8;border:1px solid #dceae4;border-radius:12px;color:#445;line-height:1.8}
+.nav-note p{margin:0 0 9px;font-size:14px}
+.nav-note p:last-child{margin-bottom:0}
+.nav-note a{color:#175c46}
+.nav-note-links{font-size:13px;color:#5a6b66;border-top:1px dashed #cfe0d8;padding-top:9px;margin-top:11px}
+.module ul,.module ol{margin:10px 0 12px;padding-left:21px}
+.module li{font-size:14.5px;line-height:1.8;margin-bottom:7px;color:#3c4a48}
+.nav-tw{margin:12px 0}
+.nav-tw table{font-size:14px}
+.nav-tw th{background:#eef6f2;color:#1d4d3f}
+.nav-faq{margin:0}
+.nav-faq details{margin-bottom:8px}
+.nav-relwrap{margin-top:6px}
+.nav-relwrap .nav-relbox{max-width:100%}
+/* 英文指南页：裸元素收进 wrap 后统一左右边距，与返回条、H1 同起点 */
+main.guide-en > *{max-width:100%;margin-left:0;margin-right:0;padding-left:14px;padding-right:14px}
+main.guide-en > h1{margin-left:14px;padding-left:0;padding-right:0}
+main.guide-en > .toc{margin-top:14px;margin-bottom:18px}
+main.guide-en > .tw{margin:0 0 14px;overflow-x:auto}
+main.guide-en > .info{background:#f6faf8;border:1px solid #dceae4;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.75;margin:12px 0 18px}
+main.guide-en > .info b{display:block;color:#175c46;margin-bottom:4px}
+main.guide-en > .proscons{margin:0 0 18px}
+main.guide-en > .faq{margin:0 0 18px}
+main.guide-en > .back,main.guide-en > .rel-wrap{margin:0 0 18px}
+@media(max-width:680px){.nav-note{padding:12px 14px}}
+
+/* v1.18 细节：提示标签与正文拉开，底部提示里的链接可辨 */
+.nav-tip b{margin-right:8px}
+.nav-note a{text-decoration:underline;text-underline-offset:2px}
+
+/* v1.18 表格列宽：原 .nav-tw th{width:32%} 会把 5 列表格后两列压成竖排 */
+.nav-tw table{table-layout:auto}
+.nav-tw th,.nav-tw td{width:auto;min-width:92px}
+.nav-tw tr:not(:first-child) th{width:20%}
+.nav-tw thead th{width:auto}
+
+/* ===== v1.19 对照指南统一左右边界 =====
+   病根：.nav-article / .nav-back / .nav-relwrap 各自带 padding:0 14px，
+   而 section.catsection 没有，于是 H1 与目录框在 184，章节 h2 与白卡在 170，
+   左右两边都差 14px。改成由 main 统一给内边距，子块一律不再各自补。 */
+main.guide,main.guide-en{padding-left:34px;padding-right:34px}
+main.guide > .nav-article,
+main.guide > .nav-back,
+main.guide > .nav-relwrap,
+main.guide-en > *{padding-left:0;padding-right:0}
+main.guide-en > h1{margin-left:0}
+@media(max-width:680px){main.guide,main.guide-en{padding-left:28px;padding-right:28px}}
+
+/* v1.19 分类页：整页内容都在 170/14，只有返回条被 v1.17 推到 184/28，
+   这里单独把它拉回同一基准；顺带把上一轮如实列出的 20 次 14px 偏差归零。 */
+body:has(main > .tool-hd) .hubcrumb{padding-left:20px}
+@media(max-width:680px){body:has(main > .tool-hd) .hubcrumb{padding-left:14px}}
+
+
+/* ===== v1.21 #10：英文对照指南手机表格英文字母竖排 =====
+   中文 .nav-tw 在 v1.18 已修（table-layout:auto + min-width），英文 .tw 仍留着
+   .tw th{width:32%}，4~5 列表格在 375 下把列压到十几像素，英文单词被逐字母换行。
+   这里给 .tw 同款处理，并让表格本身有下限宽度以触发容器 overflow-x 横滚。 */
+.tw table{table-layout:auto}
+.tw th,.tw td{width:auto;min-width:92px;white-space:normal;word-break:normal;overflow-wrap:break-word}
+.tw tr:not(:first-child) th{width:20%}
+.tw thead th{width:auto}
+@media(max-width:680px){
+  .tw table{min-width:560px}
+  .tw th,.tw td{min-width:100px;font-size:13px}
+}
+/* #9 中文评测页双 CTA 与目录锚点 */
+.nav-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.nav-cta-row .nav-cta,.nav-cta-row .nav-rev{border-radius:8px;padding:8px 14px;font-size:14px;text-decoration:none}
+.nav-cta-row .nav-cta{background:#177a58;color:#fff}
+.nav-cta-row .nav-rev{background:#eef6f2;color:#175c46;border:1px solid #cfe4d9}
+
+
+/* ===== v1.21 #9：房贷站中文评测页左边界统一 =====
+   该页沿用 main.wrap + .nav-article（padding:0 14px），而 section.catsection 无内边距，
+   实测 h1/面包屑在 184、章节 h2 在 170、返回条在 184，差 14px。
+   只给这一页加 class，把子块内边距统一交给 main，避免影响已对齐的 6 篇对照指南。 */
+main.review-zh > .nav-article,
+main.review-zh > .nav-back,
+main.review-zh > .nav-relwrap{padding-left:0!important;padding-right:0!important}
+body:has(main.review-zh) .hubcrumb{padding-left:20px}
+@media(max-width:680px){body:has(main.review-zh) .hubcrumb{padding-left:14px}}
+
+/* v1.23 about / E-E-A-T blocks */
+main.wrap p.lede{font-size:1.02rem;line-height:1.75;color:#33475b;margin:0 0 1.25rem}
+main.wrap ol{margin:0 0 1.35rem;padding-left:1.35rem;line-height:1.8}
+main.wrap ol li{margin:0 0 .55rem}
+main.wrap h2{margin-top:2rem;font-size:1.22rem}
+main.wrap code{background:#eef2f6;padding:.08em .35em;border-radius:4px;font-size:.9em}
+main.wrap time{font-weight:600}
+
+/* v1.23 评测页底部相关卡片：每条独立成行，杜绝标题与说明连成一片 */
+.rel-wrap,.nav-relwrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:980px;margin:0 auto 18px;padding:0 14px}
+.rel-box,.nav-relbox{background:#fff;border:1px solid #e3e9ee;border-radius:10px;padding:14px 16px}
+.rel-box h2,.nav-relbox h2{font-size:1rem;margin:0 0 10px;color:#1f6b4f}
+.rel-list,.nav-rellist{display:flex;flex-direction:column}
+.rel-list a,.nav-rellist a{display:block;padding:7px 0;border-bottom:1px dashed #e8edf1;color:#1f4d63;text-decoration:none;font-weight:600;line-height:1.55}
+.rel-list a:last-child,.nav-rellist a:last-child{border-bottom:0}
+.rel-list small,.nav-rellist small{display:block;font-weight:400;color:#6b7c8a;font-size:.82rem;margin-top:2px}
+.related a,.nav-related a{display:inline-block;margin:0 10px 4px 0;white-space:nowrap}
+@media(max-width:640px){.rel-wrap,.nav-relwrap{grid-template-columns:1fr}}
+
+/* ---- v1.24 measurement lab & homepage feature layer ---- */
+.heromark{margin:8px 0 6px;padding:34px 32px 30px;border-radius:16px;
+  background:linear-gradient(135deg,#0e2b2a 0%,#12413e 62%,#17564f 100%);color:#f2fbf8}
+.heromark .eyebrow{font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;color:#8fe0c2;margin:0 0 12px}
+.heromark h1{font-size:34px;line-height:1.24;margin:0 0 14px;color:#fff;font-weight:700}
+.heromark .lead{font-size:15.5px;line-height:1.8;color:#d3ece5;max-width:720px;margin:0 0 20px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.btn-primary,.btn-ghost{display:inline-block;padding:11px 18px;border-radius:9px;font-size:14.5px;font-weight:600;text-decoration:none}
+.btn-primary{background:#8fe0c2;color:#0e2b2a}
+.btn-ghost{border:1px solid #6dbfa4;color:#dff7ee}
+.btn-primary:hover,.btn-ghost:hover{text-decoration:none;filter:brightness(1.08)}
+.heromark p.herostat{font-size:13.5px;color:#f0fbf6;margin:0;letter-spacing:.2px;font-weight:600;opacity:1}
+.featured{margin:30px 0 8px}
+.featured h2{font-size:19px;margin:0 0 14px;color:#0e2b2a}
+.featgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.featgrid a{display:block;background:#fff;border:1px solid #dce7e5;border-left:4px solid #3f9d7f;
+  border-radius:10px;padding:16px 18px;text-decoration:none;transition:box-shadow .15s}
+.featgrid a:hover{text-decoration:none;box-shadow:0 6px 18px rgba(16,40,60,.1)}
+.featgrid .featnum{display:block;font-size:23px;font-weight:700;color:#0e6b53;line-height:1.2}
+.featgrid b{display:block;font-size:14.5px;color:#183a38;margin:5px 0 5px}
+.featgrid small{display:block;font-size:12.8px;color:#5a6b76;line-height:1.6}
+.support-intro{font-size:19px;font-weight:600;color:#0e2b2a;margin:30px 0 10px}
+.support-kicker{font-size:14.5px;font-weight:600;color:#2c4a45;margin:26px 0 6px}
+.support-lead{font-size:14.5px;color:#4a5b6b;line-height:1.75;margin:0 0 2px}
+.lab-back{font-size:13.5px;margin:0 0 20px;color:#5b6d78}
+.lab-back a{color:#0e6b53}
+main.wrap.lab-main > h1{font-size:29px;line-height:1.35;color:#0e2b2a;margin:0 0 16px}
+.lab-answer{background:#eef7f3;border-left:4px solid #3f9d7f;border-radius:0 10px 10px 0;
+  padding:16px 20px;font-size:15px;line-height:1.8;color:#25423c;margin:0 0 26px}
+.lab-answer strong{color:#0e6b53;letter-spacing:.4px;margin-right:6px}
+main.wrap.lab-main h2{font-size:20px;margin:32px 0 12px;color:#0e2b2a;line-height:1.4}
+main.wrap.lab-main p{font-size:14.5px;line-height:1.85;color:#34495b;margin:0 0 14px}
+main.wrap.lab-main code{background:#eef2f6;padding:.1em .38em;border-radius:4px;font-size:.9em}
+.lab-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 18px;
+  border:1px solid #dbe4ea;border-radius:9px;background:#fff}
+table.labtable{border-collapse:collapse;width:100%;min-width:560px;font-size:13.2px}
+.labtable th,.labtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;
+  text-align:left;white-space:nowrap;vertical-align:top}
+.labtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600;position:sticky;top:0}
+.labtable tr:last-child td{border-bottom:0}
+.lablist{line-height:1.95;font-size:14.5px;color:#34495b;padding-left:1.3rem}
+.lablist a{color:#0e6b53}
+pre.labcode{background:#0e2b2a;color:#d8f3ea;border-radius:9px;padding:14px 16px;
+  overflow-x:auto;font-size:12.8px;line-height:1.7;margin:12px 0 18px}
+/* 特异性必须高于 main.wrap.lab-main code（0,3,1），否则浅灰底会盖掉深绿代码块，
+   而 color 仍继承 pre 的近白字 —— 变成白字浅底、整行看不见。v1.24 修。 */
+main.wrap.lab-main pre.labcode{background:#0e2b2a;color:#d8f3ea}
+main.wrap.lab-main pre.labcode code{background:transparent;color:inherit;
+  padding:0;border-radius:0;font-size:inherit}
+.labcta{margin:34px 0 6px;padding:16px 18px;background:#f2f7f6;border-radius:10px;font-size:14.5px}
+.labcta a{color:#0e6b53;font-weight:600}
+@media(max-width:680px){
+  .heromark{padding:24px 18px 22px}
+  .heromark h1{font-size:25px}
+  .heromark .lead{font-size:14px}
+  .featgrid{grid-template-columns:1fr}
+  main.wrap.lab-main > h1{font-size:23px}
+  .lab-answer{padding:14px 15px;font-size:14px}
+  table.labtable{min-width:640px}
+  .btn-primary,.btn-ghost{width:100%;text-align:center}
+}
+
+
+/* v1.32 · 文章内数据/对比插图：站内弹层放大，不跳裸图片 URL */
+.article-figure{margin:26px 0;padding:0;max-width:760px}
+.article-figure img.article-zoom{display:block;width:100%;height:auto;cursor:zoom-in;border:1px solid rgba(127,127,127,.22);border-radius:10px;background:#fff}
+.article-figure img.article-zoom:hover{opacity:.92}
+.article-figure figcaption{margin-top:8px;font-size:.8rem;line-height:1.6;color:#66757d}
+.article-figure figcaption b{color:#143a31;font-weight:600}
+@media(max-width:720px){.article-figure{max-width:100%}}
+#article-lightbox{border:0;padding:14px;border-radius:14px;max-width:96vw;max-height:92vh;background:#fff;box-shadow:0 18px 60px rgba(0,0,0,.32)}
+#article-lightbox::backdrop{background:rgba(12,22,26,.72)}
+#article-lightbox img{display:block;max-width:92vw;max-height:80vh;width:auto;height:auto;border-radius:8px}
+#article-lightbox .lb-close{position:absolute;top:8px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:#eef2f3;color:#2b3a42;font-size:22px;line-height:1;cursor:pointer}
+
+/* v1.33 N02 · 工具页标题行：图标与 H1 同行，说明独立成段，避免 flex 挤压 H1 逐字断行 */
+.tool-hd-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.tool-hd-row .ic{flex:0 0 auto}
+.tool-hd-row h1{min-width:0;flex:1 1 260px;margin:0;overflow-wrap:anywhere;word-break:normal;line-height:1.25}
+@media(max-width:720px){.tool-hd-row h1{flex-basis:100%}}
+
+/* v1.33 N08 · lab 规范来源 */
+.lab-sources{margin:28px 0 10px;padding:16px 18px;border-top:1px solid rgba(127,127,127,.28);font-size:.9rem;line-height:1.75}
+.lab-sources h2{font-size:1.05rem;margin:0 0 8px}
+.lab-sources p{margin:0 0 8px;color:#4a5b62}
+.lab-sources ul{margin:0;padding-left:20px}
+.lab-sources li{margin:3px 0}

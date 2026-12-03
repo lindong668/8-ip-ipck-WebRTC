@@ -1,0 +1,892 @@
+{
+  "total_files": 706,
+  "html": 235,
+  "sitemap": 232,
+  "301": 211,
+  "word_median": 616,
+  "issues": [
+    {
+      "cat": "A",
+      "sev": "P0",
+      "code": "A1-非UTF8",
+      "detail": [
+        "assets/apple-touch-icon.png",
+        "assets/favicon.ico",
+        "assets/icon-192.png",
+        "assets/icon-512.png",
+        "assets/og.png",
+        "assets/shots/en/age-calculator.png",
+        "assets/shots/en/base64-tool.png",
+        "assets/shots/en/bmi-calculator.png",
+        "assets/shots/en/box-shadow-generator.png",
+        "assets/shots/en/calorie-calculator.png",
+        "assets/shots/en/coin-flip.png",
+        "assets/shots/en/color-converter.png",
+        "assets/shots/en/color-picker.png",
+        "assets/shots/en/compound-interest.png",
+        "assets/shots/en/csv-json-converter.png",
+        "assets/shots/en/data-storage-converter.png",
+        "assets/shots/en/date-difference.png",
+        "assets/shots/en/dice-roller.png",
+        "assets/shots/en/discount-calculator.png",
+        "assets/shots/en/due-date-calculator.png",
+        "assets/shots/en/duplicate-line-remover.png",
+        "assets/shots/en/favicon-generator.png",
+        "assets/shots/en/gpa-calculator.png",
+        "assets/shots/en/grade-calculator.png",
+        "assets/shots/en/hash-generator.png",
+        "assets/shots/en/html-entity.png",
+        "assets/shots/en/image-compressor.png",
+        "assets/shots/en/image-to-base64.png",
+        "assets/shots/en/json-formatter.png",
+        "assets/shots/en/json-to-typescript.png",
+        "assets/shots/en/jwt-decoder.png",
+        "assets/shots/en/loan-calculator.png",
+        "assets/shots/en/lorem-ipsum.png",
+        "assets/shots/en/markdown-to-html.png",
+        "assets/shots/en/meta-tag-generator.png",
+        "assets/shots/en/mortgage-calculator.png",
+        "assets/shots/en/number-base-converter.png",
+        "assets/shots/en/number-to-words.png",
+        "assets/shots/en/password-generator.png",
+        "assets/shots/en/percentage-calculator.png",
+        "assets/shots/en/qr-code-generator.png",
+        "assets/shots/en/random-name-picker.png",
+        "assets/shots/en/regex-tester.png",
+        "assets/shots/en/roi-calculator.png",
+        "assets/shots/en/salary-calculator.png",
+        "assets/shots/en/sleep-calculator.png",
+        "assets/shots/en/slug-generator.png",
+        "assets/shots/en/speed-converter.png",
+        "assets/shots/en/sql-formatter.png",
+        "assets/shots/en/text-case-converter.png",
+        "assets/shots/en/text-diff.png",
+        "assets/shots/en/time-card-calculator.png",
+        "assets/shots/en/timestamp-converter.png",
+        "assets/shots/en/timezone-converter.png",
+        "assets/shots/en/tip-calculator.png",
+        "assets/shots/en/unit-converter.png",
+        "assets/shots/en/url-encoder.png",
+        "assets/shots/en/uuid-generator.png",
+        "assets/shots/en/word-counter.png",
+        "assets/shots/en/xml-formatter.png",
+        "assets/shots/en/yaml-json-converter.png",
+        "assets/shots/zh/age-calculator.png",
+        "assets/shots/zh/base64-tool.png",
+        "assets/shots/zh/bmi-calculator.png",
+        "assets/shots/zh/box-shadow-generator.png",
+        "assets/shots/zh/calorie-calculator.png",
+        "assets/shots/zh/coin-flip.png",
+        "assets/shots/zh/color-converter.png",
+        "assets/shots/zh/color-picker.png",
+        "assets/shots/zh/compound-interest.png",
+        "assets/shots/zh/csv-json-converter.png",
+        "assets/shots/zh/data-storage-converter.png",
+        "assets/shots/zh/date-difference.png",
+        "assets/shots/zh/dice-roller.png",
+        "assets/shots/zh/discount-calculator.png",
+        "assets/shots/zh/due-date-calculator.png",
+        "assets/shots/zh/duplicate-line-remover.png",
+        "assets/shots/zh/favicon-generator.png",
+        "assets/shots/zh/gpa-calculator.png",
+        "assets/shots/zh/grade-calculator.png",
+        "assets/shots/zh/hash-generator.png",
+        "assets/shots/zh/html-entity.png",
+        "assets/shots/zh/image-compressor.png",
+        "assets/shots/zh/image-to-base64.png",
+        "assets/shots/zh/json-formatter.png",
+        "assets/shots/zh/json-to-typescript.png",
+        "assets/shots/zh/jwt-decoder.png",
+        "assets/shots/zh/loan-calculator.png",
+        "assets/shots/zh/lorem-ipsum.png",
+        "assets/shots/zh/markdown-to-html.png",
+        "assets/shots/zh/meta-tag-generator.png",
+        "assets/shots/zh/mortgage-calculator.png",
+        "assets/shots/zh/number-base-converter.png",
+        "assets/shots/zh/number-to-words.png",
+        "assets/shots/zh/password-generator.png",
+        "assets/shots/zh/percentage-calculator.png",
+        "assets/shots/zh/qr-code-generator.png",
+        "assets/shots/zh/random-name-picker.png",
+        "assets/shots/zh/regex-tester.png",
+        "assets/shots/zh/roi-calculator.png",
+        "assets/shots/zh/salary-calculator.png",
+        "assets/shots/zh/sleep-calculator.png",
+        "assets/shots/zh/slug-generator.png",
+        "assets/shots/zh/speed-converter.png",
+        "assets/shots/zh/sql-formatter.png",
+        "assets/shots/zh/text-case-converter.png",
+        "assets/shots/zh/text-diff.png",
+        "assets/shots/zh/time-card-calculator.png",
+        "assets/shots/zh/timestamp-converter.png",
+        "assets/shots/zh/timezone-converter.png",
+        "assets/shots/zh/tip-calculator.png",
+        "assets/shots/zh/unit-converter.png",
+        "assets/shots/zh/url-encoder.png",
+        "assets/shots/zh/uuid-generator.png",
+        "assets/shots/zh/word-counter.png",
+        "assets/shots/zh/xml-formatter.png",
+        "assets/shots/zh/yaml-json-converter.png"
+      ],
+      "files": [
+        "assets/apple-touch-icon.png",
+        "assets/favicon.ico",
+        "assets/icon-192.png",
+        "assets/icon-512.png",
+        "assets/og.png",
+        "assets/shots/en/age-calculator.png",
+        "assets/shots/en/base64-tool.png",
+        "assets/shots/en/bmi-calculator.png",
+        "assets/shots/en/box-shadow-generator.png",
+        "assets/shots/en/calorie-calculator.png",
+        "assets/shots/en/coin-flip.png",
+        "assets/shots/en/color-converter.png"
+      ],
+      "n": 117
+    },
+    {
+      "cat": "A",
+      "sev": "P0",
+      "code": "A1-乱码文本",
+      "detail": [
+        "src/dns-handler.js"
+      ],
+      "files": [
+        "src/dns-handler.js"
+      ],
+      "n": 1
+    },
+    {
+      "cat": "B",
+      "sev": "P0",
+      "code": "B3-canonical",
+      "detail": [
+        "404/index.html []"
+      ],
+      "files": [],
+      "n": 0
+    },
+    {
+      "cat": "B",
+      "sev": "P0",
+      "code": "B3-canonical",
+      "detail": [
+        "404.html []"
+      ],
+      "files": [],
+      "n": 0
+    },
+    {
+      "cat": "B",
+      "sev": "P0",
+      "code": "B3-canonical",
+      "detail": [
+        "tools/meta-tag-generator/index.html ['https://hub.piccalc.com/tools/meta-tag-generator/', '']"
+      ],
+      "files": [],
+      "n": 0
+    },
+    {
+      "cat": "B",
+      "sev": "P0",
+      "code": "B3-canonical",
+      "detail": [
+        "zh/404/index.html []"
+      ],
+      "files": [],
+      "n": 0
+    },
+    {
+      "cat": "B",
+      "sev": "P0",
+      "code": "B3-canonical",
+      "detail": [
+        "zh/tools/meta-tag-generator/index.html ['https://hub.piccalc.com/zh/tools/meta-tag-generator/', '']"
+      ],
+      "files": [],
+      "n": 0
+    },
+    {
+      "cat": "B",
+      "sev": "P0",
+      "code": "B8-og:title≠title",
+      "detail": [
+        "('tools/category/convert/index.html', 'Converters — 10 Free Tools | Doviren', 'Converters — 10 Free Tools')",
+        "('tools/category/finance/index.html', 'Finance — 9 Free Tools | Doviren', 'Finance — 9 Free Tools')",
+        "('tools/category/generate/index.html', 'Generators — 12 Free Tools | Doviren', 'Generators — 12 Free Tools')",
+        "('tools/category/health/index.html', 'Health &amp; Everyday — 8 Free Tools | Doviren', 'Health & Everyday — 8 Free Tools')",
+        "('tools/category/text/index.html', 'Text &amp; Code — 17 Free Tools | Doviren', 'Text & Code — 17 Free Tools')",
+        "('zh/tools/category/convert/index.html', '转换 ers — 10 个免费工具 | Doviren', '单位换算 — 10 个工具 | Doviren')",
+        "('zh/tools/category/finance/index.html', 'Finance — 9 个免费工具 | Doviren', '财务计算 — 9 个工具 | Doviren')",
+        "('zh/tools/category/generate/index.html', 'Generators — 12 个免费工具 | Doviren', '生成工具 — 12 个工具 | Doviren')"
+      ],
+      "files": [
+        [
+          "tools/category/convert/index.html",
+          "Converters — 10 Free Tools | Doviren",
+          "Converters — 10 Free Tools"
+        ],
+        [
+          "tools/category/finance/index.html",
+          "Finance — 9 Free Tools | Doviren",
+          "Finance — 9 Free Tools"
+        ],
+        [
+          "tools/category/generate/index.html",
+          "Generators — 12 Free Tools | Doviren",
+          "Generators — 12 Free Tools"
+        ],
+        [
+          "tools/category/health/index.html",
+          "Health &amp; Everyday — 8 Free Tools | Doviren",
+          "Health & Everyday — 8 Free Tools"
+        ],
+        [
+          "tools/category/text/index.html",
+          "Text &amp; Code — 17 Free Tools | Doviren",
+          "Text & Code — 17 Free Tools"
+        ],
+        [
+          "zh/tools/category/convert/index.html",
+          "转换 ers — 10 个免费工具 | Doviren",
+          "单位换算 — 10 个工具 | Doviren"
+        ],
+        [
+          "zh/tools/category/finance/index.html",
+          "Finance — 9 个免费工具 | Doviren",
+          "财务计算 — 9 个工具 | Doviren"
+        ],
+        [
+          "zh/tools/category/generate/index.html",
+          "Generators — 12 个免费工具 | Doviren",
+          "生成工具 — 12 个工具 | Doviren"
+        ],
+        [
+          "zh/tools/category/health/index.html",
+          "Health &amp; Everyday — 8 个免费工具 | Doviren",
+          "健康生活 — 8 个工具 | Doviren"
+        ],
+        [
+          "zh/tools/category/text/index.html",
+          "文本 &amp; Code — 17 个免费工具 | Doviren",
+          "文本与代码 — 17 个工具 | Doviren"
+        ]
+      ],
+      "n": 10
+    },
+    {
+      "cat": "B",
+      "sev": "P0",
+      "code": "B8-twitter:title≠title",
+      "detail": [
+        "('tools/category/convert/index.html', 'Converters — 10 Free Tools | Doviren', 'Converters — 10 Free Tools')",
+        "('tools/category/finance/index.html', 'Finance — 9 Free Tools | Doviren', 'Finance — 9 Free Tools')",
+        "('tools/category/generate/index.html', 'Generators — 12 Free Tools | Doviren', 'Generators — 12 Free Tools')",
+        "('tools/category/health/index.html', 'Health &amp; Everyday — 8 Free Tools | Doviren', 'Health & Everyday — 8 Free Tools')",
+        "('tools/category/text/index.html', 'Text &amp; Code — 17 Free Tools | Doviren', 'Text & Code — 17 Free Tools')",
+        "('zh/tools/category/convert/index.html', '转换 ers — 10 个免费工具 | Doviren', '单位换算 — 10 个工具 | Doviren')",
+        "('zh/tools/category/finance/index.html', 'Finance — 9 个免费工具 | Doviren', '财务计算 — 9 个工具 | Doviren')",
+        "('zh/tools/category/generate/index.html', 'Generators — 12 个免费工具 | Doviren', '生成工具 — 12 个工具 | Doviren')"
+      ],
+      "files": [
+        [
+          "tools/category/convert/index.html",
+          "Converters — 10 Free Tools | Doviren",
+          "Converters — 10 Free Tools"
+        ],
+        [
+          "tools/category/finance/index.html",
+          "Finance — 9 Free Tools | Doviren",
+          "Finance — 9 Free Tools"
+        ],
+        [
+          "tools/category/generate/index.html",
+          "Generators — 12 Free Tools | Doviren",
+          "Generators — 12 Free Tools"
+        ],
+        [
+          "tools/category/health/index.html",
+          "Health &amp; Everyday — 8 Free Tools | Doviren",
+          "Health & Everyday — 8 Free Tools"
+        ],
+        [
+          "tools/category/text/index.html",
+          "Text &amp; Code — 17 Free Tools | Doviren",
+          "Text & Code — 17 Free Tools"
+        ],
+        [
+          "zh/tools/category/convert/index.html",
+          "转换 ers — 10 个免费工具 | Doviren",
+          "单位换算 — 10 个工具 | Doviren"
+        ],
+        [
+          "zh/tools/category/finance/index.html",
+          "Finance — 9 个免费工具 | Doviren",
+          "财务计算 — 9 个工具 | Doviren"
+        ],
+        [
+          "zh/tools/category/generate/index.html",
+          "Generators — 12 个免费工具 | Doviren",
+          "生成工具 — 12 个工具 | Doviren"
+        ],
+        [
+          "zh/tools/category/health/index.html",
+          "Health &amp; Everyday — 8 个免费工具 | Doviren",
+          "健康生活 — 8 个工具 | Doviren"
+        ],
+        [
+          "zh/tools/category/text/index.html",
+          "文本 &amp; Code — 17 个免费工具 | Doviren",
+          "文本与代码 — 17 个工具 | Doviren"
+        ]
+      ],
+      "n": 10
+    },
+    {
+      "cat": "B",
+      "sev": "P0",
+      "code": "B2-desc质量",
+      "detail": [
+        "('zh/about/index.html', 96, 'S 查询收拢在同一个站里。内容依据各页所链的一手资料整理，数值与定义在发布前逐条对源核过。')",
+        "('zh/guides/best-free-background-removers/index.html', 93, '是容易被忽略的三件事：免费能下载多大的图、照片会不会被传到服务器、边缘放大看还站不站得住。')",
+        "('zh/guides/developer-tools-that-save-time/index.html', 97, '位错了、要现造一批 ID。每件都 trivial，可没有顺手的工具，每件都能耗掉二十分钟。')",
+        "('zh/guides/free-photoshop-alternatives/index.html', 89, '处瑕疵、去个背景、给网页备张图——免费网页编辑器就能办，而且常常更快，因为连软件都不用装。')",
+        "('zh/guides/online-pdf-tools-compared/index.html', 109, '占了大半这类活，界面看着差不多，差别全在撞到限制那一刻才显出来——而那恰好是最要紧的时候。')",
+        "('zh/lab/aaaa-vs-a/index.html', 82, '一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同问题。')",
+        "('zh/lab/index.html', 92, '可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与单一出口、单一时点的边界。')",
+        "('zh/lab/mx-lookup/index.html', 87, '机名和浏览器连接的 IP 无关；每条带剩余 TTL 与提供它的解析器，配邮件时可直接核对。')"
+      ],
+      "files": [
+        [
+          "zh/about/index.html",
+          96,
+          "S 查询收拢在同一个站里。内容依据各页所链的一手资料整理，数值与定义在发布前逐条对源核过。"
+        ],
+        [
+          "zh/guides/best-free-background-removers/index.html",
+          93,
+          "是容易被忽略的三件事：免费能下载多大的图、照片会不会被传到服务器、边缘放大看还站不站得住。"
+        ],
+        [
+          "zh/guides/developer-tools-that-save-time/index.html",
+          97,
+          "位错了、要现造一批 ID。每件都 trivial，可没有顺手的工具，每件都能耗掉二十分钟。"
+        ],
+        [
+          "zh/guides/free-photoshop-alternatives/index.html",
+          89,
+          "处瑕疵、去个背景、给网页备张图——免费网页编辑器就能办，而且常常更快，因为连软件都不用装。"
+        ],
+        [
+          "zh/guides/online-pdf-tools-compared/index.html",
+          109,
+          "占了大半这类活，界面看着差不多，差别全在撞到限制那一刻才显出来——而那恰好是最要紧的时候。"
+        ],
+        [
+          "zh/lab/aaaa-vs-a/index.html",
+          82,
+          "一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同问题。"
+        ],
+        [
+          "zh/lab/index.html",
+          92,
+          "可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与单一出口、单一时点的边界。"
+        ],
+        [
+          "zh/lab/mx-lookup/index.html",
+          87,
+          "机名和浏览器连接的 IP 无关；每条带剩余 TTL 与提供它的解析器，配邮件时可直接核对。"
+        ],
+        [
+          "zh/lab/public-resolvers/index.html",
+          89,
+          " 560 次查询各自成功还是超时；逐次原始行公开。时延是这条路径的性质，不是服务商速度榜。"
+        ],
+        [
+          "zh/lab/record-coverage/index.html",
+          91,
+          "应答率，按类型和按域名两张表展开；裸域查 CNAME 得空应答是预期结果，不是解析器坏了。"
+        ],
+        [
+          "zh/lab/ttl-cache/index.html",
+          90,
+          "45 组分歧，最大差距逐组列清；并说明公共解析器为什么给不了权威 TTL，改动生效该问谁。"
+        ],
+        [
+          "zh/lab/txt-records/index.html",
+          84,
+          "字符串。短字符串也可以是完整策略，长字符串不是说明文；表里做了显示截断，完整值在 CSV。"
+        ]
+      ],
+      "n": 38
+    },
+    {
+      "cat": "C",
+      "sev": "P0",
+      "code": "C2-LD url≠canonical",
+      "detail": [
+        "('about/index.html', 'url', 'https://hub.piccalc.com/')",
+        "('about/index.html', 'url', 'https://hub.piccalc.com/icon-512.png')",
+        "('about/index.html', 'url', 'https://piccalc.com/')",
+        "('contact/index.html', 'url', 'https://hub.piccalc.com/')",
+        "('contact/index.html', 'url', 'https://hub.piccalc.com/icon-512.png')",
+        "('contact/index.html', 'url', 'https://piccalc.com/')",
+        "('data-rights/index.html', 'url', 'https://hub.piccalc.com/')",
+        "('data-rights/index.html', 'url', 'https://hub.piccalc.com/icon-512.png')"
+      ],
+      "files": [
+        [
+          "about/index.html",
+          "url",
+          "https://hub.piccalc.com/"
+        ],
+        [
+          "about/index.html",
+          "url",
+          "https://hub.piccalc.com/icon-512.png"
+        ],
+        [
+          "about/index.html",
+          "url",
+          "https://piccalc.com/"
+        ],
+        [
+          "contact/index.html",
+          "url",
+          "https://hub.piccalc.com/"
+        ],
+        [
+          "contact/index.html",
+          "url",
+          "https://hub.piccalc.com/icon-512.png"
+        ],
+        [
+          "contact/index.html",
+          "url",
+          "https://piccalc.com/"
+        ],
+        [
+          "data-rights/index.html",
+          "url",
+          "https://hub.piccalc.com/"
+        ],
+        [
+          "data-rights/index.html",
+          "url",
+          "https://hub.piccalc.com/icon-512.png"
+        ],
+        [
+          "data-rights/index.html",
+          "url",
+          "https://piccalc.com/"
+        ],
+        [
+          "disclaimer/index.html",
+          "url",
+          "https://hub.piccalc.com/"
+        ],
+        [
+          "disclaimer/index.html",
+          "url",
+          "https://hub.piccalc.com/icon-512.png"
+        ],
+        [
+          "disclaimer/index.html",
+          "url",
+          "https://piccalc.com/"
+        ]
+      ],
+      "n": 710
+    },
+    {
+      "cat": "C",
+      "sev": "P0",
+      "code": "C3-Article必填",
+      "detail": [
+        "('guides/text/index.html', '缺author')",
+        "('lab/aaaa-vs-a/index.html', '缺image')",
+        "('lab/mx-lookup/index.html', '缺image')",
+        "('lab/txt-records/index.html', '缺image')",
+        "('zh/lab/aaaa-vs-a/index.html', '缺image')",
+        "('zh/lab/mx-lookup/index.html', '缺image')",
+        "('zh/lab/txt-records/index.html', '缺image')"
+      ],
+      "files": [
+        [
+          "guides/text/index.html",
+          "缺author"
+        ],
+        [
+          "lab/aaaa-vs-a/index.html",
+          "缺image"
+        ],
+        [
+          "lab/mx-lookup/index.html",
+          "缺image"
+        ],
+        [
+          "lab/txt-records/index.html",
+          "缺image"
+        ],
+        [
+          "zh/lab/aaaa-vs-a/index.html",
+          "缺image"
+        ],
+        [
+          "zh/lab/mx-lookup/index.html",
+          "缺image"
+        ],
+        [
+          "zh/lab/txt-records/index.html",
+          "缺image"
+        ]
+      ],
+      "n": 7
+    },
+    {
+      "cat": "D",
+      "sev": "P0",
+      "code": "D1/D2-H1H2",
+      "detail": [
+        "('404/index.html', 'h2=0')",
+        "('404.html', 'h2=0')",
+        "('dns/index.html', 'h2=0')",
+        "('guides/index.html', 'h2=0')",
+        "('network/index.html', 'h2=0')",
+        "('network/ip/index.html', 'h2=0')",
+        "('network/webrtc/index.html', 'h2=0')",
+        "('zh/404/index.html', 'h2=0')",
+        "('zh/about/index.html', 'empty')",
+        "('zh/contact/index.html', 'empty')"
+      ],
+      "files": [
+        [
+          "404/index.html",
+          "h2=0"
+        ],
+        [
+          "404.html",
+          "h2=0"
+        ],
+        [
+          "dns/index.html",
+          "h2=0"
+        ],
+        [
+          "guides/index.html",
+          "h2=0"
+        ],
+        [
+          "network/index.html",
+          "h2=0"
+        ],
+        [
+          "network/ip/index.html",
+          "h2=0"
+        ],
+        [
+          "network/webrtc/index.html",
+          "h2=0"
+        ],
+        [
+          "zh/404/index.html",
+          "h2=0"
+        ],
+        [
+          "zh/about/index.html",
+          "empty"
+        ],
+        [
+          "zh/contact/index.html",
+          "empty"
+        ],
+        [
+          "zh/data-rights/index.html",
+          "empty"
+        ],
+        [
+          "zh/disclaimer/index.html",
+          "empty"
+        ]
+      ],
+      "n": 26
+    },
+    {
+      "cat": "D",
+      "sev": "P0",
+      "code": "D7-残留字符串",
+      "detail": [
+        "('about/index.html', 'Hands-on tested')",
+        "('about/index.html', 'placeholder')",
+        "('guides/ai-tools-for-content-creators/index.html', 'placeholder')",
+        "('guides/finance/index.html', 'undefined')",
+        "('guides/generate/index.html', 'placeholder')",
+        "('lab/mx-lookup/index.html', 'null')",
+        "('nav/tools/base64-encode/index.html', 'Hands-on tested')",
+        "('nav/tools/calchub/index.html', 'Hands-on tested')",
+        "('nav/tools/chatpdf/index.html', 'Hands-on tested')",
+        "('nav/tools/cloudconvert/index.html', 'Hands-on tested')"
+      ],
+      "files": [
+        [
+          "about/index.html",
+          "Hands-on tested"
+        ],
+        [
+          "about/index.html",
+          "placeholder"
+        ],
+        [
+          "guides/ai-tools-for-content-creators/index.html",
+          "placeholder"
+        ],
+        [
+          "guides/finance/index.html",
+          "undefined"
+        ],
+        [
+          "guides/generate/index.html",
+          "placeholder"
+        ],
+        [
+          "lab/mx-lookup/index.html",
+          "null"
+        ],
+        [
+          "nav/tools/base64-encode/index.html",
+          "Hands-on tested"
+        ],
+        [
+          "nav/tools/calchub/index.html",
+          "Hands-on tested"
+        ],
+        [
+          "nav/tools/chatpdf/index.html",
+          "Hands-on tested"
+        ],
+        [
+          "nav/tools/cloudconvert/index.html",
+          "Hands-on tested"
+        ],
+        [
+          "nav/tools/convert-case/index.html",
+          "Hands-on tested"
+        ],
+        [
+          "nav/tools/convertio/index.html",
+          "Hands-on tested"
+        ]
+      ],
+      "n": 120
+    },
+    {
+      "cat": "E",
+      "sev": "P0",
+      "code": "E1-死链",
+      "detail": [
+        "('tools/markdown-to-html/index.html', 'tools/markdown-to-html/$2')",
+        "('zh/tools/markdown-to-html/index.html', 'zh/tools/markdown-to-html/$2')"
+      ],
+      "files": [
+        [
+          "tools/markdown-to-html/index.html",
+          "tools/markdown-to-html/$2"
+        ],
+        [
+          "zh/tools/markdown-to-html/index.html",
+          "zh/tools/markdown-to-html/$2"
+        ]
+      ],
+      "n": 2
+    },
+    {
+      "cat": "D",
+      "sev": "P1",
+      "code": "D3-薄页",
+      "detail": [
+        "('404/index.html', 20)",
+        "('404.html', 79)",
+        "('dns/index.html', 21)",
+        "('network/index.html', 19)",
+        "('network/ip/index.html', 19)",
+        "('network/webrtc/index.html', 20)",
+        "('terms/index.html', 114)",
+        "('zh/404/index.html', 24)",
+        "('zh/dns/index.html', 28)",
+        "('zh/network/index.html', 27)"
+      ],
+      "files": [
+        [
+          "404/index.html",
+          20
+        ],
+        [
+          "404.html",
+          79
+        ],
+        [
+          "dns/index.html",
+          21
+        ],
+        [
+          "network/index.html",
+          19
+        ],
+        [
+          "network/ip/index.html",
+          19
+        ],
+        [
+          "network/webrtc/index.html",
+          20
+        ],
+        [
+          "terms/index.html",
+          114
+        ],
+        [
+          "zh/404/index.html",
+          24
+        ],
+        [
+          "zh/dns/index.html",
+          28
+        ],
+        [
+          "zh/network/index.html",
+          27
+        ],
+        [
+          "zh/network/ip/index.html",
+          27
+        ],
+        [
+          "zh/network/webrtc/index.html",
+          25
+        ]
+      ],
+      "n": 12
+    },
+    {
+      "cat": "D",
+      "sev": "P1",
+      "code": "D4-跨页整句复用",
+      "detail": [
+        "Advertising partners act as independent or joint controllers for their x2",
+        "UK GDPR and the Swiss FADP are applied to the same standard. x2",
+        "Removing a background used to mean tracing around a subject with a pen x2",
+        "This page is the long read: the conventions behind this category, its  x5",
+        "We also run a free tool on this site for the same job with no sign-up  x20",
+        "Number Base Converter Convert between binary, octal, decimal and hexad x2",
+        "Color Converter Convert between HEX, RGB and HSL with a live swatch an x2",
+        "Unix Timestamp Converter Convert Unix timestamps to readable dates and x2"
+      ],
+      "files": [
+        "Advertising partners act as independent or joint controllers for their own processing.",
+        "UK GDPR and the Swiss FADP are applied to the same standard.",
+        "Removing a background used to mean tracing around a subject with a pen tool for twenty minutes.",
+        "This page is the long read: the conventions behind this category, its common misuses and the trade-offs.",
+        "We also run a free tool on this site for the same job with no sign-up and no upload; the tools index lists all 56.",
+        "Number Base Converter Convert between binary, octal, decimal and hexadecimal, with signed 32-bit support.",
+        "Color Converter Convert between HEX, RGB and HSL with a live swatch and CSS-ready output.",
+        "Unix Timestamp Converter Convert Unix timestamps to readable dates and back, in seconds or milliseconds, UTC or local.",
+        "Time Zone Converter See the current time in major cities and convert a chosen time between zones.",
+        "CSV ↔ JSON Converter Convert CSV to JSON and JSON back to CSV, with a delimiter choice.",
+        "YAML ↔ JSON Converter Convert YAML to JSON and JSON to YAML for common flat and nested structures.",
+        "Image to Base64 Turn an image into a Base64 data URI you can paste straight into CSS or HTML."
+      ],
+      "n": 114
+    },
+    {
+      "cat": "D",
+      "sev": "P1",
+      "code": "D5-6gram复用>3页",
+      "detail": [
+        "在 线 工 具 56 个 x4",
+        "back to the tool directory tools x6",
+        "to the tool directory tools mentioned x6",
+        "paraphraser io full review how to x4",
+        "io full review how to use x8",
+        "full review how to use more x6",
+        "review how to use more comparison x6",
+        "how to use more comparison guides x6"
+      ],
+      "files": [
+        "在 线 工 具 56 个",
+        "back to the tool directory tools",
+        "to the tool directory tools mentioned",
+        "paraphraser io full review how to",
+        "io full review how to use",
+        "full review how to use more",
+        "review how to use more comparison",
+        "how to use more comparison guides",
+        "free background removers compared in depth",
+        "background removers compared in depth comparison",
+        "removers compared in depth comparison guide",
+        "compared in depth comparison guide compress"
+      ],
+      "n": 1927
+    },
+    {
+      "cat": "F",
+      "sev": "P1",
+      "code": "F1-img",
+      "detail": [
+        "('tools/image-to-base64/index.html', ['no width', 'no height'], '<img src=\"\\'+uri+\\'\" alt=\"\" style=\"max-width:200px;max-height:160px;border-radius:')",
+        "('zh/tools/image-to-base64/index.html', ['no width', 'no height'], '<img src=\"\\'+uri+\\'\" alt=\"\" style=\"max-width:200px;max-height:160px;border-radius:')"
+      ],
+      "files": [
+        [
+          "tools/image-to-base64/index.html",
+          [
+            "no width",
+            "no height"
+          ],
+          "<img src=\"'+uri+'\" alt=\"\" style=\"max-width:200px;max-height:160px;border-radius:"
+        ],
+        [
+          "zh/tools/image-to-base64/index.html",
+          [
+            "no width",
+            "no height"
+          ],
+          "<img src=\"'+uri+'\" alt=\"\" style=\"max-width:200px;max-height:160px;border-radius:"
+        ]
+      ],
+      "n": 2
+    },
+    {
+      "cat": "A",
+      "sev": "P2",
+      "code": "A4-超大文件",
+      "detail": [
+        [
+          "src/dns-handler.js",
+          2260207
+        ]
+      ],
+      "files": [
+        "src/dns-handler.js"
+      ],
+      "n": 1
+    },
+    {
+      "cat": "A",
+      "sev": "P2",
+      "code": "A5-CRLF",
+      "detail": [
+        "assets/lab/data/measurement-2026-12-02.csv",
+        "assets/lab/data/tcp-control-2026-12-03.csv"
+      ],
+      "files": [
+        "assets/lab/data/measurement-2026-12-02.csv",
+        "assets/lab/data/tcp-control-2026-12-03.csv"
+      ],
+      "n": 2
+    }
+  ],
+  "issue_count": 21,
+  "p0": 15,
+  "p1": 4,
+  "p2": 2
+}

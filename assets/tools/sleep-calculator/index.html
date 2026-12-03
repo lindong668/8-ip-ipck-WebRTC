@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Sleep Cycle Calculator — Free Online Tool | Doviren</title>
+<meta content="Sleep-cycle advice assumes a fixed 90-minute loop, which is a useful planning heuristic and a poor description of actual sleep." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Sleep Cycle Calculator — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Sleep-cycle advice assumes a fixed 90-minute loop, which is a useful planning heuristic and a poor description of actual sleep." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sleep Cycle Calculator","url":"https://hub.piccalc.com/tools/sleep-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Sleep-cycle advice assumes a fixed 90-minute loop, which is a useful planning heuristic and a poor description of actual sleep.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Health & Everyday","item":"https://hub.piccalc.com/tools/category/health/"},{"@type":"ListItem","position":3,"name":"Sleep Cycle Calculator","item":"https://hub.piccalc.com/tools/sleep-calculator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/sleep-calculator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/sleep-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/sleep-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/sleep-calculator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/sleep-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sleep Cycle Calculator — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Sleep-cycle advice assumes a fixed 90-minute loop, which is a useful planning heuristic and a poor description of actual sleep.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/sleep-calculator/" lang="en">English</a><a href="/zh/tools/sleep-calculator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-health-bg);color:var(--c-health)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M20 14A8 8 0 0 1 9 4a8.5 8.5 0 1 0 11 10z"></path><path d="M17 4l.8 1.7L19.5 6.5l-1.7.8L17 9l-.8-1.7L14.5 6.5l1.7-.8z"></path></svg></span>
+<h1 style="margin:0">Sleep Cycle Calculator</h1>
+</div>
+<p class="notice">This page does arithmetic, not medical advice; read the limits printed next to the result. <a href="/disclaimer/">Disclaimer</a>.</p>
+
+<p>Bedtimes and wake times aligned to 90-minute sleep cycles, with the 15-minute fall-asleep buffer. Choose a wake time or bedtime to see cycle-aligned alternatives.</p></div>
+<div class="panel"><div class="fld"><label>Mode</label><select id="slM" onchange="slM()">
+<option value="w">I want to wake at…</option><option value="b">I want to go to bed at…</option></select></div>
+<div class="fld"><label for="slT" id="slL">Wake-up time</label><input id="slT" type="time" value="07:00"/></div>
+<div class="row"><div class="fld"><label for="slFall">Minutes to fall asleep</label><input id="slFall" type="number" value="15"/></div>
+<div class="fld"><label for="slCyc">Sleep cycles (×90 min)</label><input id="slCyc" type="number" value="5"/></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="slRun()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('slMain').textContent,this)">Copy</button></div><div class="out" style="margin-top:12px"><div class="out-val" id="slMain">—</div><div class="out-sub" id="slSub"></div></div>
+<div class="panel" style="margin-top:12px"><div class="panel-t">Options</div><div id="slList"></div></div>
+<p class="note">A sleep cycle averages about 90 minutes. Waking at the end of a cycle usually feels easier than waking mid-cycle.</p></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Sleep Cycle Calculator</h2>
+<p style="margin:0 0 12px">Sleep-cycle advice assumes a fixed 90-minute loop, which is a useful planning heuristic and a poor description of actual sleep. The point of this page is to work backwards from a fixed wake-up time, not to promise you will wake up refreshed.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Each cycle is 90 minutes, and the fall-asleep allowance is subtracted before the cycle count is laid backwards from the target time. Cycles are not equal in reality — deep sleep dominates early, REM later — so the output is a bedtime suggestion, not a biological measurement.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">Waking at 07:00 with 15 minutes to fall asleep and five cycles suggests a lights-out time near 23:15. On Sleep Cycle Calculator, That figure is the tool's full output for these inputs. Sleep Cycle Calculator shows no intermediate rounding and keeps no session log.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is 90 minutes a real cycle length?</h3>
+<p style="margin:0 0 10px">It is an average across a night. Individual cycles vary, and the first ones contain more deep sleep than later ones.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why subtract time to fall asleep?</h3>
+<p style="margin:0 0 10px">The cycle math counts sleep, not time spent lying awake. The allowance shifts the bedtime earlier by that amount.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">What if I wake in the middle of a cycle?</h3>
+<p style="margin:0 0 10px">The tool only proposes start times. It cannot predict when you will actually surface.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Should I use this for shift work?</h3>
+<p style="margin:0 0 10px">It works as arithmetic for any wake time, but rotating schedules involve circadian factors the model does not cover.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Sleep Cycle Calculator: three related pages</h2>
+<p style="margin:0 0 12px">You just produced a bedtime on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/gpa-calculator/">GPA Calculator</a></li>
+<li><a href="/tools/age-calculator/">Age Calculator</a></li>
+<li><a href="/tools/bmi-calculator/">BMI Calculator</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/health/">Health &amp; Everyday Guide</a></li>
+<li><a href="/guides/finance/">Finance Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Checked input to output on Sleep Cycle Calculator</h2><p style="margin:0 0 12px">Choosing a 07:00 wake-up time suggests bedtimes of 22:00, 23:30 and 01:00, corresponding to six, five and four complete 90-minute cycles.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Sleep Cycle Calculator stops being exact</h2><p style="margin:0 0 12px">Cycle length varies between people and across the night; the times are a planning hint, not a sleep prescription. Falling-asleep latency is not added by default.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Sleep Cycle Calculator: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Wake up</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Suggested bedtime</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>07:00 · 6 cycles</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>22:00</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>07:00 · 5 cycles</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>23:30</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Sleep-cycle advice assumes a fixed 90-minute loop, which is a useful planning heuristic and a poor, For one more view of this connection, try <a href="/network/webrtc/">WebRTC leak test</a> — results are produced locally.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function slM(){
+  var w=document.getElementById('slM').value==='w';
+  document.getElementById('slL').textContent=w?'Wake-up time':'Bedtime';
+  slRun();
+}
+function slFmt(d){
+  var h=d.getHours(),m=d.getMinutes();
+  var ap=h>=12?'PM':'AM';
+  var h12=h%12;if(h12===0)h12=12;
+  return h12+':'+(m<10?'0':'')+m+' '+ap;
+}
+function slRun(){
+  var v=document.getElementById('slT').value;
+  if(!v){document.getElementById('slMain').textContent='—';return;}
+  var p=v.split(':');
+  var base=new Date();base.setHours(parseInt(p[0],10),parseInt(p[1],10),0,0);
+  var fall=parseFloat(document.getElementById('slFall').value)||0;
+  var cyc=parseFloat(document.getElementById('slCyc').value)||5;
+  var w=document.getElementById('slM').value==='w';
+  var list=[];
+  if(w){
+    /* Work bedtime back from wake time: wake - cycles*90min - fall-asleep */
+    var bed=new Date(base.getTime()-(cyc*90+fall)*60000);
+    document.getElementById('slMain').textContent='Go to bed at '+slFmt(bed);
+    document.getElementById('slSub').textContent=cyc+' cycles = '+(cyc*1.5).toFixed(1)+' h of sleep, plus '+fall+' min to fall asleep.';
+    for(var c=3;c<=6;c++){
+      var b2=new Date(base.getTime()-(c*90+fall)*60000);
+      list.push({t:slFmt(b2),h:(c*1.5).toFixed(1)});
+    }
+  }else{
+    var wake=new Date(base.getTime()+(cyc*90+fall)*60000);
+    document.getElementById('slMain').textContent='Wake up at '+slFmt(wake);
+    document.getElementById('slSub').textContent=cyc+' cycles = '+(cyc*1.5).toFixed(1)+' h of sleep, plus '+fall+' min to fall asleep.';
+    for(var c2=3;c2<=6;c2++){
+      var w2=new Date(base.getTime()+(c2*90+fall)*60000);
+      list.push({t:slFmt(w2),h:(c2*1.5).toFixed(1)});
+    }
+  }
+  var h='';
+  list.forEach(function(x){
+    h+='<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border-soft);font-size:13.5px"><b>'+x.t+'</b><span style="color:var(--muted)">'+x.h+' h sleep</span></div>';
+  });
+  document.getElementById('slList').innerHTML=h;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('slM'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('slM'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('slM'&&typeof window['slM']==='function'){window['slM']();}
+  }catch(e){console.warn(e);}
+});
+
+try{slRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

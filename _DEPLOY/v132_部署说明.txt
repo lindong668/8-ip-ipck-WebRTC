@@ -1,0 +1,37 @@
+v1.32 部署说明 · 配图收口
+============================
+包：hub_v1.32_配图收口_直接覆盖仓库.zip
+全量核对包：hub_v1.32_真正全量源码包_含IP离线库_给TRAE核.zip
+
+【这版只改静态层】
+  112 个工具页 HTML（删 figure.tool-shot）
+  assets/shots/en|zh/ 共 112 张 PNG 删除
+  assets/shots/home-capabilities.png 删除
+  assets/assets/hub.css（删 .tool-shot 段，补 dialog 样式）
+  assets/assets/js/lightbox.js（新增，1.2 KB）
+  86 个文章页 HTML（裸图链接 → 站内弹层）
+  guides 索引中英 2 页（figure 移出卡片链接）
+  src/index.js + src/ipck-handler.js（仅 BUILD_ID / BUILD_DATE / BUILD_SHA）
+
+【部署前】
+1. 整包覆盖进 8-ip-ipck-WebRTC 仓库根目录（全选、覆盖选「是」）
+2. **别用 git add -A**：先看 git status --short
+   - D 开头行数必须为 0（三个 .github/workflows/*.yml 必须都在）
+   - 本次会正常出现 112 张 PNG 的 D 行（这些是刻意删除），其余 D 行不能有
+   - 中文乱码 ?? 文件先清掉
+3. 别清空 assets/、别删 assets/geo/（精简包里是 README 占位，仓库里是完整库）
+4. 本地先跑：python3 tools/check_release.py  → RESULT: PASS
+
+【推完验证（5 条）】
+curl -s https://hub.piccalc.com/version.txt
+  → BUILD_ID=HUB-V132-20261203 / GEO_VERSION / GEO_ROWS / BUILD_SHA=2944a833
+curl -sI https://hub.piccalc.com/assets/js/lightbox.js        → 200
+curl -sI https://hub.piccalc.com/shots/zh/base64-tool.png     → 404（已删，正常）
+curl -s https://hub.piccalc.com/zh/tools/base64-tool/ | findstr tool-shot   → 无输出
+浏览器打开 /zh/lab/public-resolvers/，点文章插图
+  → 当前页弹大图，地址栏不变，Esc / 点背景关闭；新标签页不再出现
+
+【不用动】
+- 211 条 301：两个 CF 账号 Worker 独立，URL 集合没变，不用重新部署、不用重做包
+- GSC：sitemap 仍 232 条，不用重交；「更改地址」工具仍别提交
+- 旧站 4 个 GSC 资源已删，不用恢复

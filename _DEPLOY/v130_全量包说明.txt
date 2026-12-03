@@ -1,0 +1,84 @@
+v1.30 真正全量源码包 · 给 TRAE 核对用
+==========================================
+生成日期：2026-12-03
+基线：hub_v1.30_全维排查整改_直接覆盖仓库.zip（10,549,343 B / 699 文件）
+
+【这个包和之前那 10.5 MB 精简包差在哪 —— 只差 4 处】
+1. assets/geo/ 从「只有 README.txt 占位」换成真实全量 IP 离线库
+   - 311 个文件 / 360.43 MB（解压后）
+   - idx/ 221 个、idx6/ 88 个（含子片目录）、meta.json、dict.json
+2. 删掉 assets/geo/README.txt（精简包里那句「刻意不重复打包」的说明，全量包不适用）
+3. wrangler.toml 两处注释数字：289 个文件 -> 311 个文件（对齐实物）
+4. src/index.js 一处注释：413 MB -> 360 MB（对齐实物）
+5. 新增本说明文件
+除此以外，全部文件与 v1.30 精简包逐字节一致（已从 zip 直接复制，未改内容）。
+
+【IP 库来源与版本（可核对，不是编造）】
+  provider      : DB-IP Lite (City-Lite + ASN-Lite)
+  licence       : CC BY 4.0
+  attribution   : IP Geolocation by DB-IP / https://db-ip.com/
+  version       : 2026-11  (buildMonth 2026-11)
+  fetchedAt     : 2026-11-14T15:24:10.454Z
+  sourceUrl     : https://github.com/sapics/ip-location-db/releases/latest
+  rowCount      : 5,374,675  (IPv6 5,374,675)
+  shardCount    : 309  (IPv6 309)
+  mode/encoded  : shard6 / True
+  checksum      : 7e9bfa789c4b992e
+  columns       : ['ip_start', 'ip_end', 'country', 'region', 'asn', 'org']
+  dict.json     : 2,598,126 B，countries / regions / asns / orgs 四张编码字典
+
+【代码与数据契约（TRAE 可重点核这一条）】
+  src/core/geodb.js 读 /geo/meta.json -> 校验 status=ready、mode=shard6、encoded=true
+  再读 /geo/dict.json 解编码，按 meta.parts 路由到 /geo/idx/NNN.json 与 /geo/idx6/XX.json
+  idx/001.json 首行示例：[16777216, 16777471, 0, 0, 0, 0]
+  = [ip_start, ip_end, country_idx, region_idx, asn_idx, org_idx]
+  src/index.js 对 /geo/* 返回 immutable 长缓存；robots.txt 已 Disallow: /geo/
+  /api/* 仍 no-store（隐私承诺未动）
+
+【包里有什么（全部，无精简）】
+  wrangler.toml / src/（17 个 js，含 core/、data/）/ assets/（235 HTML、
+  112 张截图、247 面国旗 SVG、CSS/JS/运行时、404、sitemap.xml、robots.txt、
+  ads.txt、favicon、og.png、lab 原始 CSV/JSON、完整 assets/geo/）
+  tools/（构建、采集、sitemap、验证脚本）/ .github/workflows/ 三个 /
+  _DEPLOY/（211 条 301 清单、分账号 CSV、验收脚本、部署说明）/ _VERIFY/（本轮证据）
+
+【不含什么，如实说】
+  .git/ 对象库：那是 Git 版本历史，不是源码；沙盒里也没有该仓库的 .git。
+  桌面「合并包」里那 194 MB .git 与 71 MB 历史 _VERIFY 过程存档不在此包内。
+  若 TRAE 同时对着桌面工作区核，请只比对本包内的路径，别把工作区残留算成站点问题。
+
+【部署注意】
+  整包覆盖进 8-ip-ipck-WebRTC 仓库即可，整个 src/ 一起提交。
+  不要清空 assets/、不要删 assets/geo/；git status 里 D 开头行数必须为 0。
+  URL 集合未变（232 条），211 条 301 不用重做、两个 CF 账号不用动、GSC 不用重交。
+
+【解压后实测（本包已跑过，不是只扫 zip）】
+  CRC testzip          : None（全好）
+  entries / 解压体积    : 1010 个 / 377.73 MB
+  包内自检              : tools/v127_verify_static.py -> RESULT: PASS
+  全维终检              : 30 断言 / PASS 30 / FAIL 0
+  Worker 运行时断言     : 92 断言 / PASS 92 / FAIL 0
+  /geo/* immutable      : True；robots.txt 已 Disallow /geo/；/api/* 仍 no-store
+  真实 IP 归属查询（直接调 src/core/geodb.js 的 lookup，读本包 assets/geo/）：
+    8.8.8.8              -> US / California / AS15169 / Google LLC
+    1.1.1.1              -> AU / New South Wales / AS13335 / Cloudflare, Inc.
+    114.114.114.114      -> CN / Shandong / AS137702 / China Telecom
+    2001:4860:4860::8888 -> US / California / AS15169 / Google LLC（IPv6 分支）
+  以上证明库文件不是摆设，IPv4 / IPv6 两条索引都能查出真实归属。
+
+【给 TRAE 的核对提示】
+  重点核：src/core/geodb.js 与 assets/geo/meta.json 的字段契约、
+  232 条 URL 的元信息全链路、8 个 Worker 动态页渲染输出、
+  211 条 301 目标、/version.txt 与安全头、robots / sitemap。
+  已知合理例外（别当问题报）：
+  - assets/geo/ 下 311 个 JSON 是数据集，不是源码文本，别按 HTML/JS 规范扫
+  - src/dns-handler.js 2.26 MB 含 34 语言字典，罗马尼亚语 Î/ț/ș 是合法 UTF-8
+  - Lorem Ipsum 工具页与 HTML 实体教学页里的示例字符串是内容，不是残留
+  - 分类页与工具索引展示同一张工具卡片，属合理复用
+  - 404 页与 8 个动态页静态壳的 H2/词数偏少，是结构例外
+  - sitemap 0 lastmod 是既定口径（不编日期、不要 200 条同日），不是遗漏
+
+【别踩】
+  别用 assets/geo/README.txt 判断库是否完整 —— 全量包里这个文件已删除，
+  判据是 assets/geo/meta.json 存在且 status=ready、idx/ 与 idx6/ 有分片。
+  DB-IP Lite 需保留 CC BY 4.0 署名与回链，站内 footer / about / privacy / terms 已有。

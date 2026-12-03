@@ -1,0 +1,212 @@
+group,source,target,src_fn,tgt_fn,src_h1,tgt_h1,sem,note
+C_工具分类页,https://box.599568.xyz/category/convert.html,https://hub.piccalc.com/tools/category/convert/,convert,convert,Converters,Converters,一致,分类页；与 guides 同名但内容不同，勿合并
+C_工具分类页,https://box.599568.xyz/category/finance.html,https://hub.piccalc.com/tools/category/finance/,finance,finance,Finance,Finance,一致,分类页；与 guides 同名但内容不同，勿合并
+C_工具分类页,https://box.599568.xyz/category/generate.html,https://hub.piccalc.com/tools/category/generate/,generate,generate,Generators,Generators,一致,分类页；与 guides 同名但内容不同，勿合并
+C_工具分类页,https://box.599568.xyz/category/health.html,https://hub.piccalc.com/tools/category/health/,health,health,Health & Everyday,Health & Everyday,一致,分类页；与 guides 同名但内容不同，勿合并
+C_工具分类页,https://box.599568.xyz/category/text.html,https://hub.piccalc.com/tools/category/text/,text,text,Text & Code,Text & Code,一致,分类页；与 guides 同名但内容不同，勿合并
+D_分类指南,https://box.599568.xyz/guides/convert.html,https://hub.piccalc.com/guides/convert/,convert,convert,Complete guide to Converters,"The same quantity, measured with a different ruler",一致,分类指南；与 category 同名但内容不同，勿合并
+D_分类指南,https://box.599568.xyz/guides/finance.html,https://hub.piccalc.com/guides/finance/,finance,finance,Complete guide to Finance,How one sum of money gets rewritten on its way to you,一致,分类指南；与 category 同名但内容不同，勿合并
+D_分类指南,https://box.599568.xyz/guides/generate.html,https://hub.piccalc.com/guides/generate/,generate,generate,Complete guide to Generators,What happens after you click Generate,一致,分类指南；与 category 同名但内容不同，勿合并
+D_分类指南,https://box.599568.xyz/guides/health.html,https://hub.piccalc.com/guides/health/,health,health,Complete guide to Health & Everyday,An estimate is not a diagnosis,一致,分类指南；与 category 同名但内容不同，勿合并
+D_分类指南,https://box.599568.xyz/guides/text.html,https://hub.piccalc.com/guides/text/,text,text,Complete guide to Text & Code,Converted is not validated,一致,分类指南；与 category 同名但内容不同，勿合并
+I_首页与模块入口,https://box.599568.xyz/index.html,https://hub.piccalc.com/,home,home,Stop hunting fora website thatdoes one small thing.,See what the network actually returns,一致,首页
+H_合规页,https://box.599568.xyz/pages/about.html,https://hub.piccalc.com/about/,about,about,About Utilixo Tools,About Doviren,一致,合规页；与 nav 多对一，语义一致允许
+H_合规页,https://box.599568.xyz/pages/contact.html,https://hub.piccalc.com/contact/,contact,contact,Contact,Contact,一致,合规页；与 nav 多对一，语义一致允许
+H_合规页,https://box.599568.xyz/pages/disclaimer.html,https://hub.piccalc.com/disclaimer/,disclaimer,disclaimer,Disclaimer,Disclaimer,一致,合规页；与 nav 多对一，语义一致允许
+H_合规页,https://box.599568.xyz/pages/privacy.html,https://hub.piccalc.com/privacy/,privacy,privacy,Privacy Policy,Privacy Policy,一致,合规页；与 nav 多对一，语义一致允许
+H_合规页,https://box.599568.xyz/pages/terms.html,https://hub.piccalc.com/terms/,terms,terms,Terms of Use,Terms of Use,一致,合规页；与 nav 多对一，语义一致允许
+A_56工具页,https://box.599568.xyz/tools/age-calculator.html,https://hub.piccalc.com/tools/age-calculator/,age-calculator,age-calculator,Age Calculator,Age Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/base64-tool.html,https://hub.piccalc.com/tools/base64-tool/,base64-tool,base64-tool,Base64 Encode / Decode,Base64 Encode / Decode,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/bmi-calculator.html,https://hub.piccalc.com/tools/bmi-calculator/,bmi-calculator,bmi-calculator,BMI Calculator,BMI Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/box-shadow-generator.html,https://hub.piccalc.com/tools/box-shadow-generator/,box-shadow-generator,box-shadow-generator,CSS Box-Shadow Generator,CSS Box-Shadow Generator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/calorie-calculator.html,https://hub.piccalc.com/tools/calorie-calculator/,calorie-calculator,calorie-calculator,Calorie & TDEE Calculator,Calorie & TDEE Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/coin-flip.html,https://hub.piccalc.com/tools/coin-flip/,coin-flip,coin-flip,Coin Flip,Coin Flip,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/color-converter.html,https://hub.piccalc.com/tools/color-converter/,color-converter,color-converter,Color Converter,Color Converter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/color-picker.html,https://hub.piccalc.com/tools/color-picker/,color-picker,color-picker,Color Picker,Color Picker,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/compound-interest.html,https://hub.piccalc.com/tools/compound-interest/,compound-interest,compound-interest,Compound Interest Calculator,Compound Interest Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/csv-json-converter.html,https://hub.piccalc.com/tools/csv-json-converter/,csv-json-converter,csv-json-converter,CSV ↔ JSON Converter,CSV ↔ JSON Converter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/data-storage-converter.html,https://hub.piccalc.com/tools/data-storage-converter/,data-storage-converter,data-storage-converter,Data Storage Converter,Data Storage Converter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/date-difference.html,https://hub.piccalc.com/tools/date-difference/,date-difference,date-difference,Date Difference Calculator,Date Difference Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/dice-roller.html,https://hub.piccalc.com/tools/dice-roller/,dice-roller,dice-roller,Dice Roller,Dice Roller,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/discount-calculator.html,https://hub.piccalc.com/tools/discount-calculator/,discount-calculator,discount-calculator,Discount Calculator,Discount Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/due-date-calculator.html,https://hub.piccalc.com/tools/due-date-calculator/,due-date-calculator,due-date-calculator,Pregnancy Due Date Calculator,Pregnancy Due Date Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/duplicate-line-remover.html,https://hub.piccalc.com/tools/duplicate-line-remover/,duplicate-line-remover,duplicate-line-remover,Duplicate Line Remover,Duplicate Line Remover,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/favicon-generator.html,https://hub.piccalc.com/tools/favicon-generator/,favicon-generator,favicon-generator,Favicon Generator,Favicon Generator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/gpa-calculator.html,https://hub.piccalc.com/tools/gpa-calculator/,gpa-calculator,gpa-calculator,GPA Calculator,GPA Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/grade-calculator.html,https://hub.piccalc.com/tools/grade-calculator/,grade-calculator,grade-calculator,Grade Calculator,Grade Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/hash-generator.html,https://hub.piccalc.com/tools/hash-generator/,hash-generator,hash-generator,Hash Generator,Hash Generator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/html-entity.html,https://hub.piccalc.com/tools/html-entity/,html-entity,html-entity,HTML Entity Converter,HTML Entity Converter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/image-compressor.html,https://hub.piccalc.com/tools/image-compressor/,image-compressor,image-compressor,Image Compressor,Image Compressor,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/image-to-base64.html,https://hub.piccalc.com/tools/image-to-base64/,image-to-base64,image-to-base64,Image to Base64,Image to Base64,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/json-formatter.html,https://hub.piccalc.com/tools/json-formatter/,json-formatter,json-formatter,JSON Formatter & Validator,JSON Formatter & Validator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/json-to-typescript.html,https://hub.piccalc.com/tools/json-to-typescript/,json-to-typescript,json-to-typescript,JSON to TypeScript Converter,JSON to TypeScript Converter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/jwt-decoder.html,https://hub.piccalc.com/tools/jwt-decoder/,jwt-decoder,jwt-decoder,JWT Decoder,JWT Decoder,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/loan-calculator.html,https://hub.piccalc.com/tools/loan-calculator/,loan-calculator,loan-calculator,Loan / EMI Calculator,Loan / EMI Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/lorem-ipsum.html,https://hub.piccalc.com/tools/lorem-ipsum/,lorem-ipsum,lorem-ipsum,Lorem Ipsum Generator,Lorem Ipsum Generator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/markdown-to-html.html,https://hub.piccalc.com/tools/markdown-to-html/,markdown-to-html,markdown-to-html,Markdown to HTML,Markdown to HTML,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/meta-tag-generator.html,https://hub.piccalc.com/tools/meta-tag-generator/,meta-tag-generator,meta-tag-generator,Meta Tag Generator,Meta Tag Generator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/mortgage-calculator.html,https://hub.piccalc.com/tools/mortgage-calculator/,mortgage-calculator,mortgage-calculator,Mortgage Calculator,Mortgage Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/number-base-converter.html,https://hub.piccalc.com/tools/number-base-converter/,number-base-converter,number-base-converter,Number Base Converter,Number Base Converter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/number-to-words.html,https://hub.piccalc.com/tools/number-to-words/,number-to-words,number-to-words,Number to Words,Number to Words,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/password-generator.html,https://hub.piccalc.com/tools/password-generator/,password-generator,password-generator,Password Generator,Password Generator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/percentage-calculator.html,https://hub.piccalc.com/tools/percentage-calculator/,percentage-calculator,percentage-calculator,Percentage Calculator,Percentage Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/qr-code-generator.html,https://hub.piccalc.com/tools/qr-code-generator/,qr-code-generator,qr-code-generator,QR Code Generator,QR Code Generator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/random-name-picker.html,https://hub.piccalc.com/tools/random-name-picker/,random-name-picker,random-name-picker,Random Name Picker Wheel,Random Name Picker Wheel,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/regex-tester.html,https://hub.piccalc.com/tools/regex-tester/,regex-tester,regex-tester,Regex Tester,Regex Tester,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/roi-calculator.html,https://hub.piccalc.com/tools/roi-calculator/,roi-calculator,roi-calculator,ROI & Break-even Calculator,ROI & Break-even Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/salary-calculator.html,https://hub.piccalc.com/tools/salary-calculator/,salary-calculator,salary-calculator,Salary & Hourly Converter,Salary & Hourly Converter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/sleep-calculator.html,https://hub.piccalc.com/tools/sleep-calculator/,sleep-calculator,sleep-calculator,Sleep Cycle Calculator,Sleep Cycle Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/slug-generator.html,https://hub.piccalc.com/tools/slug-generator/,slug-generator,slug-generator,Slug Generator,Slug Generator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/speed-converter.html,https://hub.piccalc.com/tools/speed-converter/,speed-converter,speed-converter,Speed Converter,Speed Converter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/sql-formatter.html,https://hub.piccalc.com/tools/sql-formatter/,sql-formatter,sql-formatter,SQL Formatter,SQL Formatter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/text-case-converter.html,https://hub.piccalc.com/tools/text-case-converter/,text-case-converter,text-case-converter,Text Case Converter,Text Case Converter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/text-diff.html,https://hub.piccalc.com/tools/text-diff/,text-diff,text-diff,Text Diff Checker,Text Diff Checker,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/time-card-calculator.html,https://hub.piccalc.com/tools/time-card-calculator/,time-card-calculator,time-card-calculator,Time Card & Work Hours Calculator,Time Card & Work Hours Calculator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/timestamp-converter.html,https://hub.piccalc.com/tools/timestamp-converter/,timestamp-converter,timestamp-converter,Unix Timestamp Converter,Unix Timestamp Converter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/timezone-converter.html,https://hub.piccalc.com/tools/timezone-converter/,timezone-converter,timezone-converter,Time Zone Converter,Time Zone Converter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/tip-calculator.html,https://hub.piccalc.com/tools/tip-calculator/,tip-calculator,tip-calculator,Tip Calculator & Bill Splitter,Tip Calculator & Bill Splitter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/unit-converter.html,https://hub.piccalc.com/tools/unit-converter/,unit-converter,unit-converter,Unit Converter,Unit Converter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/url-encoder.html,https://hub.piccalc.com/tools/url-encoder/,url-encoder,url-encoder,URL Encoder / Decoder,URL Encoder / Decoder,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/uuid-generator.html,https://hub.piccalc.com/tools/uuid-generator/,uuid-generator,uuid-generator,UUID Generator,UUID Generator,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/word-counter.html,https://hub.piccalc.com/tools/word-counter/,word-counter,word-counter,Word & Character Counter,Word & Character Counter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/xml-formatter.html,https://hub.piccalc.com/tools/xml-formatter/,xml-formatter,xml-formatter,XML Formatter,XML Formatter,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/tools/yaml-json-converter.html,https://hub.piccalc.com/tools/yaml-json-converter/,yaml-json-converter,yaml-json-converter,YAML ↔ JSON Converter,YAML ↔ JSON Converter,一致,真·在线工具（含 input）
+C_工具分类页,https://box.599568.xyz/zh/category/convert.html,https://hub.piccalc.com/zh/tools/category/convert/,convert,convert,单位换算,单位换算,一致,分类页；与 guides 同名但内容不同，勿合并
+C_工具分类页,https://box.599568.xyz/zh/category/finance.html,https://hub.piccalc.com/zh/tools/category/finance/,finance,finance,财务计算,财务计算,一致,分类页；与 guides 同名但内容不同，勿合并
+C_工具分类页,https://box.599568.xyz/zh/category/generate.html,https://hub.piccalc.com/zh/tools/category/generate/,generate,generate,生成与实用工具,生成与实用工具,一致,分类页；与 guides 同名但内容不同，勿合并
+C_工具分类页,https://box.599568.xyz/zh/category/health.html,https://hub.piccalc.com/zh/tools/category/health/,health,health,健康与生活,健康与生活,一致,分类页；与 guides 同名但内容不同，勿合并
+C_工具分类页,https://box.599568.xyz/zh/category/text.html,https://hub.piccalc.com/zh/tools/category/text/,text,text,文本与代码,文本与代码,一致,分类页；与 guides 同名但内容不同，勿合并
+D_分类指南,https://box.599568.xyz/zh/guides/convert.html,https://hub.piccalc.com/zh/guides/convert/,convert,convert,单位换算工具完整指南,同一个数，换一套尺子就不一样了,一致,分类指南；与 category 同名但内容不同，勿合并
+D_分类指南,https://box.599568.xyz/zh/guides/finance.html,https://hub.piccalc.com/zh/guides/finance/,finance,finance,财务计算工具完整指南,一笔钱从报价到到手，中间会被哪几个口径改掉,一致,分类指南；与 category 同名但内容不同，勿合并
+D_分类指南,https://box.599568.xyz/zh/guides/generate.html,https://hub.piccalc.com/zh/guides/generate/,generate,generate,生成与实用工具工具完整指南,按一下生成之后，谁负责,一致,分类指南；与 category 同名但内容不同，勿合并
+D_分类指南,https://box.599568.xyz/zh/guides/health.html,https://hub.piccalc.com/zh/guides/health/,health,health,健康与生活工具完整指南,身体给的是区间，不是判决,一致,分类指南；与 category 同名但内容不同，勿合并
+D_分类指南,https://box.599568.xyz/zh/guides/text.html,https://hub.piccalc.com/zh/guides/text/,text,text,文本与代码工具完整指南,内容没变，不代表意思没变,一致,分类指南；与 category 同名但内容不同，勿合并
+I_首页与模块入口,https://box.599568.xyz/zh/index.html,https://hub.piccalc.com/zh/,home,zh,56 个在线工具，打开就能用。不用下载。,看网络实际返回了什么,一致(首页/模块入口),首页
+H_合规页,https://box.599568.xyz/zh/pages/about.html,https://hub.piccalc.com/zh/about/,about,about,关于我们,关于本站,一致,合规页；与 nav 多对一，语义一致允许
+H_合规页,https://box.599568.xyz/zh/pages/contact.html,https://hub.piccalc.com/zh/contact/,contact,contact,联系我们,联系,一致,合规页；与 nav 多对一，语义一致允许
+H_合规页,https://box.599568.xyz/zh/pages/disclaimer.html,https://hub.piccalc.com/zh/disclaimer/,disclaimer,disclaimer,免责声明,免责声明,一致,合规页；与 nav 多对一，语义一致允许
+H_合规页,https://box.599568.xyz/zh/pages/privacy.html,https://hub.piccalc.com/zh/privacy/,privacy,privacy,隐私政策,隐私政策,一致,合规页；与 nav 多对一，语义一致允许
+H_合规页,https://box.599568.xyz/zh/pages/terms.html,https://hub.piccalc.com/zh/terms/,terms,terms,服务条款,使用条款,一致,合规页；与 nav 多对一，语义一致允许
+A_56工具页,https://box.599568.xyz/zh/tools/age-calculator.html,https://hub.piccalc.com/zh/tools/age-calculator/,age-calculator,age-calculator,年龄计算器,年龄计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/base64-tool.html,https://hub.piccalc.com/zh/tools/base64-tool/,base64-tool,base64-tool,Base64 编码解码工具,Base64 编码解码工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/bmi-calculator.html,https://hub.piccalc.com/zh/tools/bmi-calculator/,bmi-calculator,bmi-calculator,BMI 身体质量指数计算器,BMI 身体质量指数计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/box-shadow-generator.html,https://hub.piccalc.com/zh/tools/box-shadow-generator/,box-shadow-generator,box-shadow-generator,CSS 阴影生成器,CSS 阴影生成器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/calorie-calculator.html,https://hub.piccalc.com/zh/tools/calorie-calculator/,calorie-calculator,calorie-calculator,卡路里与每日消耗计算器,卡路里与每日消耗计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/coin-flip.html,https://hub.piccalc.com/zh/tools/coin-flip/,coin-flip,coin-flip,抛硬币,抛硬币,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/color-converter.html,https://hub.piccalc.com/zh/tools/color-converter/,color-converter,color-converter,颜色转换器,颜色转换器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/color-picker.html,https://hub.piccalc.com/zh/tools/color-picker/,color-picker,color-picker,取色器,取色器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/compound-interest.html,https://hub.piccalc.com/zh/tools/compound-interest/,compound-interest,compound-interest,复利计算器,复利计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/csv-json-converter.html,https://hub.piccalc.com/zh/tools/csv-json-converter/,csv-json-converter,csv-json-converter,CSV 与 JSON 互转工具,CSV 与 JSON 互转工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/data-storage-converter.html,https://hub.piccalc.com/zh/tools/data-storage-converter/,data-storage-converter,data-storage-converter,数据存储单位换算器,数据存储单位换算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/date-difference.html,https://hub.piccalc.com/zh/tools/date-difference/,date-difference,date-difference,日期间隔计算器,日期间隔计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/dice-roller.html,https://hub.piccalc.com/zh/tools/dice-roller/,dice-roller,dice-roller,骰子模拟器,骰子模拟器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/discount-calculator.html,https://hub.piccalc.com/zh/tools/discount-calculator/,discount-calculator,discount-calculator,折扣计算器,折扣计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/due-date-calculator.html,https://hub.piccalc.com/zh/tools/due-date-calculator/,due-date-calculator,due-date-calculator,预产期计算器,预产期计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/duplicate-line-remover.html,https://hub.piccalc.com/zh/tools/duplicate-line-remover/,duplicate-line-remover,duplicate-line-remover,重复行去重工具,重复行去重工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/favicon-generator.html,https://hub.piccalc.com/zh/tools/favicon-generator/,favicon-generator,favicon-generator,网站图标生成器,网站图标生成器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/gpa-calculator.html,https://hub.piccalc.com/zh/tools/gpa-calculator/,gpa-calculator,gpa-calculator,GPA 平均绩点计算器,GPA 平均绩点计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/grade-calculator.html,https://hub.piccalc.com/zh/tools/grade-calculator/,grade-calculator,grade-calculator,成绩计算器,成绩计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/hash-generator.html,https://hub.piccalc.com/zh/tools/hash-generator/,hash-generator,hash-generator,哈希值生成器,哈希值生成器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/html-entity.html,https://hub.piccalc.com/zh/tools/html-entity/,html-entity,html-entity,HTML 实体转换工具,HTML 实体转换工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/image-compressor.html,https://hub.piccalc.com/zh/tools/image-compressor/,image-compressor,image-compressor,图片压缩工具,图片压缩工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/image-to-base64.html,https://hub.piccalc.com/zh/tools/image-to-base64/,image-to-base64,image-to-base64,图片转 Base64,图片转 Base64,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/json-formatter.html,https://hub.piccalc.com/zh/tools/json-formatter/,json-formatter,json-formatter,JSON 格式化与校验工具,JSON 格式化与校验工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/json-to-typescript.html,https://hub.piccalc.com/zh/tools/json-to-typescript/,json-to-typescript,json-to-typescript,JSON 转 TypeScript 工具,JSON 转 TypeScript 工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/jwt-decoder.html,https://hub.piccalc.com/zh/tools/jwt-decoder/,jwt-decoder,jwt-decoder,JWT 解析工具,JWT 解析工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/loan-calculator.html,https://hub.piccalc.com/zh/tools/loan-calculator/,loan-calculator,loan-calculator,贷款与月供计算器,贷款与月供计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/lorem-ipsum.html,https://hub.piccalc.com/zh/tools/lorem-ipsum/,lorem-ipsum,lorem-ipsum,占位文本生成器,占位文本生成器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/markdown-to-html.html,https://hub.piccalc.com/zh/tools/markdown-to-html/,markdown-to-html,markdown-to-html,Markdown 转 HTML,Markdown 转 HTML,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/meta-tag-generator.html,https://hub.piccalc.com/zh/tools/meta-tag-generator/,meta-tag-generator,meta-tag-generator,Meta 标签生成器,Meta 标签生成器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/mortgage-calculator.html,https://hub.piccalc.com/zh/tools/mortgage-calculator/,mortgage-calculator,mortgage-calculator,房贷计算器,房贷计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/number-base-converter.html,https://hub.piccalc.com/zh/tools/number-base-converter/,number-base-converter,number-base-converter,进制转换器,进制转换器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/number-to-words.html,https://hub.piccalc.com/zh/tools/number-to-words/,number-to-words,number-to-words,数字转英文单词,数字转英文单词,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/password-generator.html,https://hub.piccalc.com/zh/tools/password-generator/,password-generator,password-generator,密码生成器,密码生成器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/percentage-calculator.html,https://hub.piccalc.com/zh/tools/percentage-calculator/,percentage-calculator,percentage-calculator,百分比计算器,百分比计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/qr-code-generator.html,https://hub.piccalc.com/zh/tools/qr-code-generator/,qr-code-generator,qr-code-generator,二维码生成器,二维码生成器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/random-name-picker.html,https://hub.piccalc.com/zh/tools/random-name-picker/,random-name-picker,random-name-picker,随机点名转盘,随机点名转盘,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/regex-tester.html,https://hub.piccalc.com/zh/tools/regex-tester/,regex-tester,regex-tester,正则表达式测试工具,正则表达式测试工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/roi-calculator.html,https://hub.piccalc.com/zh/tools/roi-calculator/,roi-calculator,roi-calculator,投资回报与盈亏平衡计算器,投资回报与盈亏平衡计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/salary-calculator.html,https://hub.piccalc.com/zh/tools/salary-calculator/,salary-calculator,salary-calculator,时薪年薪换算器,时薪年薪换算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/sleep-calculator.html,https://hub.piccalc.com/zh/tools/sleep-calculator/,sleep-calculator,sleep-calculator,睡眠周期计算器,睡眠周期计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/slug-generator.html,https://hub.piccalc.com/zh/tools/slug-generator/,slug-generator,slug-generator,URL 别名生成器,URL 别名生成器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/speed-converter.html,https://hub.piccalc.com/zh/tools/speed-converter/,speed-converter,speed-converter,速度换算器,速度换算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/sql-formatter.html,https://hub.piccalc.com/zh/tools/sql-formatter/,sql-formatter,sql-formatter,SQL 格式化工具,SQL 格式化工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/text-case-converter.html,https://hub.piccalc.com/zh/tools/text-case-converter/,text-case-converter,text-case-converter,英文大小写转换工具,英文大小写转换工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/text-diff.html,https://hub.piccalc.com/zh/tools/text-diff/,text-diff,text-diff,文本差异对比工具,文本差异对比工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/time-card-calculator.html,https://hub.piccalc.com/zh/tools/time-card-calculator/,time-card-calculator,time-card-calculator,工时计算器,工时计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/timestamp-converter.html,https://hub.piccalc.com/zh/tools/timestamp-converter/,timestamp-converter,timestamp-converter,Unix 时间戳转换器,Unix 时间戳转换器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/timezone-converter.html,https://hub.piccalc.com/zh/tools/timezone-converter/,timezone-converter,timezone-converter,时区转换器,时区转换器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/tip-calculator.html,https://hub.piccalc.com/zh/tools/tip-calculator/,tip-calculator,tip-calculator,小费与账单分摊计算器,小费与账单分摊计算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/unit-converter.html,https://hub.piccalc.com/zh/tools/unit-converter/,unit-converter,unit-converter,单位换算器,单位换算器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/url-encoder.html,https://hub.piccalc.com/zh/tools/url-encoder/,url-encoder,url-encoder,URL 编码解码工具,URL 编码解码工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/uuid-generator.html,https://hub.piccalc.com/zh/tools/uuid-generator/,uuid-generator,uuid-generator,UUID 生成器,UUID 生成器,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/word-counter.html,https://hub.piccalc.com/zh/tools/word-counter/,word-counter,word-counter,字数与字符统计工具,字数与字符统计工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/xml-formatter.html,https://hub.piccalc.com/zh/tools/xml-formatter/,xml-formatter,xml-formatter,XML 格式化工具,XML 格式化工具,一致,真·在线工具（含 input）
+A_56工具页,https://box.599568.xyz/zh/tools/yaml-json-converter.html,https://hub.piccalc.com/zh/tools/yaml-json-converter/,yaml-json-converter,yaml-json-converter,YAML 与 JSON 互转工具,YAML 与 JSON 互转工具,一致,真·在线工具（含 input）
+H_合规页,https://nav.599568.xyz/about.html,https://hub.piccalc.com/about/,about,about,About This Site,About Doviren,一致,合规页；与 box/pages 多对一，语义一致允许
+H_合规页,https://nav.599568.xyz/contact.html,https://hub.piccalc.com/contact/,contact,contact,Contact Us,Contact,一致,合规页；与 box/pages 多对一，语义一致允许
+H_合规页,https://nav.599568.xyz/disclaimer.html,https://hub.piccalc.com/disclaimer/,disclaimer,disclaimer,Disclaimer,Disclaimer,一致,合规页；与 box/pages 多对一，语义一致允许
+E_长文指南,https://nav.599568.xyz/guides/ai-tools-for-content-creators.html,https://hub.piccalc.com/guides/ai-tools-for-content-creators/,ai-tools-for-content-creators,ai-tools-for-content-creators,AI Tools for Content Creators: What They Are Actually Good At,AI Tools for Content Creators: What They Are Actually Good At,一致,长文指南
+E_长文指南,https://nav.599568.xyz/guides/best-free-background-removers.html,https://hub.piccalc.com/guides/best-free-background-removers/,best-free-background-removers,best-free-background-removers,5 Best Free Background Removers Compared (2026): Which One Should You Use?,5 Best Free Background Removers Compared (2026): Which One Should You Use?,一致,长文指南
+E_长文指南,https://nav.599568.xyz/guides/compress-images-without-losing-quality.html,https://hub.piccalc.com/guides/compress-images-without-losing-quality/,compress-images-without-losing-quality,compress-images-without-losing-quality,How to Compress Images Without Losing Quality: A Practical Guide,How to Compress Images Without Losing Quality: A Practical Guide,一致,长文指南
+E_长文指南,https://nav.599568.xyz/guides/developer-tools-that-save-time.html,https://hub.piccalc.com/guides/developer-tools-that-save-time/,developer-tools-that-save-time,developer-tools-that-save-time,8 Online Developer Tools That Save Real Time (No Installation),8 Online Developer Tools That Save Real Time (No Installation),一致,长文指南
+E_长文指南,https://nav.599568.xyz/guides/free-photoshop-alternatives.html,https://hub.piccalc.com/guides/free-photoshop-alternatives/,free-photoshop-alternatives,free-photoshop-alternatives,Free Photoshop Alternatives That Run in Your Browser (2026),Free Photoshop Alternatives That Run in Your Browser (2026),一致,长文指南
+E_长文指南,https://nav.599568.xyz/guides/online-pdf-tools-compared.html,https://hub.piccalc.com/guides/online-pdf-tools-compared/,online-pdf-tools-compared,online-pdf-tools-compared,"The Best Free Online PDF Tools Compared: Smallpdf, iLovePDF and PDF24","The Best Free Online PDF Tools Compared: Smallpdf, iLovePDF and PDF24",一致,长文指南
+I_首页与模块入口,https://nav.599568.xyz/index.html,https://hub.piccalc.com/nav/,home,nav,"Free Online Tools, Actually Tested",Third-Party Tool Directory,一致,旧域首页 → 新站首页
+H_合规页,https://nav.599568.xyz/privacy.html,https://hub.piccalc.com/privacy/,privacy,privacy,Privacy Policy,Privacy Policy,一致,合规页；与 box/pages 多对一，语义一致允许
+H_合规页,https://nav.599568.xyz/terms.html,https://hub.piccalc.com/terms/,terms,terms,Terms of Service,Terms of Use,一致,合规页；与 box/pages 多对一，语义一致允许
+B_第三方评测页,https://nav.599568.xyz/tools/base64-encode.html,https://hub.piccalc.com/nav/tools/base64-encode/,base64-encode,base64-encode,Base64 Encode / Decode,"Base64 Encode / Decode — Review, Limits & Encoding Pitfalls",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/calchub.html,https://hub.piccalc.com/nav/tools/calchub/,calchub,calchub,CalcHub,"LendMath — Nine Calculators, Worked Examples & Scope",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/chatpdf.html,https://hub.piccalc.com/nav/tools/chatpdf/,chatpdf,chatpdf,ChatPDF,"ChatPDF — Document Q&A, Free Quota & Where It Falls Short",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/cloudconvert.html,https://hub.piccalc.com/nav/tools/cloudconvert/,cloudconvert,cloudconvert,CloudConvert,"CloudConvert — Format Coverage, Settings & Free Minutes",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/convert-case.html,https://hub.piccalc.com/nav/tools/convert-case/,convert-case,convert-case,Convert Case,"Convert Case — Casing Rules, Modes & Real Limits",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/convertio.html,https://hub.piccalc.com/nav/tools/convertio/,convertio,convertio,Convertio,"Convertio — Supported Formats, OCR & Plan Ceilings",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/epoch-converter.html,https://hub.piccalc.com/nav/tools/epoch-converter/,epoch-converter,epoch-converter,EpochConverter,"EpochConverter — Seconds, Milliseconds & Timezone Traps",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/favicon-io.html,https://hub.piccalc.com/nav/tools/favicon-io/,favicon-io,favicon-io,Favicon.io,"Favicon.io — Three Modes, Export Sizes & Install Tags",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/firefly.html,https://hub.piccalc.com/nav/tools/firefly/,firefly,firefly,Adobe Firefly,"Adobe Firefly — Credits, Provenance & Commercial Terms",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/ilovepdf.html,https://hub.piccalc.com/nav/tools/ilovepdf/,ilovepdf,ilovepdf,iLovePDF,"iLovePDF — Tool List, Free Limits & Hands-on Notes",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/jsonlint.html,https://hub.piccalc.com/nav/tools/jsonlint/,jsonlint,jsonlint,JSONLint,"JSONLint — Parser Behaviour, Line Numbers & Syntax Traps",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/paraphraser.html,https://hub.piccalc.com/nav/tools/paraphraser/,paraphraser,paraphraser,Paraphraser.io,"Paraphraser.io — Rewrite Modes, Word Caps & Fidelity",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/pdf24.html,https://hub.piccalc.com/nav/tools/pdf24/,pdf24,pdf24,PDF24 Tools,"PDF24 Tools — Web vs Desktop, Offline Use & Coverage",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/photopea.html,https://hub.piccalc.com/nav/tools/photopea/,photopea,photopea,Photopea,"Photopea — Format Support, Free Plan & Layer Fidelity",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/piccalc.html,https://hub.piccalc.com/nav/tools/piccalc/,piccalc,piccalc,PicCalc (PicStudio),"PicCalc (PicStudio) — Image Workbench, Presets & Local Processing",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/regex101.html,https://hub.piccalc.com/nav/tools/regex101/,regex101,regex101,Regex101,"Regex101 — Engines, Explanation Panel & Match Debugging",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/remove-bg.html,https://hub.piccalc.com/nav/tools/remove-bg/,remove-bg,remove-bg,Remove.bg,"Remove.bg — Edge Quality, Preview Size & Credit Tiers",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/smallpdf.html,https://hub.piccalc.com/nav/tools/smallpdf/,smallpdf,smallpdf,Smallpdf,"Smallpdf — Interface, Task Quota & Hands-on Notes",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/tinypng.html,https://hub.piccalc.com/nav/tools/tinypng/,tinypng,tinypng,TinyPNG,"TinyPNG — Quantisation, Banding & Monthly Limits",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+B_第三方评测页,https://nav.599568.xyz/tools/uuid-generator.html,https://hub.piccalc.com/nav/tools/uuid-generator/,uuid-generator,uuid-generator,UUID Generator,"UUID Generator — RFC 4122 Versions, Bulk Limits & Use Cases",一致,⚠ 第三方工具介绍页（无 input），绝不可并入 /tools/ 真工具区
+F_DNS查询站,https://dns.599568.xyz/,https://hub.piccalc.com/dns/,home,dns,(Worker动态页),,一致,DNS 首页
+F_DNS查询站,https://dns.599568.xyz/zh-CN/,https://hub.piccalc.com/zh/dns/,zh-cn,dns,(Worker动态页),,一致,DNS 首页
+F_DNS查询站,https://dns.599568.xyz/en,https://hub.piccalc.com/dns/,en,dns,(Worker动态页),,一致,本轮复跑补漏：worker.js 路由实有，上一版漏列
+F_DNS查询站,https://dns.599568.xyz/en/,https://hub.piccalc.com/dns/,en,dns,(Worker动态页),,一致,本轮复跑补漏：worker.js 路由实有，上一版漏列
+F_DNS查询站,https://dns.599568.xyz/about,https://hub.piccalc.com/about/,about,about,(Worker动态页),About Doviren,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/about-us,https://hub.piccalc.com/about/,about,about,(Worker动态页),About Doviren,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/about.html,https://hub.piccalc.com/about/,about,about,(Worker动态页),About Doviren,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/privacy,https://hub.piccalc.com/privacy/,privacy,privacy,(Worker动态页),Privacy Policy,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/policy,https://hub.piccalc.com/privacy/,privacy,privacy,(Worker动态页),Privacy Policy,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/privacy-policy,https://hub.piccalc.com/privacy/,privacy,privacy,(Worker动态页),Privacy Policy,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/privacy.html,https://hub.piccalc.com/privacy/,privacy,privacy,(Worker动态页),Privacy Policy,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/terms,https://hub.piccalc.com/terms/,terms,terms,(Worker动态页),Terms of Use,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/tos,https://hub.piccalc.com/terms/,terms,terms,(Worker动态页),Terms of Use,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/terms-of-service,https://hub.piccalc.com/terms/,terms,terms,(Worker动态页),Terms of Use,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/terms.html,https://hub.piccalc.com/terms/,terms,terms,(Worker动态页),Terms of Use,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/contact,https://hub.piccalc.com/contact/,contact,contact,(Worker动态页),Contact,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/contact-us,https://hub.piccalc.com/contact/,contact,contact,(Worker动态页),Contact,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/contact.html,https://hub.piccalc.com/contact/,contact,contact,(Worker动态页),Contact,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/guide,https://hub.piccalc.com/guides/dns/,guide,dns,(Worker动态页),How to read a DNS lookup,一致,旧别名多对一合并，逐条显式，不写通配
+F_DNS查询站,https://dns.599568.xyz/guide.html,https://hub.piccalc.com/guides/dns/,guide,dns,(Worker动态页),How to read a DNS lookup,一致,旧别名多对一合并，逐条显式，不写通配
+G_IP网络自查,https://ipck.piccalc.com/,https://hub.piccalc.com/network/,home,network,(Worker动态页),,一致,⚠ 旧首页是 Network Overview，不能指整站首页
+G_IP网络自查,https://ipck.piccalc.com/zh/ip-lookup/,https://hub.piccalc.com/zh/network/ip/,ip-lookup,ip,(Worker动态页),,一致,IP 归属查询
+G_IP网络自查,https://ipck.piccalc.com/zh/,https://hub.piccalc.com/zh/network/,zh,network,(Worker动态页),,一致,中文网络模块入口
+G_IP网络自查,https://ipck.piccalc.com/en/,https://hub.piccalc.com/network/,en,network,(Worker动态页),,一致,补漏：8号总览页 → 网络总览（原 /en/）
+G_IP网络自查,https://ipck.piccalc.com/en/ip-lookup/,https://hub.piccalc.com/network/ip/,ip-lookup,ip,(Worker动态页),,一致,补漏：IP 归属查询 → IP 归属查询（功能一一对应）
+G_IP网络自查,https://ipck.piccalc.com/en/webrtc-leak/,https://hub.piccalc.com/network/webrtc/,webrtc-leak,webrtc,(Worker动态页),,一致,补漏：WebRTC 泄露查询 → WebRTC 泄露查询（功能一一对应）
+G_IP网络自查,https://ipck.piccalc.com/en/about/,https://hub.piccalc.com/about/,about,about,(Worker动态页),About Doviren,一致,补漏：8号英文关于页 → 全站关于
+G_IP网络自查,https://ipck.piccalc.com/en/privacy/,https://hub.piccalc.com/privacy/,privacy,privacy,(Worker动态页),Privacy Policy,一致,补漏：8号英文隐私页 → 全站隐私
+G_IP网络自查,https://ipck.piccalc.com/en/terms/,https://hub.piccalc.com/terms/,terms,terms,(Worker动态页),Terms of Use,一致,补漏：8号英文条款页 → 全站条款
+G_IP网络自查,https://ipck.piccalc.com/en/data-rights/,https://hub.piccalc.com/data-rights/,data-rights,data-rights,(Worker动态页),Data Rights,一致,补漏：8号英文数据权利页 → 全站数据权利
+G_IP网络自查,https://ipck.piccalc.com/zh/webrtc-leak/,https://hub.piccalc.com/zh/network/webrtc/,webrtc-leak,webrtc,(Worker动态页),,一致,补漏：WebRTC 泄露查询（中文）→ WebRTC 泄露查询（中文）
+G_IP网络自查,https://ipck.piccalc.com/zh/about/,https://hub.piccalc.com/zh/about/,about,about,(Worker动态页),关于本站,一致,补漏：8号中文关于页 → 全站关于（中文）
+G_IP网络自查,https://ipck.piccalc.com/zh/privacy/,https://hub.piccalc.com/zh/privacy/,privacy,privacy,(Worker动态页),隐私政策,一致,补漏：8号中文隐私页 → 全站隐私（中文）
+G_IP网络自查,https://ipck.piccalc.com/zh/terms/,https://hub.piccalc.com/zh/terms/,terms,terms,(Worker动态页),使用条款,一致,补漏：8号中文条款页 → 全站条款（中文）
+G_IP网络自查,https://ipck.piccalc.com/zh/data-rights/,https://hub.piccalc.com/zh/data-rights/,data-rights,data-rights,(Worker动态页),数据权利,一致,补漏：8号中文数据权利页 → 全站数据权利（中文）

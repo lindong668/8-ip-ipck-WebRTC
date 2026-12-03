@@ -1,0 +1,44 @@
+v1.33 部署说明 · 豆包 v1.31 报表核销
+=====================================
+包：hub_v1.33_报表核销_直接覆盖仓库.zip
+全量核对包：hub_v1.33_真正全量源码包_含IP离线库_给TRAE核.zip
+
+【这版改了 src，整个 src/ 必须一起提交】
+  src/index.js（N03 归一 / N10 404 / N11 index.html / 删死常量 / 版本号）
+  src/ipck-handler.js（N13 安全头 / 删占位 / 版本号）
+  112 个工具页 HTML（N02 头部）
+  20 个中文页 title（N04）
+  86 个文章页图注（N05）
+  40 篇评测 HTML（N07）
+  16 个 lab 页（N08 规范外链）
+  86 个有图页 og:image（N09）
+  5 个中文分类 LD（N14）
+  7 个中文 desc（N16）
+  about 中英（徽章说明同步）
+  assets/assets/hub.css（.tool-hd-row / .lab-sources）
+  assets/geo/README.txt、wrangler.toml 注释（N18 口径）
+
+【部署前】
+1. 整包覆盖进 8-ip-ipck-WebRTC 仓库根目录（全选、覆盖选「是」）
+2. 先看 git status --short：
+   - D 开头行数：本次不应有（v1.32 那 112 张 PNG 已在上一版删完）
+   - 三个 .github/workflows/*.yml 都在
+   - 中文乱码 ?? 文件先清掉
+3. 别用 git add -A；别清空 assets/、别删 assets/geo/
+4. 本地跑：python3 tools/check_release.py  → RESULT: PASS
+
+【推完验证】
+curl -s https://hub.piccalc.com/version.txt
+  → BUILD_ID=HUB-V133-20261203，BUILD_SHA 与包内一致
+curl -I -H "Accept: */*" https://hub.piccalc.com/network/ip
+  → 301 + Location: https://hub.piccalc.com/network/ip/   （v1.32 是 404）
+curl -I https://hub.piccalc.com/404/            → 404
+curl -I https://hub.piccalc.com/index.html      → 301 → /
+curl -I https://hub.piccalc.com/dns/index.html  → 301 → /dns/
+curl -I https://hub.piccalc.com/network/ip/     → Referrer-Policy 与全站一致
+浏览器开任一 lab 页 → 文末「依据与延伸阅读」有 2 条 RFC / IANA 链接
+
+【不用动】
+- 211 条 301：两个 CF 账号 Worker 独立，URL 集合没变，不用重新部署
+- GSC：sitemap 仍 232 条，不用重交；「更改地址」工具仍别提交
+- 旧站 4 个 GSC 资源已删，不用恢复

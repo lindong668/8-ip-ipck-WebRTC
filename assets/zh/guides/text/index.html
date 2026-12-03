@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>内容没变，不代表意思没变 | Doviren</title>
+<meta name="description" content="格式化、解码、转义、编码、去重、生成 slug：十七个文本与代码页面都在改写写法，这一篇讲「转换成功」和「验证通过」之间隔着什么。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hub.piccalc.com/zh/guides/text/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/guides/text/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/guides/text/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/guides/text/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="内容没变，不代表意思没变 | Doviren">
+<meta property="og:description" content="格式化、解码、转义、编码、去重、生成 slug：十七个文本与代码页面都在改写写法，这一篇讲「转换成功」和「验证通过」之间隔着什么。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/guides/text/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"内容没变，不代表意思没变 | Doviren","description":"格式化、解码、转义、编码、去重、生成 slug：十七个文本与代码页面都在改写写法，这一篇讲「转换成功」和「验证通过」之间隔着什么。","mainEntityOfPage":"https://hub.piccalc.com/zh/guides/text/","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}},"image":["https://hub.piccalc.com/og.png"],"datePublished":"2026-12-01T00:00:00+08:00","dateModified":"2026-12-02T00:00:00+08:00"}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="内容没变，不代表意思没变 | Doviren">
+<meta name="twitter:description" content="格式化、解码、转义、编码、去重、生成 slug：十七个文本与代码页面都在改写写法，这一篇讲「转换成功」和「验证通过」之间隔着什么。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="https://hub.piccalc.com/guides/text/" lang="en">English</a><a href="https://hub.piccalc.com/zh/guides/text/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/zh/">← 返回主页</a></div>
+<main class="wrap">
+<div class="module">
+<h1>内容没变，不代表意思没变</h1>
+<p class="lead">文本工具处理的是字节，不是屏幕上看到的样子。这一篇讲编码、转义，以及预览与解析器悄悄分道扬镳的地方。</p>
+</div>
+
+<section class="essay">
+<h2>一、接口给回来的一坨东西，先别急着信</h2>
+<p><a href="/zh/tools/json-formatter/">JSON 格式化与校验工具</a>把接口返回的字符串贴进去选缩进，同时给排版后的文本和语法结论。校验通过只说明语法合法，不说明字段符合你的 schema；报错位置还常落在真正出错处的前一行，尾逗号、单引号、少个括号，顺着往上一行找比死盯报错行快。超过 2^53 的整数在 JavaScript 里会被舍入，订单号和雪花 ID 请留成字符串再粘。</p>
+<p>拿这份样本去生成类型，是同一份信任的延伸。<a href="/zh/tools/json-to-typescript/">JSON 转 TypeScript</a>默认根接口名 Root，只认你贴进去的那一份响应：样本里没出现的字段不会长出来，空数组只能推成 never[] 或 any[]，联合类型也推不出来。生成完拿另一份响应再对一遍，尤其是可选字段和后来加的枚举；把一次响应的偶然形态直接提交进仓库，等于把它写死成了类型。</p>
+<p><a href="/zh/tools/jwt-decoder/">JWT 解码器</a>把三段式令牌还原成头部和载荷，排查权限时该一起看的是 iss、aud、scope 和 exp，别只盯过期。但解码不等于验签——这里只反转 Base64URL，看到 exp 没过期也不代表令牌可信，签名得由服务端拿密钥校验。载荷是明文可读的，本来就不该往里塞需要保密的东西。</p>
+</section>
+
+<section class="essay">
+<h2>二、换写法和换含义，只差一个不小心</h2>
+<p><a href="/zh/tools/base64-tool/">Base64 编码解码工具</a>把文本换成另一串文本，或反过来解回原文。它不是加密，任何人都能解回去，密码和令牌别因为看起来变了样就贴进公开配置。结果里的 + 和 / 放进查询串前还要另外处理，UTF-8 中文文本和原始字节序列也不是同一回事。<a href="/zh/tools/url-encoder/">URL 编码器</a>则要求分开对待：把已带 ? 和 & 的完整链接一起编码，分隔符也会变成 %3F、%26，拼出来反而打不开；拼查询串时只编单个值，中文参数编出的多字节序列别手动截短。</p>
+<p><a href="/zh/tools/html-entity/">HTML 实体转义</a>把 <、>、& 换成实体，贴代码片段进文章很合适，可它不过滤 onclick 这类事件属性，也不拦脚本标签，防注入要用专门的净化库。引号在属性里怎么转义，还得按上下文单独确认。<a href="/zh/tools/hash-generator/">哈希生成器</a>一次给 MD5、SHA-1、SHA-256、SHA-512，用来核对下载文件和发布页写的校验值是否一致是可以的，但 MD5 和 SHA-1 已不适合安全用途；两份字节相同只说明相同，不说明来源可信，那是签名该回答的问题。</p>
+<p><a href="/zh/tools/number-to-words/">数字转英文单词</a>默认 1234，写支票用的是英文数词规则，和中文票据里的「壹贰叁」不是一套。小数、货币单位、千分位写法各机构要求也不统一，正式格式以对方给的为准，这个结果适合辅助核对。</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>图上「校验通过」说的是这一坨字符串符合 JSON 语法。它没说字段对、没说来源对、没说那个长 ID 还是不是原来的值——这三件事都得在页面之外确认。</p>
+</section>
+
+<section class="essay">
+<h2>三、排版整齐，不等于内容正确</h2>
+<p><a href="/zh/tools/sql-formatter/">SQL 格式化器</a>把挤成一行的语句摊成关键字、缩进和换行分明的层次，长查询的 JOIN 顺序和 WHERE 条件确实更好读，可缺逗号、表名写错、子查询括号不配对，排完版一样是错的，它不执行也不做语法校验。<a href="/zh/tools/xml-formatter/">XML 格式化器</a>同理，标签拼错或命名空间前缀没声明，缩进得再整齐照样解析失败。上线前拿目标数据库跑一次解释计划、用目标解析器读一遍报文，比「看着整齐」可靠。</p>
+<p><a href="/zh/tools/markdown-to-html/">Markdown 转 HTML</a>受方言影响更明显：任务列表、脚注和表格在 CommonMark、GFM 与各框架渲染器里并不逐字相同，这里转出来的 HTML 不保证和线上一致。邮件客户端尤其只认有限标签和内联样式，群发前发一封测试信是省不掉的那一步。</p>
+<p><a href="/zh/tools/text-case-converter/">文本大小写转换器</a>在驼峰、下划线、全大写之间换写法，却不理解词边界：已有驼峰的标识符、带缩写的人名、中文夹英文的标题，转完常常不是想要的形式，拿去当变量名还得自己确认首字符和空格。<a href="/zh/tools/slug-generator/">Slug 生成器</a>默认是一句中文标题，走拼音或音译时两个不同标题可能落到同一个短标识上；生成后先查有没有和已有页面撞名，别覆盖一条还有外链的旧地址，内容迁移时把新旧对应关系单独存一份。</p>
+</section>
+
+<section class="essay">
+<h2>四、比「差在哪」更难的是「按什么算一样」</h2>
+<p><a href="/zh/tools/word-counter/">字数与字符统计工具</a>默认一段中英混排文本，给字数、字符数、句数和阅读时长。按空格切词和按汉字计数，同一段能差好几倍，投稿前先问清对方要哪种口径；摘要卡字符数时用字符那栏，别拿英文词数去对齐中文编辑的要求。</p>
+<p><a href="/zh/tools/text-diff/">文本对比工具</a>按行标差异，换缩进、调行序也会亮成一大片；它不理解语义，意思有没有变还得自己读那几行。比配置前先统一换行符和末尾空格，否则整份文件都像改过，真实逻辑改动就被排版噪声淹了。<a href="/zh/tools/duplicate-line-remover/">重复行去重工具</a>按整行字面比较，行尾多一个空格、全角半角不同、大小写不同，看起来一样的两行就会被当成两条，也不做近似 URL 归并。</p>
+<p><a href="/zh/tools/regex-tester/">正则测试器</a>默认 \b[a-z]+@[a-z]+\ 这样的式子，按浏览器那套引擎跑。\b、后行断言、u 修饰符在 Python 或别的后端里支持并不一样，这里命中不代表线上命中；贪婪匹配还常比想要的多吃一截，先用小样例看边界，再把同一条式子拿到目标语言里跑一次。</p>
+</section>
+
+<section class="essay">
+<h2>五、页面替你做的，只有「换写法」</h2>
+<p>十七个页面都不执行语句、不验证签名、不净化输入、不判断 schema、不替你决定哪个字段该是数字。它们也不上传你贴进去的内容、不存上一版文本——关掉标签，那坨 JSON、那段令牌、那份名单就都不在了。</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>所以真正要带走的不是「哪张图对应哪个按钮」，而是一个习惯：每次看到「转换成功」，顺手问一句这次换掉的是写法还是含义，以及有没有哪一步验证被我默认跳过了。格式化让内容好读，解码让内容可见，转义让内容能嵌进页面，去重让名单变短——这些都对，只是都不等于「内容没问题」。整篇讲的就是这一条缝。</p>
+</section>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">这一页是怎么核对的</h2>
+<p style="margin:0 0 10px">编码与转义示例都在对应工具里跑过，指南里的前后字符串是实际输出。 <a href="/zh/about/#how-we-test">看我们的测试方法 →</a></p>
+<p style="margin:0 0 6px"><b>本页核对点</b></p><ul style="margin:0;padding-left:22px"><li>实际输出</li><li>转义与编码</li><li>解析器边界</li></ul>
+</section>
+<section id="hub-split" class="prose" style="margin-top:18px"><h2>找工具还是找解释</h2><p>这一篇在字节层面展开：编码、转义，以及预览与解析器分道扬镳的地方。一次性任务交给<a href="/zh/tools/category/text/">文本工具</a>。</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span><span><a href="/zh/about/">关于</a> · <a href="/zh/privacy/">隐私</a> · <a href="/zh/terms/">条款</a> · <a href="/zh/sources/">数据来源</a> · <a href="/zh/contact/">联系</a></span><span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

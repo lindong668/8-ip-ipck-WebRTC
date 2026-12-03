@@ -1,0 +1,62 @@
+v1.29 部署说明 · 豆包 v1.28 核查的无争议真问题
+================================================
+
+【一句话】整包覆盖，整个 src/ 一起提交。URL 集合没变，211 条 301 不用重做、
+两个 CF 账号的 301 Worker 不用动、GSC 不用重交 sitemap、「更改地址」不提交。
+
+【这轮改了什么】
+- 62 页 twitter:image 去重 + 2 页 og:image 去重
+- 188 页 Organization schema 移除公开邮箱 support@piccalc.com（contact 页文本保留）
+- src/index.js：/assets/*.css|js 与根级图标加 public, max-age=86400, must-revalidate；
+                 /version.txt 去掉 ACTIVE_WORKFLOWS=3 假报
+- wrangler.toml：注释里 447 / 311 统一成 289
+- 20 张指南截图补 width/height；27 页偏短 desc 逐页补成完整句
+- _VERIFY 清掉历史基线快照与自查存档（184 -> 13 文件）
+- _VERIFY/v129_验收报告.md、_DEPLOY/v129_部署说明.txt
+
+【没改、也不该改】
+- sitemap 仍 232 loc / 0 lastmod（你定的口径：不编日期、不要 200 条同日）
+- 工具页不灌到 800 词（实测中位 544 词；全铺会放大模板指纹）
+- HTML 外壳不额外加 s-maxage（CF 已 HIT，改响应包装会碰 /api no-store 承诺）
+- /dns/ 动态页内联不外置（自带查询脚本，拆了会动功能）
+- 211 条 301 一个字节没动
+
+【部署步骤】
+1. 解压，全选包内所有文件，粘贴进仓库根目录 8-ip-ipck-WebRTC，覆盖选「是」。
+   - 必须整个 src/ 一起提交（本轮改了 src/index.js）。
+   - 别清空 assets/，别删 assets/geo/、assets/shots/。
+   - .github/workflows/ 三个文件在包里，覆盖后 git status 不该出现 D 开头的行。
+2. ★ 覆盖前先看一眼 git status --short：
+   若还有 3 行 D .github/workflows/... 或一堆 ?? 乱码文件名，
+   那是上一轮工作区残留，别直接 git add -A。
+   先把我的包整包覆盖进来（会恢复三个 workflow），
+   再删掉那些 ?? 乱码文件，确认 D 行数 = 0，然后才提交。
+3. 照常 add / commit / push main，等 Workers Builds 变绿。
+4. wrangler.toml 没改配置，只改了注释，仍是单引号那行；
+   GitHub 上 CF 自动开的修复 PR 照旧关掉别合。
+
+【可选：给本次真改的页打 lastmod】
+覆盖后、git add 之前可跑一次 tools\stamp_sitemap.bat。
+本次改了 200+ 页，会被 MAX_STAMP=40 闸挡住、一条都不写 —— 这是预期行为，
+不是失败。忘了跑也不影响收录。
+
+【怎么确认线上是这版】（别用 ?cb=，CF 忽略查询串）
+   curl -s https://hub.piccalc.com/version.txt
+     -> BUILD_ID=HUB-V128-20261203，且不再有 ACTIVE_WORKFLOWS 那行
+   curl -I https://hub.piccalc.com/assets/network-runtime/en-ip.js
+     -> Cache-Control: public, max-age=86400, must-revalidate
+   curl -I https://hub.piccalc.com/favicon.svg
+     -> 同上（原来 max-age=0）
+   curl -I https://hub.piccalc.com/geo/README.txt
+     -> 仍是 max-age=31536000, immutable
+   curl -I https://hub.piccalc.com/api/health
+     -> 仍是 no-store（隐私承诺没动）
+
+【301 / GSC】
+- 232 条 URL 没变，211 条旧站 301 的 182 个去重目标本轮用 Worker 逐条复跑全 200。
+  两个 CF 账号的 301 Worker 不用重新部署、不用重做包。
+- GSC 已提交的 hub sitemap 不用重交；「更改地址 / 网址转移」工具仍不要提交。
+- 301 留满 180 天起、建议一年，旧域续费一年。
+
+【离线自检】
+   python3 tools/v127_verify_static.py      -> RESULT: PASS

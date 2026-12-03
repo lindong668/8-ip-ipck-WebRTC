@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Image Compressor — Free Online Tool | Doviren</title>
+<meta content="Shrink JPEG, PNG or WebP by quality and max width, entirely in your browser. Choose an image, set quality and max width, then compare the output size." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Image Compressor — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Shrink JPEG, PNG or WebP by quality and max width, entirely in your browser. Choose an image, set quality and max width, then compare the output size." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Image Compressor","url":"https://hub.piccalc.com/tools/image-compressor/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compression is a trade between three knobs that pull against each other: quality, maximum width and output format. The image is drawn to a canvas at the reque","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://hub.piccalc.com/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"Image Compressor","item":"https://hub.piccalc.com/tools/image-compressor/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/image-compressor/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/image-compressor/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/image-compressor/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/image-compressor/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/image-compressor/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image Compressor — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Shrink JPEG, PNG or WebP by quality and max width, entirely in your browser. Choose an image, set quality and max width, then compare the output size.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/image-compressor/" lang="en">English</a><a href="/zh/tools/image-compressor/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-generate-bg);color:var(--c-generate)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="9" rx="1.5" width="9" x="3" y="3"></rect><path d="M14 12h7"></path><path d="M18 9l3 3-3 3"></path><rect height="7" rx="1.5" width="9" x="12" y="14"></rect></svg></span>
+<h1 style="margin:0">Image Compressor</h1></div>
+
+<p>Shrink JPEG, PNG or WebP by quality and max width, entirely in your browser. Choose an image, set quality and max width, then compare the output size.</p></div>
+<div class="panel"><div class="fld"><label for="icF">Choose an image</label><input accept="image/*" id="icF" onchange="icLoad()" type="file"/></div>
+<div class="row">
+<div class="fld"><label for="icQ">Quality</label><input oninput="document.getElementById('icQv').textContent=this.value+'%'" id="icQ" max="95" min="10" type="range" value="75"/> <span id="icQv">75%</span></div>
+<div class="fld"><label for="icW">Max width (px)</label><input id="icW" type="number" value="1600"/></div>
+<div class="fld"><label for="icT">Output format</label><select id="icT" onchange="icRun()"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+</div>
+<div id="icMsg"></div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">Original</div><div class="v" id="icS1">—</div></div>
+<div class="res-cell"><div class="k">Compressed</div><div class="v" id="icS2">—</div></div>
+<div class="res-cell"><div class="k">Saved</div><div class="v" id="icS3" style="color:var(--ok)">—</div></div>
+</div>
+<div id="icDl" style="margin-top:12px"></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="icRun()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('icMsg')||{}).innerText||'' , this)">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Image Compressor</h2>
+<p style="margin:0 0 12px">Compression is a trade between three knobs that pull against each other: quality, maximum width and output format. A photo destined for a article header needs a different setting from a screenshot with small text, and one slider cannot serve both.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">The image is drawn to a canvas at the requested max width and exported through the browser&#x27;s encoder. JPEG is lossy and discards transparency; PNG is lossless and keeps it; WebP usually wins on size but depends on the destination supporting it. EXIF metadata, including orientation, does not survive canvas re-encoding.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">A 3000×2000 JPEG at quality 0.8 resized to 1200 px wide typically lands near 180 KB from roughly 2.4 MB. On Image Compressor, Use Copy for the number as text. Image Compressor deliberately leaves nothing behind for a later visit to pick up.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why did my transparent logo get a white background?</h3>
+<p style="margin:0 0 10px">JPEG has no alpha channel. Choose PNG or WebP when the background must stay transparent.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does resizing happen before or after quality is applied?</h3>
+<p style="margin:0 0 10px">Width is applied first on the canvas, then the encoder compresses that smaller bitmap.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why does text in a screenshot look smeared?</h3>
+<p style="margin:0 0 10px">Lossy compression targets smooth photographic gradients and chews up sharp edges. Use PNG for screenshots and diagrams.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is the photo uploaded anywhere?</h3>
+<p style="margin:0 0 10px">No. The file stays in the page and the canvas work runs in your browser; nothing is sent to a server.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Image Compressor: three related pages</h2>
+<p style="margin:0 0 12px">You just produced a smaller JPEG on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/favicon-generator/">Favicon Generator</a></li>
+<li><a href="/tools/box-shadow-generator/">CSS Box-Shadow Generator</a></li>
+<li><a href="/tools/random-name-picker/">Random Name Picker Wheel</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/generate/">Generators &amp; Utilities Guide</a></li>
+<li><a href="/guides/compress-images-without-losing-quality/">Compress Images Without Losing Quality</a></li>
+<li><a href="/guides/free-photoshop-alternatives/">Free Photoshop Alternatives Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">One worked run on Image Compressor</h2><p style="margin:0 0 12px">A 1.8 MB JPEG at quality 0.7 re-encodes to roughly 420 KB in the browser, and the page shows the before/after sizes and the percentage saved side by side.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Image Compressor stops being exact</h2><p style="margin:0 0 12px">Re-encoding is lossy and irreversible: saving the output twice degrades it again. PNG transparency is preserved, but EXIF orientation and metadata are dropped.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Image Compressor: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Quality</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Typical output</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0.9</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>~ 900 KB</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0.7</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>~ 420 KB</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Shrink JPEG, PNG or WebP by quality and max width, entirely in your browser. Choose an image, set, The same exit also shows up in <a href="/network/ip/">IP lookup</a>; the query never leaves your browser.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+var icImg=null;
+function icSize(n){return n<1024?n+' B':(n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB');}
+function icLoad(){
+  var f=document.getElementById('icF').files[0];
+  if(!f)return;
+  var url=URL.createObjectURL(f);
+  icImg=new Image();
+  icImg.onload=function(){
+    document.getElementById('icS1').textContent=icSize(f.size);
+    document.getElementById('icW').value=icImg.naturalWidth;
+    icRun();
+  };
+  icImg.src=url;
+}
+function icRun(){
+  if(!icImg)return;
+  var q=parseInt(document.getElementById('icQ').value,10)/100;
+  var mw=parseInt(document.getElementById('icW').value,10)||icImg.naturalWidth;
+  var type=document.getElementById('icT').value;
+  var w=icImg.naturalWidth,h=icImg.naturalHeight;
+  if(mw<w){h=Math.round(h*mw/w);w=mw;}
+  var c=document.createElement('canvas');
+  c.width=w;c.height=h;
+  var ctx=c.getContext('2d');
+  if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);}
+  ctx.drawImage(icImg,0,0,w,h);
+  c.toBlob(function(blob){
+    if(!blob){document.getElementById('icMsg').innerHTML='<div class="err-t">This browser cannot export that format.</div>';return;}
+    var orig=parseInt(document.getElementById('icS1').dataset.b||0,10);
+    document.getElementById('icS2').textContent=icSize(blob.size);
+    var o=icOrigSize();
+    if(o){
+      var saved=100-blob.size/o*100;
+      document.getElementById('icS3').textContent=saved>0?saved.toFixed(0)+'% smaller':((blob.size/o-1)*100).toFixed(0)+'% larger';
+    }
+    var ext=type.split('/')[1];
+    var url=URL.createObjectURL(blob);
+    document.getElementById('icDl').innerHTML='<a class="btn" href="'+url+'" download="compressed.'+(ext==='jpeg'?'jpg':ext)+'">Download compressed image</a>'
+      +'<p class="note">'+w+'×'+h+' px · '+icSize(blob.size)+'</p>';
+    document.getElementById('icMsg').innerHTML='<div class="ok-t">Done.</div>';
+  },type,q);
+}
+function icOrigSize(){
+  var f=document.getElementById('icF').files[0];
+  return f?f.size:0;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if(''==='grInit'){grAdd();grAdd();grAdd();}
+    else if(''==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if(''&&typeof window['']==='function'){window['']();}
+  }catch(e){console.warn(e);}
+});
+
+try{icRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

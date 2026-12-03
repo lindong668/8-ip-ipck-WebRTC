@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EpochConverter 评测：秒与毫秒、时区的坑 | Doviren</title>
+<meta name="description" content="日志、数据库和接口里满是十位或十三位的数字，人眼完全读不出时间。它把时间戳和日期两个方向都打通，页面上还挂着一个实时时钟方便取「现在」的值。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/nav/tools/epoch-converter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/nav/tools/epoch-converter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/nav/tools/epoch-converter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/nav/tools/epoch-converter/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="EpochConverter 评测：秒与毫秒、时区的坑 | Doviren">
+<meta property="og:description" content="日志、数据库和接口里满是十位或十三位的数字，人眼完全读不出时间。它把时间戳和日期两个方向都打通，页面上还挂着一个实时时钟方便取「现在」的值。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/nav/tools/epoch-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Unix 时间戳转换 | Doviren","description":"秒级或毫秒级时间戳与可读日期互转，支持时区，页面上还有实时时间戳。查日志、对接口、排查「差了八小时」，基本都从这一页开始。","url":"https://hub.piccalc.com/zh/nav/tools/epoch-converter/","inLanguage":"zh-CN","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EpochConverter 评测：秒与毫秒、时区的坑 | Doviren">
+<meta name="twitter:description" content="日志、数据库和接口里满是十位或十三位的数字，人眼完全读不出时间。它把时间戳和日期两个方向都打通，页面上还挂着一个实时时钟方便取「现在」的值。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<meta property="og:image" content="https://hub.piccalc.com/shots/nav/zh-epoch-converter.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/nav/tools/epoch-converter/" lang="en">English</a><a href="/zh/nav/tools/epoch-converter/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/zh/">← 返回主页</a></div><main class="wrap">
+<div class="nav-article"><div class="crumb"><a href="/zh/nav/">导航目录</a> &rsaquo; 开发者工具</div><h1>EpochConverter 评测：秒与毫秒、时区的坑</h1><p class="lead">日志、数据库和接口里满是十位或十三位的数字，人眼完全读不出时间。它把时间戳和日期两个方向都打通，页面上还挂着一个实时时钟方便取「现在」的值。</p>
+<div class="nav-meta"><span>复核于 2026 年 12 月 3 日</span><span>分类：开发者工具</span><span>按输出结果反推</span><span>Doviren 编辑小组</span></div>
+<p class="toc"><a href="#s1">时间戳到底在数什么</a><a href="#s2">两个方向怎么用</a><a href="#s3">额度与精度</a><a href="#s4">顺手的地方与最容易踩的坑</a><a href="#s5">谁会天天贴数字</a><a href="#s6">常被问到的几件事</a></p>
+</div>
+<section class="catsection" id="s1"><h2>时间戳到底在数什么</h2><div class="module"><p>Unix 时间戳是从 1970 年 1 月 1 日 UTC 起算的秒数，紧凑、跨时区不含糊，所以日志和接口都爱用它。真正让人翻车的是单位：十位数通常是秒，十三位通常是毫秒，弄错就会得到 1970 年或者几万年后的日期。</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/nav/zh-epoch-converter.png" alt="EpochConverter 评测：秒与毫秒、时区的坑 — 本页评测要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>文章插图</b> · 图是本页 EpochConverter 评测 的要点整理，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+</figure>
+<p>工具两个方向都支持，也把秒与毫秒分开处理；页面上的当前时间戳显示，适合需要立刻拿一个「现在」的值去复现问题的场合。</p><p><a class="nav-cta" href="https://www.epochconverter.com/" target="_blank" rel="noopener nofollow">打开 EpochConverter 官网 →</a></p></div></section>
+<section class="catsection" id="s2"><h2>两个方向怎么用</h2><div class="module"><ol><li>打开 epochconverter.com。</li><li>把时间戳贴进转换器，或直接看页面上的当前值。</li><li>先确认它是十位（秒）还是十三位（毫秒）。</li><li>反向用时输入日期时间，拿到对应时间戳。</li><li>跨时区排查时，把 UTC 与本地时间一起看，别只盯一个。</li></ol><div class="nav-tip"><b>动手前核对</b> 看到 1700000000 这类十位数先按秒算；十三位先除以 1000 再贴进去。</div></div></section>
+<section class="catsection" id="s3"><h2>额度与精度</h2><div class="module"><div class="nav-tw"><table><tr><th>是否需要注册</th><td>不需要</td></tr><tr><th>水印</th><td>无</td></tr><tr><th>费用</th><td>免费</td></tr><tr><th>转换方向</th><td>时间戳转日期、日期转时间戳</td></tr><tr><th>单位处理</th><td>区分秒与毫秒</td></tr><tr><th>附加</th><td>页面实时当前时间戳</td></tr><tr><th>典型用途</th><td>日志、接口响应、数据库时间字段</td></tr></table></div><p class="note">夏令时与本地时区偏移会让同一个时间戳在不同地区显示不同日历日，排查时以 UTC 为基准。</p></div></section>
+<section class="catsection" id="s4"><h2>顺手的地方与最容易踩的坑</h2><div class="nav-proscons"><div class="nav-pc ok"><h3>这几处确实到位</h3><ul><li>两个方向都能转，单位分得清</li><li>实时当前值随手可取</li><li>日志排错时能立刻定位到具体时刻</li><li>免注册，打开即用</li></ul></div><div class="nav-pc no"><h3>哪些场合会不够用</h3><ul><li>只做换算，不解释业务上的时间语义</li><li>时区仍需自己判断</li><li>批量转换能力有限</li></ul></div></div></section>
+<section class="catsection" id="s5"><h2>谁会天天贴数字</h2><div class="module"><p>读日志和接口响应的开发者、查时间字段的数据库管理员，以及看到一串数字想知道「这到底是哪天」的人。</p></div></section>
+<section class="catsection" id="s6"><h2>常被问到的几件事</h2><div class="nav-faq"><details><summary>EpochConverter 免费吗？</summary><p>两个方向都免费，免注册。</p></details><details><summary>什么是 Unix 时间戳？</summary><p>从 1970 年 1 月 1 日 UTC 起经过的秒数，是计算机表示时刻的通用方式。</p></details><details><summary>秒还是毫秒怎么分？</summary><p>十位通常是秒，十三位通常是毫秒；弄错会得到 1970 年或很远的未来。</p></details><details><summary>能把日期转成时间戳吗？</summary><p>能，输入日期时间即可反查。</p></details><details><summary>处理时区吗？</summary><p>会给出 UTC 与本地表示，跨时区排查建议以 UTC 为准。</p></details><details><summary>为什么我总看到 1970？</summary><p>多半是把毫秒值当成秒，或反过来，先核对单位再贴。</p></details></div></section>
+<div class="nav-back"><a href="/zh/nav/">← 返回完整工具目录</a><div class="nav-related">同分类还可以看：<a href="/zh/nav/tools/jsonlint/">JSONLint</a><a href="/zh/nav/tools/base64-encode/">Base64 Encode</a><a href="/zh/nav/tools/uuid-generator/">UUID Generator</a><a href="/zh/nav/tools/regex101/">Regex101</a></div></div>
+<div class="nav-relwrap"><div class="nav-relbox"><h2>同类工具</h2><div class="nav-rellist"><a href="/zh/nav/tools/jsonlint/">JSONLint<small>相关阅读</small></a><a href="/zh/nav/tools/base64-encode/">Base64 Encode / Decode<small>相关阅读</small></a><a href="/zh/nav/tools/regex101/">Regex101<small>相关阅读</small></a><a href="/zh/nav/tools/uuid-generator/">UUID Generator<small>相关阅读</small></a></div></div><div class="nav-relbox"><h2>相关指南</h2><div class="nav-rellist"><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具<small>相关阅读</small></a><a href="/zh/guides/online-pdf-tools-compared/">在线 PDF 工具对照<small>相关阅读</small></a></div></div></div>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">这一页是怎么核对的</h2>
+<p style="margin:0 0 10px">同一时间戳分别用 UTC 与实行夏令时的时区读取，评测标出毫秒与秒的歧义。 <a href="/zh/about/#how-we-test">看我们的测试方法 →</a></p>
+<p style="margin:0 0 6px"><b>本页核对点</b></p><ul style="margin:0;padding-left:22px"><li>秒与毫秒</li><li>夏令时偏移</li><li>1970 年前</li></ul>
+</section>
+<section id="own-tool" class="prose" style="margin-top:18px"><h2>顺手可用</h2><p>这篇评的是第三方产品。epoch converter 是托管产品；想本地跑一遍，<a href="/zh/tools/">本站对应页</a>把输入留在浏览器里，也不用注册。</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

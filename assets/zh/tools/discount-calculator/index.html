@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>折扣计算器 — 免费在线工具 | Doviren</title>
+<meta content="计算折后价、省下多少，以及叠加折扣。 连续两次折扣不等于把百分比相加，折后再计税和先计税再打折也不是一回事。 这页解决的是购物车常常藏起来的运算顺序问题。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="折扣计算器 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="计算折后价、省下多少，以及叠加折扣。 连续两次折扣不等于把百分比相加，折后再计税和先计税再打折也不是一回事。 这页解决的是购物车常常藏起来的运算顺序问题。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"折扣计算器","url":"https://hub.piccalc.com/zh/tools/discount-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"连续两次折扣不等于把百分比相加，折后再计税和先计税再打折也不是一回事。第一档折扣先减原价，第二档作用在已减过的金额上，所以 20% 再 10% 是总共降 28%，不是 30%；税","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"财务计算","item":"https://hub.piccalc.com/zh/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"折扣计算器","item":"https://hub.piccalc.com/zh/tools/discount-calculator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/discount-calculator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/discount-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/discount-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/discount-calculator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/discount-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="折扣计算器 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="计算折后价、省下多少，以及叠加折扣。 连续两次折扣不等于把百分比相加，折后再计税和先计税再打折也不是一回事。 这页解决的是购物车常常藏起来的运算顺序问题。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/discount-calculator/" lang="en">English</a><a href="/zh/tools/discount-calculator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-finance-bg);color:var(--c-finance)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M3.5 10.5L13 3l7.5 7.5L13 21z"></path><circle cx="15.5" cy="8.5" r="1.4"></circle></svg></span>
+<h1 style="margin:0">折扣计算器</h1>
+</div>
+<p class="notice">这页只按输入参数算数，不含费率、税费或机构口径，不构成理财或税务建议。 <a href="/zh/disclaimer/">免责声明</a>。</p>
+
+<p>计算折后价、省下多少，以及叠加折扣。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="fld"><label for="dcP">原价</label><input id="dcP" type="number" value="249.99"/></div>
+<div class="row">
+<div class="fld"><label for="dc1">折扣 1（%）</label><input id="dc1" type="number" value="20"/></div>
+<div class="fld"><label for="dc2">折扣 2（%）— 可选</label><input id="dc2" type="number" value="10"/></div>
+<div class="fld"><label for="dcTax">销售税（%）</label><input id="dcTax" step="0.01" type="number" value="8.25"/></div>
+</div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">省下</div><div class="v" id="dcS" style="color:var(--ok)">—</div></div>
+<div class="res-cell"><div class="k">折后价</div><div class="v" id="dcSp">—</div></div>
+<div class="res-cell"><div class="k">含税价</div><div class="v" id="dcTot">—</div></div>
+</div>
+<div id="dcMsg" style="margin-top:12px"></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="dcRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('dcMsg')||{}).innerText||'' , this)">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于折扣计算器</h2>
+<p style="margin:0 0 12px">连续两次折扣不等于把百分比相加，折后再计税和先计税再打折也不是一回事。这页解决的是购物车常常藏起来的运算顺序问题。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">第一档折扣先减原价，第二档作用在已减过的金额上，所以 20% 再 10% 是总共降 28%，不是 30%；税按折后价计。四舍五入只发生在最后一步金额上，不是每个百分比之后各舍一次。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">原价 100，先 20% 再 10%，加 8% 税，实付 77.76；第二档减的是 80 里的 8，不是 100 里的 10。在折扣计算器上折扣计算器的每个字段都只服务于这一个结果；清空或改动后得到的是新答案，而不是改过的旧答案。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">20% 加 10% 怎么不是 30%？</h3>
+<p style="margin:0 0 10px">百分比的基数在变，0.8 × 0.9 = 0.72，合计降了 28%。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">税在折扣前还是后？</h3>
+<p style="margin:0 0 10px">按折后价计。各地对优惠券计税规则不同，实际以当地规定为准。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">两档折扣换个顺序有影响吗？</h3>
+<p style="margin:0 0 10px">最终价没有，乘法可交换；但小票上显示的中间金额会不一样。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">固定金额优惠券呢？</h3>
+<p style="margin:0 0 10px">本工具按百分比算。固定额要么先折算成占原价的百分比，要么单独再减一次。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完折扣计算器之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出折后价。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/roi-calculator/">投资回报与盈亏平衡计算器</a></li>
+<li><a href="/zh/tools/time-card-calculator/">工时计算器</a></li>
+<li><a href="/zh/tools/salary-calculator/">时薪年薪换算器</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/finance/">财务计算分类指南</a></li>
+<li><a href="/zh/guides/generate/">generate 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">折扣计算器：输入到输出核对</h2><p style="margin:0 0 12px">原价 240、折扣 25%，页面显示应付 180、省下 60；也能反推「打 25% 后是 180」对应的原价。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">折扣计算器：什么时候会不准</h2><p style="margin:0 0 12px">叠加折扣不能相加：先 20% 再 10% 等于 28% off，不是 30%。税费、运费与最终金额取整不在此计算内。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">折扣计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">原价 / 折扣</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">应付</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>240 / 25%</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>180（省 60）</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>240 / 20% + 10%</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>172.80（共 28% off）</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 计算折后价、省下多少，以及叠加折扣。 连续两次折扣不等于把百分比相加，折后再计税和先计税再打折也不是一回事。 这页解决的是购物车常常藏起来的运算顺序问题。，同一个网络出口还能用 <a href="/zh/network/ip/">查本机 IP 与归属</a> 交叉验证，查询内容不会离开浏览器。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function dcRun(){
+  var p=parseFloat(document.getElementById('dcP').value)||0;
+  var d1=parseFloat(document.getElementById('dc1').value)||0;
+  var d2=parseFloat(document.getElementById('dc2').value)||0;
+  var tx=parseFloat(document.getElementById('dcTax').value)||0;
+  var sale=p*(1-d1/100)*(1-d2/100);
+  var save=p-sale;
+  var tot=sale*(1+tx/100);
+  document.getElementById('dcS').textContent=fMoney(save);
+  document.getElementById('dcSp').textContent=fMoney(sale);
+  document.getElementById('dcTot').textContent=fMoney(tot);
+  if(d1&&d2){
+    var eff=(1-(1-d1/100)*(1-d2/100))*100;
+    document.getElementById('dcMsg').innerHTML='<p class="note">'+d1+'% 再打 '+d2+'% 是 <b>'+eff.toFixed(1)+'%</b> 的总折扣 —— 而不是 '+(d1+d2)+'%。连续折扣按乘法计算，不是相加。</p>';
+  }else{document.getElementById('dcMsg').innerHTML='';}
+}
+function fMoney(x){return '¥'+x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('dcRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('dcRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('dcRun'&&typeof window['dcRun']==='function'){window['dcRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{dcRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

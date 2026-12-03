@@ -1,0 +1,54 @@
+v1.27 部署说明 · 动态页真实整改
+================================
+
+【这轮改了什么】
+- src/index.js          ：新增 seoOverride / externalizeRuntime / NO_SLASH_DIRS，
+                          8 个动态页的 title、desc、JSON-LD、og:image、缓存头、运行时外置
+- src/ipck-handler.js   ：页面外壳 Cache-Control 改 public,max-age=0,must-revalidate
+                          （/api/* 的 json() 仍 no-store，隐私承诺不变）
+- src/seo.js            ：新增，8 个动态页 SEO 单一数据源
+- assets/assets/network.css + assets/assets/network-runtime/*.js ：新增，
+                          从真实渲染输出逐字节提取的 63.7 KB CSS + 89~92 KB JS
+- assets/ 下 235 个 HTML：og:image 补齐、双重转义修 19 页、desc 长度修 13 页、
+                          首页中英各补 12 条工具直链、404 双 H1 合并、
+                          8 个动态页静态壳与线上输出逐字同步
+- tools/v127_*.py       ：可复现的提取脚本 + 部署后离线自检
+- _VERIFY/v127_*        ：逐条验收报告、断言/浏览器/扫描结果、8 份基线 HTML
+
+【部署步骤】
+1. 解压，全选包内所有文件，粘贴进仓库根目录 8-ip-ipck-WebRTC，覆盖选「是」。
+   - 别只覆盖 assets/：本轮 src/ 改了，必须整个 src/ 一起提交。
+   - 别清空 assets/，别删 assets/geo/（离线库只有 README，线上库在原仓库）。
+2. git status 应看到：src/index.js、src/ipck-handler.js 修改，src/seo.js 新增，
+   assets/assets/network* 新增，大量 assets/**/*.html 修改，tools/v127_* 新增。
+3. 照常 add / commit / push main，等 Workers Builds 变绿。
+4. wrangler.toml 没改，仍是单引号 name = '8-ip-ipck-webrtc'。
+   GitHub 上若还挂着 CF 自动开的「修复 wrangler.toml」PR，直接关掉别合。
+   若 pull 报 wrangler.toml 覆盖冲突：git checkout -- wrangler.toml 后重拉，
+   再以远端为准，别再本地改这一行。
+
+【怎么确认线上是这版】（别用 ?cb=，CF 忽略查询串）
+   curl -I https://hub.piccalc.com/network/ip/
+     -> Cache-Control: public, max-age=0, must-revalidate
+   curl -I https://hub.piccalc.com/api/health
+     -> Cache-Control: no-store（没变，隐私承诺保留）
+   浏览器打开 /network/ip/ 查看源代码：
+     -> title = What Is My IP? IP Lookup and Geolocation | Doviren
+     -> 有 /assets/network-runtime/en-ip.js，整页约 15 KB（旧版 173 KB）
+   sitemap.xml 仍 232 条 <loc>、0 条 <lastmod>。
+
+【301 / GSC】
+- 211 条 301 已在两个 CF 账号的独立 Worker 上生效，本轮一个字节没动，
+  目标页逐条复验仍存在，不用重新部署、不用重新导入。
+- 232 条 URL 集合没变，GSC 现在提交 hub 的 sitemap.xml 即可；
+  本轮改动 Googlebot 会自己重抓，不用重新提交。
+- GSC「更改地址 / 网址转移」工具仍不要提交（4 源 -> 1 目标的逐页合并，工具不认）。
+- 301 留满 180 天起、建议一年，旧域续费一年。
+
+【部署后可跑的离线自检】
+   python3 tools/v127_verify_static.py        -> RESULT: PASS
+   python3 tools/v127_extract_runtime.py      -> 重生成 CSS/JS 后 git diff 应为空
+
+【没做的】
+海外出口对照、侧翼矩阵铺页、YMYL noindex、评测扩到 80 条、品牌站外实体、
+子域迁主域、广告脚本，都没动。理由见 _VERIFY/v127_验收报告.md 第五节。

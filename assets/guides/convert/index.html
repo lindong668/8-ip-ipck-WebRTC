@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The same quantity, measured with a different ruler | Doviren</title>
+<meta name="description" content="From gallons to GiB, seconds to milliseconds, CSV to JSON: ten converters all handle one problem — the amount stays, the ruler changes.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hub.piccalc.com/guides/convert/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/guides/convert/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/guides/convert/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/guides/convert/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="The same quantity, measured with a different ruler | Doviren">
+<meta property="og:description" content="From gallons to GiB, seconds to milliseconds, CSV to JSON: ten converters all handle one problem — the amount stays, the ruler changes.">
+<meta property="og:url" content="https://hub.piccalc.com/guides/convert/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The same quantity, measured with a different ruler | Doviren","description":"From gallons to GiB, seconds to milliseconds, CSV to JSON: ten converters all handle one problem — the amount stays, the ruler changes.","mainEntityOfPage":"https://hub.piccalc.com/guides/convert/","inLanguage":"en","author":{"@type":"Organization","name":"Doviren"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}},"image":["https://hub.piccalc.com/og.png"],"datePublished":"2026-12-01T00:00:00+08:00","dateModified":"2026-12-02T00:00:00+08:00"}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The same quantity, measured with a different ruler | Doviren">
+<meta name="twitter:description" content="From gallons to GiB, seconds to milliseconds, CSV to JSON: ten converters all handle one problem — the amount stays, the ruler changes.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="https://hub.piccalc.com/guides/convert/" lang="en">English</a><a href="https://hub.piccalc.com/zh/guides/convert/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/">← Home</a></div>
+<main class="wrap">
+<div class="module">
+<h1>The same quantity, measured with a different ruler</h1>
+<p class="lead">Unit conversion is mostly about picking the right definition before the arithmetic starts. This guide walks through where two converters legitimately disagree.</p>
+</div>
+
+<section class="essay">
+<h2>One: choose the ruler before you type</h2>
+<p>An imported equipment plate says gallons and an overseas recipe says gallons; they are not the same gallon. The US one is about 3.785 litres, the imperial one about 4.546. <a href="/tools/unit-converter/">Unit Converter</a> keeps category, source and target in separate fields and starts from 1, but it will not guess which gallon you hold. Choose the wrong one and there is no error — only a plausible number. That is the thing to watch in any converter: it trusts the convention you brought with you.</p>
+<p>Storage is the same misunderstanding, quieter. Vendors count by 1000, operating systems by 1024, so a drive sold as 1 TB shows roughly 931 GiB and nobody made a mistake. <a href="/tools/data-storage-converter/">Data Storage Converter</a> puts the base in its own field precisely so the gap has a name. Fix it before sizing an upload batch, or the same files differ across two reports and the difference never announces itself.</p>
+<p>Speed asks a prior question: what is being measured? <a href="/tools/speed-converter/">Speed Converter</a> starts at 100 and maps mph to km/h, yet a treadmill pace is minutes per kilometre — time over distance — and yields nothing meaningful here. Wind, road and marine speeds share unit names; decide what the number measures before questioning the maths.</p>
+</section>
+
+<section class="essay">
+<h2>Two: what quietly changes when digits change carrier</h2>
+<p>Some conversions do not even change the quantity, only its notation, and still mislead. <a href="/tools/number-base-converter/">Number Base Converter</a> spreads 0xFF across binary, octal, decimal and hex; bitmask work reads the low eight bits. Leading zeros are not part of the value, so 0255 and 255 convert identically, and extra digits on screen are usually padding rather than growth.</p>
+<p>Colour behaves the same way. <a href="/tools/color-converter/">Color Converter</a> starts from #6366F1; a design hand-off may need it as rgb(99, 102, 241) in CSS, or in HSL to nudge lightness, and HEX case changes nothing. HSL lightness, though, is not perceived brightness — judging body-text contrast by it produces optimistic answers, because accessibility runs on WCAG numbers.</p>
+<p>Format conversion loses types rather than digits. <a href="/tools/csv-json-converter/">CSV / JSON Converter</a> splits mechanically on the delimiter you choose: an unquoted comma in an address or a newline in a note shifts whole columns, and "everything landed in one field" is usually a source-file problem. <a href="/tools/yaml-json-converter/">YAML / JSON Converter</a> is subtler — bare yes, an unquoted date, an anchor or an alias can turn into a boolean or a string, and the meaning follows. After converting a Kubernetes or CI config, let the target system parse it once itself.</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>The 1 in that capture is the shipped example. Before asking "how many litres in a gallon", settle US or imperial and then replace it; reverse the order and every later step only computes the wrong convention more neatly.</p>
+</section>
+
+<section class="essay">
+<h2>Three: once an image becomes text, its size stops being its size</h2>
+<p><a href="/tools/image-to-base64/">Image to Base64</a> does one narrow job: it turns a small local icon into text ready for a data URI. Inlining saves a request, but encoding grows the bytes by roughly a third. A page that slows down after "image to Base64" is almost always a multi-megabyte photograph pasted into markup, not a fault in the encoding; photographs belong in <a href="/tools/image-compressor/">Image Compressor</a> first, icons can go straight into a stylesheet. These two pages look like opposites and answer the same question: who will read these bytes, and in what form.</p>
+</section>
+
+<section class="essay">
+<h2>Four: time is the dimension that lies</h2>
+<p><a href="/tools/timestamp-converter/">Timestamp Converter</a> takes a value like 1767225600 and asks seconds or milliseconds first. APIs hand out thirteen digits, logs ten; feed milliseconds as seconds and the date jumps decades ahead. Counting digits beats squinting at the result, and a timestamp carries no timezone — what you see is the chosen reading of one instant.</p>
+<p>Landing that instant in a particular city is <a href="/tools/timezone-converter/">Timezone Converter</a>, which starts at 12:00 but needs the date attached: daylight saving shifts the same zone by an hour for part of the year, so "next Wednesday at noon" without a date books the meeting an hour early. If an overseas alert carries a Unix timestamp, line it up on the timestamp page first, then read the clock here.</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>These two are often used back to back, and neither remembers the other's result. Copying the number across is deliberate: there is no "last calculation" here, so no stale intermediate value can quietly become the current one.</p>
+</section>
+
+<section class="essay">
+<h2>Five: the step that was left out</h2>
+<p>Every one of the ten does a single step. The unit converter will not turn a pace into a speed; the base converter does not explain what each bit means in a device; YAML conversion does not guarantee type equivalence; timezone conversion does not encode when a daylight-saving rule took effect. None of them calls an external service or keeps what you typed — close the tab and those figures are gone.</p>
+<p>Which suggests reversing the usual order: write down the convention on the document in front of you first (which counting base, whose gallon, seconds or milliseconds, with or without a date, whether the source was quoted), then fill the matching field once. When the answers disagree, suspect the ruler before the arithmetic. The amount never changed; the ruler did, and the ruler is never the tool's to choose.</p>
+</section>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">How this page was checked</h2>
+<p style="margin:0 0 10px">The worked examples reuse the exact factors printed by the converter pages, so the guide and the tools cannot disagree. <a href="/about/#how-we-test">Read our testing method →</a></p>
+<p style="margin:0 0 6px"><b>Checked on this page</b></p><ul style="margin:0;padding-left:22px"><li>Exact factors</li><li>Unit pairs</li><li>Rounding</li></ul>
+</section>
+<section id="hub-split" class="prose" style="margin-top:18px"><h2>Tool or explanation?</h2><p>This chapter is about the definitions themselves: why a gallon is not a gallon, and why two honest converters can disagree. Open the <a href="/tools/category/convert/">converter list</a> when you just need the number.</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span><span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sources/">Sources</a> · <a href="/contact/">Contact</a></span><span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

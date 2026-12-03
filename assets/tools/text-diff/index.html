@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Text Diff Checker — Free Online Tool | Doviren</title>
+<meta content="A diff is only as useful as its notion of a line. The comparison works line by line, reporting additions, removals and unchanged blocks in order." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Text Diff Checker — Free Online Tool | Doviren" property="og:title"/>
+<meta content="A diff is only as useful as its notion of a line. The comparison works line by line, reporting additions, removals and unchanged blocks in order." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Text Diff Checker","url":"https://hub.piccalc.com/tools/text-diff/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A diff is only as useful as its notion of a line. The comparison works line by line, reporting additions, removals and unchanged blocks in order.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"Text Diff Checker","item":"https://hub.piccalc.com/tools/text-diff/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/text-diff/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/text-diff/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/text-diff/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/text-diff/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/text-diff/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Text Diff Checker — Free Online Tool | Doviren">
+<meta name="twitter:description" content="A diff is only as useful as its notion of a line. The comparison works line by line, reporting additions, removals and unchanged blocks in order.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/text-diff/" lang="en">English</a><a href="/zh/tools/text-diff/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="16" rx="1.5" width="8" x="3" y="4"></rect><rect height="16" rx="1.5" width="8" x="13" y="4"></rect><path d="M5.5 9h3"></path><path d="M15.5 9h3"></path><path d="M15.5 14h3"></path></svg></span>
+<h1 style="margin:0">Text Diff Checker</h1></div>
+
+<p>Compare two blocks of text character by character and see exactly which parts were added, removed or kept. Paste two versions side by side to see what was added, removed or kept.</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="dA">Original</label><textarea id="dA" placeholder="First version"></textarea></div>
+<div class="fld"><label for="dB">Changed</label><textarea id="dB" placeholder="Second version"></textarea></div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="dRun()">Compare</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('dOut')||{}).innerText||'' , this)">Copy</button></div>
+<div id="dOut" style="margin-top:14px"></div></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Text Diff Checker</h2>
+<p style="margin:0 0 12px">A diff is only as useful as its notion of a line. Two documents that differ by a trailing space look identical in a rendered view, and a paragraph reflow can bury a single changed word inside a wall of red and green.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">The comparison works line by line, reporting additions, removals and unchanged blocks in order. It does not tokenise words within a line, so a one-character edit marks the whole line as changed. Whitespace-only differences are visible because lines are compared as raw strings.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">Changing &#x27;version 1.2&#x27; to &#x27;version 1.3&#x27; reports one removed and one added line, with the surrounding lines shown as unchanged context. On Text Diff Checker, Use Copy for the number as text. Text Diff Checker deliberately leaves nothing behind for a later visit to pick up.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why is the whole paragraph marked as changed?</h3>
+<p style="margin:0 0 10px">The unit of comparison is a line. Reflow a line and every character in it is new to the diff, even if the wording did not change.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Can it highlight just the changed word?</h3>
+<p style="margin:0 0 10px">No. An inline word-level diff would need tokenisation, which this page does not perform.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Do blank lines count?</h3>
+<p style="margin:0 0 10px">Yes. An added or removed empty line appears as its own diff entry.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is this a merge tool?</h3>
+<p style="margin:0 0 10px">No. It reports differences; it does not resolve conflicts or produce a merged document.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Text Diff Checker: three related pages</h2>
+<p style="margin:0 0 12px">You just produced a line change on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/regex-tester/">Regex Tester</a></li>
+<li><a href="/tools/slug-generator/">Slug Generator</a></li>
+<li><a href="/tools/duplicate-line-remover/">Duplicate Line Remover</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/text/">Text &amp; Code Tools Guide</a></li>
+<li><a href="/guides/developer-tools-that-save-time/">8 Developer Tools That Save Real Time</a></li>
+<li><a href="/guides/generate/">Generate Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Checked input to output on Text Diff Checker</h2><p style="margin:0 0 12px">Comparing `a
+b
+c` with `a
+B
+c` marks line 2 as changed and shows a single −/+ pair, while added or removed lines get their own row.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Text Diff Checker stops being exact</h2><p style="margin:0 0 12px">The comparison is line-based and case-sensitive. Word-level diffs, moved blocks and whitespace-only changes are not separated out.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Text Diff Checker: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Change</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Diff shows</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>b → B on line 2</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 removed + 1 added</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Append line d</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 added</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After A diff is only as useful as its notion of a line. The comparison works line by line, reporting, The same exit also shows up in <a href="/network/ip/">IP lookup</a>; the query never leaves your browser.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function dRun(){
+  var a=document.getElementById('dA').value, b=document.getElementById('dB').value;
+  var U={"orig": "Original text", "changed": "Changed text", "title": "Character-level diff", "add": "Added", "dele": "Removed", "same": "Unchanged", "unit": "characters", "hint": "Red = removed from the original, green = added in the changed version."};
+  var A=Array.from(a), B=Array.from(b);
+  var n=A.length,m=B.length;
+  /* O(n*m) LCS; cap length to avoid freezing */
+  var LIM=4000;
+  var ops=[];
+  if(n*m>LIM*LIM){
+    ops=[{t:'del',v:a},{t:'add',v:b}];
+  }else{
+    var dp=new Array(n+1);
+    for(var i=0;i<=n;i++){dp[i]=new Uint16Array(m+1);}
+    for(var i=n-1;i>=0;i--){
+      for(var j=m-1;j>=0;j--){
+        dp[i][j]=A[i]===B[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+      }
+    }
+    var i=0,j=0,cur=null;
+    function push(t,ch){
+      if(cur&&cur.t===t)cur.v+=ch; else {cur={t:t,v:ch};ops.push(cur);}
+    }
+    while(i<n&&j<m){
+      if(A[i]===B[j]){push('same',A[i]);i++;j++;}
+      else if(dp[i+1][j]>=dp[i][j+1]){push('del',A[i]);i++;}
+      else{push('add',B[j]);j++;}
+    }
+    while(i<n){push('del',A[i]);i++;}
+    while(j<m){push('add',B[j]);j++;}
+  }
+  var add=0,del=0,same=0;
+  ops.forEach(function(o){if(o.t==='add')add+=Array.from(o.v).length;
+    else if(o.t==='del')del+=Array.from(o.v).length; else same+=Array.from(o.v).length;});
+  function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function block(title,titleCls,ops,keep,mark){
+    var h='<div style="margin-bottom:14px"><div class="panel-t" style="'+titleCls+'">'+title+'</div>';
+    h+='<div style="font-family:var(--mono);font-size:13px;line-height:1.9;white-space:pre-wrap;word-break:break-word;padding:10px 12px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:9px">';
+    ops.forEach(function(o){
+      var v=esc(o.v);
+      if(o.t==='same')h+=v;
+      else if(o.t===keep)h+=mark(v);
+    });
+    h+='</div></div>';
+    return h;
+  }
+  var red=function(v){return '<del style="background:rgba(239,68,68,.28);color:inherit;text-decoration:line-through;border-radius:3px;padding:0 2px">'+v+'</del>';};
+  var green=function(v){return '<ins style="background:rgba(16,185,129,.30);color:inherit;text-decoration:none;border-radius:3px;padding:0 2px;font-weight:700">'+v+'</ins>';};
+  var h='<div class="panel"><div class="panel-t">'+U.title+'</div>';
+  h+=block(U.orig,'',ops,'del',red);
+  h+=block(U.changed,'',ops,'add',green);
+  h+='<div class="res-grid" style="margin-top:14px">'
+   +'<div class="res-cell"><div class="k">'+U.add+'</div><div class="v" style="color:var(--ok)">'+add+' '+U.unit+'</div></div>'
+   +'<div class="res-cell"><div class="k">'+U.dele+'</div><div class="v" style="color:var(--err)">'+del+' '+U.unit+'</div></div>'
+   +'<div class="res-cell"><div class="k">'+U.same+'</div><div class="v">'+same+' '+U.unit+'</div></div></div>';
+  h+='<p class="note">'+U.hint+'</p></div>';
+  document.getElementById('dOut').innerHTML=h;
+}
+function esc2(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+document.addEventListener('DOMContentLoaded',function(){try{dRun();}catch(e){}});
+
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

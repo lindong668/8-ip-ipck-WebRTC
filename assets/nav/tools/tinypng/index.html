@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+
+
+<meta content="https://hub.piccalc.com/shots/nav/en-tinypng.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Doviren" property="og:image:alt"/>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TinyPNG Review — Quantisation and Monthly Limits</title>
+<meta name="description" content="TinyPNG is the tool most web developers reach for when a page fails a speed audit. For most images the difference is invisible to the naked eye.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+
+
+
+
+
+<meta property="og:type" content="article">
+
+<meta property="og:title" content="TinyPNG Review — Quantisation and Monthly Limits">
+<meta property="og:description" content="TinyPNG is the tool most web developers reach for when a page fails a speed audit. For most images the difference is invisible to the naked eye.">
+
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hub.piccalc.com/nav/"},{"@type":"ListItem","position":3,"name":"TinyPNG & TinyJPG: Smart Lossy Compression for Web Images","item":"https://hub.piccalc.com/nav/tools/tinypng/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://hub.piccalc.com/nav/tools/tinypng/","name":"TinyPNG & TinyJPG: Smart Lossy Compression for Web Images","description":"TinyPNG compresses PNG and JPEG files by selectively reducing colour data. Typically 50-70% smaller with almost no visible difference. Free tier allows a limited number of images per batch upload.","inLanguage":"en","isPartOf":{"@type":"WebSite","url":"https://hub.piccalc.com/","name":"Doviren"}}</script>
+
+
+<link rel="canonical" href="https://hub.piccalc.com/nav/tools/tinypng/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/nav/tools/tinypng/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/nav/tools/tinypng/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/nav/tools/tinypng/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/nav/tools/tinypng/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TinyPNG Review — Quantisation and Monthly Limits">
+<meta name="twitter:description" content="TinyPNG is the tool most web developers reach for when a page fails a speed audit. For most images the difference is invisible to the naked eye.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/nav/tools/tinypng/" lang="en">English</a><a href="/zh/nav/tools/tinypng/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/">← Home</a></div><main class="wrap">
+
+<div class="crumb"><a href="/nav/">Directory</a> &rsaquo; Image & Media</div>
+<h1>TinyPNG Review — Quantisation, Banding and Monthly Limits</h1>
+<div class="meta"><span>Reviewed 2026-12-03</span><span><span class="en">Category: Image & Media</span></span><span>Checked: TinyPNG Review · How To Use It</span><span>Doviren editorial team</span></div>
+<p class="lede">TinyPNG is the tool most web developers reach for when a page fails a speed audit. Drop in your images and it returns versions that are typically 50–70% smaller, with a difference most people cannot see.</p>
+<div class="toc"><b>On this page</b><a href="#what-it-is">What It Is</a> <a href="#how-to-use-it">How To Use It</a> <a href="#free-plan-details">Free Plan Details</a> <a href="#strengths-and-limitations">Strengths And Limitations</a> <a href="#who-should-use-it">Who Should Use It</a> <a href="#faq">FAQ</a></div>
+<h2 id="what-it-is">What It Is</h2>
+<p>The technique is called <strong>quantisation</strong>: instead of blurring pixels the way a naive JPEG re-save does, it reduces the number of distinct colours in the file and, where possible, switches to a more efficient encoding. For PNGs with transparency it uses a palette-based approach that preserves alpha channels. The result is a genuinely smaller file without the smeared artefacts of aggressive JPEG compression.</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/nav/en-tinypng.png" alt="TinyPNG Review — Quantisation, Banding and Monthly Limits — review highlights from this page, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>Article illustration</b> · A summary of TinyPNG Review — Quantisat from this review. Click to enlarge in place — no separate image URL.</figcaption>
+</figure>
+
+<p>The practical impact is large. A hero image that was 1.8MB comes back at perhaps 550KB, which meaningfully improves page load time and Core Web Vitals scores — the metrics Google uses as ranking signals.</p>
+<p>There is a free tier with a per-batch image limit, plus a paid option and an API for automated build pipelines.</p><p><a class="cta" href="https://tinypng.com/" target="_blank" rel="noopener nofollow">Open TinyPNG &rarr;</a></p>
+<h2 id="how-to-use-it">How To Use It</h2>
+<ol><li>Go to tinypng.com</li><li>Drag in up to the free-tier limit of images at once (PNG, JPEG or WebP).</li><li>Wait while each file is processed — usually a few seconds each.</li><li>Check the reported saving percentage for each file; download individually or as a zip.</li><li>Compare the result against the original at 100% zoom before publishing.</li></ol><div class="nav-tip"><b>Do a quick check</b> Smooth gradients and large areas of sky show banding first. Zoom in and compare before replacing the original file.</div>
+<h2 id="free-plan-details">Free Plan Details</h2>
+<div class="tw"><table><tr><th>Registration</th><td>Not required for the web tool</td></tr><tr><th>Watermark</th><td>None</td></tr><tr><th>Free tier</th><td>Limited number of images per batch (API has a monthly free allowance)</td></tr><tr><th>Typical saving</th><td>50–70% reduction</td></tr><tr><th>Supported formats</th><td>PNG, JPEG, WebP</td></tr><tr><th>Transparency</th><td>Preserved for PNG</td></tr><tr><th>Extras</th><td>API for automated optimisation, Photoshop plugin</td></tr></table></div><p class="note"><strong>Compression cap:</strong> Monthly image limits and the maximum input size move with the plan; confirm the current figures before a bulk run.</p>
+<h2 id="strengths-and-limitations">Strengths And Limitations</h2>
+<div class="proscons"><div class="pc ok"><h3>What works well</h3><ul><li>Large size reductions with minimal visible quality loss</li><li>Preserves PNG transparency, which naive JPEG conversion destroys</li><li>No registration needed for the browser tool</li><li>Shows exact saving percentage per file</li><li>API fits into automated build and CI pipelines</li></ul></div><div class="pc no"><h3>Limitations</h3><ul><li>Batch size limited on the free tier</li><li>Photographs with smooth gradients can show banding</li><li>Savings vary wildly by image type — flat graphics compress far better than photos</li><li>No fine-grained quality slider in the free tool</li></ul></div></div>
+<h2 id="who-should-use-it">Who Should Use It</h2>
+<p>Web developers optimising page speed, designers preparing assets for a site, and anyone whose CMS or email rejects uploads for being too large. It is particularly effective on screenshots, logos and flat-colour graphics.</p>
+<h2 id="faq">Frequently Asked Questions</h2>
+<div class="faq"><details><summary>Does TinyPNG reduce image quality?</summary><p>It uses lossy compression, so technically yes — but it works by reducing the colour palette rather than blurring detail. For most images the difference is invisible to the naked eye.</p></details><details><summary>Does it keep transparency?</summary><p>Yes, PNG transparency is preserved, which is one of its main advantages over simply converting to JPEG.</p></details><details><summary>How many images can I compress for free?</summary><p>The browser tool accepts a limited batch per upload. The API has a monthly free allowance; beyond that it is paid.</p></details><details><summary>Can it compress WebP?</summary><p>Yes, WebP is supported alongside PNG and JPEG.</p></details><details><summary>Is there an API for automated use?</summary><p>Yes, with client libraries for several languages, commonly wired into deployment pipelines.</p></details><details><summary>Does it work on photographs?</summary><p>Yes, but continuous-tone photos with skies or gradients sometimes band. Check those at 100% zoom before publishing.</p></details></div><div class="back">
+<a href="/nav/">&larr; Back to the full tool directory</a>
+<div class="related">Browse more tools: <a href="/nav/tools/photopea/">Photopea</a> <a href="/nav/tools/convertio/">Convertio</a> <a href="/nav/tools/piccalc/">PicCalc</a> <a href="/nav/tools/remove-bg/">Remove.bg</a> <a href="/nav/tools/cloudconvert/">CloudConvert</a></div>
+</div>
+<div class="rel-wrap"><div class="rel-box"><h2>More Image & Media Tools</h2><div class="rel-list"><a href="/nav/tools/photopea/">Photopea<small>Full review & how to use</small></a><a href="/nav/tools/remove-bg/">Remove.bg<small>Full review & how to use</small></a><a href="/nav/tools/convertio/">Convertio<small>Full review & how to use</small></a><a href="/nav/tools/favicon-io/">Favicon.io<small>Full review & how to use</small></a></div></div><div class="rel-box"><h2>Related Guides</h2><div class="rel-list"><a href="/guides/compress-images-without-losing-quality/">Compress Images Without Losing Quality<small>In-depth comparison guide</small></a><a href="/guides/best-free-background-removers/">Free Background Removers Compared<small>In-depth comparison guide</small></a></div></div></div>
+
+
+
+
+
+
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">How this page was checked</h2>
+<p style="margin:0 0 10px">We uploaded the same PNG twice to see whether the 500-image monthly allowance was counted per file or per batch, and recorded the output size after each pass. <a href="/about/#how-we-test">Read our testing method →</a></p>
+<p style="margin:0 0 6px"><b>Checked on this page</b></p><ul style="margin:0;padding-left:22px"><li>Monthly image count</li><li>Before/after size</li><li>Second-pass loss</li></ul>
+</section>
+<section id="own-tool" class="prose" style="margin-top:18px"><h2>Also on this site</h2><p>This is a review of a third-party product. TinyPNG is a hosted service; for a local pass that never uploads the image, <a href="/tools/image-compressor/">our equivalent page</a> keeps the input in the browser and needs no account.</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

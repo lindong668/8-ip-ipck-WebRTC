@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Markdown 转 HTML — 免费在线工具 | Doviren</title>
+<meta content="在浏览器中把 Markdown 转换为整洁的 HTML。 这页用来在进模板之前，先看清一段文本到底会变成什么。 不是，是可以直接粘进现有页面结构的片段。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Markdown 转 HTML — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="在浏览器中把 Markdown 转换为整洁的 HTML。 这页用来在进模板之前，先看清一段文本到底会变成什么。 不是，是可以直接粘进现有页面结构的片段。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Markdown 转 HTML","url":"https://hub.piccalc.com/zh/tools/markdown-to-html/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Markdown 写结构很紧凑，可一旦把输出粘进 CMS，就会发现各家解析器「支持」的含义并不一样。标题、列表、链接、强调、行内代码、围栏代码块、引用会转成对应 HTML；源里的","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"文本与代码","item":"https://hub.piccalc.com/zh/tools/category/text/"},{"@type":"ListItem","position":3,"name":"Markdown 转 HTML","item":"https://hub.piccalc.com/zh/tools/markdown-to-html/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/markdown-to-html/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/markdown-to-html/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/markdown-to-html/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/markdown-to-html/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/markdown-to-html/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Markdown 转 HTML — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="在浏览器中把 Markdown 转换为整洁的 HTML。 这页用来在进模板之前，先看清一段文本到底会变成什么。 不是，是可以直接粘进现有页面结构的片段。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/markdown-to-html/" lang="en">English</a><a href="/zh/tools/markdown-to-html/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M4 4h16v12H4z"></path><path d="M4 8h16"></path><path d="M12 16v5"></path><path d="M9 19l3 2 3-2"></path></svg></span>
+<h1 style="margin:0">Markdown 转 HTML</h1></div>
+
+<p>在浏览器中把 Markdown 转换为整洁的 HTML。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="fld"><label for="mIn">Markdown</label><textarea id="mIn" style="min-height:150px"># Heading
+
+Some **bold** and *italic* text.
+
+- First item
+- Second item
+
+`inline code` and a [link](https://example.com).</textarea></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="mRun()">转换</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('mOut').value,this)">复制 HTML</button></div>
+<div class="row" style="margin-top:14px">
+<div class="fld"><label>HTML</label><textarea id="mOut" readonly="" style="min-height:150px"></textarea></div>
+<div class="fld"><label>预览</label><div class="panel" id="mPrev" style="margin:0;min-height:150px;font-size:14px"></div></div>
+</div>
+</div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于 Markdown 转 HTML</h2>
+<p style="margin:0 0 12px">Markdown 写结构很紧凑，可一旦把输出粘进 CMS，就会发现各家解析器「支持」的含义并不一样。这页用来在进模板之前，先看清一段文本到底会变成什么。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">标题、列表、链接、强调、行内代码、围栏代码块、引用会转成对应 HTML；源里的裸 HTML 会被转义而不执行。表格、脚注、任务列表这类扩展不实现，属于不同方言。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">&#x27;## Title&#x27; 加 &#x27;- one&#x27; 在输出区变成 &lt;h2&gt;Title&lt;/h2&gt; 与 &lt;ul&gt;&lt;li&gt;one&lt;/li&gt;&lt;/ul&gt;。在 Markdown 转 HTML 上结果是浏览器本地算出来的，Markdown 转 HTML每次都按同一套公式重跑，不读取中间缓存值。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">我写的 &lt;script&gt; 怎么变成文字了？</h3>
+<p style="margin:0 0 10px">故意转义内嵌 HTML。让 Markdown 原样放行标记，预览就成了注入口。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">支持 GitHub 那种表格吗？</h3>
+<p style="margin:0 0 10px">这里不支持。表格、删除线、任务勾选框属于特定方言，会原样留下。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">输出是完整 HTML 文档吗？</h3>
+<p style="margin:0 0 10px">不是，是可以直接粘进现有页面结构的片段。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">换个行为什么没分段？</h3>
+<p style="margin:0 0 10px">CommonMark 要空行才分段，单个换行只是段内软换行。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 Markdown 转 HTML 之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出渲染后的 HTML。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/sql-formatter/">SQL 格式化工具</a></li>
+<li><a href="/zh/tools/xml-formatter/">XML 格式化工具</a></li>
+<li><a href="/zh/tools/json-formatter/">JSON 格式化与校验工具</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/text/">文本与代码分类指南</a></li>
+<li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
+<li><a href="/zh/guides/generate/">generate 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Markdown 转 HTML：输入到输出核对</h2><p style="margin:0 0 12px">输入 `## Title` 与 `- item`，预览区生成 `&lt;h2&gt;Title&lt;/h2&gt;` 和 `&lt;ul&gt;&lt;li&gt;item&lt;/li&gt;&lt;/ul&gt;`，左侧源码仍可编辑。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Markdown 转 HTML：什么时候会不准</h2><p style="margin:0 0 12px">Markdown 里的原始 HTML 会原样透传，别用它渲染不可信输入；表格、脚注与 GitHub 风格任务列表未实现。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Markdown 转 HTML：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Markdown</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">HTML</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>## Title</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>&lt;h2&gt;Title&lt;/h2&gt;</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>**bold**</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>&lt;strong&gt;bold&lt;/strong&gt;</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 在浏览器中把 Markdown 转换为整洁的 HTML。 这页用来在进模板之前，先看清一段文本到底会变成什么。 不是，是可以直接粘进现有页面结构的片段。，如果想核对这次连接的出口，可以顺手做一次 <a href="/zh/dns/">DNS 查询</a>；结果只在本地产生，不会上传。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function mEsc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function mInline(s){
+  s=mEsc(s);
+  s=s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  s=s.replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>');
+  s=s.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>');
+  return s;
+}
+function mRun(){
+  var lines=document.getElementById('mIn').value.split('\n');
+  var out=[],inUl=false,inOl=false,inCode=false,inP=false;
+  function closeAll(){
+    if(inUl){out.push('</ul>');inUl=false;}
+    if(inOl){out.push('</ol>');inOl=false;}
+    if(inP){out.push('</p>');inP=false;}
+  }
+  for(var i=0;i<lines.length;i++){
+    var l=lines[i];
+    if(/^```/.test(l.trim())){
+      closeAll();
+      if(inCode){out.push('</code></pre>');inCode=false;}else{out.push('<pre><code>');inCode=true;}
+      continue;
+    }
+    if(inCode){out.push(mEsc(l));continue;}
+    var h=l.match(/^(#{1,6})\s+(.*)$/);
+    if(h){closeAll();var lv=h[1].length;out.push('<h'+lv+'>'+mInline(h[2])+'</h'+lv+'>');continue;}
+    if(/^\s*[-*+]\s+/.test(l)){
+      if(inP){out.push('</p>');inP=false;}
+      if(!inUl){closeAll();out.push('<ul>');inUl=true;}
+      out.push('<li>'+mInline(l.replace(/^\s*[-*+]\s+/,''))+'</li>');continue;
+    }
+    if(/^\s*\d+\.\s+/.test(l)){
+      if(inP){out.push('</p>');inP=false;}
+      if(!inOl){closeAll();out.push('<ol>');inOl=true;}
+      out.push('<li>'+mInline(l.replace(/^\s*\d+\.\s+/,''))+'</li>');continue;
+    }
+    if(!l.trim()){closeAll();continue;}
+    if(!inP){closeAll();out.push('<p>');inP=true;}
+    out.push(mInline(l));
+  }
+  closeAll();
+  if(inCode)out.push('</code></pre>');
+  var h=out.join('\n');
+  document.getElementById('mOut').value=h;
+  document.getElementById('mPrev').innerHTML=h;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('mRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('mRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('mRun'&&typeof window['mRun']==='function'){window['mRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{mRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

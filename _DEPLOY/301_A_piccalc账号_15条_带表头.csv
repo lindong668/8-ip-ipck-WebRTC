@@ -1,0 +1,16 @@
+source_url,target_url,status_code
+https://ipck.piccalc.com/,https://hub.piccalc.com/network/,301
+https://ipck.piccalc.com/zh/ip-lookup/,https://hub.piccalc.com/zh/network/ip/,301
+https://ipck.piccalc.com/zh/,https://hub.piccalc.com/zh/network/,301
+https://ipck.piccalc.com/en/,https://hub.piccalc.com/network/,301
+https://ipck.piccalc.com/en/ip-lookup/,https://hub.piccalc.com/network/ip/,301
+https://ipck.piccalc.com/en/webrtc-leak/,https://hub.piccalc.com/network/webrtc/,301
+https://ipck.piccalc.com/en/about/,https://hub.piccalc.com/about/,301
+https://ipck.piccalc.com/en/privacy/,https://hub.piccalc.com/privacy/,301
+https://ipck.piccalc.com/en/terms/,https://hub.piccalc.com/terms/,301
+https://ipck.piccalc.com/en/data-rights/,https://hub.piccalc.com/data-rights/,301
+https://ipck.piccalc.com/zh/webrtc-leak/,https://hub.piccalc.com/zh/network/webrtc/,301
+https://ipck.piccalc.com/zh/about/,https://hub.piccalc.com/zh/about/,301
+https://ipck.piccalc.com/zh/privacy/,https://hub.piccalc.com/zh/privacy/,301
+https://ipck.piccalc.com/zh/terms/,https://hub.piccalc.com/zh/terms/,301
+https://ipck.piccalc.com/zh/data-rights/,https://hub.piccalc.com/zh/data-rights/,301

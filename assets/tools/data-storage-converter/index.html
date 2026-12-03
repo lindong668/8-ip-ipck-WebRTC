@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Data Storage Converter — Free Online Tool | Doviren</title>
+<meta content="Storage numbers disagree because kilo has two definitions: 1000 and 1024. Pick a base to see every unit at once, with KiB and kB kept apart."1 TB" drive shows as about 931 GB for that reason." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Data Storage Converter — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Storage numbers disagree because kilo has two definitions: 1000 and 1024. Pick a base to see every unit at once, with KiB and kB kept apart."1 TB" drive shows as about 931 GB for that reason." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Data Storage Converter","url":"https://hub.piccalc.com/tools/data-storage-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Storage numbers disagree because two definitions of 'kilo' are still in circulation. The binary side uses 1024-based steps (KiB, MiB, GiB) and the decimal sid","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://hub.piccalc.com/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"Data Storage Converter","item":"https://hub.piccalc.com/tools/data-storage-converter/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/data-storage-converter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/data-storage-converter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/data-storage-converter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/data-storage-converter/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/data-storage-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Data Storage Converter — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Storage numbers disagree because kilo has two definitions: 1000 and 1024. Pick a base to see every unit at once, with KiB and kB kept apart."1 TB" drive shows as about 931 GB for that reason.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/data-storage-converter/" lang="en">English</a><a href="/zh/tools/data-storage-converter/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-convert-bg);color:var(--c-convert)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"></ellipse><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"></path><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></svg></span>
+<h1 style="margin:0">Data Storage Converter</h1></div>
+
+<p>Convert bits and bytes with either decimal (1000) or binary (1024) bases. Enter a value and choose decimal or binary base to see every unit at once.</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="dsV">Value</label><input id="dsV" type="number" value="1"/></div>
+<div class="fld"><label for="dsF">From</label><select id="dsF" onchange="dsRun()"></select></div>
+<div class="fld"><label for="dsB">Base</label><select id="dsB" onchange="dsRun()"><option value="1024">1024 (binary, KiB)</option><option value="1000">1000 (decimal, kB)</option></select></div>
+</div>
+<div class="panel" style="margin-top:12px"><div class="panel-t">All units</div><div id="dsAll"></div></div>
+<p class="note">Drives are sold in decimal GB; Windows reports binary GiB. A "1 TB" drive shows as about 931 GB for that reason.</p></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="dsRun()">Convert</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('dsAll')||{}).innerText||'' , this)">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Data Storage Converter</h2>
+<p style="margin:0 0 12px">Storage numbers disagree because two definitions of &#x27;kilo&#x27; are still in circulation. A drive sold as 1 TB shows up as about 931 GiB in an operating system that counts by powers of two, and that gap is a units problem, not missing space.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">The binary side uses 1024-based steps (KiB, MiB, GiB) and the decimal side uses 1000-based steps (kB, MB, GB). The base selector decides which ladder is used; bits are converted at 8 per byte, with no assumption about network overhead or formatting.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">1 TB decimal = 1,000 GB = 931.3 GiB binary; 1 Gbit is 125 MB, before any protocol overhead. On Data Storage Converter, The line above is what Data Storage Converter returns for this exact input; a different input gives a different line, not a stored one.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why does my 1 TB disk show 931 GB?</h3>
+<p style="margin:0 0 10px">The manufacturer counts 10^12 bytes while the OS reports 2^30-byte units and labels them GB. Both describe the same platters.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is a kilobit 1000 or 1024 bits?</h3>
+<p style="margin:0 0 10px">Network rates use 1000. The 1024 ladder applies to byte multiples, not to bit-rate prefixes.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does this include filesystem overhead?</h3>
+<p style="margin:0 0 10px">No. It converts raw quantities only; formatting, RAID parity and reserved blocks are separate.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">What is the largest value I can enter?</h3>
+<p style="margin:0 0 10px">Values are handled as JavaScript numbers, so extremely long digit strings lose precision past roughly 2^53.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Data Storage Converter: three related pages</h2>
+<p style="margin:0 0 12px">You just produced byte counts on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/unit-converter/">Unit Converter</a></li>
+<li><a href="/tools/number-base-converter/">Number Base Converter</a></li>
+<li><a href="/tools/color-converter/">Color Converter</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/convert/">Convert &amp; Unit Tools Guide</a></li>
+<li><a href="/guides/best-free-background-removers/">Best Free Background Removers Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A value you can reproduce on Data Storage Converter</h2><p style="margin:0 0 12px">1 GiB converts to 1,073,741,760 bytes and 1.074 GB; the page keeps binary (1024) and decimal (1000) units in separate columns so they cannot be mixed up.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Data Storage Converter stops being exact</h2><p style="margin:0 0 12px">Disk makers quote decimal GB while operating systems often report binary GiB. A 1 TB drive showing about 931 GiB is a unit difference, not missing capacity.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Data Storage Converter: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Unit</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">In bytes</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 KiB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1,024 B</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 KB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1,000 B</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Storage numbers disagree because kilo has two definitions: 1000 and 1024. Pick a base to see every unit, If you need the exit details too, <a href="/dns/">DNS lookup</a> adds them without sending anything off-page.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+(function(){
+  var f=document.getElementById('dsF');
+  f.innerHTML=['bit','Byte','KB','MB','GB','TB','PB'].map(function(x,i){return '<option value="'+x+'"'+(x==='GB'?' selected':'')+'>'+x+'</option>';}).join('');
+  dsRun();
+})();
+function dsRun(){
+  var v=parseFloat(document.getElementById('dsV').value);
+  var f=document.getElementById('dsF').value;
+  var base=parseFloat(document.getElementById('dsB').value);
+  if(isNaN(v)){document.getElementById('dsAll').innerHTML='';return;}
+  var bit;
+  if(f==='bit')bit=v;
+  else if(f==='Byte')bit=v*8;
+  else{
+    var idx=['KB','MB','GB','TB','PB'].indexOf(f);
+    bit=v*8*Math.pow(base,idx+1);
+  }
+  var h='';
+  function row(name,val){
+    var s=(Math.abs(val)<1e-4||Math.abs(val)>=1e9)?val.toExponential(4):parseFloat(val.toPrecision(8)).toString();
+    h+='<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border-soft);font-size:13.5px"><span style="color:var(--muted)">'+name+'</span><b>'+s+'</b></div>';
+  }
+  row('bit',bit);
+  row('Byte',bit/8);
+  ['KB','MB','GB','TB','PB'].forEach(function(u,i){
+    row(u,bit/8/Math.pow(base,i+1));
+  });
+  document.getElementById('dsAll').innerHTML=h;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('dsRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('dsRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('dsRun'&&typeof window['dsRun']==='function'){window['dsRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{dsRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

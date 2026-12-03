@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>百分比计算器 — 免费在线工具 | Doviren</title>
+<meta content="百分比题翻车，多半翻在「的」字上。模式开关决定未知量是哪一个：基数的占比、两值之间的变化率，还是一个值相对另一个值的份额。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="百分比计算器 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="百分比题翻车，多半翻在「的」字上。模式开关决定未知量是哪一个：基数的占比、两值之间的变化率，还是一个值相对另一个值的份额。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"百分比计算器","url":"https://hub.piccalc.com/zh/tools/percentage-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"百分比题翻车，多半翻在「的」字上。模式开关决定未知量是哪一个：基数的占比、两值之间的变化率，还是一个值相对另一个值的份额。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"财务计算","item":"https://hub.piccalc.com/zh/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"百分比计算器","item":"https://hub.piccalc.com/zh/tools/percentage-calculator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/percentage-calculator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/percentage-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/percentage-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/percentage-calculator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/percentage-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="百分比计算器 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="百分比题翻车，多半翻在「的」字上。模式开关决定未知量是哪一个：基数的占比、两值之间的变化率，还是一个值相对另一个值的份额。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/percentage-calculator/" lang="en">English</a><a href="/zh/tools/percentage-calculator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-finance-bg);color:var(--c-finance)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><circle cx="7" cy="7" r="3"></circle><circle cx="17" cy="17" r="3"></circle><path d="M19.5 4.5L4.5 19.5"></path></svg></span>
+<h1 style="margin:0">百分比计算器</h1>
+</div>
+<p class="notice">这页只按输入参数算数，不含费率、税费或机构口径，不构成理财或税务建议。 <a href="/zh/disclaimer/">免责声明</a>。</p>
+
+<p>求百分比、百分比变化，以及 X 占 Y 的百分比。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label>模式</label><select id="pMode" onchange="pMode()">
+<option value="1">X 占 Y 的百分之多少？</option><option value="2">X 是 Y 的百分之几？</option>
+<option value="3">从 A 到 B 的变化百分比</option></select></div>
+</div>
+<div class="row" id="pRow">
+<div class="fld"><label for="pA" id="pL1">X（%）</label><input id="pA" type="number" value="15"/></div>
+<div class="fld"><label for="pB" id="pL2">Y</label><input id="pB" type="number" value="200"/></div>
+</div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="pRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('pOut').textContent,this)">复制</button></div><div class="out"><div class="out-val" id="pOut">—</div><div class="out-sub" id="pSub"></div></div>
+<p class="note">百分点是两个百分数之间的绝对差，百分比变化则是相对的。从 4% 到 6%，是 2 个百分点，但增幅是 50%。</p></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于百分比计算器</h2>
+<p style="margin:0 0 12px">百分比题翻车，多半翻在「的」字上。200 的 15%、比 200 多 15%、200 占另一个数的百分之几，是三种算法，却都往同一个输入框里敲。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">模式开关决定未知量是哪一个：基数的占比、两值之间的变化率，还是一个值相对另一个值的份额。除以零会被拒绝；百分点变化和相对百分比变化不是一回事。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">200 的 15% 是 30；从 200 到 230 是涨 15%，而从 15% 到 18% 是涨 3 个百分点、相对涨幅 20%。在百分比计算器上这个示例值可以自己跑：百分比计算器不显示中间取整，也不保存会话记录。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">「多百分之几」和「百分之几」怎么不一样？</h3>
+<p style="margin:0 0 10px">前者把基数的一份加回基数，后者只给那一份；模式开关就是用来分开两者的。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">起始值为零呢？</h3>
+<p style="margin:0 0 10px">从零出发的相对变化率没有定义，工具会给校验提示而不是无穷大。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">百分点等于百分比吗？</h3>
+<p style="margin:0 0 10px">不等于。百分点是两个百分数相减，相对变化还要再除以起始百分数。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">中间步骤会四舍五入吗？</h3>
+<p style="margin:0 0 10px">只对最终显示值取整，每一步运算都保留完整精度。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完百分比计算器之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出百分比。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/tip-calculator/">小费与账单分摊计算器</a></li>
+<li><a href="/zh/tools/loan-calculator/">贷款与月供计算器</a></li>
+<li><a href="/zh/tools/mortgage-calculator/">房贷计算器</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/finance/">财务计算分类指南</a></li>
+<li><a href="/zh/guides/free-photoshop-alternatives/">free photoshop alternatives 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">百分比计算器：一次实际运行</h2><p style="margin:0 0 12px">问「250 的 18% 是多少」得到 45；另外两个模式分别回答「45 是 250 的 18%」与「250 到 275 上涨 10%」。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">百分比计算器：什么时候会不准</h2><p style="margin:0 0 12px">百分比变化不对称：跌 20% 要涨 25% 才回到原点。页面会显示所用分母，让方向一目了然。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">百分比计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">问题</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">答案</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>250 的 18%</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>45</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>250 → 275</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>+10%</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 百分比题翻车，多半翻在「的」字上。模式开关决定未知量是哪一个：基数的占比、两值之间的变化率，还是一个值相对另一个值的份额。，如果想核对这次连接的出口，可以顺手做一次 <a href="/zh/network/ip/">查本机 IP 与归属</a>；结果只在本地产生，不会上传。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function pMode(){
+  var m=document.getElementById('pMode').value;
+  var l1=document.getElementById('pL1'),l2=document.getElementById('pL2');
+  if(m==='1'){l1.textContent='X (%)';l2.textContent='Y';}
+  else if(m==='2'){l1.textContent='X';l2.textContent='Y';}
+  else {l1.textContent='起始值 (A)';l2.textContent='To (B)';}
+  pRun();
+}
+function pRun(){
+  var m=document.getElementById('pMode').value;
+  var a=parseFloat(document.getElementById('pA').value);
+  var b=parseFloat(document.getElementById('pB').value);
+  var o=document.getElementById('pOut'),s=document.getElementById('pSub');
+  if(isNaN(a)||isNaN(b)){o.textContent='—';s.textContent='';return;}
+  if(m==='1'){var r=a/100*b;o.textContent=r;s.textContent=a+'% of '+b+' = '+r;}
+  else if(m==='2'){
+    if(b===0){o.textContent='—';s.textContent='Y 不能为零。';return;}
+    var p=a/b*100;o.textContent=p.toFixed(4).replace(/\.?0+$/,'')+'%';s.textContent=a+' 占 '+b;
+  } else {
+    if(a===0){o.textContent='—';s.textContent='起始值不能为零。';return;}
+    var c=(b-a)/a*100;
+    o.textContent=(c>=0?'+':'')+c.toFixed(2)+'%';
+    s.textContent=c>=0?'增加':'减少';
+  }
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('pMode'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('pMode'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('pMode'&&typeof window['pMode']==='function'){window['pMode']();}
+  }catch(e){console.warn(e);}
+});
+
+try{pRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

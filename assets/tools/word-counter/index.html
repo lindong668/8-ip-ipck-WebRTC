@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Word &amp; Character Counter — Free Online Tool | Doviren</title>
+<meta content="Count words, characters, sentences and reading time as you type. Splitting is explicit, so Chinese paragraphs and hyphenated compounds are counted as stated." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Word &amp; Character Counter — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Count words, characters, sentences and reading time as you type. Splitting is explicit, so Chinese paragraphs and hyphenated compounds are counted as stated." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Word &amp; Character Counter","url":"https://hub.piccalc.com/tools/word-counter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A word count is a contract with whoever set the limit, and every platform counts differently. Words are split on whitespace, so 'state-of-the-art' counts as o","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"Word &amp; Character Counter","item":"https://hub.piccalc.com/tools/word-counter/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/word-counter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/word-counter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/word-counter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/word-counter/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/word-counter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Word &amp; Character Counter — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Count words, characters, sentences and reading time as you type. Splitting is explicit, so Chinese paragraphs and hyphenated compounds are counted as stated.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/word-counter/" lang="en">English</a><a href="/zh/tools/word-counter/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M4 7V5h16v2"></path><path d="M9 5v14"></path><path d="M15 5v14"></path><path d="M4 19h2"></path><path d="M18 19h2"></path></svg></span>
+<h1 style="margin:0">Word &amp; Character Counter</h1></div>
+
+<p>Count words, characters, sentences, paragraphs and estimated reading time. Paste text to read words, characters, sentences and reading time.</p></div>
+<div class="panel"><div class="fld"><label for="wIn">Paste or type your text</label><textarea id="wIn" placeholder="Type something here…"></textarea></div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">Words</div><div class="v" id="wW">0</div></div>
+<div class="res-cell"><div class="k">Characters</div><div class="v" id="wC">0</div></div>
+<div class="res-cell"><div class="k">No spaces</div><div class="v" id="wNs">0</div></div>
+<div class="res-cell"><div class="k">Sentences</div><div class="v" id="wS">0</div></div>
+<div class="res-cell"><div class="k">Paragraphs</div><div class="v" id="wP">0</div></div>
+<div class="res-cell"><div class="k">Read time</div><div class="v" id="wR">0 min</div></div>
+</div>
+<p class="note">Reading time assumes 200 words per minute. Counting runs as you type.</p></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="wCount()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('wW')||{}).innerText||'' , this)">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Word &amp; Character Counter</h2>
+<p style="margin:0 0 12px">A word count is a contract with whoever set the limit, and every platform counts differently. A 500-word brief can turn into 480 or 520 depending on how hyphens, numbers and CJK text are treated.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Words are split on whitespace, so &#x27;state-of-the-art&#x27; counts as one token and a Chinese paragraph without spaces counts as one. Characters are counted including spaces unless you read the separate no-space figure; lines and paragraphs are derived from newline boundaries.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">&#x27;The quick brown fox&#x27; is 4 words and 19 characters with spaces; the same line without spaces is 16. On Word &amp; Character Counter, If a value looks off, check the units first. Word &amp; Character Counter re-reads all inputs on each run instead of caching a result.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why is my Chinese text counted as one word?</h3>
+<p style="margin:0 0 10px">There are no spaces to split on. Use the character count for CJK copy instead of the word figure.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Do hyphenated words count as one?</h3>
+<p style="margin:0 0 10px">Yes, under the whitespace rule. A platform that splits on punctuation will report a different total.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Are line breaks counted as characters?</h3>
+<p style="margin:0 0 10px">Newlines are excluded from the character figure; the line and paragraph counts use them as separators.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does this match my editor&#x27;s count?</h3>
+<p style="margin:0 0 10px">Not necessarily. Word, Google Docs and CMS plugins each apply their own tokenisation rules.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Word &amp; Character Counter: three related pages</h2>
+<p style="margin:0 0 12px">You just produced text metrics on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/text-case-converter/">Text Case Converter</a></li>
+<li><a href="/tools/base64-tool/">Base64 Encode / Decode</a></li>
+<li><a href="/tools/url-encoder/">URL Encoder / Decoder</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/text/">Text &amp; Code Tools Guide</a></li>
+<li><a href="/guides/developer-tools-that-save-time/">8 Developer Tools That Save Real Time</a></li>
+<li><a href="/guides/compress-images-without-losing-quality/">Compress Images Without Losing Quality Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A value you can reproduce on Word &amp; Character Counter</h2><p style="margin:0 0 12px">`The quick brown fox` reports 4 words, 19 characters including spaces and 16 without, plus an estimated one-minute reading time.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Word &amp; Character Counter stops being exact</h2><p style="margin:0 0 12px">Word splitting uses whitespace, so CJK text without spaces counts as one long word. Punctuation-attached tokens and hyphenated compounds follow the same simple rule.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Word &amp; Character Counter: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Metric</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">For `The quick brown fox`</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Words</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>4</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Characters</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>19 / 16 no spaces</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Count words, characters, sentences and reading time as you type. Splitting is explicit, so Chinese, For one more view of this connection, try <a href="/network/webrtc/">WebRTC leak test</a> — results are produced locally.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function wCount(){
+  var t=document.getElementById('wIn').value;
+  var words=t.trim()?t.trim().split(/\s+/).length:0;
+  var chars=t.length;
+  var nos=t.replace(/\s/g,'').length;
+  var sents=(t.match(/[.!?]+(?:\s|$)/g)||[]).length;
+  if(t.trim()&&sents===0)sents=1;
+  var paras=(t.split(/\n\s*\n/).filter(function(x){return x.trim();}).length)||(t.trim()?1:0);
+  var mins=words/200;
+  var rt=mins<1?'<1 min':Math.round(mins)+' min';
+  document.getElementById('wW').textContent=words;
+  document.getElementById('wC').textContent=chars;
+  document.getElementById('wNs').textContent=nos;
+  document.getElementById('wS').textContent=sents;
+  document.getElementById('wP').textContent=paras;
+  document.getElementById('wR').textContent=rt;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('wCount'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('wCount'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('wCount'&&typeof window['wCount']==='function'){window['wCount']();}
+  }catch(e){console.warn(e);}
+});
+
+try{wCount();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happens after you click Generate | Doviren</title>
+<meta name="description" content="Passwords, UUIDs, QR codes, placeholder copy, icons and spinners: twelve generators all leave the question of whether the output is usable to someone else.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hub.piccalc.com/guides/generate/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/guides/generate/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/guides/generate/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/guides/generate/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="What happens after you click Generate | Doviren">
+<meta property="og:description" content="Passwords, UUIDs, QR codes, placeholder copy, icons and spinners: twelve generators all leave the question of whether the output is usable to someone else.">
+<meta property="og:url" content="https://hub.piccalc.com/guides/generate/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What happens after you click Generate | Doviren","description":"Passwords, UUIDs, QR codes, placeholder copy, icons and spinners: twelve generators all leave the question of whether the output is usable to someone else.","mainEntityOfPage":"https://hub.piccalc.com/guides/generate/","inLanguage":"en","author":{"@type":"Organization","name":"Doviren"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}},"image":["https://hub.piccalc.com/og.png"],"datePublished":"2026-12-01T00:00:00+08:00","dateModified":"2026-12-02T00:00:00+08:00"}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What happens after you click Generate | Doviren">
+<meta name="twitter:description" content="Passwords, UUIDs, QR codes, placeholder copy, icons and spinners: twelve generators all leave the question of whether the output is usable to someone else.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="https://hub.piccalc.com/guides/generate/" lang="en">English</a><a href="https://hub.piccalc.com/zh/guides/generate/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/">← Home</a></div>
+<main class="wrap">
+<div class="module">
+<h1>What happens after you click Generate</h1>
+<p class="lead">Generated values are only as trustworthy as their random source and their output range. This guide separates reproducible seeds from one-off draws.</p>
+</div>
+
+<section class="essay">
+<h2>One: things for machines, and things for people</h2>
+<p><a href="/tools/password-generator/">Password Generator</a> starts at twenty characters and one string; strength comes from length and the enabled character sets, not from how tangled the result looks. No history is kept, so refresh or close the tab and it is gone — save it to a manager before copying, because there is no second chance to retrieve it. If the target site rejects symbols, exclude that class and generate again; the page cannot know another site's form rules.</p>
+<p><a href="/tools/uuid-generator/">UUID Generator</a> starts at five identifiers and suits log correlation IDs and database rows. The precise claim is that collisions are improbable, not impossible, and a UUID carries neither ordering nor business meaning — a creation-ordered, human-readable order number should not be replaced by one. Decide how a person will read it during reconciliation before choosing it for anything customer-facing.</p>
+<p><a href="/tools/random-name-picker/">Random Name Picker</a> sits at the other end. Paste one name per line, spin for the default four seconds, and the winner stays in the list: draw without replacement means deleting that line yourself. Whether a blank line counts as a candidate depends only on what you pasted, and no record of previous rounds is kept. That memory is deliberately left outside the page.</p>
+</section>
+
+<section class="essay">
+<h2>Two: what was encoded, and what was printed</h2>
+<p><a href="/tools/qr-code-generator/">QR Code Generator</a> puts a link or short text into modules; raise the error-correction level and they get denser, and a sharp screen image says nothing about a small or blurry print. Proof it at the real printed size before it goes on a poster. The page validates no link and shortens no URL, so a changed campaign landing page means generating a new code — an existing one cannot be redirected.</p>
+<p><a href="/tools/favicon-generator/">Favicon Generator</a> exports the sizes a tab needs in one pass, yet a "blurry favicon" is almost always a detailed original shrunk until small lettering collapses. Simplify the artwork to a silhouette first. Confirm the Apple touch icon separately rather than trusting a cached old image in Safari.</p>
+<p><a href="/tools/meta-tag-generator/">Meta Tag Generator</a> assembles title, description, canonical, image URL, site name and Twitter handle, and the usual failure is pointing canonical at a URL that does not exist yet. It emits text only: open the canonical and the social image URL yourself to confirm 200 and dimensions before pasting into head. Multilingual pages need one set per language; a single image reused across all of them is a common shortcut with a cost.</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>That string is one run, on one device, in one tab. It goes into no store and appears on no second screen — which is its virtue and the weight of "save it before copying".</p>
+</section>
+
+<section class="essay">
+<h2>Three: fake copy for layout, real code for browsers</h2>
+<p><a href="/tools/lorem-ipsum/">Lorem Ipsum Generator</a> starts at four units and is good for line count, leading and wrapping only. Testing Chinese line-breaking or long-word overflow with it misleads; swapping real copy back in before sign-off is the step most often skipped. It models neither real headline lengths nor numerals, so keep a separate real string with a long URL alongside it when checking responsive breakpoints.</p>
+<p><a href="/tools/box-shadow-generator/">CSS Box-Shadow Generator</a> tunes offset, blur, spread, colour and opacity and copies the declaration. With layered shadows the first one sits on top, so reversing the order changes the card's depth, and the copied property applies to the element box rather than its text or images. Check the same values on a light and a dark background: a shadow tuned on white can nearly vanish on a dark theme.</p>
+<p><a href="/tools/color-picker/">Color Picker</a> reads back HEX, RGB and HSL with contrast against black and white. It is a first filter, not a WCAG verdict, and it produces no full palette or colour-blindness simulation. Compare a candidate secondary colour paired with the text colour rather than admiring a swatch on its own.</p>
+</section>
+
+<section class="essay">
+<h2>Four: random is not fair, smaller is not sharper</h2>
+<p><a href="/tools/coin-flip/">Coin Flip</a> starts at ten tosses and reports the sequence and counts without balancing it to fifty-fifty; tosses are independent, so five heads do not make tails due. Teaching probability from one run of ten will not hold — use a much larger count and talk about the distribution. <a href="/tools/dice-roller/">Dice Roller</a> starts at two dice and a +0 modifier, which is a constant on the total rather than an extra die, and no highest or lowest result is dropped automatically.</p>
+<p><a href="/tools/image-compressor/">Image Compressor</a> starts at a 1600 px max width with quality and output format alongside it. Lowering quality alone leaves the long edge unchanged, and a transparent PNG exported as JPEG gets a solid background without warning. For ID photos and other text-sensitive images, zoom into the corners after compressing rather than watching the byte count fall.</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>A clean code on a monitor is not evidence that the printed one scans. This group and the previous one share a lesson: generation happens inside the browser, acceptance happens outside it.</p>
+</section>
+
+<section class="essay">
+<h2>Five: the blank we left on purpose</h2>
+<p>None of the twelve saves a name list, keeps a previous round, shortens a link, infers which characters a site allows, or decides how far an icon should be simplified. None produces a reproducible sample either — random output should not be treated as a record.</p>
+<p>Treat generation as a starting line and the whole set falls into place: ask what the receiving side accepts (password policy, print size, platform icon spec, WCAG threshold, whether blank lines count), set the parameters by that rule, then try the output once in the real environment. The button supplies a value. Whether the value works was always decided elsewhere.</p>
+</section>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">How this page was checked</h2>
+<p style="margin:0 0 10px">Random-output claims were checked by generating twice and comparing the results, not by reading a feature list. <a href="/about/#how-we-test">Read our testing method →</a></p>
+<p style="margin:0 0 6px"><b>Checked on this page</b></p><ul style="margin:0;padding-left:22px"><li>Two draws</li><li>No history kept</li><li>Entropy line</li></ul>
+</section>
+<section id="hub-split" class="prose" style="margin-top:18px"><h2>Tool or explanation?</h2><p>This chapter separates the random source from the output format, because reproducibility is a choice. The <a href="/tools/category/generate/">generator list</a> is the short path to an actual value.</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span><span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sources/">Sources</a> · <a href="/contact/">Contact</a></span><span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

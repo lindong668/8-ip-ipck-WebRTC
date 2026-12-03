@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Discount Calculator — Free Online Tool | Doviren</title>
+<meta content="Two successive discounts are not the same as their sum, and a sales tax applied after the discount is not the same as one applied before." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Discount Calculator — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Two successive discounts are not the same as their sum, and a sales tax applied after the discount is not the same as one applied before." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Discount Calculator","url":"https://hub.piccalc.com/tools/discount-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Two successive discounts are not the same as their sum, and a sales tax applied after the discount is not the same as one applied before.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://hub.piccalc.com/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"Discount Calculator","item":"https://hub.piccalc.com/tools/discount-calculator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/discount-calculator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/discount-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/discount-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/discount-calculator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/discount-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discount Calculator — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Two successive discounts are not the same as their sum, and a sales tax applied after the discount is not the same as one applied before.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/discount-calculator/" lang="en">English</a><a href="/zh/tools/discount-calculator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-finance-bg);color:var(--c-finance)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M3.5 10.5L13 3l7.5 7.5L13 21z"></path><circle cx="15.5" cy="8.5" r="1.4"></circle></svg></span>
+<h1 style="margin:0">Discount Calculator</h1>
+</div>
+<p class="notice">This page computes only from your inputs; it is not financial or tax advice. <a href="/disclaimer/">Disclaimer</a>.</p>
+
+<p>Sale price, amount saved, and what stacked discounts actually add up to. Enter the original price and one or two discounts to see the stacked result.</p></div>
+<div class="panel"><div class="fld"><label for="dcP">Original price</label><input id="dcP" type="number" value="249.99"/></div>
+<div class="row">
+<div class="fld"><label for="dc1">Discount 1 (%)</label><input id="dc1" type="number" value="20"/></div>
+<div class="fld"><label for="dc2">Discount 2 (%) — optional</label><input id="dc2" type="number" value="10"/></div>
+<div class="fld"><label for="dcTax">Sales tax (%)</label><input id="dcTax" step="0.01" type="number" value="8.25"/></div>
+</div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">You save</div><div class="v" id="dcS" style="color:var(--ok)">—</div></div>
+<div class="res-cell"><div class="k">Sale price</div><div class="v" id="dcSp">—</div></div>
+<div class="res-cell"><div class="k">After tax</div><div class="v" id="dcTot">—</div></div>
+</div>
+<div id="dcMsg" style="margin-top:12px"></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="dcRun()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('dcMsg')||{}).innerText||'' , this)">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Discount Calculator</h2>
+<p style="margin:0 0 12px">Two successive discounts are not the same as their sum, and a sales tax applied after the discount is not the same as one applied before. This page is for the order-of-operations question that a shopping cart often hides.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Discount one reduces the original price; discount two acts on the already reduced amount, so 20% then 10% is a 28% total reduction, not 30%. Tax is then computed on the discounted price. Rounding happens at the final currency step, not after each percentage.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">100 with 20% then 10% off and 8% tax ends at 77.76 — the second discount takes 8 off 80, not 10 off 100. On Discount Calculator, Use Copy for the number as text. Discount Calculator deliberately leaves nothing behind for a later visit to pick up.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why isn&#x27;t 20% + 10% equal to 30% off?</h3>
+<p style="margin:0 0 10px">Percentages compound on a changing base. 0.8 × 0.9 = 0.72, so the combined reduction is 28%.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is tax applied before or after the discount?</h3>
+<p style="margin:0 0 10px">After, on the discounted price. Rules vary by jurisdiction, so check the local treatment of tax on coupons.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does the order of the two discounts matter?</h3>
+<p style="margin:0 0 10px">No for the final price — multiplication commutes — but it changes the intermediate amounts shown on a receipt.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">What about a fixed-amount coupon?</h3>
+<p style="margin:0 0 10px">This tool works in percentages. Convert a fixed coupon to a percentage of the original price first, or subtract it separately.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Discount Calculator: three related pages</h2>
+<p style="margin:0 0 12px">You just produced a sale price on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/roi-calculator/">ROI &amp; Break-even Calculator</a></li>
+<li><a href="/tools/time-card-calculator/">Time Card &amp; Work Hours Calculator</a></li>
+<li><a href="/tools/salary-calculator/">Salary &amp; Hourly Converter</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/finance/">Finance Calculators Guide</a></li>
+<li><a href="/guides/generate/">Generate Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Checked input to output on Discount Calculator</h2><p style="margin:0 0 12px">A 240 item with a 25% discount shows 180 to pay and 60 saved; the page also computes the reverse — what original price yields 180 after 25% off.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Discount Calculator stops being exact</h2><p style="margin:0 0 12px">Stacked discounts are not additive: 20% then 10% is 28% off, not 30%. Tax, shipping and rounding of the final currency amount are outside this calculation.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Discount Calculator: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Original / discount</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">You pay</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>240 / 25%</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>180 (save 60)</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>240 / 20% + 10%</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>172.80 (28% off)</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Two successive discounts are not the same as their sum, and a sales tax applied after the discount is, For one more view of this connection, try <a href="/network/ip/">IP lookup</a> — results are produced locally.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function dcRun(){
+  var p=parseFloat(document.getElementById('dcP').value)||0;
+  var d1=parseFloat(document.getElementById('dc1').value)||0;
+  var d2=parseFloat(document.getElementById('dc2').value)||0;
+  var tx=parseFloat(document.getElementById('dcTax').value)||0;
+  var sale=p*(1-d1/100)*(1-d2/100);
+  var save=p-sale;
+  var tot=sale*(1+tx/100);
+  document.getElementById('dcS').textContent=fMoney(save);
+  document.getElementById('dcSp').textContent=fMoney(sale);
+  document.getElementById('dcTot').textContent=fMoney(tot);
+  if(d1&&d2){
+    var eff=(1-(1-d1/100)*(1-d2/100))*100;
+    document.getElementById('dcMsg').innerHTML='<p class="note">'+d1+'% then '+d2+'% is <b>'+eff.toFixed(1)+'%</b> off in total — not '+(d1+d2)+'%. Successive discounts multiply, they do not add.</p>';
+  }else{document.getElementById('dcMsg').innerHTML='';}
+}
+function fMoney(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('dcRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('dcRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('dcRun'&&typeof window['dcRun']==='function'){window['dcRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{dcRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Doviren</title>
+<meta name="description" content="Doviren brings together browser-based tools, practical guides, IP geolocation from a bundled offline database and DNS lookups in one site.">
+<link rel="canonical" href="https://hub.piccalc.com/about/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/about/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/about/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/about/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="About | Doviren">
+<meta property="og:description" content="Doviren brings together browser-based tools, practical guides, IP geolocation from a bundled offline database and DNS lookups in one site.">
+<meta property="og:url" content="https://hub.piccalc.com/about/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"About | Doviren","description":"Doviren is a single site bringing together browser-based tools, practical guides, IP geolocation from a bundled offline database, and DNS lookups. Pages are compiled from the primary sources linked on each page; numbers and definitions are checked against those sources before publishing.","url":"https://hub.piccalc.com/about/","inLanguage":"en","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About | Doviren">
+<meta name="twitter:description" content="Doviren brings together browser-based tools, practical guides, IP geolocation from a bundled offline database and DNS lookups in one site.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/about/" lang="en">English</a><a href="/zh/about/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/">← Home</a></div>
+<main class="wrap">
+<h1>About Doviren</h1>
+<p class="lede">Doviren is the tools and reference site on <code>hub.piccalc.com</code>. It is maintained by the same team that builds <a href="https://piccalc.com/">PicCalc</a> (<code>piccalc.com</code>): the image tool workbench is the parent project, and this subdomain collects the wider set of browser utilities, network self-checks, hands-on reviews and guides under one set of URLs.</p>
+
+<h2 id="who">Who maintains it</h2>
+<p>Editorial and engineering work is done in-house by the PicCalc team. We do not publish guest posts or syndicated feeds. Every page has one maintainer and a checkable method: worked examples are recomputed from the same formula the tool uses, and every review comes from a browser session whose checked points are listed on the page itself. Pages share a layout, not a text generator. Pages carry the name of the primary source they rely on where an external source exists.</p>
+
+<h2 id="how-we-test">How we test</h2>
+<p>The <em>Checked:</em> note on a review is not a label applied at publish time. It means the following work was actually done for that product:</p>
+<ol>
+<li>Open the live product in a desktop browser and repeat the core task with a real file or real input, not a placeholder.</li>
+<li>Record the exact input, the exact output, and the unit or format of each result, then re-run once to confirm it is stable.</li>
+<li>Read the vendor's own current plan page for free quotas, file-size limits and export restrictions, and write those figures into the review's free-plan table.</li>
+<li>Note at least one concrete failure mode found during the session — a setting that is easy to miss, a format that does not round-trip, or a boundary where the result should not be trusted.</li>
+<li>Keep the <em>Updated</em> month on the page, and re-check the quota figures when that month changes.</li>
+</ol>
+<p>For unit definitions, WHO BMI categories, Mifflin-St Jeor, RFC 4122 and similar fixed facts, we link the primary standard instead of paraphrasing it. Network self-checks name the IP geolocation database and its version, because the answer depends on which snapshot was loaded.</p>
+
+<h2 id="network-measurements">Network measurements</h2>
+<p>The <a href="/lab/">measurement lab</a> is a different kind of page from the reviews. Instead of describing a product, it publishes the result of a run: <strong>560 plain UDP/53 queries</strong> against 8 public resolvers, 10 domains and 7 record types on 2026-12-02. 519 responses came back, 41 timed out, and 24 contained no record of the type requested. Every one of those outcomes stays in the data, including the ones that look odd.</p>
+<p>The numbers on the lab pages are generated by <code>tools/collect_dns.py</code> and written into the HTML by <code>tools/build_lab.py</code>; none are typed in by hand. The per-query <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> and the <a href="/lab/data/measurement-2026-12-02.json">JSON</a> with every answer record are published on this domain, and the collection command is on each page. The probe uses one egress at one point in time with no EDNS0 and no DNSSEC validation, so a reading is an observation from that run, not a global ranking. When a row is surprising we publish it and say we cannot identify the cause from a single vantage point, rather than attaching a label the data does not support.</p>
+<h2 id="freshness">Freshness and corrections</h2>
+<p>This edition of the site was reviewed on <time datetime="2026-12-02">2 December 2026</time>. Each review shows its own <em>Updated</em> month; that is the month its quota figures were last checked, not the date the page was first written. The sitemap carries a <code>lastmod</code> for every URL and is regenerated from the files themselves on each release. If a figure is wrong, the <a href="/contact/">contact page</a> is the fastest way to tell us and we correct the page rather than publishing a replacement article.</p>
+
+<h2 id="health-finance">Health and financial estimates</h2>
+<p>The BMI, calorie, due-date, sleep, GPA, loan, mortgage, salary and related calculators perform arithmetic on the values you enter. They are screening or planning estimates, not medical, nutritional, legal or financial advice, and no result on this site should be used to diagnose a condition, set a treatment, or commit to a loan. BMI in particular does not distinguish muscle from fat and is not validated for children, pregnancy or older adults; a clinician or a qualified adviser is the right source for those decisions. Each of these pages states its own boundary conditions next to the result.</p>
+
+<h2 id="privacy">Data handling</h2>
+<p>Client-side tools run in your browser and do not send your input to us. The network self-checks are the exception: looking up an IP or a DNS record necessarily queries the resolver or the geolocation database, and those pages say so explicitly. We do not require an account, and our <a href="/privacy/">privacy policy</a> describes what is stored.</p>
+
+<h2 id="scope">What you will find here</h2>
+<p>Four sections, one domain, one set of URLs: browser tools, network self-checks, hands-on reviews of third-party products, and guides written from those same sessions. Moving between sections never sends you to another site, and the English and Chinese pages are two language versions of the same article rather than separate posts.</p>
+<h2 id="editorial">Editorial and corrections</h2><p>Pages are maintained by the Doviren editorial team; each review carries a reviewed date at the top. Worked examples are recomputed from the tool's own formula before publication. If a figure disagrees with the tool output, the tool wins: send the page URL, the sentence and the correct value via the <a href="/contact/">contact page</a>, and we fix it and leave a note on that page. Health and finance pages are not medical or financial advice; the limits are spelled out in the <a href="/disclaimer/">disclaimer</a>.</p></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

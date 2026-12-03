@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>密码生成器 — 免费在线工具 | Doviren</title>
+<meta content="用 crypto.getRandomValues 生成，不会保存也不会发送到任何地方。 密码强度主要靠长度，而最快把它削弱的，就是一堆把字符集压小的规则。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="密码生成器 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="用 crypto.getRandomValues 生成，不会保存也不会发送到任何地方。 密码强度主要靠长度，而最快把它削弱的，就是一堆把字符集压小的规则。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"密码生成器","url":"https://hub.piccalc.com/zh/tools/password-generator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"密码强度主要靠长度，而最快把它削弱的，就是一堆把字符集压小的规则。字符从你勾选的字符集里用浏览器加密随机源抽取，并保证每个已选集合至少出现一个；「避开易混字符」去掉 0、O、l、","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"生成与实用工具","item":"https://hub.piccalc.com/zh/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"密码生成器","item":"https://hub.piccalc.com/zh/tools/password-generator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/password-generator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/password-generator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/password-generator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/password-generator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/password-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="密码生成器 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="用 crypto.getRandomValues 生成，不会保存也不会发送到任何地方。 密码强度主要靠长度，而最快把它削弱的，就是一堆把字符集压小的规则。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/password-generator/" lang="en">English</a><a href="/zh/tools/password-generator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-generate-bg);color:var(--c-generate)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="11" rx="2" width="16" x="4" y="10"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15.5" r="1.5"></circle></svg></span>
+<h1 style="margin:0">密码生成器</h1></div>
+
+<p>在本机生成强度可调的随机密码。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="pwLen">长度</label><input id="pwLen" max="128" min="4" type="number" value="20"/></div>
+<div class="fld"><label for="pwN">数量</label><input id="pwN" max="50" min="1" type="number" value="1"/></div>
+</div>
+<div class="row">
+<div class="fld"><label><input checked="" id="pwU" onchange="pwRun()" type="checkbox"/> A–Z</label></div>
+<div class="fld"><label><input checked="" id="pwL" onchange="pwRun()" type="checkbox"/> a–z</label></div>
+<div class="fld"><label><input checked="" id="pwD" onchange="pwRun()" type="checkbox"/> 0–9</label></div>
+<div class="fld"><label><input checked="" id="pwS" onchange="pwRun()" type="checkbox"/>符号</label></div>
+</div>
+<div class="fld"><label><input id="pwA" onchange="pwRun()" type="checkbox"/>避开易混字符（0 O l I 1）</label></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="pwRun()">生成</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('pwOut').value,this)">复制</button></div>
+<div class="fld" style="margin-top:12px"><label>结果</label><textarea id="pwOut" readonly="" style="min-height:110px;font-family:var(--mono);font-size:13px"></textarea></div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">熵</div><div class="v" id="pwE">—</div></div>
+<div class="res-cell"><div class="k">字符集</div><div class="v" id="pwC">—</div></div>
+</div>
+
+<p class="note">用 crypto.getRandomValues 生成，不会保存也不会发送到任何地方。</p></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于密码生成器</h2>
+<p style="margin:0 0 12px">密码强度主要靠长度，而最快把它削弱的，就是一堆把字符集压小的规则。生成的字符串好不好，取决于背后的熵，也取决于你接下来要把它粘到哪里。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">字符从你勾选的字符集里用浏览器加密随机源抽取，并保证每个已选集合至少出现一个；「避开易混字符」去掉 0、O、l、I、1，降低手抄出错率，代价是熵略降。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">四组全开、长度 16 约有 95^16 种可能；只用字母就掉到 52^16。在密码生成器上结果是浏览器本地算出来的，密码生成器每次都按同一套公式重跑，不读取中间缓存值。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">密码会被保存或发出去吗？</h3>
+<p style="margin:0 0 10px">不会，生成就在页面里完成，复制到剪贴板也是本地动作。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">为什么不总加符号？</h3>
+<p style="margin:0 0 10px">有些系统不收，手机上也不好敲。多几位长度通常比多几个符号更划算。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">避开易混字符会更弱吗？</h3>
+<p style="margin:0 0 10px">会略弱，因为字符集变小了；换来的是需要口述或手抄时少出错。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">能只重生成其中一条吗？</h3>
+<p style="margin:0 0 10px">每轮都按数量全新生成，没有种子，之前那条无法复现。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完密码生成器之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出新口令。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/uuid-generator/">UUID 生成器</a></li>
+<li><a href="/zh/tools/qr-code-generator/">二维码生成器</a></li>
+<li><a href="/zh/tools/lorem-ipsum/">占位文本生成器</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/generate/">生成与实用工具分类指南</a></li>
+<li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
+<li><a href="/zh/guides/convert/">convert 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">密码生成器：一次实际运行</h2><p style="margin:0 0 12px">长度 20 且启用大小写、数字、符号时，页面显示约 130 bit 熵；再点生成会替换旧值，不保留历史。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">密码生成器：什么时候会不准</h2><p style="margin:0 0 12px">熵值假设随机源均匀且四组字符全开；去掉符号或排除易混淆字符，估算值会相应下降。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">密码生成器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">长度 / 字符集</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">显示的熵</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>20 / 4 组</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 130 bit</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>12 / 仅字母</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 68 bit</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 用 crypto.getRandomValues 生成，不会保存也不会发送到任何地方。 密码强度主要靠长度，而最快把它削弱的，就是一堆把字符集压小的规则。，关于当前连接，<a href="/zh/network/ip/">查本机 IP 与归属</a> 会给出另一组可核对的字段，同样不上传数据。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function pwRun(){
+  var len=Math.min(128,Math.max(4,parseInt(document.getElementById('pwLen').value,10)||20));
+  var n=Math.min(50,Math.max(1,parseInt(document.getElementById('pwN').value,10)||1));
+  var U='ABCDEFGHIJKLMNOPQRSTUVWXYZ',L='abcdefghijklmnopqrstuvwxyz',D='0123456789',S='!@#$%^&*()-_=+[]{};:,.<>?';
+  var cs='';
+  if(document.getElementById('pwU').checked)cs+=U;
+  if(document.getElementById('pwL').checked)cs+=L;
+  if(document.getElementById('pwD').checked)cs+=D;
+  if(document.getElementById('pwS').checked)cs+=S;
+  if(!cs){document.getElementById('pwOut').value='请至少选择一种字符类型。';return;}
+  if(document.getElementById('pwA').checked)cs=cs.replace(/[0OIl1]/g,'');
+  if(!cs){document.getElementById('pwOut').value='排除易混淆字符后已无可用的字符。';return;}
+  var req=[];
+  if(document.getElementById('pwU').checked)req.push(U);
+  if(document.getElementById('pwL').checked)req.push(L);
+  if(document.getElementById('pwD').checked)req.push(D);
+  if(document.getElementById('pwS').checked)req.push(S);
+  if(document.getElementById('pwA').checked)req=req.map(function(x){return x.replace(/[0OIl1]/g,'');}).filter(function(x){return x.length;});
+  var arr=new Uint32Array(len);
+  var out=[];
+  for(var k=0;k<n;k++){
+    crypto.getRandomValues(arr);
+    var s='';
+    for(var i=0;i<len;i++)s+=cs[arr[i]%cs.length];
+    /* guarantee at least one char from every ticked set (U-01) */
+    for(var q=0;q<req.length;q++){
+      var set=req[q],ok=false;
+      for(var z=0;z<s.length;z++)if(set.indexOf(s.charAt(z))>=0){ok=true;break;}
+      if(!ok&&set.length){
+        var pos=arr[(k+1)%len]%len;
+        s=s.substring(0,pos)+set.charAt(arr[(q+3)%len]%set.length)+s.substring(pos+1);
+      }
+    }
+    out.push(s);
+  }
+  document.getElementById('pwOut').value=out.join('\n');
+  var bits=len*Math.log2(cs.length);
+  document.getElementById('pwE').textContent=Math.round(bits)+' 位';
+  document.getElementById('pwC').textContent=cs.length+' 个字符';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('pwRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('pwRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('pwRun'&&typeof window['pwRun']==='function'){window['pwRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{pwRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

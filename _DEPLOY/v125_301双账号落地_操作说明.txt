@@ -1,0 +1,132 @@
+301 双账号落地操作说明（v1.25 · 2026-12-02）
+适用：ipck.piccalc.com 与 hub 在同一个 CF 账号；
+      box / nav / dns 三个 599568.xyz 子域在另一个 CF 账号。
+
+本文件取代 v125_301落地_操作说明.txt 里「一份清单导一次」的写法。
+站体依然零改动：不用部署、不用 push、不触发 Workers Builds。
+
+================================================================
+一、结论：不用搬域名、不用合并账号
+================================================================
+拆成两份清单，两个账号各配各的 Bulk Redirects，完事。
+
+  账号 A（piccalc.com / hub 所在） → 15 条，源 ipck.piccalc.com
+  账号 B（599568.xyz）             → 196 条，源 box / nav / dns
+
+**关键点：301 的目标 URL 不需要和源域在同一个 CF 账号。**
+CF 边缘回一个 `Location: https://hub.piccalc.com/...` 就结束了，
+浏览器自己向 hub.piccalc.com 发起新请求，那次请求才进账号 A。
+账号 B 不做任何跨域校验，也不会因为目标在别家账号而拒绝。
+所以「三个旧域在另一个账号」不是障碍，只是要多点一次。
+
+Lists / Rules 是**账户级**，账号之间不共享，所以必须拆两份。
+同一账号下所有 zone 会看到同一批规则，不用逐域建。[citation:51][citation:52]
+
+================================================================
+二、两个账号各点一遍
+================================================================
+【账号 A】登录 hub.piccalc.com 所在的 CF 账号
+  1. Bulk Redirects → Create Bulk Redirect List
+     命名 `hub-merge-301-A-piccalc`
+  2. Import CSV → 选  301_A_piccalc账号_15条_CF上传.csv  （15 行，无表头）
+  3. 预览应是 15 条 / 全 301 / target 全 hub.piccalc.com
+  4. Create Bulk Redirect Rule → 选该 List → Save and Deploy
+
+【账号 B】登录 599568.xyz 所在的 CF 账号
+  1. Bulk Redirects → Create Bulk Redirect List
+     命名 `hub-merge-301-B-599568`
+  2. Import CSV → 选  301_B_599568账号_196条_CF上传.csv  （196 行，无表头）
+  3. 预览应是 196 条 / 全 301 / target 全 hub.piccalc.com
+  4. Create Bulk Redirect Rule → 选该 List → Save and Deploy
+
+两份都是 **无表头** 的：CF 的 dashboard CSV 带表头行会导入失败。[citation:54]
+source 已去掉协议头，http / https 的旧链接都会命中。[citation:55][citation:56]
+source 不含 query string，符合官方限制。[citation:51]
+
+**不会误伤别的站**：A 账号的规则 source 精确匹配 ipck.piccalc.com，
+不会碰 hub.piccalc.com / piccalc.com / you.piccalc.com；
+B 账号的规则 source 全是 599568.xyz 的三个子域，不碰根域 599568.xyz，
+也不碰同账号下其他域。source_url 是逐条精确匹配，不是通配。
+
+================================================================
+三、账号 B 最容易卡住的一步：DNS 必须橙云代理
+================================================================
+Bulk Redirects 只在请求经过 CF 边缘时执行，硬要求是
+「hostname 的流量被 Cloudflare 代理」。[citation:51][citation:53]
+
+到账号 B → 599568.xyz 的 DNS 里，逐个确认这三条记录：
+
+  box.599568.xyz
+  nav.599568.xyz
+  dns.599568.xyz
+
+**如果是灰云 DNS-only（或已经删了记录）→ 规则配了也不会触发**，
+因为请求根本到不了 CF。三种处理方式：
+
+  A 推荐 · 改成橙云 Proxied
+    只需把记录切到橙云。因为重定向动作在边缘就终止、根本不会回源，
+    旧站就算已经下线也无所谓。官方 www→apex 示例就是给一个
+    占位 A 记录 `192.0.2.1` + Proxied 来承载纯跳转。[citation:57]
+    记录已删的话，新建一条 A → 192.0.2.1 → 橙云即可。
+    原来有 A/CNAME 的，保留原值只切橙云也行。
+
+  B 不动 DNS · 在源站自己配 301
+    若这三个子域还挂在 Vercel / 另一个 Workers / 独立服务器上，
+    且不方便切橙云，就在那个源站层配逐条 301。
+    注意这跟 CF Bulk Redirects 是二选一，别两边都配（可能双跳）。
+
+  C 不推荐 · 把 599568.xyz 的 DNS 托管迁到账号 A
+    能实现「一个账号一份表」，但要动整个 zone，会影响根域上
+    其他还在跑的服务，收益不值这个风险。
+
+切橙云前顺手确认一件事：这三个子域没有跑非 HTTP 服务
+（邮件 MX、SSH、FTP 之类）。橙云只代理 HTTP/HTTPS，
+其他协议在代理模式下会断。纯网站子域一般没这问题。
+
+================================================================
+四、验收（两个账号分别跑）
+================================================================
+  :: 全量离线自检，随时可跑
+  python3 _DEPLOY/verify_301.py
+
+  :: 账号 A 生效后
+  python3 _DEPLOY/verify_301.py --csv 301_A_piccalc账号_15条_带表头.csv --online
+  python3 _DEPLOY/verify_301.py --csv 301_A_piccalc账号_15条_带表头.csv --online --out 301_A_验收明细.csv
+
+  :: 账号 B 生效后（先抽 20 条，再全量）
+  python3 _DEPLOY/verify_301.py --csv 301_B_599568账号_196条_带表头.csv --online --limit 20
+  python3 _DEPLOY/verify_301.py --csv 301_B_599568账号_196条_带表头.csv --online --out 301_B_验收明细.csv
+
+`--csv` 指定分组时，预期条数自动按文件行数取，不用手填。
+逐条查：301、Location 单跳直达、无 noindex、最终 200、canonical 自指。
+
+浏览器再各抽一条手验：
+  A: https://ipck.piccalc.com/en/webrtc-leak/  → /network/webrtc/（WebRTC 泄露查询）
+  B: https://box.599568.xyz/tools/password-generator.html → /tools/password-generator/（密码生成器）
+都应是新顶栏 5 项、功能对得上、地址栏变成 hub.piccalc.com。
+某条没命中就用 CF 的 Trace 看规则有没有触发。[citation:52]
+
+三组离线自检已 PASS：211 / 15 / 196，目标页未落地 0、canonical 未自指 0。
+
+================================================================
+五、其余不变
+================================================================
+  · 没进清单的旧 URL：别跳首页（soft 404），让它 404/410 或随旧站下线
+  · 301 至少留 180 天，建议满一年；旧域续费一年
+  · GSC：提交 hub.piccalc.com/sitemap.xml，用网址检查抽查几条旧 URL
+    显示「已重定向」。旧域资源是否在同一 Google 账号不影响重定向生效，
+    只影响你能不能看到旧站那边的收录数曲线
+  · 「更改地址 / Change of Address」工具仍先别提交：
+    211 条是 4 源 → 1 目标的逐页合并，工具只认域名级整体搬家
+
+================================================================
+六、本组文件（都在 _DEPLOY 下；站体零改动）
+================================================================
+  301_A_piccalc账号_15条_CF上传.csv        ← 账号 A 导入用
+  301_A_piccalc账号_15条_带表头.csv        ← 账号 A 验收脚本用
+  301_B_599568账号_196条_CF上传.csv       ← 账号 B 导入用
+  301_B_599568账号_196条_带表头.csv       ← 账号 B 验收脚本用
+  verify_301.py                            ← 已支持 --csv 分组
+  301_CF上传用_无表头.csv                 ← 211 条全量（当一个账号时备用，别在双账号下导）
+  v125_301双账号落地_操作说明.txt          ← 本文件
+  v125_301功能语义核对报告.txt             ← 211/211 功能一致、串页 0

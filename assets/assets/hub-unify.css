@@ -1,0 +1,172 @@
+
+/* ============ v1.8 统一 UI（动态 IP / DNS 模块） ============ */
+#hub-u{background:#0b211f;color:#eaf4f1;border-bottom:1px solid #21413c;
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI","WenQuanYi Micro Hei","Noto Sans CJK SC",sans-serif}
+#hub-u *{box-sizing:border-box}
+#hub-u .hub-u-in{max-width:1180px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#hub-u .hub-u-title{font-weight:700;font-size:15px;color:#a7f3d0;text-decoration:none;white-space:nowrap}
+#hub-u .hub-u-home{font-size:12px;color:#bcd7d1;text-decoration:none;border:1px solid #2c514b;border-radius:16px;padding:3px 10px;white-space:nowrap}
+#hub-u nav{display:flex;gap:14px;flex-wrap:wrap;flex:1}
+#hub-u nav a{color:#dceae7;text-decoration:none;font-size:13px}
+#hub-u nav a:hover,#hub-u .hub-u-title:hover{color:#5eead4}
+#hub-u .hub-u-lang{position:relative}
+#hub-u .hub-u-lang>summary{list-style:none;cursor:pointer;border:1px solid #2c514b;border-radius:8px;padding:4px 10px;font-size:12px;color:#dceae7}
+#hub-u .hub-u-lang>summary::-webkit-details-marker{display:none}
+#hub-u .hub-u-menu{position:absolute;right:0;top:100%;margin-top:5px;background:#102e2b;border:1px solid #2c514b;border-radius:8px;padding:6px;z-index:999;min-width:96px}
+#hub-u .hub-u-menu a{display:block;color:#eaf4f1;text-decoration:none;font-size:13px;padding:5px 8px;border-radius:5px}
+#hub-u .hub-u-menu a:hover{background:#1b4640}
+@media(max-width:680px){#hub-u .hub-u-in{gap:9px;padding:9px 12px}#hub-u .hub-u-title{font-size:13px;white-space:normal}#hub-u nav{gap:10px}#hub-u nav a{font-size:12px}}
+
+/* 旧头部隐藏：DOM 与脚本保留，功能原样可用 */
+.ipck-shell{display:block!important}
+.ipck-side,.ipck-top,.ipck-legalbar,.ipck-brand,.lang-switch{display:none!important}
+.ipck-main{width:100%!important}
+header.top,.langsel,.topbar .logo{display:none!important}
+
+/* ---- 8 号原站浅色主题的遗留对比度问题 ----
+   原站后半段又声明了一套浅色 :root(--bg:#eef4f6, --text:#12313a)，
+   但一大批类仍硬编码深色主题的浅色字，浅底上对比度只有 1.1~1.4，
+   就是站长说的「IP 查询下面那些文字很模糊、看不清楚」。
+   统一压成深色并写死浅底，保证正文 WCAG AA ≥4.5。 */
+body .ipck-content{background:#ffffff!important;color:#1b2b36!important}
+body .ipck-sc-p,body .ipck-sc-ul li,body .ipck-sc-table td,body .ipck-sc-table th{color:#243746!important}
+body .ipck-run-note,body .ipck-precision,body .ipck-scope,body .ipck-empty,
+body .ipck-disclaimer,body .ipck-swipe-hint,body .ipck-sub-title,body .ipck-result-title,
+body .ipck-build,body .ipck-attr,body .ipck-sb-attr,body .ipck-legend-line{color:#243746!important}
+body .ipck-sc-lead,body .ipck-sc-lead-top,body .ipck-sc-jump{color:#243746!important}
+body .ipck-lookup-head p,body .ipck-lookup p,body .ipck-hint,body .ipck-notice,
+body .ipck-verdict-note,body .ipck-sc-qa,body .ipck-summary-ip td{color:#243746!important}
+body .ipck-content p,body .ipck-content li,body .ipck-content td,
+body .ipck-content small,body .ipck-content label{color:#243746!important}
+/* 表头保持深蓝底白字；FAQ 卡片改浅底，避免深色字压在深色卡片上看不清 */
+body #ipck-static-content .ipck-sc-table th{background:#17233e!important;color:#ffffff!important}
+body .ipck-lang,body .ipck-sc-related a{background:#eef4f6!important}
+body .ipck-sc-qa{background:#f1f6f8!important;color:#243746!important}
+body .ipck-sc-qa p,body .ipck-sc-qa h3,body .ipck-sc-qa summary{color:#243746!important}
+body .ipck-content a{color:#0a5f6a!important}
+body .ipck-runbar{background:#0d717c!important}
+body #ipck-static-content p,body #ipck-static-content li,body #ipck-static-content td,
+body #ipck-static-content th,body #ipck-static-content div,body #ipck-static-content span{color:#243746!important}
+/* 深青绿页脚上的小字原本只有 2.19，提亮到 AA */
+body .ipck-flag-credit,body .ipck-sourcebar,body .ipck-legalbar,body .ipck-legal-nav a{color:rgba(255,255,255,.92)!important}
+/* 主按钮 4.37 → 底色加深，白字达 4.8+ */
+body .ipck-btn.ipck-run-main{background:#0a7a55!important}
+
+
+/* ===== 补修：IP 页自带语言切换（class 是 ipck-lang / ipck-lang-switch，之前 .lang-switch 没命中）===== */
+.ipck-lang,.ipck-lang-switch,.ipck-lang *{display:none!important}
+/* ===== 补修：IP 页字标/地球、DNS 页旧壳，只留统一顶栏 ===== */
+.ipck-wordmark,.ipck-logo-svg,.ipck-tag,header.top,.topbar,.topbar .logo,.logo,.langsel,.legalbar,.fnav{display:none!important}
+.ipck-wordmark__text,.ipck-wordmark__ipc,.ipck-wordmark__kit,.ipck-wordmark__swoosh,.ipck-top-row{display:none!important}
+
+/* ==================================================================
+   v1.20 · IP / DNS 动态页与整站视觉统一
+   1) 顶栏用静态页同款 .hubbar（左上角 Doviren 不变），不再单独一套 #hub-u
+   2) 模块大标题 / 返回主页 / 本模块子页入口下移到内容区顶部，左对齐
+   3) 整页深青渐变背景改成整站的浅底，所有内容块收进同一个 980 容器
+   4) 原站自带的合规页脚与「本页相关」由 unify() 删掉，统一挂 hubfoot
+   ================================================================== */
+.hubbar,.hubbar *,.hub-mod,.hub-mod *,.hubfoot,.hubfoot *{box-sizing:border-box}
+.hubbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 20px;
+  background:#0e2b2a;color:#fff;
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI","WenQuanYi Micro Hei","Noto Sans CJK SC",sans-serif}
+.hubbar .brand{font-weight:700;font-size:19px;color:#7fe3c4;letter-spacing:.4px;text-decoration:none;white-space:nowrap}
+.hubnav{display:flex;gap:16px;flex-wrap:wrap;flex:1}
+.hubnav a{color:#dceae7;font-size:14px;text-decoration:none;white-space:nowrap}
+.hubbar a:hover{text-decoration:underline}
+.lang{position:relative;margin-left:auto}
+.lang>summary{list-style:none;cursor:pointer;padding:5px 12px;border:1px solid #3d5b58;
+  border-radius:7px;font-size:14px;color:#eaf5f2;white-space:nowrap}
+.lang>summary::-webkit-details-marker{display:none}
+.langmenu{position:absolute;right:0;top:38px;background:#fff;border:1px solid #d8e2e0;
+  border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14);min-width:130px;z-index:9999!important}
+.langmenu a{display:block;padding:9px 14px;color:#16202c;font-size:14px;text-decoration:none}
+
+/* 模块头：与下面内容同一个 980 容器、同一个左边缘 */
+.hub-mod{max-width:980px;margin:0 auto 18px;padding:0 20px;width:100%}
+.hub-mod-title{font-size:30px;line-height:1.35;font-weight:700;color:#0e2b2a;margin:0 0 10px;text-wrap:balance}
+.hub-mod-home{display:inline-block;font-size:14px;color:#175c46;text-decoration:none;margin:0 0 16px}
+.hub-mod-sub{display:flex;flex-wrap:wrap;gap:9px}
+.hub-mod-sub a{font-size:14px;color:#0b6b63;text-decoration:none;background:#fff;
+  border:1px solid #d9e8e3;border-radius:20px;padding:5px 14px;white-space:nowrap}
+.hub-mod-sub a.is-active{background:#0e2b2a;color:#fff;border-color:#0e2b2a}
+
+/* 整页浅底：原站 .ipck-main 是深青 linear-gradient，白卡浮在上面 */
+html,body{background:#f6f8fb!important}
+.ipck-shell,.ipck-main{background:#f6f8fb!important;background-image:none!important}
+/* 所有内容块统一收进 980 居中容器，外框与内部文字左右边界全部一致 */
+.ipck-main{max-width:980px!important;margin:0 auto!important;width:100%!important;
+  min-width:0;display:flex!important;flex-direction:column!important;padding:0 20px 24px!important}
+.ipck-main>*{max-width:100%!important;width:100%!important;
+  margin-left:0!important;margin-right:0!important;box-sizing:border-box}
+.ipck-main>.ipck-runbar,.ipck-main>.ipck-lookup,.ipck-main>.ipck-diag,
+.ipck-main>.ipck-sourcebar{padding-left:20px!important;padding-right:20px!important;
+  border-radius:12px;border:1px solid #e2e9ee}
+/* 原站 content 自带白底，会跟内部白卡叠成两层；透出来只留卡片边框 */
+body .ipck-main>.ipck-content{background:transparent!important;border:0!important;
+  padding-left:0!important;padding-right:0!important}
+/* 主操作区改浅绿卡，提示文字压深，避免深底浅字看不清 */
+body .ipck-main>.ipck-runbar{background:#eef7f4!important;border-color:#d9e8e3}
+body .ipck-main>.ipck-runbar>p.ipck-run-note{color:#243746!important}
+body .ipck-main>.ipck-lookup,body .ipck-main>.ipck-diag{background:#fff!important}
+/* 数据署名保留（CC BY 4.0 要求），改成浅底深字，不再一条深青横带 */
+body .ipck-main>.ipck-sourcebar{background:#f6f8fb!important;border:0!important;
+  border-top:1px solid #e2e9ee!important;border-radius:0!important;
+  color:#52636b!important;padding-top:14px!important;padding-bottom:14px!important}
+body .ipck-main>.ipck-sourcebar a{color:#0b6b63!important}
+
+/* 统一页脚 */
+.hubfoot{background:#0e2b2a;color:#b9cfca;padding:22px 20px;font-size:13.5px;
+  display:flex;flex-wrap:wrap;justify-content:center!important;align-items:center!important;
+  text-align:center!important;gap:8px 20px}
+.hubfoot a{color:#9fe0cd;text-decoration:none}
+.hubfoot .tiny{width:100%!important;text-align:center!important}
+
+@media(max-width:680px){
+  .hubbar{gap:10px;padding:10px 14px}
+  .hubnav{gap:10px}.hubnav a{font-size:13px}
+  .lang{margin-left:0}
+  .hub-mod{padding:0 14px;margin-bottom:14px}
+  .hub-mod-title{font-size:23px}
+  .ipck-main{padding:0 14px 20px!important}
+  .ipck-main>.ipck-runbar,.ipck-main>.ipck-lookup,.ipck-main>.ipck-diag,
+  .ipck-main>.ipck-sourcebar{padding-left:14px!important;padding-right:14px!important}
+}
+
+/* v1.20：DNS 原站页脚只剩许可署名文字，压成整站浅底小字，排在统一页脚之上 */
+body>footer:not(.hubfoot){background:#f6f8fb!important;color:#52636b!important;
+  border-top:1px solid #e2e9ee;padding:14px 20px!important;text-align:center;font-size:12px}
+body>footer:not(.hubfoot) .wrap{max-width:980px;margin:0 auto;padding:0}
+/* DNS 原站给 summary/按钮加了白底方块，强制回深绿顶栏的下拉样式 */
+.lang>summary{background:transparent!important;border:1px solid #3d5b58!important;
+  border-radius:7px!important;color:#eaf5f2!important;padding:5px 12px!important;
+  font-size:14px!important;box-shadow:none!important;appearance:none!important}
+
+/* v1.20：DNS 原站给所有 <details> 加了白底/边框/内边距，把语言下拉撑成白色方块。
+   顶栏里的 details.lang 必须退回透明，菜单文字也压回深色（原站把 div 设成了白字）。 */
+.hubbar>details.lang{background:transparent!important;border:0!important;padding:0!important;
+  border-radius:0!important;box-shadow:none!important;color:#fff!important;margin-left:auto}
+.hubbar>details.lang:not([open])>.langmenu{display:none!important}
+.hubbar>details.lang>.langmenu{display:block;color:#16202c!important}
+.hubbar>details.lang .langmenu a{color:#16202c!important}
+
+
+/* ===== v1.21 #11：IP 页「数据与许可署名」浅底仍刷白字、手机断成几截 =====
+   v1.20 把 .ipck-sourcebar 背景改成浅色，但前面
+   body .ipck-sourcebar{color:rgba(255,255,255,.92)!important} 仍生效；
+   .ipck-attr-block 是单行 inline 流，375 下长链接被拆行错乱。
+   这里用更高特异性压回深色，链接整块换行不拆字，许可署名一条不删。 */
+body .ipck-main>.ipck-sourcebar .ipck-attr-block,
+body .ipck-main>.ipck-sourcebar .ipck-attr-block *{color:#3d525c!important}
+body .ipck-main>.ipck-sourcebar .ipck-attr-block b{color:#243746!important}
+body .ipck-main>.ipck-sourcebar .ipck-attr-block a{display:inline-block;
+  color:#0b6b63!important;white-space:normal;word-break:normal;
+  text-decoration:underline;text-underline-offset:2px}
+body .ipck-main>.ipck-sourcebar .ipck-attr-version,
+body .ipck-main>.ipck-sourcebar .ipck-build{display:inline-block;
+  color:#5b6d75!important;white-space:normal}
+body .ipck-main>.ipck-sourcebar .ipck-attr-block{font-size:12.5px;line-height:1.95}
+@media(max-width:680px){
+  body .ipck-main>.ipck-sourcebar .ipck-attr-block{font-size:12px;line-height:2}
+  body .ipck-main>.ipck-sourcebar .ipck-attr-block a{max-width:100%}
+}

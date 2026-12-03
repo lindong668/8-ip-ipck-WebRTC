@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Base64 编码解码工具 — 免费在线工具 | Doviren</title>
+<meta content="Base64 是传输编码，不是锁。编码作用在 UTF-8 字节上，非 ASCII 字符会先变成 2～4 个字节，再按 6 位一组切分；解码把字节流经 UTF-。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Base64 编码解码工具 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="Base64 是传输编码，不是锁。编码作用在 UTF-8 字节上，非 ASCII 字符会先变成 2～4 个字节，再按 6 位一组切分；解码把字节流经 UTF-。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 编码解码工具","url":"https://hub.piccalc.com/zh/tools/base64-tool/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Base64 是传输编码，不是锁。编码作用在 UTF-8 字节上，非 ASCII 字符会先变成 2～4 个字节，再按 6 位一组切分；解码把字节流经 UTF-8 还原回去。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"文本与代码","item":"https://hub.piccalc.com/zh/tools/category/text/"},{"@type":"ListItem","position":3,"name":"Base64 编码解码工具","item":"https://hub.piccalc.com/zh/tools/base64-tool/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/base64-tool/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/base64-tool/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/base64-tool/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/base64-tool/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/base64-tool/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Base64 编码解码工具 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="Base64 是传输编码，不是锁。编码作用在 UTF-8 字节上，非 ASCII 字符会先变成 2～4 个字节，再按 6 位一组切分；解码把字节流经 UTF-。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/base64-tool/" lang="en">English</a><a href="/zh/tools/base64-tool/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="7" rx="1.5" width="7" x="3" y="4"></rect><rect height="7" rx="1.5" width="7" x="14" y="13"></rect><path d="M6.5 11v3a3 3 0 0 0 3 3h1.5"></path><path d="M17.5 13v-3a3 3 0 0 0-3-3H13"></path></svg></span>
+<h1 style="margin:0">Base64 编码解码工具</h1></div>
+
+<p>安全的 Base64 编码与解码，完整支持 UTF-8。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="fld"><label for="bIn">文本</label><textarea id="bIn" placeholder="输入文字，或粘贴 Base64 内容进行解码"></textarea></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap">
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="bEnc()">编码 →</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('bOut').value,this)">复制</button></div>
+<button class="btn-o" onclick="bDec()">← 解码</button></div>
+<div id="bMsg"></div>
+<div class="fld" style="margin-top:12px"><label>结果</label><textarea id="bOut" readonly=""></textarea></div>
+</div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于 Base64 编码解码工具</h2>
+<p style="margin:0 0 12px">Base64 是传输编码，不是锁。常见场景是接口要把二进制塞进 JSON 字符串，或把小图标内联成 data URI。大多数人找到这一页，是因为转了一圈回来 emoji、带声调的字母全花了。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">编码作用在 UTF-8 字节上，非 ASCII 字符会先变成 2～4 个字节，再按 6 位一组切分；解码把字节流经 UTF-8 还原回去。体积大约涨三分之一，没有密钥、没有盐，也不提供任何保密性。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">把「café ☕」编码得到 Y2Fmw6kg4piV，é 和咖啡 emoji 在「解码再编码」一圈后仍原样回来。在 Base64 编码解码工具上结果是浏览器本地算出来的，Base64 编码解码工具每次都按同一套公式重跑，不读取中间缓存值。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">能用 Base64 存密码吗？</h3>
+<p style="margin:0 0 10px">不能，任何人都能瞬间解回来。它只是把字节写成文本，不是保护手段。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">为什么结果里有 + 和 /？</h3>
+<p style="margin:0 0 10px">这两个符号本来就在标准 Base64 的 64 个字符表里；URL 安全变体会换成 - 和 _，本页不自动替换。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">同一个词别的工具结果不一样？</h3>
+<p style="margin:0 0 10px">多半是对方用了 Latin-1 之类的字节编码。本页一律按 UTF-8 处理。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">结尾的 = 能去掉吗？</h3>
+<p style="margin:0 0 10px">那是把最后一组补齐到 4 的倍数用的填充符，有些解析器能容忍缺失，有些不行。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 Base64 编码解码工具之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出 Base64 文本。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/url-encoder/">URL 编码解码工具</a></li>
+<li><a href="/zh/tools/hash-generator/">哈希值生成器</a></li>
+<li><a href="/zh/tools/jwt-decoder/">JWT 解析工具</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/text/">文本与代码分类指南</a></li>
+<li><a href="/zh/guides/compress-images-without-losing-quality/">图片压缩不失真</a></li>
+<li><a href="/zh/guides/compress-images-without-losing-quality/">compress images without losing quality 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Base64 编码解码工具：可复算的一组值</h2><p style="margin:0 0 12px">在编码框输入 Hello, world 得到 SGVsbG8sIHdvcmxk；把这段粘回解码框，连逗号和空格一起还原。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Base64 编码解码工具：什么时候会不准</h2><p style="margin:0 0 12px">Base64 只是编码不是加密。非 UTF-8 的二进制字节在这里会解成乱码，因为页面把结果当字符串处理。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Base64 编码解码工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">操作</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>编码 `Hello, world`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>SGVsbG8sIHdvcmxk</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>解码 `SGVsbG8=`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Hello</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 Base64 是传输编码，不是锁。编码作用在 UTF-8 字节上，非 ASCII 字符会先变成 2～4 个字节，再按 6 位一组切分；解码把字节流经 UTF-。，关于当前连接，<a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 会给出另一组可核对的字段，同样不上传数据。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function bMsg(t,ok){document.getElementById('bMsg').innerHTML='<div class="'+(ok?'ok-t':'err-t')+'">'+t+'</div>';}
+function bEnc(){
+  var v=document.getElementById('bIn').value;
+  if(!v){bMsg('请输入要编码的内容。',false);return;}
+  try{document.getElementById('bOut').value=btoa(unescape(encodeURIComponent(v)));bMsg('已编码。',true);}
+  catch(e){bMsg('错误：'+"请检查输入内容后重试。",false);}
+}
+function bDec(){
+  var v=document.getElementById('bIn').value.trim();
+  if(!v){bMsg('请粘贴 Base64 再解码。',false);return;}
+  try{document.getElementById('bOut').value=decodeURIComponent(escape(atob(v.replace(/\s/g,''))));bMsg('Decoded.',true);}
+  catch(e){bMsg('Base64 无效：'+"请检查输入内容后重试。",false);}
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('bEnc'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('bEnc'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    /* 首屏不预跑：空输入只会显示报错/假结果，等用户输入后由按钮触发 */
+  }catch(e){console.warn(e);}
+});
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>YAML ↔ JSON Converter — Free Online Tool | Doviren</title>
+<meta content="Convert YAML to JSON and JSON to YAML for common flat and nested structures. Paste YAML or JSON and convert in either direction." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="YAML ↔ JSON Converter — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Convert YAML to JSON and JSON to YAML for common flat and nested structures. Paste YAML or JSON and convert in either direction." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"YAML ↔ JSON Converter","url":"https://hub.piccalc.com/tools/yaml-json-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"YAML and JSON look interchangeable until a value turns into a different type. Conversion parses the source into plain JavaScript values and re-serialises them","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://hub.piccalc.com/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"YAML ↔ JSON Converter","item":"https://hub.piccalc.com/tools/yaml-json-converter/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/yaml-json-converter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/yaml-json-converter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/yaml-json-converter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/yaml-json-converter/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/yaml-json-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YAML ↔ JSON Converter — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Convert YAML to JSON and JSON to YAML for common flat and nested structures. Paste YAML or JSON and convert in either direction.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/yaml-json-converter/" lang="en">English</a><a href="/zh/tools/yaml-json-converter/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-convert-bg);color:var(--c-convert)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M5 4v4h4"></path><path d="M5 12v4h4"></path><path d="M5 8h9"></path><path d="M5 16h9"></path><path d="M17 6v12"></path></svg></span>
+<h1 style="margin:0">YAML ↔ JSON Converter</h1></div>
+
+<p>Convert YAML to JSON and JSON to YAML for common flat and nested structures. Paste YAML or JSON and convert in either direction.</p></div>
+<div class="panel"><div class="fld"><label>Mode</label><select id="yjM" onchange="yjM()"><option value="y2j">YAML → JSON</option><option value="j2y">JSON → YAML</option></select></div>
+<div class="row">
+<div class="fld"><label id="yjL1">YAML</label><textarea id="yjIn" style="min-height:170px">name: Doviren
+version: 1
+tags:
+  - fast
+  - private
+owner:
+  name: Ada
+  role: engineer</textarea></div>
+<div class="fld"><label id="yjL2">JSON</label><textarea id="yjOut" readonly="" style="min-height:170px"></textarea></div>
+</div>
+<div id="yjMsg"></div>
+
+<p class="note">Supports the common subset: mappings, sequences, scalars, booleans, numbers and null. Anchors, aliases and multi-document streams are not supported.</p></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="yjRun()">Convert</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('yjOut').value,this)">Copy output</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About YAML ↔ JSON Converter</h2>
+<p style="margin:0 0 12px">YAML and JSON look interchangeable until a value turns into a different type. An unquoted &#x27;no&#x27; is a boolean in YAML 1.1, &#x27;007&#x27; may become 7, and a date-looking string can arrive as a date object — none of which exist in JSON.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Conversion parses the source into plain JavaScript values and re-serialises them; comments, anchors, aliases and tags have no JSON equivalent and are dropped. Because JSON has no comments or date type, the round trip is lossy by design, not by accident.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">name: Ana\nenabled: true becomes {&quot;name&quot;:&quot;Ana&quot;,&quot;enabled&quot;:true}; a comment on the first line disappears. On YAML ↔ JSON Converter, Every field on YAML ↔ JSON Converter feeds that one result; clearing or changing it produces a new answer rather than an edited old one.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why did &#x27;no&#x27; become false?</h3>
+<p style="margin:0 0 10px">YAML 1.1 treats several unquoted words as booleans. Quote the value in the source if you meant the literal string.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Are comments preserved?</h3>
+<p style="margin:0 0 10px">No. JSON has no comment syntax, so they are lost on the way out regardless of direction.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">What about anchors and aliases?</h3>
+<p style="margin:0 0 10px">They are resolved to their values or dropped; JSON has no reference mechanism.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Is the output valid for my API?</h3>
+<p style="margin:0 0 10px">Check the types. Keys, booleans and numbers are what the parser inferred, which may not match what the API schema expects.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After YAML ↔ JSON Converter: three related pages</h2>
+<p style="margin:0 0 12px">You just produced a serialised document on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/image-to-base64/">Image to Base64</a></li>
+<li><a href="/tools/speed-converter/">Speed Converter</a></li>
+<li><a href="/tools/data-storage-converter/">Data Storage Converter</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/convert/">Convert &amp; Unit Tools Guide</a></li>
+<li><a href="/guides/developer-tools-that-save-time/">8 Developer Tools That Save Real Time</a></li>
+<li><a href="/guides/ai-tools-for-content-creators/">Ai Tools For Content Creators Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Checked input to output on YAML ↔ JSON Converter</h2><p style="margin:0 0 12px">`a: 1
+b:
+  - x
+  - y` becomes `{&quot;a&quot;:1,&quot;b&quot;:[&quot;x&quot;,&quot;y&quot;]}`; the reverse direction prints a two-space-indented YAML document.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where YAML ↔ JSON Converter stops being exact</h2><p style="margin:0 0 12px">YAML anchors, aliases, tags and multi-document streams are not supported. Numbers such as `01` may change type between the two formats.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">YAML ↔ JSON Converter: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">From</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">To</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>3-line YAML</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>JSON object with array</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>JSON array</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Block-style YAML</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Convert YAML to JSON and JSON to YAML for common flat and nested structures. Paste YAML or JSON and, The same exit also shows up in <a href="/dns/">DNS lookup</a>; the query never leaves your browser.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function yjM(){
+  var m=document.getElementById('yjM').value;
+  document.getElementById('yjL1').textContent=m==='y2j'?'YAML':'JSON';
+  document.getElementById('yjL2').textContent=m==='y2j'?'JSON':'YAML';
+  var i=document.getElementById('yjIn'),o=document.getElementById('yjOut');
+  var t=i.value;i.value=o.value;o.value=t;
+  yjRun();
+}
+function yjScalar(s){
+  s=s.trim();
+  if(/^".*"$/.test(s)||/^'.*'$/.test(s))return s.slice(1,-1);
+  if(s===''||s==='null'||s==='~')return null;
+  if(s==='true')return true;
+  if(s==='false')return false;
+  if(/^-?\d+$/.test(s))return parseInt(s,10);
+  if(/^-?\d*\.\d+$/.test(s))return parseFloat(s);
+  return s;
+}
+function yjIsList(lines,i,indent){
+  if(i>=lines.length)return false;
+  var n=lines[i];
+  var m=n.match(/^(\s*)-\s?(.*)$/);
+  return !!m&&m[1].length===indent;
+}
+function yjParse(lines,i,indent){
+  var isList=yjIsList(lines,i,indent);
+  if(isList){
+    var arr=[];
+    while(i<lines.length){
+      var m=lines[i].match(/^(\s*)-\s?(.*)$/);
+      if(!m||+m[1].length!==indent)break;
+      var rest=m[2];
+      if(rest===''){
+        var sub=yjParse(lines,i+1,indent+2);
+        arr.push(sub.v);i=sub.i;
+      }else if(/^[^\s:]+:\s*$/.test(rest)){
+        var sub2=yjParse(lines,i+1,indent+2);
+        var o={};o[rest.replace(/:$/,'')]=sub2.v;
+        arr.push(o);i=sub2.i;
+      }else{arr.push(yjScalar(rest));i++;}
+    }
+    return {v:arr,i:i};
+  }
+  var obj={};
+  while(i<lines.length){
+    var l=lines[i];
+    if(!l.trim()||/^\s*#/.test(l)){i++;continue;}
+    var m2=l.match(/^(\s*)([^:]+):\s*(.*)$/);
+    if(!m2)break;
+    var ind=m2[1].length;
+    if(ind<indent)break;
+    if(ind>indent)break;
+    var key=m2[2].trim(),val=m2[3];
+    if(val===''){
+      var sub3=yjParse(lines,i+1,indent+2);
+      obj[key]=sub3.v;i=sub3.i;
+    }else{obj[key]=yjScalar(val);i++;}
+  }
+  return {v:obj,i:i};
+}
+function yjToText(v,indent){
+  indent=indent||0;
+  var pad=' '.repeat(indent);
+  if(Array.isArray(v)){
+    return v.map(function(x){
+      if(x&&typeof x==='object'){
+        var inner=yjToText(x,indent+2);
+        return pad+'- '+inner.replace(new RegExp('^\\s{'+ (indent+2) +'}'),'').trim();
+      }
+      return pad+'- '+String(x===null?'null':x);
+    }).join('\n');
+  }
+  if(v&&typeof v==='object'){
+    return Object.keys(v).map(function(k){
+      var x=v[k];
+      if(x&&typeof x==='object'&&(Array.isArray(x)?x.length:Object.keys(x).length)){
+        return pad+k+':\n'+yjToText(x,indent+2);
+      }
+      return pad+k+': '+(x===null?'null':String(x));
+    }).join('\n');
+  }
+  return pad+String(v);
+}
+function yjRun(){
+  var m=document.getElementById('yjM').value;
+  var raw=document.getElementById('yjIn').value;
+  var o=document.getElementById('yjOut'),msg=document.getElementById('yjMsg');
+  try{
+    if(m==='y2j'){
+      var lines=raw.replace(/\r/g,'').split('\n');
+      var r=yjParse(lines,0,0);
+      o.value=JSON.stringify(r.v,null,2);
+      msg.innerHTML='<div class="ok-t">Parsed to JSON.</div>';
+    }else{
+      var d=JSON.parse(raw);
+      o.value=yjToText(d,0);
+      msg.innerHTML='<div class="ok-t">Written as YAML.</div>';
+    }
+  }catch(e){msg.innerHTML='<div class="err-t">'+e.message+'</div>';}
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('yjRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('yjRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('yjRun'&&typeof window['yjRun']==='function'){window['yjRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{yjRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

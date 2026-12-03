@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Unix 时间戳转换器 — 免费在线工具 | Doviren</title>
+<meta content="同一个整数可能表示秒，也可能表示毫秒，而这一字之差就是最常见的时间戳 bug。 Unix 时间与可读日期相互转换。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Unix 时间戳转换器 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="同一个整数可能表示秒，也可能表示毫秒，而这一字之差就是最常见的时间戳 bug。 Unix 时间与可读日期相互转换。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>
+var UX_LOCALE='zh-CN';(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Unix 时间戳转换器","url":"https://hub.piccalc.com/zh/tools/timestamp-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"同一个整数可能表示秒，也可能表示毫秒，而这一字之差就是最常见的时间戳 bug。Unix 时间从 1970-01-01 UTC 起按秒计数，本页按单位开关接受秒或毫秒。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"单位换算","item":"https://hub.piccalc.com/zh/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"Unix 时间戳转换器","item":"https://hub.piccalc.com/zh/tools/timestamp-converter/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/timestamp-converter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/timestamp-converter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/timestamp-converter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/timestamp-converter/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/timestamp-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unix 时间戳转换器 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="同一个整数可能表示秒，也可能表示毫秒，而这一字之差就是最常见的时间戳 bug。 Unix 时间与可读日期相互转换。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/timestamp-converter/" lang="en">English</a><a href="/zh/tools/timestamp-converter/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-convert-bg);color:var(--c-convert)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path><path d="M4 4l2 2"></path><path d="M20 4l-2 2"></path></svg></span>
+<h1 style="margin:0">Unix 时间戳转换器</h1></div>
+
+<p>Unix 时间与可读日期相互转换。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="tsV">Unix 时间戳</label><input id="tsV" value="1767225600"/></div>
+<div class="fld"><label for="tsU">单位</label><select id="tsU" onchange="tsRun()"><option value="s">秒</option><option value="ms">毫秒</option></select></div>
+</div>
+<button class="btn-o" onclick="tsNow()" style="margin-bottom:12px">使用当前时间</button>
+<div class="res-grid">
+<div class="res-cell"><div class="k">UTC</div><div class="v" id="tsUtc" style="font-size:14px">—</div></div>
+<div class="res-cell"><div class="k">本地时间</div><div class="v" id="tsLoc" style="font-size:14px">—</div></div>
+<div class="res-cell"><div class="k">ISO 8601</div><div class="v" id="tsIso" style="font-family:var(--mono);font-size:13px">—</div></div>
+<div class="res-cell"><div class="k">相对时间</div><div class="v" id="tsRel" style="font-size:14px">—</div></div>
+</div>
+<hr style="margin:20px 0;border:none;border-top:1px solid var(--border)"/>
+<div class="fld"><label for="tsD">或将日期转换为时间戳</label><input id="tsD" type="text" inputmode="numeric" autocomplete="off" placeholder="YYYY-MM-DDTHH:mm" data-uxdp-kind="datetime-local" lang="zh-CN"/></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="tsRun()">转换</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('tsBack').textContent,this)">复制</button></div><div class="out"><div class="out-val" id="tsBack" style="font-family:var(--mono)">—</div></div></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于 Unix 时间戳转换器</h2>
+<p style="margin:0 0 12px">同一个整数可能表示秒，也可能表示毫秒，而这一字之差就是最常见的时间戳 bug。十位通常是秒，十三位是毫秒，单位选对之后两者指的是同一瞬间。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">Unix 时间从 1970-01-01 UTC 起按秒计数，本页按单位开关接受秒或毫秒。转成人读日期时用浏览器本地时区显示日历，底层时刻仍以 UTC 为基准。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">1700000000 是 2023-11-14T22:13:20Z；同一瞬间写成毫秒是 1700000000000。在 Unix 时间戳转换器上同样的输入、同样的Unix 时间戳转换器输出，可以自己复现一遍；旁边不会并排放着上一次的尝试。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">日期怎么差了八小时？</h3>
+<p style="margin:0 0 10px">时间戳按 UTC，日历显示走本地时区；先确认时区，别急着当成算错。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">1970 年之前呢？</h3>
+<p style="margin:0 0 10px">负时间戳合法，表示纪元之前的时刻，只是有些系统不收。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">2038 年会溢出吗？</h3>
+<p style="margin:0 0 10px">那是有符号 32 位秒数存储的问题；JavaScript 用 64 位浮点，本页不受这个限制。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">处理闰秒吗？</h3>
+<p style="margin:0 0 10px">不处理。Unix 时间均匀前进，忽略闰秒，和 UTC 公布的闰秒表不是一套。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 Unix 时间戳转换器之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出 UTC 时刻。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/timezone-converter/">时区转换器</a></li>
+<li><a href="/zh/tools/csv-json-converter/">CSV 与 JSON 互转工具</a></li>
+<li><a href="/zh/tools/yaml-json-converter/">YAML 与 JSON 互转工具</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/convert/">单位换算分类指南</a></li>
+<li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
+<li><a href="/zh/guides/ai-tools-for-content-creators/">ai tools for content creators 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Unix 时间戳转换器：一次实际运行</h2><p style="margin:0 0 12px">1700000000 转为 UTC 时间 2023-11-14 22:13:20，下方同时显示本地时区时间，便于看出时差。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Unix 时间戳转换器：什么时候会不准</h2><p style="margin:0 0 12px">页面把数字当 Unix 秒；毫秒要先除以 1000。1970 年之前与超出 JS Date 范围的远期值不处理。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Unix 时间戳转换器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">时间戳</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">UTC</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1700000000</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2023-11-14 22:13:20</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1970-01-01 00:00:00</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 同一个整数可能表示秒，也可能表示毫秒，而这一字之差就是最常见的时间戳 bug。 Unix 时间与可读日期相互转换。，关于当前连接，<a href="/zh/network/ip/">查本机 IP 与归属</a> 会给出另一组可核对的字段，同样不上传数据。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+(function(){var d=new Date();document.getElementById('tsV').value=Math.floor(d.getTime()/1000);
+ var p=document.getElementById('tsD');if(p){var t=new Date(d.getTime()-d.getTimezoneOffset()*60000);p.value=t.toISOString().slice(0,16);}tsRun();tsBack();})();
+function tsNow(){
+  var d=new Date();
+  document.getElementById('tsV').value=document.getElementById('tsU').value==='ms'?d.getTime():Math.floor(d.getTime()/1000);
+  tsRun();
+}
+function tsRun(){
+  var v=parseFloat(document.getElementById('tsV').value);
+  if(isNaN(v)){return;}
+  var ms=document.getElementById('tsU').value==='ms'?v:v*1000;
+  var d=new Date(ms);
+  if(isNaN(d.getTime())){document.getElementById('tsUtc').textContent='无效';return;}
+  document.getElementById('tsUtc').textContent=new Intl.DateTimeFormat(UX_LOCALE,{timeZone:'UTC',year:'numeric',month:'short',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(d)+' UTC';
+  document.getElementById('tsLoc').textContent=new Intl.DateTimeFormat(UX_LOCALE,{year:'numeric',month:'short',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
+  document.getElementById('tsIso').textContent=d.toISOString();
+  var diff=(d-new Date())/1000;
+  var a=Math.abs(diff);
+  var s;
+  if(a<60)s=Math.round(diff)+' s';
+  else if(a<3600)s=Math.round(diff/60)+' 分钟';
+  else if(a<86400)s=Math.round(diff/3600)+' h';
+  else if(a<2592000)s=Math.round(diff/86400)+' 天';
+  else s=Math.round(diff/2592000)+' 个月';
+  document.getElementById('tsRel').textContent=(diff>=0? s+'后' : s+'前');
+  try{tsBack();}catch(e){}
+}
+function tsBack(){
+  var v=document.getElementById('tsD').value;
+  if(!v){document.getElementById('tsBack').textContent='—';return;}
+  var d=new Date(v);
+  document.getElementById('tsBack').textContent=Math.floor(d.getTime()/1000)+' s · '+d.getTime()+' ms';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('tsRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('tsRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('tsRun'&&typeof window['tsRun']==='function'){window['tsRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{tsRun();}catch(e){}
+</script>
+<script>
+/* Doviren 本地化日期选择器 v2 —— 原生 input[type=date] 的日历只跟随系统语言，
+   中文系统的手机访问英文/日文页会弹出全中文日历。本版把输入改为 type=text，
+   点击输入框或日历按钮只打开本站渲染的本地化日历；Tab 聚焦后仍可键盘输入 ISO 日期。 */
+(function(){
+  if (window.__uxdpLoaded) return;
+  window.__uxdpLoaded = true;
+
+  var htmlLang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
+  var KEY = htmlLang.indexOf('zh') === 0 ? 'zh' : htmlLang.slice(0, 2);
+  if (!/^(en|zh|ja|de|es|fr|pt)$/.test(KEY)) KEY = 'en';
+  var LOCALE = ({en:'en-US',zh:'zh-CN',ja:'ja-JP',de:'de-DE',es:'es-ES',fr:'fr-FR',pt:'pt-BR'})[KEY];
+  var MON_FIRST = {de:1,es:1,fr:1,pt:1,en:0,zh:0,ja:0}[KEY];
+  var T = {
+    en:{today:'Today',clear:'Clear',close:'Close',pick:'Choose date',prev:'Previous month',next:'Next month'},
+    zh:{today:'今天',clear:'清除',close:'关闭',pick:'选择日期',prev:'上个月',next:'下个月'},
+    ja:{today:'今日',clear:'クリア',close:'閉じる',pick:'日付を選択',prev:'前の月',next:'次の月'},
+    de:{today:'Heute',clear:'Löschen',close:'Schließen',pick:'Datum wählen',prev:'Vorheriger Monat',next:'Nächster Monat'},
+    es:{today:'Hoy',clear:'Borrar',close:'Cerrar',pick:'Elegir fecha',prev:'Mes anterior',next:'Mes siguiente'},
+    fr:{today:'Aujourd\'hui',clear:'Effacer',close:'Fermer',pick:'Choisir une date',prev:'Mois précédent',next:'Mois suivant'},
+    pt:{today:'Hoje',clear:'Limpar',close:'Fechar',pick:'Escolher data',prev:'Mês anterior',next:'Próximo mês'}
+  }[KEY];
+
+  var css = [
+    'input[data-uxdp-kind]{font-variant-numeric:tabular-nums;min-width:0}',
+    '.uxdp-btn{display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;',
+      'width:34px;height:34px;margin:0 0 0 6px!important;padding:0!important;vertical-align:middle;',
+      'border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155;cursor:pointer;',
+      'font-size:16px;line-height:1;flex:none;-webkit-appearance:none;appearance:none}',
+    '.uxdp-btn:hover{background:#f1f5f9;border-color:#94a3b8}',
+    '.uxdp-panel{position:fixed!important;z-index:2147483000!important;width:308px;max-width:calc(100vw - 16px);',
+      'box-sizing:border-box;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;',
+      'box-shadow:0 18px 48px rgba(15,23,42,.28);padding:12px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;',
+      'display:none;text-align:left}',
+    '.uxdp-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}',
+    '.uxdp-hd b{font-size:15px;font-weight:700;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.uxdp-nav{border:0;background:#f1f5f9;color:#0f172a;width:30px;height:30px;border-radius:8px;',
+      'cursor:pointer;font-size:18px;line-height:1;flex:none}',
+    '.uxdp-nav:hover{background:#e2e8f0}',
+    '.uxdp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}',
+    '.uxdp-w{text-align:center;font-size:12px;font-weight:700;color:#64748b;padding:5px 0}',
+    '.uxdp-d{border:0;background:transparent;color:#0f172a;height:34px;border-radius:8px;cursor:pointer;',
+      'font:inherit;font-size:13px;padding:0;width:100%}',
+    '.uxdp-d:hover{background:#e0f2fe}',
+    '.uxdp-d.out{color:#cbd5e1}',
+    '.uxdp-d.today{outline:2px solid #38bdf8;outline-offset:-2px}',
+    '.uxdp-d.sel{background:#0f172a;color:#fff;font-weight:700}',
+    '.uxdp-ft{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0}',
+    '.uxdp-ft button{flex:1;border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;',
+      'padding:7px 4px;cursor:pointer;font:inherit;font-size:12px}',
+    '.uxdp-ft button:hover{background:#f1f5f9}'
+  ].join('');
+  var st = document.createElement('style');
+  st.setAttribute('data-uxdp','2'); st.textContent = css;
+  document.head.appendChild(st);
+
+  var W = [];
+  try {
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(2023, 0, 1 + ((i + MON_FIRST) % 7));
+      W.push(new Intl.DateTimeFormat(LOCALE, {weekday:'short'}).format(d).replace(/\.$/, ''));
+    }
+  } catch (e) { W = ['S','M','T','W','T','F','S']; }
+
+  var panel = document.createElement('div');
+  panel.className = 'uxdp-panel';
+  panel.setAttribute('role','dialog');
+  panel.setAttribute('aria-label',T.pick);
+  document.body.appendChild(panel);
+
+  var cur = null, vy = 0, vm = 0;
+
+  function two(n){ return (n < 10 ? '0' : '') + n; }
+  function iso(d){ return d.getFullYear() + '-' + two(d.getMonth()+1) + '-' + two(d.getDate()); }
+  function parse(v){
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || '');
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2]-1, +m[3]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function title(y,m){
+    try { return new Intl.DateTimeFormat(LOCALE,{year:'numeric',month:'long'}).format(new Date(y,m,1)); }
+    catch(e){ return (m+1) + '/' + y; }
+  }
+  function hide(){ panel.style.display='none'; cur=null; }
+
+  function render(){
+    if (!cur) return;
+    var first = new Date(vy, vm, 1);
+    var lead = (first.getDay() - MON_FIRST + 7) % 7;
+    var start = new Date(vy, vm, 1 - lead);
+    var today = new Date(); today.setHours(0,0,0,0);
+    var sel = parse(cur.value);
+    var h = '<div class="uxdp-hd">'
+      + '<button type="button" class="uxdp-nav" data-a="prev" aria-label="'+T.prev+'">‹</button>'
+      + '<b>' + title(vy,vm) + '</b>'
+      + '<button type="button" class="uxdp-nav" data-a="next" aria-label="'+T.next+'">›</button>'
+      + '</div><div class="uxdp-grid">';
+    for (var i=0;i<7;i++) h += '<div class="uxdp-w">'+W[i]+'</div>';
+    for (var k=0;k<42;k++){
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate()+k);
+      var cls = 'uxdp-d' + (d.getMonth()!==vm ? ' out':'') +
+                (d.getTime()===today.getTime() ? ' today':'') +
+                (sel && d.getTime()===sel.getTime() ? ' sel':'');
+      h += '<button type="button" class="'+cls+'" data-d="'+iso(d)+'">'+d.getDate()+'</button>';
+    }
+    h += '</div><div class="uxdp-ft">'
+      + '<button type="button" data-a="today">'+T.today+'</button>'
+      + '<button type="button" data-a="clear">'+T.clear+'</button>'
+      + '<button type="button" data-a="close">'+T.close+'</button>'
+      + '</div>';
+    panel.innerHTML = h;
+  }
+
+  function place(el){
+    var r = el.getBoundingClientRect(), pw = 308, ph = 340;
+    var left = Math.min(Math.max(8, r.left), Math.max(8, window.innerWidth - pw - 8));
+    var top = r.bottom + 6;
+    if (top + ph > window.innerHeight - 8) top = Math.max(8, r.top - ph - 6);
+    panel.style.left = left + 'px';
+    panel.style.top = top + 'px';
+  }
+
+  function show(input, el){
+    cur = input;
+    var d = parse(input.value) || new Date();
+    vy = d.getFullYear(); vm = d.getMonth();
+    render(); place(el || input); panel.style.display = 'block';
+  }
+  function toggle(input, el){
+    if (cur === input && panel.style.display === 'block') { hide(); return; }
+    show(input, el || input);
+  }
+
+  function setValue(v){
+    var input = cur; if (!input) return;
+    var kind = input.getAttribute('data-uxdp-kind');
+    if (v === '') {
+      input.value = '';
+    } else if (kind === 'datetime-local') {
+      var old = input.value || '', t = old.indexOf('T') >= 0 ? old.split('T')[1].slice(0,5) : '00:00';
+      input.value = v + 'T' + t;
+    } else {
+      input.value = v;
+    }
+    try {
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      input.dispatchEvent(new Event('change',{bubbles:true}));
+    } catch(e){}
+    hide();
+    try {
+      var go = document.querySelector('button.ux-go');
+      if (go && v !== '') go.click();
+    } catch(e){}
+  }
+
+  panel.addEventListener('click', function(e){
+    var b = e.target;
+    if (!b || b.tagName !== 'BUTTON') return;
+    var day = b.getAttribute('data-d');
+    if (day) { setValue(day); return; }
+    var a = b.getAttribute('data-a');
+    if (a === 'prev'){ vm--; if(vm<0){vm=11;vy--;} render(); }
+    else if (a === 'next'){ vm++; if(vm>11){vm=0;vy++;} render(); }
+    else if (a === 'today'){ setValue(iso(new Date())); }
+    else if (a === 'clear'){ setValue(''); }
+    else if (a === 'close'){ hide(); }
+  });
+
+  var EV = window.PointerEvent ? 'pointerdown' : 'mousedown';
+  document.addEventListener(EV, function(e){
+    if (!cur) return;
+    var t = e.target;
+    if (panel.contains(t)) return;
+    if (t && t.classList && t.classList.contains('uxdp-btn')) return;
+    if (t && t.getAttribute && t.getAttribute('data-uxdp-kind')) return;
+    hide();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') hide(); });
+  /* 故意不监听 scroll / resize：移动端点击后的轻微滚动、软键盘收放都会触发，
+     曾把刚打开的日历闪关。面板是 position:fixed，留在原位即可；
+     点外部、Esc、选日期、关闭按钮都能正常收起。 */
+
+  function mount(){
+    var ins = document.querySelectorAll('input[data-uxdp-kind]');
+    for (var i=0;i<ins.length;i++){
+      (function(input){
+        if (input.getAttribute('data-uxdp-mounted')) return;
+        input.setAttribute('data-uxdp-mounted','1');
+        input.setAttribute('lang', htmlLang);
+        /* 指针按下即拦截聚焦：不弹系统键盘、更不会弹跟随系统语言的原生日历 */
+        input.addEventListener(EV, function(e){
+          if (e.cancelable) e.preventDefault();
+          toggle(input, input);
+        });
+        /* 键盘可达：Tab 聚焦后按 Enter / 空格打开；其他按键照常输入 ISO 日期 */
+        input.addEventListener('keydown', function(e){
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(input, input); }
+        });
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'uxdp-btn';
+        btn.setAttribute('aria-label', T.pick);
+        btn.title = T.pick;
+        btn.textContent = '\uD83D\uDCC5';
+        btn.addEventListener('click', function(e){
+          e.preventDefault(); e.stopPropagation();
+          toggle(input, btn);
+        });
+        if (input.parentNode) input.parentNode.insertBefore(btn, input.nextSibling);
+      })(ins[i]);
+    }
+    var ts = document.querySelectorAll('input[type="time"], input[type="month"]');
+    for (var j=0;j<ts.length;j++) ts[j].setAttribute('lang', htmlLang);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

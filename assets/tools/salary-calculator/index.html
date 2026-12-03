@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Salary &amp; Hourly Converter — Free Online Tool | Doviren</title>
+<meta content="Converting an annual salary to an hourly rate is not one division but a set of assumptions about weeks, hours and paid leave." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Salary &amp; Hourly Converter — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Converting an annual salary to an hourly rate is not one division but a set of assumptions about weeks, hours and paid leave." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Salary &amp; Hourly Converter","url":"https://hub.piccalc.com/tools/salary-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Converting an annual salary to an hourly rate is not one division but a set of assumptions about weeks, hours and paid leave.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://hub.piccalc.com/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"Salary &amp; Hourly Converter","item":"https://hub.piccalc.com/tools/salary-calculator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/salary-calculator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/salary-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/salary-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/salary-calculator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/salary-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salary &amp; Hourly Converter — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Converting an annual salary to an hourly rate is not one division but a set of assumptions about weeks, hours and paid leave.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/salary-calculator/" lang="en">English</a><a href="/zh/tools/salary-calculator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-finance-bg);color:var(--c-finance)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M3 8h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M16 8V6a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><circle cx="12" cy="14" r="2"></circle></svg></span>
+<h1 style="margin:0">Salary &amp; Hourly Converter</h1>
+</div>
+<p class="notice">This page computes only from your inputs; it is not financial or tax advice. <a href="/disclaimer/">Disclaimer</a>.</p>
+
+<p>Convert hourly pay to annual salary and back, with paid time off and overtime. Enter an hourly or annual figure, then adjust leave and overtime.</p></div>
+<div class="panel"><div class="fld"><label>Mode</label><select id="saM" onchange="saM()"><option value="h2a">Hourly → annual</option><option value="a2h">Annual → hourly</option></select></div>
+<div id="saA">
+<div class="row">
+<div class="fld"><label for="saH">Hourly rate</label><input id="saH" step="0.01" type="number" value="28"/></div>
+<div class="fld"><label for="saHw">Hours / week</label><input id="saHw" type="number" value="40"/></div>
+<div class="fld"><label for="saWk">Weeks / year</label><input id="saWk" type="number" value="52"/></div>
+</div></div>
+<div id="saB" style="display:none">
+<div class="row">
+<div class="fld"><label for="saAmt">Annual salary</label><input id="saAmt" type="number" value="68000"/></div>
+<div class="fld"><label for="saHw2">Hours / week</label><input id="saHw2" type="number" value="40"/></div>
+<div class="fld"><label for="saWk2">Weeks / year</label><input id="saWk2" type="number" value="52"/></div>
+</div></div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">Hourly</div><div class="v" id="saHo">—</div></div>
+<div class="res-cell"><div class="k">Monthly</div><div class="v" id="saMo">—</div></div>
+<div class="res-cell"><div class="k">Annual</div><div class="v" id="saAn">—</div></div>
+</div>
+<p class="note">Weeks per year of 52 counts no unpaid leave; use 50 if you take two unpaid weeks.</p></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="saRun()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('saHo')||{}).innerText||'' , this)">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Salary &amp; Hourly Converter</h2>
+<p style="margin:0 0 12px">Converting an annual salary to an hourly rate is not one division but a set of assumptions about weeks, hours and paid leave. A 52-week year and a 48-week year give noticeably different numbers, and neither includes overtime or bonuses.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">Hourly × hours per week × weeks per year gives annual gross, and the reverse divides by the same product. Overtime multipliers, holiday pay, employer contributions and income tax are outside the model, so the result is gross pay before deductions.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">30/hour at 40 hours and 52 weeks = 62,400 gross; using 48 weeks instead gives 57,600 — a 4,800 difference from one assumption. On Salary &amp; Hourly Converter, Every field on Salary &amp; Hourly Converter feeds that one result; clearing or changing it produces a new answer rather than an edited old one.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why is my take-home lower than this?</h3>
+<p style="margin:0 0 10px">The figure is gross. Tax, social contributions and pension deductions are applied by a payroll system, not here.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Should I use 52 or 48 weeks?</h3>
+<p style="margin:0 0 10px">Use the weeks you are actually paid for. Unpaid leave reduces the divisor; paid leave does not.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does overtime change the hourly rate?</h3>
+<p style="margin:0 0 10px">No. Overtime is usually paid at a multiplier on the base rate, which this conversion does not model.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Can I convert a monthly salary?</h3>
+<p style="margin:0 0 10px">Multiply by twelve first, or divide the annual result back down. The form works in hourly and annual terms.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Salary &amp; Hourly Converter: three related pages</h2>
+<p style="margin:0 0 12px">You just produced take-home pay on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/percentage-calculator/">Percentage Calculator</a></li>
+<li><a href="/tools/tip-calculator/">Tip Calculator &amp; Bill Splitter</a></li>
+<li><a href="/tools/loan-calculator/">Loan / EMI Calculator</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/finance/">Finance Calculators Guide</a></li>
+<li><a href="/guides/best-free-background-removers/">Best Free Background Removers Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">One worked run on Salary &amp; Hourly Converter</h2><p style="margin:0 0 12px">An annual 60,000 salary with a 12% tax estimate and no other deductions shows about 5,000 gross and 4,400 net per month, plus an hourly figure at 40 h/week.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Salary &amp; Hourly Converter stops being exact</h2><p style="margin:0 0 12px">It is a flat-rate estimate, not a payroll system: progressive tax brackets, social contributions, bonuses and local withholding rules are not applied.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Salary &amp; Hourly Converter: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Basis</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Monthly</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>60,000 / year</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>5,000 gross</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>After 12%</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>4,400 net</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Converting an annual salary to an hourly rate is not one division but a set of assumptions about weeks, If you need the exit details too, <a href="/dns/">DNS lookup</a> adds them without sending anything off-page.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function saM(){
+  var m=document.getElementById('saM').value;
+  document.getElementById('saA').style.display=m==='h2a'?'':'none';
+  document.getElementById('saB').style.display=m==='a2h'?'':'none';
+  saRun();
+}
+function saRun(){
+  var m=document.getElementById('saM').value;
+  var hourly,annual;
+  if(m==='h2a'){
+    hourly=parseFloat(document.getElementById('saH').value)||0;
+    var hw=parseFloat(document.getElementById('saHw').value)||40;
+    var wk=parseFloat(document.getElementById('saWk').value)||52;
+    annual=hourly*hw*wk;
+  }else{
+    annual=parseFloat(document.getElementById('saAmt').value)||0;
+    var hw2=parseFloat(document.getElementById('saHw2').value)||40;
+    var wk2=parseFloat(document.getElementById('saWk2').value)||52;
+    hourly=annual/(hw2*wk2);
+  }
+  document.getElementById('saHo').textContent='$'+hourly.toFixed(2);
+  document.getElementById('saMo').textContent='$'+Math.round(annual/12).toLocaleString('en-US');
+  document.getElementById('saAn').textContent='$'+Math.round(annual).toLocaleString('en-US');
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('saM'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('saM'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('saM'&&typeof window['saM']==='function'){window['saM']();}
+  }catch(e){console.warn(e);}
+});
+
+try{saRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

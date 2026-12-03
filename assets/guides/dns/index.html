@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read a DNS lookup | Doviren</title>
+<meta name="description" content="What A, AAAA, MX, TXT and CNAME records mean, and why public resolvers can return different answers. Three outcomes look similar and mean different things.">
+<link rel="canonical" href="https://hub.piccalc.com/guides/dns/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/guides/dns/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/guides/dns/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/guides/dns/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="How to read a DNS lookup | Doviren">
+<meta property="og:description" content="What A, AAAA, MX, TXT and CNAME records mean, and why public resolvers can return different answers. Three outcomes look similar and mean different things.">
+<meta property="og:url" content="https://hub.piccalc.com/guides/dns/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"How to read a DNS lookup | Doviren","description":"What A, AAAA, MX, TXT and CNAME records mean, and why public resolvers can return different answers.","url":"https://hub.piccalc.com/guides/dns/","inLanguage":"en","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to read a DNS lookup | Doviren">
+<meta name="twitter:description" content="What A, AAAA, MX, TXT and CNAME records mean, and why public resolvers can return different answers. Three outcomes look similar and mean different things.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<meta property="og:image" content="https://hub.piccalc.com/shots/index/en-guides-dns-index.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/guides/dns/" lang="en">English</a><a href="/zh/guides/dns/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/">← Home</a></div>
+<main class="wrap">
+<div class="module"><h1>How to read a DNS lookup</h1>
+<p>A DNS lookup asks a recursive resolver what it currently holds for one exact name and one record type. The answer is not the zone file itself: it is a cached response with a status code, an answer section, and a countdown attached to each record. Reading it well means separating three things people often mix up — what the name points to, how long that answer may be cached, and which resolver supplied it.</p>
+<h2>The record types you will actually meet</h2>
+<p><strong>A</strong> holds IPv4 addresses and <strong>AAAA</strong> holds IPv6 addresses; a single name can carry several of either, and resolvers rotate between them. <strong>MX</strong> names the hosts that accept mail for the domain, with a preference number — an MX hostname is not the IP your browser connects to. <strong>TXT</strong> is a free-form string used for SPF policies, site-verification tokens and DKIM keys; a short TXT can be a complete policy, and a verification record usually lives on a subdomain such as <code>selector._domainkey</code> rather than on the apex. <strong>CNAME</strong> is an alias to another name, which is why asking for a CNAME at an apex domain normally returns nothing: the apex already has SOA and NS records. <strong>NS</strong> shows the delegation and <strong>SOA</strong> carries the zone's timing parameters.</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/index/en-guides-dns-index.png" alt="How to read a DNS lookup — page highlights, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>Article illustration</b> · A visual summary of How to read a DNS lookup. Click to enlarge in place — no separate image URL.</figcaption>
+</figure>
+
+<h2>Why three resolvers can disagree</h2>
+<p>This site sends the query to three public DNS-over-HTTPS endpoints — Google DNS, Alidns and Cloudflare 1.1.1.1 — and displays a definite answer from one of them. They do not have to agree. A resolver that refreshed a record a minute ago reports a large remaining TTL; one near the end of its cache reports a small number. Anycast can route the same anycast IP to a different point of presence from another network, and some resolvers honour EDNS Client Subnet while others do not. After a change, one upstream may still serve the old value while another already has the new one. That spread is normal behaviour of a distributed cache, not a broken tool.</p>
+<h2>Reading TTL without fooling yourself</h2>
+<p>The TTL printed next to a record is the <em>remaining</em> lifetime in that resolver's cache, not the value written in the zone. If you are debugging "how long until my change is visible", ask the authoritative nameserver for the zone TTL and treat the public resolver's number as a local countdown. Our <a href="/lab/ttl-cache/">TTL measurement</a> shows the same record arriving with different remaining values from eight resolvers in one run, with the raw rows published.</p>
+<h2>Empty answers, NXDOMAIN, and the wrong type</h2>
+<p>Three outcomes look similar and mean different things. <code>NXDOMAIN</code> says the name does not exist according to that resolver. A NOERROR response with an empty answer section means the name exists but has no record of the type you asked for — a domain with no TXT published is the common case. And an answer section that contains records of a <em>different</em> type than requested is a third thing again; the lab publishes <a href="/lab/type-mismatch/">24 such rows</a> verbatim without naming a cause, because one vantage point cannot separate on-path modification from resolver policy.</p>
+<h2>What a result does not tell you</h2>
+<p>A record describes a name at a point in time. It is not proof of who owns the domain, not the geographic location of the host (an anycast address registered in one country may serve visitors elsewhere), and not a security assessment. The country shown for an IP is its registration, not your server's data centre or your visitors' location. A result also says nothing about what happens after the connection: HTTPS certificates, redirects and application behaviour are separate questions.</p>
+<h2>Try it on this site</h2>
+<p>Use the <a href="/dns/">DNS lookup</a> to query a name and pick a record type, then compare with the <a href="/lab/public-resolvers/">resolver latency measurement</a> if you want to know how the path itself behaved. All tools on this site run locally in the browser; the name you query is sent only to the public resolvers needed to answer it, and no search history is kept.</p></div>
+<section class="hub-inlinks"><h2>Related tools on this site</h2><ul><li><a href="/dns/">DNS Lookup</a></li><li><a href="/network/ip/">IP Lookup</a></li><li><a href="/network/">Network Overview</a></li><li><a href="/lab/public-resolvers/">Eight resolvers, measured</a></li><li><a href="/lab/ttl-cache/">Why TTLs disagree</a></li></ul></section>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">How this page was checked</h2>
+<p style="margin:0 0 10px">The record-type examples were taken from the raw rows in this site&#x27;s measurement CSV, not from a generic DNS textbook. <a href="/about/#how-we-test">Read our testing method →</a></p>
+<p style="margin:0 0 6px"><b>Checked on this page</b></p><ul style="margin:0;padding-left:22px"><li>Raw CSV rows</li><li>Record types</li><li>TTL wording</li></ul>
+</section>
+<section id="dns-split" class="prose" style="margin-top:18px"><h2>Three different jobs</h2><p>This page explains how to read one lookup. The <a href="/dns/">DNS lookup tool</a> answers a domain right now. The <a href="/lab/">measurement lab</a> publishes the raw per-query rows from 560 plain UDP/53 queries. Use the tool for an answer, this page for the method, and the lab to check the numbers.</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

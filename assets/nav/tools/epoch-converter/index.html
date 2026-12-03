@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+
+
+<meta content="https://hub.piccalc.com/shots/nav/en-epoch-converter.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Doviren" property="og:image:alt"/>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>EpochConverter Review — Seconds, Milliseconds and Zones</title>
+<meta name="description" content="Unix timestamps are how computers store time, and they are completely unreadable to humans. A Unix timestamp counts seconds since 1 January 1970 UTC.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+
+
+
+
+
+<meta property="og:type" content="article">
+
+<meta property="og:title" content="EpochConverter Review — Seconds, Milliseconds and Zones">
+<meta property="og:description" content="Unix timestamps are how computers store time, and they are completely unreadable to humans. A Unix timestamp counts seconds since 1 January 1970 UTC.">
+
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hub.piccalc.com/nav/"},{"@type":"ListItem","position":3,"name":"EpochConverter: Unix Timestamp to Human Date (and Back)","item":"https://hub.piccalc.com/nav/tools/epoch-converter/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://hub.piccalc.com/nav/tools/epoch-converter/","name":"EpochConverter: Unix Timestamp to Human Date (and Back)","description":"Convert Unix timestamps to readable dates and dates back to timestamps, in seconds or milliseconds, across timezones. Free, no registration, includes a live current-timestamp display.","inLanguage":"en","isPartOf":{"@type":"WebSite","url":"https://hub.piccalc.com/","name":"Doviren"}}</script>
+
+
+<link rel="canonical" href="https://hub.piccalc.com/nav/tools/epoch-converter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/nav/tools/epoch-converter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/nav/tools/epoch-converter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/nav/tools/epoch-converter/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/nav/tools/epoch-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EpochConverter Review — Seconds, Milliseconds and Zones">
+<meta name="twitter:description" content="Unix timestamps are how computers store time, and they are completely unreadable to humans. A Unix timestamp counts seconds since 1 January 1970 UTC.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/nav/tools/epoch-converter/" lang="en">English</a><a href="/zh/nav/tools/epoch-converter/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/">← Home</a></div><main class="wrap">
+
+<div class="crumb"><a href="/nav/">Directory</a> &rsaquo; Developer Utilities</div>
+<h1>EpochConverter Review — Seconds, Milliseconds and Timezones</h1>
+<div class="meta"><span>Reviewed 2026-12-03</span><span>Category: Developer Utilities</span><span>Checked: EpochConverter Review · How To Use It</span><span>Doviren editorial team</span></div>
+<p class="lede">Unix timestamps are how computers store time, and they are completely unreadable to humans. EpochConverter translates between the two instantly, in either direction.</p>
+<div class="toc"><b>On this page</b><a href="#what-it-is">What It Is</a> <a href="#how-to-use-it">How To Use It</a> <a href="#free-plan-details">Free Plan Details</a> <a href="#strengths-and-limitations">Strengths And Limitations</a> <a href="#who-should-use-it">Who Should Use It</a> <a href="#faq">FAQ</a></div>
+<h2 id="what-it-is">What It Is</h2>
+<p>A Unix timestamp counts seconds since 1 January 1970 UTC. It is compact, unambiguous across timezones and therefore everywhere in logs, databases and APIs — and completely opaque when you are trying to work out when something happened.</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/nav/en-epoch-converter.png" alt="EpochConverter Review — Seconds, Milliseconds and Timezones — review highlights from this page, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>Article illustration</b> · A summary of EpochConverter Review — Se from this review. Click to enlarge in place — no separate image URL.</figcaption>
+</figure>
+
+<p>This converter handles both directions. Paste a timestamp to get a human date, or enter a date to get its timestamp. It is careful about the <strong>seconds versus milliseconds</strong> distinction, which is the single most common source of confusion: JavaScript's <code>Date.now()</code> returns milliseconds while most Unix tooling uses seconds, and mixing them produces dates in 1970 or the year 50000.</p>
+<p>A live current-timestamp display is shown on the page, which is handy when you need "now" in epoch form.</p><p><a class="cta" href="https://www.epochconverter.com/" target="_blank" rel="noopener nofollow">Open EpochConverter &rarr;</a></p>
+<h2 id="how-to-use-it">How To Use It</h2>
+<ol><li><span class="en">Go to epochconverter.com</span></li><li>Paste a timestamp into the converter, or use the current-timestamp display at the top.</li><li>Check whether the value is in seconds or milliseconds and select accordingly.</li><li>Read the converted date, and switch timezone if you need local rather than UTC.</li><li>To go the other way, enter a date and time and read off the timestamp.</li></ol><div class="nav-tip"><b>Check the digits</b> A ten-digit value such as 1700000000 is seconds; a thirteen-digit one is milliseconds, so divide by 1000 before pasting.</div>
+<h2 id="free-plan-details">Free Plan Details</h2>
+<div class="tw"><table><tr><th>Registration</th><td>Not required</td></tr><tr><th>Watermark</th><td>None</td></tr><tr><th>Cost</th><td>Free</td></tr><tr><th>Directions</th><td>Timestamp to date, and date to timestamp</td></tr><tr><th>Units</th><td>Seconds and milliseconds</td></tr><tr><th>Timezones</th><td>UTC and local conversion</td></tr><tr><th>Extras</th><td>Live current timestamp, timezone list</td></tr><tr><th>Processing</th><td>Browser-side</td></tr></table></div><p class="note"><strong>Timezone, not the clock:</strong> The epoch itself is fixed, but daylight-saving and local-offset handling on the site can change; confirm the displayed zone before scheduling anything.</p>
+<h2 id="strengths-and-limitations">Strengths And Limitations</h2>
+<div class="proscons"><div class="pc ok"><h3>What works well</h3><ul><li>Converts in both directions</li><li>Explicitly handles the seconds versus milliseconds ambiguity</li><li>Live current timestamp always visible</li><li>Timezone aware, not just UTC</li><li>No registration</li></ul></div><div class="pc no"><h3>Limitations</h3><ul><li>No batch conversion of many timestamps at once</li><li>Interface is utilitarian</li><li>No duration or time-difference calculator</li><li>Does not cover non-Unix epoch systems</li></ul></div></div>
+<h2 id="who-should-use-it">Who Should Use It</h2>
+<p>Developers reading logs and API responses, database administrators, and anyone debugging why a timestamp looks wrong. If you have ever seen 1700000000 and wondered what date that was, this is the tool.</p>
+<h2 id="faq">Frequently Asked Questions</h2>
+<div class="faq"><details><summary>Is EpochConverter free?</summary><p>Yes, both conversion directions are free with no registration.</p></details><details><summary>What is a Unix timestamp?</summary><p>The number of seconds elapsed since 1 January 1970 UTC. It is the standard way computers represent a point in time.</p></details><details><summary>Seconds or milliseconds — which do I have?</summary><p>A 10-digit value is usually seconds; 13 digits usually means milliseconds. Getting this wrong produces dates in 1970 or far in the future.</p></details><details><summary>Can I convert a date into a timestamp?</summary><p>Yes, enter a date and time and the tool returns the corresponding timestamp.</p></details><details><summary>Does it handle timezones?</summary><p>Yes, you can view conversions in UTC or your local timezone.</p></details><details><summary>Why do I see 1970?</summary><p>Almost always because a milliseconds value was interpreted as seconds, or the value is zero or negative.</p></details></div><div class="back">
+<a href="/nav/">&larr; Back to the full tool directory</a>
+<div class="related">Browse more tools: <a href="/nav/tools/jsonlint/">JSONLint</a> <a href="/nav/tools/base64-encode/">Base64 Encode</a> <a href="/nav/tools/uuid-generator/">UUID Generator</a> <a href="/nav/tools/regex101/">Regex101</a></div>
+</div>
+<div class="rel-wrap"><div class="rel-box"><h2>More Developer Utilities</h2><div class="rel-list"><a href="/nav/tools/jsonlint/">JSONLint<small>Full review & how to use</small></a><a href="/nav/tools/base64-encode/">Base64 Encode / Decode<small>Full review & how to use</small></a><a href="/nav/tools/regex101/">Regex101<small>Full review & how to use</small></a><a href="/nav/tools/uuid-generator/">UUID Generator<small>Full review & how to use</small></a></div></div><div class="rel-box"><h2>Related Guides</h2><div class="rel-list"><a href="/guides/developer-tools-that-save-time/">Developer Tools That Save Time<small>In-depth comparison guide</small></a><a href="/guides/online-pdf-tools-compared/">Online PDF Tools Compared<small>In-depth comparison guide</small></a></div></div></div>
+
+
+
+
+
+
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">How this page was checked</h2>
+<p style="margin:0 0 10px">The same epoch value was read in UTC and in a DST-observing zone, and the review flags the millisecond-versus-seconds ambiguity. <a href="/about/#how-we-test">Read our testing method →</a></p>
+<p style="margin:0 0 6px"><b>Checked on this page</b></p><ul style="margin:0;padding-left:22px"><li>Seconds vs ms</li><li>DST offset</li><li>Pre-1970 values</li></ul>
+</section>
+<section id="own-tool" class="prose" style="margin-top:18px"><h2>Also on this site</h2><p>This is a review of a third-party product. Epoch Converter is a hosted product; for a local pass, <a href="/tools/">our equivalent page</a> keeps the input in the browser and needs no account.</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight public DNS resolvers, measured — Doviren</title>
+<meta name="description" content="Real UDP/53 latency and success rates for eight public resolvers from one egress, with per-query raw data. A timeout is a measurement, not a missing row.">
+<link rel="canonical" href="https://hub.piccalc.com/lab/public-resolvers/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/public-resolvers/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/public-resolvers/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/public-resolvers/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="Eight public DNS resolvers, measured — Doviren">
+<meta property="og:description" content="Real UDP/53 latency and success rates for eight public resolvers from one egress, with per-query raw data. A timeout is a measurement, not a missing row.">
+<meta property="og:url" content="https://hub.piccalc.com/lab/public-resolvers/">
+<meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-public-resolvers.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Eight public DNS resolvers, measured — Doviren","description":"Real UDP/53 latency and success rates for eight public resolvers from one egress, with per-query raw data.","url":"https://hub.piccalc.com/lab/public-resolvers/","temporalCoverage":"2026-12-02","inLanguage":"en","creator":{"@type":"Organization","name":"Doviren"},"license":"https://creativecommons.org/licenses/by/4.0/","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02/.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02/.json"}]}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eight public DNS resolvers, measured — Doviren">
+<meta name="twitter:description" content="Real UDP/53 latency and success rates for eight public resolvers from one egress, with per-query raw data. A timeout is a measurement, not a missing row.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/lab/public-resolvers/" lang="en">English</a><a href="/zh/lab/public-resolvers/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
+<p class="lab-back"><a href="/lab/">← Measurement lab</a> · <a href="/">Home</a></p>
+<h1>Eight public DNS resolvers, measured</h1>
+<div class="lab-answer">From the egress that ran this measurement, the fastest resolver answered an A probe in 8.4 ms and the slowest in 227.7 ms — a 27.1× spread. 519 of 560 queries returned a response; 41 timed out, and those timeouts were not evenly distributed.</div>
+<h2>Median A-probe latency and completion</h2>
+<p>Three A queries for <code>example.com</code> per resolver; the median of the three is shown. The completion column counts all 70 queries per resolver across seven record types.</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/lab/lab-public-resolvers.png" alt="public-resolvers — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>Article illustration</b> · Drawn from the Eight public DNS resolvers measurements published on this page. Click to enlarge in place — no separate image URL.</figcaption>
+</figure>
+<div class="lab-scroll"><table class="labtable "><thead><tr><th>Resolver</th><th>IP</th><th>Median ms</th><th>Responses</th><th>Timeouts</th></tr></thead><tbody><tr><td>DNSPod</td><td>119.29.29.29</td><td>8.4</td><td>70 / 70</td><td>0</td></tr><tr><td>AliDNS</td><td>223.5.5.5</td><td>9.9</td><td>68 / 70</td><td>2</td></tr><tr><td>114DNS</td><td>114.114.114.114</td><td>28.3</td><td>47 / 70</td><td>23</td></tr><tr><td>Cloudflare secondary</td><td>1.0.0.1</td><td>51.0</td><td>70 / 70</td><td>0</td></tr><tr><td>Cloudflare 1.1.1.1</td><td>1.1.1.1</td><td>52.1</td><td>70 / 70</td><td>0</td></tr><tr><td>Google Public DNS</td><td>8.8.8.8</td><td>167.5</td><td>66 / 70</td><td>4</td></tr><tr><td>Quad9</td><td>9.9.9.9</td><td>211.5</td><td>64 / 70</td><td>6</td></tr><tr><td>OpenDNS</td><td>208.67.222.222</td><td>227.7</td><td>64 / 70</td><td>6</td></tr></tbody></table></div>
+<h2>Timeouts cluster on specific resolvers</h2>
+<p>A timeout is a measurement, not a missing row. 41 probes never came back within 1.6 seconds; 114DNS accounted for 23 of them.</p><div class="lab-scroll"><table class="labtable "><thead><tr><th>Resolver</th><th>IP</th><th>Timed-out probes</th></tr></thead><tbody><tr><td>114DNS</td><td>114.114.114.114</td><td>23</td></tr><tr><td>Quad9</td><td>9.9.9.9</td><td>6</td></tr><tr><td>OpenDNS</td><td>208.67.222.222</td><td>6</td></tr><tr><td>Google Public DNS</td><td>8.8.8.8</td><td>4</td></tr><tr><td>AliDNS</td><td>223.5.5.5</td><td>2</td></tr></tbody></table></div>
+<h2>What the spread does and does not tell you</h2>
+<p>The ordering reflects one egress at one moment. DNSPod sat at 8.4 ms while OpenDNS sat at 227.7 ms; that is a property of this path, not an intrinsic speed ranking. Anycast can route the same IP to a different PoP from another network, and a busy cache can flip the order on the next run.</p><p>If you are picking a resolver for your own machine, repeat the probe from that machine. The script is one command and writes its own CSV.</p>
+<h2>Reproduce</h2>
+<pre class="labcode"><code>python3 tools/collect_dns.py   # writes assets/lab/data/measurement-YYYY-MM-DD.csv</code></pre><p>Raw rows: <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a>. Related: <a href="/lab/ttl-cache/">The same record, different TTLs</a>, <a href="/lab/type-mismatch/">When the answer is not the type you asked for</a>.</p>
+<div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/ttl-cache/">Why TTLs disagree →</a></div>
+
+<section class="v131-labtool prose" style="margin-top:18px">
+<h2>Check your own connection</h2><p>Real UDP/53 latency and success rates for eight public resolvers from one egress, with per-query raw. For the public-resolvers batch, These rows come from plain UDP/53 queries. To check your own connection, use <a href="/dns/">DNS lookup</a>、<a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a>; none uploads what you query.</p></section>
+
+<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "Eight public DNS resolvers, " are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;Eight public DNS resolvers, &rdquo;, the specifications above cover the fields used; this page's own measurements and collection limits are stated in the body and do not replace those specs.</p></section>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sources/">Sources</a> · <a href="/contact/">Contact</a></span>
+<span class="tiny">Latency here is a path property, not a ranking of providers.</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

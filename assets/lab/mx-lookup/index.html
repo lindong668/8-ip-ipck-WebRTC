@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MX records are not website addresses — Doviren</title>
+<meta name="description" content="Real MX answers from a ten-domain measurement, what a null MX means, and why an MX hostname is unrelated to the IP a browser connects to.">
+<link rel="canonical" href="https://hub.piccalc.com/lab/mx-lookup/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/mx-lookup/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/mx-lookup/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/mx-lookup/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="MX records are not website addresses — Doviren">
+<meta property="og:description" content="Real MX answers from a ten-domain measurement, what a null MX means, and why an MX hostname is unrelated to the IP a browser connects to.">
+<meta property="og:url" content="https://hub.piccalc.com/lab/mx-lookup/">
+<meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-mx-lookup.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"MX records are not website addresses — Doviren","description":"Real MX answers from a ten-domain measurement, what a null MX means, and why an MX hostname is unrelated to the IP a browser connects to.","url":"https://hub.piccalc.com/lab/mx-lookup/","mainEntityOfPage":"https://hub.piccalc.com/lab/mx-lookup/","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"en","author":{"@type":"Organization","name":"Doviren"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}},"image":"https://hub.piccalc.com/og.png"}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MX records are not website addresses — Doviren">
+<meta name="twitter:description" content="Real MX answers from a ten-domain measurement, what a null MX means, and why an MX hostname is unrelated to the IP a browser connects to.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/lab/mx-lookup/" lang="en">English</a><a href="/zh/lab/mx-lookup/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
+<p class="lab-back"><a href="/lab/">← Measurement lab</a> · <a href="/">Home</a></p>
+<h1>MX records are not website addresses</h1>
+<div class="lab-answer">An MX record names the host that accepts mail for a domain, not the server that serves its website. In our run, &lt;code&gt;github.com&lt;/code&gt; pointed at an Outlook protection host, &lt;code&gt;mozilla.org&lt;/code&gt; at Google mail servers, and &lt;code&gt;example.com&lt;/code&gt; published a null MX — a deliberate &quot;this domain receives no mail&quot; marker.</div>
+<h2>What the resolvers actually returned</h2>
+<p>One genuine MX answer per domain from the 2026-12-02 run, with the remaining TTL and the resolver that supplied it.</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/lab/lab-mx-lookup.png" alt="mx-lookup — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>Article illustration</b> · Drawn from the MX records are not website measurements published on this page. Click to enlarge in place — no separate image URL.</figcaption>
+</figure>
+<div class="lab-scroll"><table class="labtable "><thead><tr><th>Domain</th><th>MX exchange</th><th>TTL</th><th>Resolver</th></tr></thead><tbody><tr><td>baidu.com</td><td>10 mx.maillb.baidu.com</td><td>415</td><td>8.8.8.8</td></tr><tr><td>baidu.com</td><td>20 mx.baidu.com</td><td>415</td><td>8.8.8.8</td></tr><tr><td>cloudflare.com</td><td>5 mxa-canary.global.inbound.cf-emailsecurity.net</td><td>1079</td><td>1.1.1.1</td></tr><tr><td>cloudflare.com</td><td>5 mxb-canary.global.inbound.cf-emailsecurity.net</td><td>1079</td><td>1.1.1.1</td></tr><tr><td>cloudflare.com</td><td>10 mxa.global.inbound.cf-emailsecurity.net</td><td>1079</td><td>1.1.1.1</td></tr><tr><td>cloudflare.com</td><td>10 mxb.global.inbound.cf-emailsecurity.net</td><td>1079</td><td>1.1.1.1</td></tr><tr><td>example.com</td><td>0 </td><td>300</td><td>8.8.8.8</td></tr><tr><td>github.com</td><td>0 github-com.mail.protection.outlook.com</td><td>73</td><td>8.8.8.8</td></tr><tr><td>mozilla.org</td><td>5 alt2.aspmx.l.google.com</td><td>60</td><td>8.8.8.8</td></tr><tr><td>mozilla.org</td><td>1 aspmx.l.google.com</td><td>60</td><td>8.8.8.8</td></tr><tr><td>mozilla.org</td><td>5 alt1.aspmx.l.google.com</td><td>60</td><td>8.8.8.8</td></tr><tr><td>mozilla.org</td><td>10 aspmx3.googlemail.com</td><td>60</td><td>8.8.8.8</td></tr><tr><td>python.org</td><td>50 mail.python.org</td><td>60</td><td>8.8.8.8</td></tr><tr><td>qq.com</td><td>10 mx3.qq.com</td><td>1050</td><td>8.8.8.8</td></tr><tr><td>qq.com</td><td>20 mx2.qq.com</td><td>1050</td><td>8.8.8.8</td></tr><tr><td>qq.com</td><td>30 mx1.qq.com</td><td>1050</td><td>8.8.8.8</td></tr></tbody></table></div>
+<h2>The null MX on example.com</h2>
+<p><code>0 .</code> is not a broken record. RFC 7505 defines a single MX with preference 0 and a null exchange as an explicit statement that the domain does not accept email. Without it, mail servers would fall back to the A record and attempt delivery anyway.</p>
+<h2>Why the hostname is not an IP</h2>
+<p>MX data is a hostname plus a preference number. A mail transfer agent resolves that hostname separately, then connects to port 25. None of that touches the address your browser uses on port 443. If you are checking whether a site is reachable, an MX lookup will not answer that; use an A or AAAA lookup instead.</p><p>Preferences only order multiple MX hosts for the same domain; a lower number is tried first. They are not priorities across different domains and they say nothing about speed.</p>
+<h2>Run the same query</h2>
+<p>The lookup tool on this site accepts MX as a record type and shows the raw answer, including TTL. <a href="/dns/">Open DNS lookup →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · related: <a href="/lab/record-coverage/">Which record types actually answer</a>, <a href="/lab/txt-records/">What TXT records really contain</a>.</p>
+<div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/txt-records/">What TXT holds →</a></div>
+
+<section class="v131-labtool prose" style="margin-top:18px">
+<h2>Check your own connection</h2><p>Real MX answers from a ten-domain measurement, what a null MX means, and why an MX hostname is unrelated. For the mx-lookup batch, Your egress may differ. <a href="/dns/">DNS lookup</a>、<a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> give three independent local checks with no query logging.</p></section>
+
+<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "MX records are not website a" are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;MX records are not website a&rdquo;, the specifications above cover the fields used; this page's own measurements and collection limits are stated in the body and do not replace those specs.</p></section>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sources/">Sources</a> · <a href="/contact/">Contact</a></span>
+<span class="tiny">Mail hosts and web hosts are separate answers to separate questions.</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

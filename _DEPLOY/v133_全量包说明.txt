@@ -1,0 +1,71 @@
+v1.33 真正全量源码包 · 给 TRAE / 豆包核对
+=============================================
+生成：2026-12-03 · 基线：同批次 hub_v1.33_报表核销_直接覆盖仓库.zip
+本包 = 精简包全部内容（除 assets/geo/README.txt 占位）+ 真实 assets/geo/ 全量库 + 本说明。
+其余文件与精简包逐字节一致。
+
+【IP 离线库】
+  provider      : DB-IP Lite (City-Lite + ASN-Lite) / CC BY 4.0
+  version       : 2026-11 · fetchedAt 2026-11-17T00:59:23.837Z
+  rowCount      : 6,323,334 · shardCount 290 · shard6 / encoded True
+  checksum      : 90e04ba99d6d1fd1
+  实物          : 292 个文件 / 解压 435.12 MB
+
+【口径 · 重要（v1.33 修正 N18）】
+  **zip 内含库 ≠ 线上已换库。**
+  桌面仓库里实际存在的 assets/geo/ 才是线上在用的那份；
+  精简包增量覆盖不会动 geo，全量 zip 里的这份快照只在「整包覆盖」时生效。
+  验收报告只写仓库实物 + 线上 /version.txt 返回值，不再把 zip 内含库写成已换库。
+
+【v1.33 相对 v1.32 改了什么】
+  基于豆包 v1.31 全量报表，逐条核实后修真问题（不是照单全收）：
+  N01 作废：不重做工具页假界面截图（v1.32 已按用户三轮反馈全删，做回去等于开倒车）
+  N02  112 工具页头部 .tool-hd-row，H1 不再被 flex 挤压断词
+  N03  尾斜杠归一不依赖 Accept 头，*/* / Twitterbot 也 301，补 Vary: Accept
+  N04  20 页中文 title ≤30 全角字；3 页无依据「实测」改「评测」
+  N05  86 页图注逐页化，修掉 v1.32 自己造的 86 处「Article illustration · Article illustration」
+  N07  40 篇评测撤 Hands-on tested / 内部版本号，改逐页核对点；不造 Person author
+  N08  lab 16 页各补 2 条 RFC / IANA 权威外链
+  N09  有图页 og:image 指向本页真图，唯一值 1 → 73
+  N10  /404/ 与 /zh/404/ 回 404 + noindex
+  N11  /index.html 变体全部 301 到规范目录
+  N13  ipck-handler 安全头与全站统一
+  N14  5 个中文分类 ItemList 的 url 改 /zh/tools/...
+  N16  口径差，按本站终检核过，不按外部「全角字宽」改（详见报告）
+  N17  删 NO_SLASH_DIRS / UNUSED_TXT / __disabled__；保留子 handler 内部 fallback
+  N18  报告口径修正（见上）
+  BUILD_ID → HUB-V133-20261203，BUILD_SHA 重算
+
+【没做 / 交付不了】
+  N12 www 证书 + HSTS（CF 后台）、N15 动态页配图（改静态壳线上读不到，且刚因配图翻车）
+  N07 日期不分散：20 页确实同日改版，摊开就是编造复核日期
+  P2-7 CSP：报表自己写「记录不修」，同意
+  canonical / hreflang / LD 结构 / sitemap / 缓存分层 / /geo/ 封锁，一律不动
+
+【解压后实测】
+  CRC testzip          : 全好
+  HTTP 断言            : 62 项全 PASS
+  站内弹层专项         : 86 页 × 桌面 + 手机 / 0 FAIL
+  浏览器点测           : 464/464（232 URL × 桌面 1280 / 手机 375）
+  全维终检            : 30/30（235 HTML、sitemap 232、301 映射 211、正文整句复用 0）
+  Worker 运行时        : 92/92
+  check_release.py     : PASS（精简 + 全量两份）
+  esbuild              : 0 错 0 警告
+
+【已知合理例外，别当问题报】
+  - assets/geo/ 292 个 JSON 是数据集，不是源码文本
+  - assets/assets/ 是 URL /assets/* 的实体目录，不是重复副本，别删
+  - 4 个实体教学页的 &amp;amp; 是教学内容，故意保留
+  - sitemap 0 lastmod 是既定口径；新增页才写真实首次发布日
+  - 工具页 0 图是 v1.32 明确决策；有 figure 的 86 页是真数据/对比图
+  - lab-sources 段是参考书目，各页含本页名，不是模板复用
+  - 中文 desc 按 len() 55–80 + 句末标点判，不是「全角字宽」
+
+【不含什么】
+  .git/ 对象库与桌面「合并包」里的历史过程存档不在此包内。
+  若同时对着桌面工作区核，请只比对本包内路径。
+
+【部署注意】
+  整包覆盖进 8-ip-ipck-WebRTC 仓库，整个 src/ 一起提交，别用 git add -A。
+  不要清空 assets/、不要删 assets/geo/。
+  URL 集合未变（232 条），211 条 301 不用重做、两个 CF 账号不用动、GSC 不用重交。

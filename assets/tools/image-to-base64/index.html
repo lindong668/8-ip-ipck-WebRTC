@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Image to Base64 — Free Online Tool | Doviren</title>
+<meta content="Inlining an image as a data URI removes an HTTP request, which is useful for a tiny icon in an email template or a single-file demo." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="Image to Base64 — Free Online Tool | Doviren" property="og:title"/>
+<meta content="Inlining an image as a data URI removes an HTTP request, which is useful for a tiny icon in an email template or a single-file demo." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Image to Base64","url":"https://hub.piccalc.com/tools/image-to-base64/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Inlining an image as a data URI removes an HTTP request, which is useful for a tiny icon in an email template or a single-file demo.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://hub.piccalc.com/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"Image to Base64","item":"https://hub.piccalc.com/tools/image-to-base64/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/image-to-base64/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/image-to-base64/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/image-to-base64/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/image-to-base64/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/image-to-base64/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image to Base64 — Free Online Tool | Doviren">
+<meta name="twitter:description" content="Inlining an image as a data URI removes an HTTP request, which is useful for a tiny icon in an email template or a single-file demo.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/image-to-base64/" lang="en">English</a><a href="/zh/tools/image-to-base64/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-convert-bg);color:var(--c-convert)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="4"></rect><circle cx="8.5" cy="9" r="1.6"></circle><path d="M3 15l4.5-4 3 3 3-2.5 4.5 4"></path><path d="M8 21h8"></path></svg></span>
+<h1 style="margin:0">Image to Base64</h1></div>
+
+<p>Turn an image into a Base64 data URI you can paste straight into CSS or HTML. Load an image to get a data URI ready to paste into CSS or HTML.</p></div>
+<div class="panel"><div class="fld"><label for="ibF">Choose an image</label><input accept="image/*" id="ibF" onchange="ibRun()" type="file"/></div>
+<div id="ibPrev" style="margin:12px 0"></div>
+<div class="res-grid">
+<div class="res-cell"><div class="k">Original size</div><div class="v" id="ibS1">—</div></div>
+<div class="res-cell"><div class="k">Base64 size</div><div class="v" id="ibS2">—</div></div>
+<div class="res-cell"><div class="k">Type</div><div class="v" id="ibT">—</div></div>
+</div>
+<div class="fld" style="margin-top:12px"><label>Data URI</label><textarea id="ibOut" readonly="" style="min-height:110px"></textarea></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="ibRun()">Convert image</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('ibOut').value,this)">Copy data URI</button></div>
+<p class="note">Base64 is about 33% larger than the raw file — fine for small icons, wasteful for photos. The image never leaves your browser.</p></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About Image to Base64</h2>
+<p style="margin:0 0 12px">Inlining an image as a data URI removes an HTTP request, which is useful for a tiny icon in an email template or a single-file demo. It is a bad idea for a photograph, because the encoded text is larger than the bytes and cannot be cached separately.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">The file is read as a data URL with its original MIME type preserved, then the base64 payload is embedded after the prefix. Growing the document by roughly 33% of the file size is the cost; browsers decode the same bytes, so image dimensions and quality are unchanged.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">A 2 KB PNG becomes roughly 2.7 KB of text starting with data:image/png;base64,iVBORw0KGgo... On Image to Base64, Every field on Image to Base64 feeds that one result; clearing or changing it produces a new answer rather than an edited old one.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does encoding reduce the file size?</h3>
+<p style="margin:0 0 10px">No. It increases it by about a third. Compression must happen before encoding, not instead of it.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Can I paste the result into CSS?</h3>
+<p style="margin:0 0 10px">Yes, as url(data:image/png;base64,...). Long lines are unwieldy, so keep it to small assets.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why does my SVG show a different prefix?</h3>
+<p style="margin:0 0 10px">The MIME type comes from the file you chose; svg+xml is expected for SVG sources.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Will the image still work offline?</h3>
+<p style="margin:0 0 10px">Yes. The bytes are inside the document, which is exactly why it suits single-file deliverables.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After Image to Base64: three related pages</h2>
+<p style="margin:0 0 12px">You just produced a data URL on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/speed-converter/">Speed Converter</a></li>
+<li><a href="/tools/data-storage-converter/">Data Storage Converter</a></li>
+<li><a href="/tools/unit-converter/">Unit Converter</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/convert/">Convert &amp; Unit Tools Guide</a></li>
+<li><a href="/guides/compress-images-without-losing-quality/">Compress Images Without Losing Quality</a></li>
+<li><a href="/guides/convert/">Convert Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">One worked run on Image to Base64</h2><p style="margin:0 0 12px">A 1×1 transparent PNG becomes `iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8AAAwAB/AF+…`, ready to paste into a `data:image/png;base64,` URL.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Image to Base64 stops being exact</h2><p style="margin:0 0 12px">Base64 adds about 33% to the payload, so large photos make HTML or CSS much heavier. The page does not resize the image before encoding.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Image to Base64: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Source</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Prefix</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>PNG</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>data:image/png;base64,</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>JPEG</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>data:image/jpeg;base64,</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After Inlining an image as a data URI removes an HTTP request, which is useful for a tiny icon in an email, If you need the exit details too, <a href="/network/ip/">IP lookup</a> adds them without sending anything off-page.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function ibSize(n){return n<1024?n+' B':(n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB');}
+function ibRun(){
+  var f=document.getElementById('ibF').files[0];
+  if(!f){if(typeof toast==='function')toast("Choose an image first");return;}
+  var r=new FileReader();
+  r.onload=function(e){
+    var uri=e.target.result;
+    document.getElementById('ibOut').value=uri;
+    document.getElementById('ibS1').textContent=ibSize(f.size);
+    document.getElementById('ibS2').textContent=ibSize(uri.length);
+    document.getElementById('ibT').textContent=f.type||'unknown';
+    document.getElementById('ibPrev').innerHTML='<img src="'+uri+'" alt="" style="max-width:200px;max-height:160px;border-radius:var(--r-sm);border:1px solid var(--border)">';
+  };
+  r.readAsDataURL(f);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if(''==='grInit'){grAdd();grAdd();grAdd();}
+    else if(''==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if(''&&typeof window['']==='function'){window['']();}
+  }catch(e){console.warn(e);}
+});
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

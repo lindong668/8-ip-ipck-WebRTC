@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64 编码解码评测：额度、UTF-8 与解码踩坑 | Doviren</title>
+<meta name="description" content="把二进制数据改写成纯文本，才能穿过只接受字符的通道；反过来，拿到一串看不懂的编码也要能还原成原文或图片。这个方向上的坑几乎都来自把它当成加密用。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/nav/tools/base64-encode/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/nav/tools/base64-encode/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/nav/tools/base64-encode/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/nav/tools/base64-encode/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="Base64 编码解码评测：额度、UTF-8 与解码踩坑 | Doviren">
+<meta property="og:description" content="把二进制数据改写成纯文本，才能穿过只接受字符的通道；反过来，拿到一串看不懂的编码也要能还原成原文或图片。这个方向上的坑几乎都来自把它当成加密用。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/nav/tools/base64-encode/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Base64 编码解码 | Doviren","description":"把二进制数据换成纯文本，好让它能穿过只接受字符的系统；反过来也能把一段编码还原成原文或图片。这类工具看着不起眼，却是前端嵌图、接口调试、邮件附件处理里最常顺手打开的一个。","url":"https://hub.piccalc.com/zh/nav/tools/base64-encode/","inLanguage":"zh-CN","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Base64 编码解码评测：额度、UTF-8 与解码踩坑 | Doviren">
+<meta name="twitter:description" content="把二进制数据改写成纯文本，才能穿过只接受字符的通道；反过来，拿到一串看不懂的编码也要能还原成原文或图片。这个方向上的坑几乎都来自把它当成加密用。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<meta property="og:image" content="https://hub.piccalc.com/shots/nav/zh-base64-encode.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/nav/tools/base64-encode/" lang="en">English</a><a href="/zh/nav/tools/base64-encode/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/zh/">← 返回主页</a></div><main class="wrap">
+<div class="nav-article"><div class="crumb"><a href="/zh/nav/">导航目录</a> &rsaquo; 文本与数据</div><h1>Base64 编码解码评测：额度、UTF-8 与解码踩坑</h1><p class="lead">把二进制数据改写成纯文本，才能穿过只接受字符的通道；反过来，拿到一串看不懂的编码也要能还原成原文或图片。这个方向上的坑几乎都来自把它当成加密用。</p>
+<div class="nav-meta"><span>复核于 2026 年 12 月 3 日</span><span>分类：文本与数据</span><span>按公开条目逐项核对</span><span>Doviren 编辑小组</span></div>
+<p class="toc"><a href="#s1">它到底改了什么</a><a href="#s2">一次完整的编码流程</a><a href="#s3">免费额度与体积代价</a><a href="#s4">好用的地方与边界</a><a href="#s5">谁会天天打开它</a><a href="#s6">常被问到的几件事</a></p>
+</div>
+<section class="catsection" id="s1"><h2>它到底改了什么</h2><div class="module"><p>Base64 用 64 个可打印字符表示任意字节，编码后任何人都能立刻解回来。它解决的是「通道只收文字」这个物理限制，不是保密问题——把密码、令牌编成 Base64 当保护，是最常见也最危险的误解。</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/nav/zh-base64-encode.png" alt="Base64 编码解码评测：额度、UTF-8 与解码踩坑 — 本页评测要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>文章插图</b> · 图是本页 Base64 编码解码评测 的要点整理，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+</figure>
+<p>最常见的落点是 data URI：把一张小图写进 HTML 的 img src 或 CSS 的 url()，省掉一次额外请求。工具同时接受文字和文件输入，编码、解码两个方向都能跑。</p><p><a class="nav-cta" href="https://www.base64encode.org/" target="_blank" rel="noopener nofollow">打开 Base64 编码解码 官网 →</a></p></div></section>
+<section class="catsection" id="s2"><h2>一次完整的编码流程</h2><div class="module"><ol><li>打开 base64encode.org，先选编码还是解码。</li><li>按输入类型选文字或文件，图片直接拖进去即可。</li><li>粘贴文本或选中图片文件，运行转换。</li><li>复制结果；做嵌图时把生成的 data URI 原样贴进 img src 或 CSS url()。</li><li>解码方向同理，注意别把前缀 data:image/png;base64, 一起当内容贴进去。</li></ol><div class="nav-tip"><b>操作提醒</b> 带前缀的整串是「地址」，逗号后面那段才是「内容」；解码时贴错位置会直接报非法字符。</div></div></section>
+<section class="catsection" id="s3"><h2>免费额度与体积代价</h2><div class="module"><div class="nav-tw"><table><tr><th>是否需要注册</th><td>不需要</td></tr><tr><th>水印</th><td>无</td></tr><tr><th>费用</th><td>免费</td></tr><tr><th>支持方向</th><td>编码与解码</td></tr><tr><th>输入类型</th><td>文字、文件（含图片）</td></tr><tr><th>图片输出</th><td>可直接粘贴的 data URI</td></tr><tr><th>体积变化</th><td>比原始二进制约大三分之一</td></tr><tr><th>运算位置</th><td>浏览器本地</td></tr></table></div><p class="note">第三方服务的免费额度、文件大小上限和条款会调整，长期依赖前请到对方官网确认当期说明。</p></div></section>
+<section class="catsection" id="s4"><h2>好用的地方与边界</h2><div class="nav-proscons"><div class="nav-pc ok"><h3>实测下来好用的地方</h3><ul><li>文字与文件都能编，两个方向都支持</li><li>图片直接产出可粘贴的 data URI，不用自己拼前缀</li><li>免注册，打开即用，结果立刻能复制</li><li>小图标内嵌时可以省掉一次 HTTP 请求</li></ul></div><div class="nav-pc no"><h3>要提前看清的边界</h3><ul><li>Base64 不是加密，绝不能用来隐藏数据</li><li>约 33% 的体积膨胀，大文件完全不合适</li><li>超大输入在浏览器里会明显变慢</li><li>没有批量处理能力</li></ul></div></div></section>
+<section class="catsection" id="s5"><h2>谁会天天打开它</h2><div class="module"><p>前端要把小图内嵌进页面或样式、后端在排查一段接口里的编码文本，以及手上拿到一串 Base64 只想看看里面是什么的人。</p></div></section>
+<section class="catsection" id="s6"><h2>常被问到的几件事</h2><div class="nav-faq"><details><summary>Base64 算加密吗？</summary><p>不算。它是可逆的传输表示法，任何人都能瞬间解回原文，别用它保护任何敏感内容。</p></details><details><summary>这个工具要钱吗？</summary><p>编码和解码都免费，也不需要注册。</p></details><details><summary>编码后文件会大多少？</summary><p>大约比原始二进制大三分之一，所以只适合小素材，不适合大图或附件。</p></details><details><summary>大图适合写成 data URI 吗？</summary><p>不建议。体积膨胀会直接拖慢页面，正常上传或对象存储更合适。</p></details><details><summary>能从 Base64 解回图片吗？</summary><p>可以，前提是解码时只贴逗号之后的编码内容，并保留正确的 MIME 前缀用于显示。</p></details><details><summary>data URI 是什么？</summary><p>把文件本身写进一段以 data: 开头的地址里，浏览器不用再发请求就能显示它。</p></details></div></section>
+<div class="nav-back"><a href="/zh/nav/">← 返回完整工具目录</a><div class="nav-related">同分类还可以看：<a href="/zh/nav/tools/jsonlint/">JSONLint</a><a href="/zh/nav/tools/regex101/">Regex101</a><a href="/zh/nav/tools/epoch-converter/">EpochConverter</a><a href="/zh/nav/tools/piccalc/">PicCalc</a><a href="/zh/nav/tools/uuid-generator/">UUID Generator</a></div></div>
+<div class="nav-relwrap"><div class="nav-relbox"><h2>同类工具</h2><div class="nav-rellist"><a href="/zh/nav/tools/jsonlint/">JSONLint<small>相关阅读</small></a><a href="/zh/nav/tools/epoch-converter/">EpochConverter<small>相关阅读</small></a><a href="/zh/nav/tools/regex101/">Regex101<small>相关阅读</small></a><a href="/zh/nav/tools/uuid-generator/">UUID Generator<small>相关阅读</small></a></div></div><div class="nav-relbox"><h2>相关指南</h2><div class="nav-rellist"><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具<small>相关阅读</small></a><a href="/zh/guides/ai-tools-for-content-creators/">给内容创作者的 AI 工具<small>相关阅读</small></a></div></div></div>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">这一页是怎么核对的</h2>
+<p style="margin:0 0 10px">分别编码 UTF-8 字符串与二进制文件，因为只处理文本的解码器会在第二种情况失败。 <a href="/zh/about/#how-we-test">看我们的测试方法 →</a></p>
+<p style="margin:0 0 6px"><b>本页核对点</b></p><ul style="margin:0;padding-left:22px"><li>UTF-8 文本</li><li>二进制字节</li><li>换行选项</li></ul>
+</section>
+<section id="own-tool" class="prose" style="margin-top:18px"><h2>顺手可用</h2><p>这篇评的是第三方产品。在线编码页会把字符串发出去；<a href="/zh/tools/base64-tool/">本站对应页</a>把输入留在浏览器里，也不用注册。</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

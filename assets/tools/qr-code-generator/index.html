@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>QR Code Generator — Free Online Tool | Doviren</title>
+<meta content="A QR code is a capacity budget as much as a picture: every character you add densifies the grid, and a long URL at a small printed size becomes unscannable." name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="QR Code Generator — Free Online Tool | Doviren" property="og:title"/>
+<meta content="A QR code is a capacity budget as much as a picture: every character you add densifies the grid, and a long URL at a small printed size becomes unscannable." property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-en.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Generator","url":"https://hub.piccalc.com/tools/qr-code-generator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A QR code is a capacity budget as much as a picture: every character you add densifies the grid, and a long URL at a small printed size becomes unscannable.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://hub.piccalc.com/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"QR Code Generator","item":"https://hub.piccalc.com/tools/qr-code-generator/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/tools/qr-code-generator/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/qr-code-generator/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/qr-code-generator/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/qr-code-generator/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/tools/qr-code-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QR Code Generator — Free Online Tool | Doviren">
+<meta name="twitter:description" content="A QR code is a capacity budget as much as a picture: every character you add densifies the grid, and a long URL at a small printed size becomes unscannable.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/tools/qr-code-generator/" lang="en">English</a><a href="/zh/tools/qr-code-generator/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/tools/">← Back to tools</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-generate-bg);color:var(--c-generate)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><path d="M14 14h3v3h-3z"></path><path d="M20 14v3"></path><path d="M14 20h7"></path></svg></span>
+<h1 style="margin:0">QR Code Generator</h1></div>
+
+<p>Turn any text or link into a QR code, rendered locally and downloadable as PNG. Paste text or a link and press Generate to download the PNG.</p></div>
+<div class="panel"><div class="fld"><label for="qrT">Text or URL</label><textarea id="qrT" style="min-height:80px">https://example.com</textarea></div>
+<div class="row">
+<div class="fld"><label for="qrS">Size</label><select id="qrS" onchange="qrGo()"><option value="4">Small</option><option selected="" value="6">Medium</option><option value="9">Large</option></select></div>
+<div class="fld"><label for="qrE">Error correction</label><select id="qrE" onchange="qrGo()"><option selected="" value="M">M (15%)</option><option value="L">L (7%)</option></select></div>
+</div>
+<div id="qrMsg"></div>
+<div id="qrBox" style="margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:12px"></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="qrGo()">Generate</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">About QR Code Generator</h2>
+<p style="margin:0 0 12px">A QR code is a capacity budget as much as a picture: every character you add densifies the grid, and a long URL at a small printed size becomes unscannable. Error correction buys tolerance to damage by spending some of that budget.</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
+<p style="margin:0 0 12px">The payload is encoded into a module matrix at the selected size, with the chosen error-correction level reserving parity modules. Higher correction means a denser pattern but survives a scratched or partly covered code. The output is an image, not a shortened URL — long content stays long.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">A 25-character URL at level M scans reliably around 2 cm printed; the same URL at level H needs more modules and a larger print. On QR Code Generator, If a value looks off, check the units first. QR Code Generator re-reads all inputs on each run instead of caching a result.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">Why won&#x27;t my phone scan it?</h3>
+<p style="margin:0 0 10px">Usually the printed code is too small for its density, contrast is too low, or the quiet zone around the border was cropped away.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does error correction make the code bigger?</h3>
+<p style="margin:0 0 10px">In modules, yes. The physical size stays what you choose, so each module gets smaller and harder to resolve.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Can I put a logo in the middle?</h3>
+<p style="margin:0 0 10px">A small centred overlay often still scans because of redundancy, but it consumes error-correction headroom and is not generated here.</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">Does this shorten long URLs?</h3>
+<p style="margin:0 0 10px">No. The literal string is encoded; use a short link first if the payload is long.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">After QR Code Generator: three related pages</h2>
+<p style="margin:0 0 12px">You just produced a scannable square on this page. The three links below are the closest next steps in this category, picked by how the tools are grouped rather than by a generic list: </p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/tools/lorem-ipsum/">Lorem Ipsum Generator</a></li>
+<li><a href="/tools/meta-tag-generator/">Meta Tag Generator</a></li>
+<li><a href="/tools/image-compressor/">Image Compressor</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Further reading</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/guides/generate/">Generators &amp; Utilities Guide</a></li>
+<li><a href="/guides/compress-images-without-losing-quality/">Compress Images Without Losing Quality</a></li>
+<li><a href="/guides/generate/">Generate Guide</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">A value you can reproduce on QR Code Generator</h2><p style="margin:0 0 12px">Encoding `https://hub.piccalc.com/dns/` draws a module grid sized to the content at the selected error-correction level, with the same string shown under the canvas for checking.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where QR Code Generator stops being exact</h2><p style="margin:0 0 12px">A QR code cannot be edited after printing. High error correction adds modules, and very long URLs may exceed the practical scan size on a small screen.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">QR Code Generator: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Content</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Drawn as</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Short URL</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Smaller module grid</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Long URL</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Larger module grid</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">After A QR code is a capacity budget as much as a picture: every character you add densifies the grid, and a, To cross-check this connection, <a href="/network/ip/">IP lookup</a> runs locally and uploads nothing.</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script src="/assets/js/qrcode-lib.js?v=20261113"></script>
+<script src="/assets/js/qr-tool.js?v=20261113"></script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> ·
+<a href="/privacy/">Privacy</a> ·
+<a href="/terms/">Terms</a> ·
+<a href="/sources/">Sources</a> ·
+<a href="/contact/">Contact</a></span>
+<span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

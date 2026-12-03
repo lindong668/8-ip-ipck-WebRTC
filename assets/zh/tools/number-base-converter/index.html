@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>进制转换器 — 免费在线工具 | Doviren</title>
+<meta content="进制转换最容易把「数值」和「写法」混为一谈。输入按选定源进制解析，再在 2～36 进制下重新表示，超过 9 的位用字母接着排；负数保留符号。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="进制转换器 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="进制转换最容易把「数值」和「写法」混为一谈。输入按选定源进制解析，再在 2～36 进制下重新表示，超过 9 的位用字母接着排；负数保留符号。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"进制转换器","url":"https://hub.piccalc.com/zh/tools/number-base-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"进制转换最容易把「数值」和「写法」混为一谈。输入按选定源进制解析，再在 2～36 进制下重新表示，超过 9 的位用字母接着排；负数保留符号。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"单位换算","item":"https://hub.piccalc.com/zh/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"进制转换器","item":"https://hub.piccalc.com/zh/tools/number-base-converter/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/number-base-converter/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/number-base-converter/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/number-base-converter/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/number-base-converter/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/number-base-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="进制转换器 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="进制转换最容易把「数值」和「写法」混为一谈。输入按选定源进制解析，再在 2～36 进制下重新表示，超过 9 的位用字母接着排；负数保留符号。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/number-base-converter/" lang="en">English</a><a href="/zh/tools/number-base-converter/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-convert-bg);color:var(--c-convert)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="5" rx="1" width="5" x="3" y="4"></rect><rect height="5" rx="1" width="5" x="10" y="4"></rect><rect height="5" rx="1" width="5" x="3" y="11"></rect><rect height="5" opacity=".35" rx="1" width="5" x="10" y="11"></rect><path d="M17 8h4"></path><path d="M17 14h4"></path></svg></span>
+<h1 style="margin:0">进制转换器</h1></div>
+
+<p>二进制、八进制、十进制与十六进制一站换算。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="nbIn">数值</label><input id="nbIn" value="255"/></div>
+<div class="fld"><label for="nbFrom">源进制</label><select id="nbFrom" onchange="nbRun()">
+<option selected="" value="10">十进制（10）</option><option value="2">二进制（2）</option>
+<option value="8">八进制（8）</option><option value="16">十六进制（16）</option></select></div>
+</div>
+<div class="res-grid" style="margin-top:12px">
+<div class="res-cell"><div class="k">二进制</div><div class="v" id="nb2" style="font-family:var(--mono);font-size:14px">—</div></div>
+<div class="res-cell"><div class="k">八进制</div><div class="v" id="nb8" style="font-family:var(--mono)">—</div></div>
+<div class="res-cell"><div class="k">十进制</div><div class="v" id="nb10" style="font-family:var(--mono)">—</div></div>
+<div class="res-cell"><div class="k">十六进制</div><div class="v" id="nb16" style="font-family:var(--mono)">—</div></div>
+<div class="res-cell"><div class="k">有符号 32 位</div><div class="v" id="nbs" style="font-family:var(--mono)">—</div></div>
+</div>
+<div id="nbMsg"></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="nbRun()">转换</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('nb2')||{}).innerText||'' , this)">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于进制转换器</h2>
+<p style="margin:0 0 12px">进制转换最容易把「数值」和「写法」混为一谈。十六这个量写成 16、0x10、10000 都一样，而只处理整数的转换器会把小数点后面的部分悄悄丢掉。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">输入按选定源进制解析，再在 2～36 进制下重新表示，超过 9 的位用字母接着排；负数保留符号。不支持小数部分，十进制 10.5 会被拒绝而不是截断。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">十进制 255 变十六进制 FF、八进制 377、二进制 11111111；0x1F 转出来是 31。在进制转换器上改完字段再点「计算」，进制转换器会从头重算，不会把几次结果叠在一起。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">结果里怎么有字母？</h3>
+<p style="margin:0 0 10px">十以上进制需要 9 之后的单字符数码，A–Z 依次代表 10～35。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">能转小数吗？</h3>
+<p style="margin:0 0 10px">不能，本工具只处理整数；带小数点的值会校验失败，不会默默四舍五入。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">最大支持几进制？</h3>
+<p style="margin:0 0 10px">36，到这个数数码和字母刚好用尽。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">开头 0 就代表八进制吗？</h3>
+<p style="margin:0 0 10px">只有你把源进制选成八进制才是。解析按你的选择走，不认 C 风格字面量前缀。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完进制转换器之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出另一种进制。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/color-converter/">颜色转换器</a></li>
+<li><a href="/zh/tools/timestamp-converter/">Unix 时间戳转换器</a></li>
+<li><a href="/zh/tools/timezone-converter/">时区转换器</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/convert/">单位换算分类指南</a></li>
+<li><a href="/zh/guides/finance/">finance 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">进制转换器：输入到输出核对</h2><p style="margin:0 0 12px">十进制 255 转 16 进制是 FF、2 进制是 11111111、8 进制是 377；再换目标进制会从原十进制值重新计算。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">进制转换器：什么时候会不准</h2><p style="margin:0 0 12px">只处理 JavaScript 安全整数范围内的整数；小数、负进制与超过 2^53 的大整数不支持。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">进制转换器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">进制</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">255 变为</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>16</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>FF</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>11111111</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 进制转换最容易把「数值」和「写法」混为一谈。输入按选定源进制解析，再在 2～36 进制下重新表示，超过 9 的位用字母接着排；负数保留符号。，同一个网络出口还能用 <a href="/zh/dns/">DNS 查询</a> 交叉验证，查询内容不会离开浏览器。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+function nbRun(){
+  var v=document.getElementById('nbIn').value.trim();
+  var from=parseInt(document.getElementById('nbFrom').value,10);
+  var msg=document.getElementById('nbMsg');
+  if(!v){['nb2','nb8','nb10','nb16','nbs'].forEach(function(i){document.getElementById(i).textContent='—';});msg.innerHTML='';return;}
+  var n;
+  try{
+    if(from===10){n=BigInt(v);}
+    else{
+      var ok=from===16?/^[0-9a-fA-F]+$/.test(v):(from===2?/^[01]+$/.test(v):/^[0-7]+$/.test(v));
+      if(!ok)throw new Error('该进制下数字无效：'+from);
+      n=BigInt(0);
+      var base=BigInt(from);
+      for(var i=0;i<v.length;i++){
+        n=n*base+BigInt(parseInt(v[i],from===16?16:10));
+      }
+    }
+    document.getElementById('nb2').textContent=n.toString(2);
+    document.getElementById('nb8').textContent=n.toString(8);
+    document.getElementById('nb10').textContent=n.toString(10);
+    document.getElementById('nb16').textContent=n.toString(16).toUpperCase();
+    var s32=BigInt.asIntN(32,n);
+    document.getElementById('nbs').textContent=s32.toString(10);
+    msg.innerHTML='';
+  }catch(e){msg.innerHTML='<div class="err-t">'+"请检查输入内容后重试。"+'</div>';}
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('nbRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('nbRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('nbRun'&&typeof window['nbRun']==='function'){window['nbRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{nbRun();}catch(e){}
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

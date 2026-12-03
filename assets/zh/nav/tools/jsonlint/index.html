@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSONLint 评测：解析行为、行号与语法陷阱 | Doviren</title>
+<meta name="description" content="应用只丢回一句含糊的解析错误时，最费时间的不是修，而是找。它把 JSON 贴进去一验，直接告诉你语法断在哪一行、哪个字符，顺手还能格式化或压缩。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/nav/tools/jsonlint/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/nav/tools/jsonlint/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/nav/tools/jsonlint/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/nav/tools/jsonlint/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="JSONLint 评测：解析行为、行号与语法陷阱 | Doviren">
+<meta property="og:description" content="应用只丢回一句含糊的解析错误时，最费时间的不是修，而是找。它把 JSON 贴进去一验，直接告诉你语法断在哪一行、哪个字符，顺手还能格式化或压缩。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/nav/tools/jsonlint/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"JSONLint | Doviren","description":"校验 JSON，指出语法错在哪一行，顺手格式化或压缩。接口返回解析失败时，它比一句含糊的报错有用得多。","url":"https://hub.piccalc.com/zh/nav/tools/jsonlint/","inLanguage":"zh-CN","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSONLint 评测：解析行为、行号与语法陷阱 | Doviren">
+<meta name="twitter:description" content="应用只丢回一句含糊的解析错误时，最费时间的不是修，而是找。它把 JSON 贴进去一验，直接告诉你语法断在哪一行、哪个字符，顺手还能格式化或压缩。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<meta property="og:image" content="https://hub.piccalc.com/shots/nav/zh-jsonlint.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/nav/tools/jsonlint/" lang="en">English</a><a href="/zh/nav/tools/jsonlint/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/zh/">← 返回主页</a></div><main class="wrap">
+<div class="nav-article"><div class="crumb"><a href="/zh/nav/">导航目录</a> &rsaquo; 开发者工具</div><h1>JSONLint 评测：解析行为、行号与语法陷阱</h1><p class="lead">应用只丢回一句含糊的解析错误时，最费时间的不是修，而是找。它把 JSON 贴进去一验，直接告诉你语法断在哪一行、哪个字符，顺手还能格式化或压缩。</p>
+<div class="nav-meta"><span>复核于 2026 年 12 月 3 日</span><span>分类：开发者工具</span><span>按排错顺序组织</span><span>Doviren 编辑小组</span></div>
+<p class="toc"><a href="#s1">它替你省下的是找错的时间</a><a href="#s2">从粘贴到重新验证</a><a href="#s3">额度与校验范围</a><a href="#s4">定位精准与它不负责的事</a><a href="#s5">谁会开着这个标签页</a><a href="#s6">常被问到的几件事</a></p>
+</div>
+<section class="catsection" id="s1"><h2>它替你省下的是找错的时间</h2><div class="module"><p>JSON 的报错之所以恼人，是因为解析器往往只说「意外字符」，不说在哪。实际写配置或拼接口时，错的几乎总是那几样：最后一个元素后面多一个逗号、引号用了中文全角、字符串里没转义的换行。</p>
+<figure class="article-figure">
+  <img class="article-zoom" src="/shots/nav/zh-jsonlint.png" alt="JSONLint 评测：解析行为、行号与语法陷阱 — 本页评测要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption><b>文章插图</b> · 图是本页 JSONLint 评测 的要点整理，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+</figure>
+<p>工具把这些具体错误逐一点出来，并把格式化（pretty-print）和压缩（minify）放在同一处。校验在浏览器里完成，数据不上传。</p><p><a class="nav-cta" href="https://jsonlint.com/" target="_blank" rel="noopener nofollow">打开 JSONLint 官网 →</a></p></div></section>
+<section class="catsection" id="s2"><h2>从粘贴到重新验证</h2><div class="module"><ol><li>打开 jsonlint.com。</li><li>把 JSON 贴进编辑区，也可以从 URL 载入。</li><li>点 Validate，失败时先读给出的行号与字符位置。</li><li>改掉尾逗号、引号或未转义字符。</li><li>再验一次，然后复制格式化或压缩后的结果。</li></ol><div class="nav-tip"><b>常见翻车点</b> 行号指向的是「解析器发现不对」的位置，真正的错常在它的前一行，比如上一行末尾那个逗号。</div></div></section>
+<section class="catsection" id="s3"><h2>额度与校验范围</h2><div class="module"><div class="nav-tw"><table><tr><th>是否需要注册</th><td>不需要</td></tr><tr><th>水印</th><td>无</td></tr><tr><th>费用</th><td>免费</td></tr><tr><th>功能</th><td>校验、格式化、压缩</td></tr><tr><th>报错粒度</th><td>精确到行与字符位置，附说明</td></tr><tr><th>输入</th><td>粘贴、上传文件或从 URL 载入</td></tr><tr><th>处理位置</th><td>浏览器本地</td></tr></table></div><p class="note">校验只管语法，字段是否符合业务约定要另写 schema 验证，别把「通过」当成「数据正确」。</p></div></section>
+<section class="catsection" id="s4"><h2>定位精准与它不负责的事</h2><div class="nav-proscons"><div class="nav-pc ok"><h3>最该先试的几项</h3><ul><li>把语法错误定位到具体行和字符</li><li>专治尾逗号、引号、未转义字符这类真实失误</li><li>格式化与压缩在同一处完成</li><li>免注册，打开即用</li><li>大文档也很快</li></ul></div><div class="nav-pc no"><h3>先接受这几个前提</h3><ul><li>只校验语法，不校验数据结构</li><li>不按 schema 检查字段类型与必填</li><li>错误信息需要一点 JSON 基础才读得顺</li></ul></div></div></section>
+<section class="catsection" id="s5"><h2>谁会开着这个标签页</h2><div class="module"><p>调接口响应的开发者、手写配置文件的人，以及刚学 JSON、想搞清楚「为什么又报错」的学生。</p></div></section>
+<section class="catsection" id="s6"><h2>常被问到的几件事</h2><div class="nav-faq"><details><summary>JSONLint 免费吗？</summary><p>免费，也不需要注册。</p></details><details><summary>会告诉我错在哪吗？</summary><p>会，给到具体行号与字符位置并附说明。</p></details><details><summary>能抓哪些错误？</summary><p>尾逗号、引号样式、未转义字符等常见语法问题。</p></details><details><summary>能压缩 JSON 吗？</summary><p>能，格式化与压缩都在同一页面。</p></details><details><summary>会按 schema 校验吗？</summary><p>不会，它只管语法，结构约束要另做。</p></details><details><summary>我的数据会被上传吗？</summary><p>不会，校验在浏览器本地完成。</p></details></div></section>
+<div class="nav-back"><a href="/zh/nav/">← 返回完整工具目录</a><div class="nav-related">同分类还可以看：<a href="/zh/nav/tools/regex101/">Regex101</a><a href="/zh/nav/tools/base64-encode/">Base64 Encode</a><a href="/zh/nav/tools/epoch-converter/">EpochConverter</a><a href="/zh/nav/tools/uuid-generator/">UUID Generator</a></div></div>
+<div class="nav-relwrap"><div class="nav-relbox"><h2>同类工具</h2><div class="nav-rellist"><a href="/zh/nav/tools/base64-encode/">Base64 Encode / Decode<small>相关阅读</small></a><a href="/zh/nav/tools/epoch-converter/">EpochConverter<small>相关阅读</small></a><a href="/zh/nav/tools/regex101/">Regex101<small>相关阅读</small></a><a href="/zh/nav/tools/uuid-generator/">UUID Generator<small>相关阅读</small></a></div></div><div class="nav-relbox"><h2>相关指南</h2><div class="nav-rellist"><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具<small>相关阅读</small></a><a href="/zh/guides/ai-tools-for-content-creators/">给内容创作者的 AI 工具<small>相关阅读</small></a></div></div></div>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">这一页是怎么核对的</h2>
+<p style="margin:0 0 10px">分别粘贴末尾逗号、未加引号的键与重复键，评测记录校验器实际抓到其中哪几种。 <a href="/zh/about/#how-we-test">看我们的测试方法 →</a></p>
+<p style="margin:0 0 6px"><b>本页核对点</b></p><ul style="margin:0;padding-left:22px"><li>末尾逗号</li><li>未加引号的键</li><li>重复键</li></ul>
+</section>
+<section id="own-tool" class="prose" style="margin-top:18px"><h2>顺手可用</h2><p>这篇评的是第三方产品。jsonlint 是托管产品；想本地跑一遍，<a href="/zh/tools/">本站对应页</a>把输入留在浏览器里，也不用注册。</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+<script src="/assets/js/lightbox.js" defer></script>
+</body></html>

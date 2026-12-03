@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An estimate is not a diagnosis | Doviren</title>
+<meta name="description" content="Age, BMI, due dates, calories, sleep and GPA: eight pages that compute estimates, and the variables each of them deliberately leaves outside.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hub.piccalc.com/guides/health/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/guides/health/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/guides/health/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/guides/health/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="An estimate is not a diagnosis | Doviren">
+<meta property="og:description" content="Age, BMI, due dates, calories, sleep and GPA: eight pages that compute estimates, and the variables each of them deliberately leaves outside.">
+<meta property="og:url" content="https://hub.piccalc.com/guides/health/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"An estimate is not a diagnosis | Doviren","description":"Age, BMI, due dates, calories, sleep and GPA: eight pages that compute estimates, and the variables each of them deliberately leaves outside.","mainEntityOfPage":"https://hub.piccalc.com/guides/health/","inLanguage":"en","author":{"@type":"Organization","name":"Doviren"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}},"image":["https://hub.piccalc.com/og.png"],"datePublished":"2026-12-01T00:00:00+08:00","dateModified":"2026-12-02T00:00:00+08:00"}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="An estimate is not a diagnosis | Doviren">
+<meta name="twitter:description" content="Age, BMI, due dates, calories, sleep and GPA: eight pages that compute estimates, and the variables each of them deliberately leaves outside.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="https://hub.piccalc.com/guides/health/" lang="en">English</a><a href="https://hub.piccalc.com/zh/guides/health/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/">← Home</a></div>
+<main class="wrap">
+<div class="module">
+<h1>An estimate is not a diagnosis</h1>
+<p class="lead">Health estimates are screening tools with named blind spots. This guide lists who each formula was built for and who it leaves out.</p>
+</div>
+
+<section class="essay">
+<h2>One: settle the as-of date first</h2>
+<p><a href="/tools/age-calculator/">Age Calculator</a> starts from a 1990-06-15 birth date and takes a second date to return years, months and days. For eligibility checks, "completed years" is not a calendar-day difference, especially for a 29 February birthday in a non-leap year, where institutions set their own rule. Today versus a hire date can shift the answer by a full year; fix which as-of date governs the record before filling the second field.</p>
+<p><a href="/tools/date-difference/">Date Difference Calculator</a> starts at 2026-01-01 to 2026-12-31 and returns the gap in days, weeks, months and years. Hidden inside it is the distinction that loses contracts a day: "days between two dates" excludes the endpoints, while "days covered" by a tenancy or warranty usually counts both. It counts calendar days with no holiday or working-day logic, so a project schedule needs weekends and public holidays stripped separately before the number reaches a Gantt chart.</p>
+</section>
+
+<section class="essay">
+<h2>Two: a formula only has room for a few boxes</h2>
+<p><a href="/tools/bmi-calculator/">BMI Calculator</a> starts at 72 kg and 175 cm, with an imperial pounds-and-feet option. The formula uses height and weight only: the same 25 means different things for an athlete and a sedentary person. It adjusts for neither age, sex nor build and is not a diagnosis; readings from the same scale at the same time of day, read as a series, are more informative than one number.</p>
+<p><a href="/tools/calorie-calculator/">Calorie Calculator</a> starts at 32, 175 and 75 and estimates a daily range from sex, age, height, weight and activity. Measured resting metabolism, body composition and non-exercise movement are all missing, so two people can type identical values and differ by hundreds of kcal. Use it as a starting line, not a prescription, and calibrate the activity field against several weeks of real weight change. For special physiological stages, ask a professional instead.</p>
+<p><a href="/tools/sleep-calculator/">Sleep Calculator</a> works backwards from a wake-up time in 90-minute cycles. Ninety is an average, not a fixed per-person segment; underestimating how long you take to fall asleep pushes the suggested bedtime later and shortens sleep. Night wakings, light sleep before the alarm and caffeine are outside it — a week or two of real bed and wake times will shift a schedule more than retuning these three fields.</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>The band in that capture is a classification from two entered quantities, not a judgement about body composition. Two different people can land on it for entirely different reasons.</p>
+</section>
+
+<section class="essay">
+<h2>Three: the date that least deserves to be exact</h2>
+<p><a href="/tools/due-date-calculator/">Due Date Calculator</a> asks for the method first — last period, conception date or ultrasound gestational age — and then the matching fields. Naegele's rule adds 280 days to the last period, yet only about one in twenty births lands on that date; reading the result as the midpoint of a range is closer to reality than treating it as a delivery date. With irregular cycles especially, an early ultrasound and the clinician outrank any formula. The page offers no medical advice and does not infer ovulation or a conception window.</p>
+</section>
+
+<section class="essay">
+<h2>Four: the same weighting, applied to marks</h2>
+<p><a href="/tools/grade-calculator/">Grade Calculator</a> starts at 82 and 90 to ask what the final must score, assuming the exam is all that remains. Unfinished homework, quizzes or attendance make the threshold too low; extra credit, retakes, rounding and letter-grade mappings are outside it. Check that the weights sum to 100 and then compare against the syllabus.</p>
+<p><a href="/tools/gpa-calculator/">GPA Calculator</a> folds new course grades into an optional prior average weighted by credits, or computes only the courses entered. The result depends on credit hours and the institution's own grade bands — the same grades can produce a different number elsewhere — and retake rules (replace or average) are institution-specific too. It weights linearly by the credits you type and embeds no school conversion table; the application system's figure is the official one.</p>
+</section>
+
+<section class="essay">
+<h2>Five: put the estimate back where it belongs</h2>
+<p>None of the eight connects to a hospital, a school or an institution, and none keeps what you typed. Each answers "what does the formula produce from these few quantities", not "what should you do". 280 days, 25, 2000 kcal, 90 minutes, 4.0 — these numbers are convenient precisely because a great many individual variables were omitted. Convenience and precision are traded, not combined.</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>Invert the order: lay out the real record first (which scale, which as-of date, what the clinician said, which grade table the school uses), then use the page for a sanity check. When they disagree, suspect the convention and the missing variables, not yourself. The best thing this group offers is a starting point to take into a conversation with a professional, never the conclusion of one.</p>
+</section>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">How this page was checked</h2>
+<p style="margin:0 0 10px">Adult-only boundaries were checked against the note printed on each calculator before the guide repeated them. <a href="/about/#how-we-test">Read our testing method →</a></p>
+<p style="margin:0 0 6px"><b>Checked on this page</b></p><ul style="margin:0;padding-left:22px"><li>Adult-only</li><li>Percentile note</li><li>Screening wording</li></ul>
+</section>
+<section id="hub-split" class="prose" style="margin-top:18px"><h2>Tool or explanation?</h2><p>What follows is a list of blind spots: who each formula was built for and who it leaves out. For a rough check, use the <a href="/tools/category/health/">health calculators</a> instead.</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span><span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sources/">Sources</a> · <a href="/contact/">Contact</a></span><span class="tiny">Tools run locally in your browser. <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/data-rights/">Your data rights</a>.</span></footer>
+</body></html>

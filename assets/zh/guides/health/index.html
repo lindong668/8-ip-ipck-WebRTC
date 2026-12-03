@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>身体给的是区间，不是判决 | Doviren</title>
+<meta name="description" content="年龄、BMI、预产期、热量、睡眠、绩点：八个页面算的都是估算，这一篇讲它们各自把哪些变量留在了外面。 睡眠计算器 按 90 分钟一个周期从起床时间倒推上床时间。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hub.piccalc.com/zh/guides/health/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/guides/health/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/guides/health/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/guides/health/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="身体给的是区间，不是判决 | Doviren">
+<meta property="og:description" content="年龄、BMI、预产期、热量、睡眠、绩点：八个页面算的都是估算，这一篇讲它们各自把哪些变量留在了外面。 睡眠计算器 按 90 分钟一个周期从起床时间倒推上床时间。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/guides/health/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"身体给的是区间，不是判决 | Doviren","description":"年龄、BMI、预产期、热量、睡眠、绩点：八个页面算的都是估算，这一篇讲它们各自把哪些变量留在了外面。","mainEntityOfPage":"https://hub.piccalc.com/zh/guides/health/","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}},"image":["https://hub.piccalc.com/og.png"],"datePublished":"2026-12-01T00:00:00+08:00","dateModified":"2026-12-02T00:00:00+08:00"}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="身体给的是区间，不是判决 | Doviren">
+<meta name="twitter:description" content="年龄、BMI、预产期、热量、睡眠、绩点：八个页面算的都是估算，这一篇讲它们各自把哪些变量留在了外面。 睡眠计算器 按 90 分钟一个周期从起床时间倒推上床时间。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="https://hub.piccalc.com/guides/health/" lang="en">English</a><a href="https://hub.piccalc.com/zh/guides/health/" lang="zh-CN">中文</a></div></details></div>
+<div class="hubcrumb"><a href="/zh/">← 返回主页</a></div>
+<main class="wrap">
+<div class="module">
+<h1>身体给的是区间，不是判决</h1>
+<p class="lead">健康估算都是带明确盲区的筛查工具。这一篇逐条列出每条公式原本面向谁、又漏掉了谁。</p>
+</div>
+
+<section class="essay">
+<h2>一、先说清楚「以哪天为准」</h2>
+<p><a href="/zh/tools/age-calculator/">年龄计算器</a>默认出生 1990-06-15，填出生日期和截止日期，精确到年月日。资格审核里的「周岁」和日历日算法不是一回事，闰年 2 月 29 日出生的人，各机构对非闰年那天算不算满一岁有各自口径。截止日填今天和填入职那天，结果可以差一整岁；核对档案时先把「以哪天为准」写死，再填第二个格子。</p>
+<p><a href="/zh/tools/date-difference/">日期差计算器</a>默认 2026-01-01 到 2026-12-31，给间隔的天、周、月、年。这里藏着一个常让合同少一天的区别：「两个日期之间隔多少天」不含首尾，「租期一共覆盖多少天」两头都算。它按日历算，不扣节假日也不处理工作日，项目排期要的是工作日数时，得把周末和假期另外剔掉，别直接把这个天数填进甘特图。</p>
+</section>
+
+<section class="essay">
+<h2>二、公式里只放得下几个格子</h2>
+<p><a href="/zh/tools/bmi-calculator/">BMI 计算器</a>默认 72 公斤、175 厘米，也能切英制的磅与英尺英寸。公式只用身高体重，不区分肌肉和脂肪，健身人群和久坐人群拿到同一个 25，含义并不一样；它不分年龄、性别和体型，也不是诊断。做趋势记录时把同一台秤、同一时段的数值连起来看，比盯着单次结果有意义。</p>
+<p><a href="/zh/tools/calorie-calculator/">卡路里计算器</a>默认 32 岁、175、75，按性别和活动量估每日热量。基础代谢实测值、体脂率、日常非运动活动都没进去，两个人填一样的数也可能差几百千卡。把它当起跑线而不是处方，用连续几周体重变化去校准活动量那一格，比照着屏幕上的数字吃更靠谱；特殊生理阶段请直接找专业人士。</p>
+<p><a href="/zh/tools/sleep-calculator/">睡眠计算器</a>按 90 分钟一个周期从起床时间倒推上床时间。90 是平均周期长度，不是每个人每段都刚好 90 分钟；把「入睡所需分钟」填得太乐观，算出来的上床时间会偏晚，反而更睡不够。夜醒、闹钟前的浅睡、咖啡因都不在格子里，真要调作息，连续记一两周实际入睡和起床时间，比反复改这三个数有用。</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>图上那个区间是公式按填进去的两个量给的分类，不是对身体成分的判断。同一组数换一个人，落点可能一样，该注意的事完全不同。</p>
+</section>
+
+<section class="essay">
+<h2>三、最不该被当成精确日期的那一格</h2>
+<p><a href="/zh/tools/due-date-calculator/">预产期计算器</a>先让选计算方式——末次月经、受孕日还是 B 超检查日期，再填对应字段。Naegele 规则是末次月经加 280 天，可只有约二十分之一的人真在那天出生；把屏幕上的日期当成一个范围的中点，比当成「那天会生」更接近事实。月经周期不规律时尤其如此，早期 B 超和医生判断优先于任何公式。这个页面不给医学建议，也不推算排卵或受孕窗口。</p>
+</section>
+
+<section class="essay">
+<h2>四、同一套加权，换到成绩上</h2>
+<p><a href="/zh/tools/grade-calculator/">成绩计算器</a>默认当前 82、目标 90，问「期末占这么重，得考多少」。它默认剩下的只有期末一项；还有作业、小测、出勤分没结，算出来的门槛会偏低。加分、重修、四舍五入和等级制换算都不在里面，把各项权重先加总确认等于 100，再拿结果去跟评分细则对一遍。</p>
+<p><a href="/zh/tools/gpa-calculator/">GPA 计算器</a>按已修学分把新课程叠进累计绩点，留空原有项就只算本次填的几门。加权结果取决于每门课的学分和学校自己的分数档，同一堆成绩换一所学校可能就不是一个数；重修覆盖还是并列，也得按本校规则先处理。页面按你填的学分线性加权，不内置任何 4.0 换算表，申请用的绩点以目标系统算出来的为准。</p>
+</section>
+
+<section class="essay">
+<h2>五、把估算放回它该在的位置</h2>
+<p>八个页面都不连医院、不连学校、不拉任何机构数据，也不保存填过的内容。它们算的是「按你给的那几个量，公式会得到什么」，不是「你该怎么做」。280 天、25、2000 千卡、90 分钟、4.0——这些数字之所以方便，正因为省略了大量个体变量；方便和精确从来是换来的。</p>
+<figure class="shot"><details class="shotbox"><summary>
+<span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
+<p>用法不妨倒过来：先把真实记录摆出来（哪台秤、哪天截止、医生怎么说的、学校哪张分数档），再用页面核一次大方向。对不上时先怀疑口径和变量，别怀疑自己。这一组能给的最好东西，是一个可以拿去和专业人士讨论的起点，而不是结论本身。</p>
+</section>
+
+<section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 10px">这一页是怎么核对的</h2>
+<p style="margin:0 0 10px">成人适用边界在指南复述之前，先逐页对照计算器上印着的提示核过。 <a href="/zh/about/#how-we-test">看我们的测试方法 →</a></p>
+<p style="margin:0 0 6px"><b>本页核对点</b></p><ul style="margin:0;padding-left:22px"><li>仅成人</li><li>百分位说明</li><li>筛查措辞</li></ul>
+</section>
+<section id="hub-split" class="prose" style="margin-top:18px"><h2>找工具还是找解释</h2><p>下面列的是盲区：每条公式原本面向谁、又漏掉了谁。只想粗略核一下，请直接用<a href="/zh/tools/category/health/">健康计算器</a>。</p></section></main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span><span><a href="/zh/about/">关于</a> · <a href="/zh/privacy/">隐私</a> · <a href="/zh/terms/">条款</a> · <a href="/zh/sources/">数据来源</a> · <a href="/zh/contact/">联系</a></span><span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>

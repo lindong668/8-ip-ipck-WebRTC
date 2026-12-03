@@ -1,0 +1,70 @@
+v1.28 部署说明 · TRAE + 豆包双报表全量整改
+==========================================
+
+【一句话】
+整包覆盖，整个 src/ 一起提交。URL 集合没变，211 条 301 不用重做，
+GSC 不用重交 sitemap，两个 CF 账号的 301 Worker 不用动。
+
+【这轮改了什么】
+- src/index.js            : /version.txt 直达、旧 /network/ 法务页 301、/geo/* immutable 缓存
+- src/content.js          : 清 Doviren and Doviren / no-store 缓存错译
+- src/ipck-handler.js     : BUILD_ID -> HUB-V128-20261203, SITEMAP_URLS=232
+- tools/gen_sitemap.py    : 新增 MAX_STAMP=40 防批量刷日期闸
+- tools/stamp_sitemap.bat : 新增（可选，本地一键给本次真改的页打日期）
+- assets/robots.txt       : 加 Disallow: /geo/
+- assets/**/index.html    : 68 页 desc 重写、5 处示例算错修正、10 篇英文评测改 Review 型 title、
+                            112 张截图接入、56 页模板句去复用、Further reading 改链、
+                            分类页加厚、contact/disclaimer 扩写、About 声明与编辑政策、
+                            自研评测披露、40 篇评测 byline、Organization schema、
+                            首页/中文首页主题聚焦（three-hubs + verify-local）
+- _VERIFY/v128_验收报告.md : 逐条销账与全量验证
+
+【部署步骤】
+1. 解压，全选包内所有文件，粘贴进仓库根目录 8-ip-ipck-WebRTC，覆盖选「是」。
+   - 别只覆盖 assets/：本轮 src/ 改了 3 个文件，必须整个 src/ 一起提交。
+   - 别清空 assets/，别删 assets/geo/，别删 assets/shots/（本轮用了 112 张截图）。
+   - .github/workflows/ 三个文件在包里，覆盖后 git status 不该出现 D 开头的行。
+2. git status 应看到：src/index.js、src/content.js、src/ipck-handler.js 修改；
+   tools/gen_sitemap.py 修改 + tools/stamp_sitemap.bat 新增；大量 assets/**/*.html 修改。
+   确认 D 行数 = 0 之后再提交。
+3. 照常 add / commit / push main，等 Workers Builds 变绿。
+4. wrangler.toml 没改，仍是单引号 name = '8-ip-ipck-webrtc'。
+   GitHub 上若挂着 CF 自动开的「修复 wrangler.toml」PR，直接关掉别合。
+
+【可选：给本次真改的页打 lastmod】
+覆盖后、git add 之前，可跑一次：
+   tools\stamp_sitemap.bat
+它只给本次 git diff 里真实改动的 HTML 打当天日期；超过 40 页会被
+gen_sitemap.py 的 MAX_STAMP 闸挡住、一条都不写。忘了跑也不影响收录，
+sitemap 仍是 232 条 loc / 0 lastmod，Google 用自己抓到的时间判新鲜度。
+
+【怎么确认线上是这版】（别用 ?cb=，CF 忽略查询串）
+   curl -s https://hub.piccalc.com/version.txt
+     -> BUILD_ID=HUB-V128-20261203 / SITEMAP_URLS=232 / DYNAMIC_PAGES=8
+   curl -I https://hub.piccalc.com/geo/meta.json
+     -> Cache-Control 含 max-age=31536000, immutable
+   curl -I https://hub.piccalc.com/network/about/
+     -> 301 Location: https://hub.piccalc.com/about/
+   curl -I https://hub.piccalc.com/zh/network/privacy/
+     -> 301 Location: https://hub.piccalc.com/zh/privacy/
+   curl -s https://hub.piccalc.com/ | findstr /C:"three-hubs" /C:"verify-local"
+   curl -I https://hub.piccalc.com/api/health
+     -> 仍是 Cache-Control: no-store（隐私承诺没动）
+
+【301 / GSC】
+- 232 条 URL 一个没动，211 条旧站 301 的目标页逐条复验 0 缺失。
+  两个 CF 账号的 301 Worker 不用重新部署、不用重新导入、不用重做包。
+- GSC 已提交的 hub sitemap 不用重交；本轮改的是 title/desc/正文/图片/LD/缓存头，
+  Googlebot 会自己重抓重评。
+- GSC「更改地址 / 网址转移」工具仍不要提交（4 源 -> 1 目标的逐页合并，工具不认）。
+- 301 留满 180 天起、建议一年，旧域续费一年。
+
+【部署后可跑的离线自检】
+   python3 tools/v127_verify_static.py      -> RESULT: PASS（沿用 v1.27 脚本）
+   python3 tools/v127_extract_runtime.py    -> 重生成 CSS/JS 后 git diff 应为空
+
+【没做的】
+20 个工具页灌到 800-1200 词、扩到 300+ 页、站外外链与社媒投放、
+把 /geo/ 移出 assets 改 R2/KV、Organization sameAs 假链接、作者真名与公司主体地址。
+理由见 _VERIFY/v128_验收报告.md 第五节：报告自己判定核心页不薄，
+且当前最缺的是「可信」而不是页面数；站外实体编造反而有害。

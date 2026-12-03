@@ -1,0 +1,44 @@
+# v1.26 · DNS 实测数据每周自动采集（与手动 workflow 并存）
+# 出口说明：GitHub Actions 的出口与 2026-12-02 那批「中国大陆网络」出口不同，
+# 因此每周批次会单独标注 egress=GitHub-Actions，绝不混写进旧批次文件。
+# 每次只新增按日期命名的 CSV/JSON，旧批次原样保留；页面只引用最新一批。
+name: DNS measurement (weekly)
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'   # 每周一 03:00 UTC = 北京 11:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: collect 560 plain UDP/53 queries (GitHub Actions egress)
+        env:
+          DNS_EGRESS_LABEL: GitHub-Actions
+        run: python3 tools/collect_dns.py
+      - name: same-egress UDP/TCP control
+        run: python3 tools/collect_dns_tcp.py
+      - name: rebuild lab pages from the newest batch
+        run: python3 tools/rebuild_lab_pages.py
+      # lastmod 只给本次真改动的页面打当天日期，绝不整站批量刷同日。
+      # 一批就是十几条，日期与 git 提交时间逐条对得上。
+      - name: stamp lastmod for only the changed pages
+        run: |
+          changed=$(git diff --name-only -- 'assets/**/*.html' 'assets/*.html')
+          python3 tools/gen_sitemap.py --stamp $changed
+      - name: commit new batch only if it changed
+        run: |
+          git config user.name "dns-measure-bot"
+          git config user.email "dns-measure-bot@users.noreply.github.com"
+          git add assets/lab assets/sitemap.xml
+          if git diff --cached --quiet; then echo "::notice::本批与上一批无变化，不重发页面"; exit 0; fi
+          git commit -m "data: weekly DNS measurement $(date -u +%Y-%m-%d) from GitHub-Actions"
+          git push

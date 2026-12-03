@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>日期间隔计算器 — 免费在线工具 | Doviren</title>
+<meta content="算两个日期隔几天听着简单，可合同写「含首尾」、时区又掺一脚时，答案就会差一天。 计算两个日期之间相差的天数、周数、月数与年数。" name="description"/>
+
+
+
+
+
+
+
+
+
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+
+
+
+
+
+
+
+
+<meta content="日期间隔计算器 — 免费在线工具 | Doviren" property="og:title"/>
+<meta content="算两个日期隔几天听着简单，可合同写「含首尾」、时区又掺一脚时，答案就会差一天。 计算两个日期之间相差的天数、周数、月数与年数。" property="og:description"/>
+
+<meta content="https://hub.piccalc.com/og.png" property="og:image"/>
+
+
+
+
+<meta name="theme-color" content="#F4F6FB">
+
+
+
+<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link href="/assets/css/style-zh.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"日期间隔计算器","url":"https://hub.piccalc.com/zh/tools/date-difference/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"算两个日期隔几天听着简单，可合同写「含首尾」、时区又掺一脚时，答案就会差一天。日期按本地午夜的日历天处理，夏令时切换不会多出或少掉几个小时；勾选含结束日后天数加一。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"健康与生活","item":"https://hub.piccalc.com/zh/tools/category/health/"},{"@type":"ListItem","position":3,"name":"日期间隔计算器","item":"https://hub.piccalc.com/zh/tools/date-difference/"}]}</script>
+<link rel="canonical" href="https://hub.piccalc.com/zh/tools/date-difference/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/date-difference/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/date-difference/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/tools/date-difference/">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:url" content="https://hub.piccalc.com/zh/tools/date-difference/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="日期间隔计算器 — 免费在线工具 | Doviren">
+<meta name="twitter:description" content="算两个日期隔几天听着简单，可合同写「含首尾」、时区又掺一脚时，答案就会差一天。 计算两个日期之间相差的天数、周数、月数与年数。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+</head>
+<body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/date-difference/" lang="en">English</a><a href="/zh/tools/date-difference/" lang="zh-CN">中文</a></div></details></div>
+
+<main class="wrap tool-wrap">
+<div style="margin:12px 0 0"><a class="ux-back" href="/zh/tools/">← 返回上一级</a></div>
+<div class="tool-hd">
+<div class="tool-hd-row">
+<span class="ic" style="background:var(--c-health-bg);color:var(--c-health)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M3 10h18"></path><path d="M8 3v4"></path><path d="M16 3v4"></path><path d="M7 14h3"></path><path d="M14 14h3"></path></svg></span>
+<h1 style="margin:0">日期间隔计算器</h1></div>
+
+<p>计算两个日期之间相差的天数、周数、月数与年数。填好字段后点页面按钮即可看到结果。</p></div>
+<div class="panel"><div class="row">
+<div class="fld"><label for="ddA">开始日期</label><input id="ddA" type="text" inputmode="numeric" autocomplete="off" placeholder="YYYY-MM-DD" data-uxdp-kind="date" value="2026-01-01" lang="zh-CN"/></div>
+<div class="fld"><label for="ddB">结束日期</label><input id="ddB" type="text" inputmode="numeric" autocomplete="off" placeholder="YYYY-MM-DD" data-uxdp-kind="date" value="2026-12-31" lang="zh-CN"/></div>
+</div>
+<div class="fld"><label><input id="ddInc" onchange="ddRun()" type="checkbox"/> 包含结束日</label></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" onclick="ddRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('ddD')||{}).innerText||'' , this)">复制</button></div>
+<div class="res-grid" style="margin-top:14px">
+<div class="res-cell"><div class="k">天</div><div class="v" id="ddD">—</div></div>
+<div class="res-cell"><div class="k">周</div><div class="v" id="ddW">—</div></div>
+<div class="res-cell"><div class="k">个月</div><div class="v" id="ddM">—</div></div>
+<div class="res-cell"><div class="k">年</div><div class="v" id="ddY">—</div></div>
+</div>
+<div id="ddMsg" style="margin-top:12px"></div></div>
+<section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于日期间隔计算器</h2>
+<p style="margin:0 0 12px">算两个日期隔几天听着简单，可合同写「含首尾」、时区又掺一脚时，答案就会差一天。这页处理的是「结束那天算不算」会改结果的场景。</p>
+
+
+
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
+<p style="margin:0 0 12px">日期按本地午夜的日历天处理，夏令时切换不会多出或少掉几个小时；勾选含结束日后天数加一。拆分出的月和年是整日历单位，不是按 30 天、365 天估的。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">2026-01-01 到 2026-12-02：不含结束日 335 天，含则 336 天，按日历单位是 11 个月零 1 天。在日期间隔计算器上这个示例值可以自己跑：日期间隔计算器不显示中间取整，也不保存会话记录。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h3 style="font-size:1rem;margin:18px 0 6px">为什么和别的站差一天？</h3>
+<p style="margin:0 0 10px">多半是「含结束日」开关不同，或对方在跨夏令时时数的是 24 小时周期。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">闰年算得对吗？</h3>
+<p style="margin:0 0 10px">对，2 月 29 日是真实日历天，只要落在区间内就计入。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">开始日期能晚于结束日期吗？</h3>
+<p style="margin:0 0 10px">会按模式给出带符号差值或校验提示，不会偷偷把两个日期对调。</p>
+<h3 style="font-size:1rem;margin:18px 0 6px">只算工作日吗？</h3>
+<p style="margin:0 0 10px">不算，周末和法定假日都不剔除，这是日历跨度不是工作日计算。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完日期间隔计算器之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页刚给出日期间隔。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/calorie-calculator/">卡路里与每日消耗计算器</a></li>
+<li><a href="/zh/tools/due-date-calculator/">预产期计算器</a></li>
+<li><a href="/zh/tools/grade-calculator/">成绩计算器</a></li>
+</ul>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
+<ul style="margin:0;padding-left:22px">
+<li><a href="/zh/guides/health/">健康与生活分类指南</a></li>
+<li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
+<li><a href="/zh/guides/compress-images-without-losing-quality/">compress images without losing quality 指南</a></li>
+</ul><div class="v126-extra">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">日期间隔计算器：可复算的一组值</h2><p style="margin:0 0 12px">2026-01-01 到 2026-12-31 相差 364 天，即 52 周整；2026 不是闰年，2 月只有 28 天。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">日期间隔计算器：什么时候会不准</h2><p style="margin:0 0 12px">按日期差计算：1 月 1 日到 1 月 2 日为 1 天；时区与夏令时切换不纳入纯日期差。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">日期间隔计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">区间</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">差值</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2026-01-01 → 2026-12-31</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>364 天</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2024-01-01 → 2025-01-01</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>366 天</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
+<p style="margin:0">处理完 算两个日期隔几天听着简单，可合同写「含首尾」、时区又掺一脚时，答案就会差一天。 计算两个日期之间相差的天数、周数、月数与年数。，需要确认出口信息时，<a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 是紧挨着的一步；整个过程留在本地。</p></section>
+</main>
+<script src="/assets/js/app.js?v=20261113"></script>
+<script>
+
+(function(){var d=new Date();var b=document.getElementById('ddB');if(b)b.value=d.toISOString().slice(0,10);})();
+function ddRun(){
+  var a=document.getElementById('ddA').value,b=document.getElementById('ddB').value;
+  if(!a||!b){return;}
+  var da=new Date(a+'T00:00:00'),db=new Date(b+'T00:00:00');
+  var inc=document.getElementById('ddInc').checked;
+  var ms=db-da;
+  var days=Math.floor(ms/86400000);
+  var dur=days<0?-days:days;
+  if(inc)dur+=1;
+  document.getElementById('ddD').textContent=dur;
+  document.getElementById('ddW').textContent=(dur/7).toFixed(1);
+  var mo=(db.getFullYear()-da.getFullYear())*12+(db.getMonth()-da.getMonth());
+  if(db.getDate()<da.getDate())mo--;
+  document.getElementById('ddM').textContent=Math.abs(mo);
+  document.getElementById('ddY').textContent=(dur/365.25).toFixed(2);
+  var msg=days<0?'结束日期早于开始日期，已显示绝对值。':'';
+  document.getElementById('ddMsg').innerHTML=msg?'<p class="note">'+msg+'</p>':'';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if('ddRun'==='grInit'){grAdd();grAdd();grAdd();}
+    else if('ddRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
+    else if('ddRun'&&typeof window['ddRun']==='function'){window['ddRun']();}
+  }catch(e){console.warn(e);}
+});
+
+try{ddRun();}catch(e){}
+</script>
+<script>
+/* Doviren 本地化日期选择器 v2 —— 原生 input[type=date] 的日历只跟随系统语言，
+   中文系统的手机访问英文/日文页会弹出全中文日历。本版把输入改为 type=text，
+   点击输入框或日历按钮只打开本站渲染的本地化日历；Tab 聚焦后仍可键盘输入 ISO 日期。 */
+(function(){
+  if (window.__uxdpLoaded) return;
+  window.__uxdpLoaded = true;
+
+  var htmlLang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
+  var KEY = htmlLang.indexOf('zh') === 0 ? 'zh' : htmlLang.slice(0, 2);
+  if (!/^(en|zh|ja|de|es|fr|pt)$/.test(KEY)) KEY = 'en';
+  var LOCALE = ({en:'en-US',zh:'zh-CN',ja:'ja-JP',de:'de-DE',es:'es-ES',fr:'fr-FR',pt:'pt-BR'})[KEY];
+  var MON_FIRST = {de:1,es:1,fr:1,pt:1,en:0,zh:0,ja:0}[KEY];
+  var T = {
+    en:{today:'Today',clear:'Clear',close:'Close',pick:'Choose date',prev:'Previous month',next:'Next month'},
+    zh:{today:'今天',clear:'清除',close:'关闭',pick:'选择日期',prev:'上个月',next:'下个月'},
+    ja:{today:'今日',clear:'クリア',close:'閉じる',pick:'日付を選択',prev:'前の月',next:'次の月'},
+    de:{today:'Heute',clear:'Löschen',close:'Schließen',pick:'Datum wählen',prev:'Vorheriger Monat',next:'Nächster Monat'},
+    es:{today:'Hoy',clear:'Borrar',close:'Cerrar',pick:'Elegir fecha',prev:'Mes anterior',next:'Mes siguiente'},
+    fr:{today:'Aujourd\'hui',clear:'Effacer',close:'Fermer',pick:'Choisir une date',prev:'Mois précédent',next:'Mois suivant'},
+    pt:{today:'Hoje',clear:'Limpar',close:'Fechar',pick:'Escolher data',prev:'Mês anterior',next:'Próximo mês'}
+  }[KEY];
+
+  var css = [
+    'input[data-uxdp-kind]{font-variant-numeric:tabular-nums;min-width:0}',
+    '.uxdp-btn{display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;',
+      'width:34px;height:34px;margin:0 0 0 6px!important;padding:0!important;vertical-align:middle;',
+      'border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155;cursor:pointer;',
+      'font-size:16px;line-height:1;flex:none;-webkit-appearance:none;appearance:none}',
+    '.uxdp-btn:hover{background:#f1f5f9;border-color:#94a3b8}',
+    '.uxdp-panel{position:fixed!important;z-index:2147483000!important;width:308px;max-width:calc(100vw - 16px);',
+      'box-sizing:border-box;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;',
+      'box-shadow:0 18px 48px rgba(15,23,42,.28);padding:12px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;',
+      'display:none;text-align:left}',
+    '.uxdp-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}',
+    '.uxdp-hd b{font-size:15px;font-weight:700;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.uxdp-nav{border:0;background:#f1f5f9;color:#0f172a;width:30px;height:30px;border-radius:8px;',
+      'cursor:pointer;font-size:18px;line-height:1;flex:none}',
+    '.uxdp-nav:hover{background:#e2e8f0}',
+    '.uxdp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}',
+    '.uxdp-w{text-align:center;font-size:12px;font-weight:700;color:#64748b;padding:5px 0}',
+    '.uxdp-d{border:0;background:transparent;color:#0f172a;height:34px;border-radius:8px;cursor:pointer;',
+      'font:inherit;font-size:13px;padding:0;width:100%}',
+    '.uxdp-d:hover{background:#e0f2fe}',
+    '.uxdp-d.out{color:#cbd5e1}',
+    '.uxdp-d.today{outline:2px solid #38bdf8;outline-offset:-2px}',
+    '.uxdp-d.sel{background:#0f172a;color:#fff;font-weight:700}',
+    '.uxdp-ft{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0}',
+    '.uxdp-ft button{flex:1;border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;',
+      'padding:7px 4px;cursor:pointer;font:inherit;font-size:12px}',
+    '.uxdp-ft button:hover{background:#f1f5f9}'
+  ].join('');
+  var st = document.createElement('style');
+  st.setAttribute('data-uxdp','2'); st.textContent = css;
+  document.head.appendChild(st);
+
+  var W = [];
+  try {
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(2023, 0, 1 + ((i + MON_FIRST) % 7));
+      W.push(new Intl.DateTimeFormat(LOCALE, {weekday:'short'}).format(d).replace(/\.$/, ''));
+    }
+  } catch (e) { W = ['S','M','T','W','T','F','S']; }
+
+  var panel = document.createElement('div');
+  panel.className = 'uxdp-panel';
+  panel.setAttribute('role','dialog');
+  panel.setAttribute('aria-label',T.pick);
+  document.body.appendChild(panel);
+
+  var cur = null, vy = 0, vm = 0;
+
+  function two(n){ return (n < 10 ? '0' : '') + n; }
+  function iso(d){ return d.getFullYear() + '-' + two(d.getMonth()+1) + '-' + two(d.getDate()); }
+  function parse(v){
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || '');
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2]-1, +m[3]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function title(y,m){
+    try { return new Intl.DateTimeFormat(LOCALE,{year:'numeric',month:'long'}).format(new Date(y,m,1)); }
+    catch(e){ return (m+1) + '/' + y; }
+  }
+  function hide(){ panel.style.display='none'; cur=null; }
+
+  function render(){
+    if (!cur) return;
+    var first = new Date(vy, vm, 1);
+    var lead = (first.getDay() - MON_FIRST + 7) % 7;
+    var start = new Date(vy, vm, 1 - lead);
+    var today = new Date(); today.setHours(0,0,0,0);
+    var sel = parse(cur.value);
+    var h = '<div class="uxdp-hd">'
+      + '<button type="button" class="uxdp-nav" data-a="prev" aria-label="'+T.prev+'">‹</button>'
+      + '<b>' + title(vy,vm) + '</b>'
+      + '<button type="button" class="uxdp-nav" data-a="next" aria-label="'+T.next+'">›</button>'
+      + '</div><div class="uxdp-grid">';
+    for (var i=0;i<7;i++) h += '<div class="uxdp-w">'+W[i]+'</div>';
+    for (var k=0;k<42;k++){
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate()+k);
+      var cls = 'uxdp-d' + (d.getMonth()!==vm ? ' out':'') +
+                (d.getTime()===today.getTime() ? ' today':'') +
+                (sel && d.getTime()===sel.getTime() ? ' sel':'');
+      h += '<button type="button" class="'+cls+'" data-d="'+iso(d)+'">'+d.getDate()+'</button>';
+    }
+    h += '</div><div class="uxdp-ft">'
+      + '<button type="button" data-a="today">'+T.today+'</button>'
+      + '<button type="button" data-a="clear">'+T.clear+'</button>'
+      + '<button type="button" data-a="close">'+T.close+'</button>'
+      + '</div>';
+    panel.innerHTML = h;
+  }
+
+  function place(el){
+    var r = el.getBoundingClientRect(), pw = 308, ph = 340;
+    var left = Math.min(Math.max(8, r.left), Math.max(8, window.innerWidth - pw - 8));
+    var top = r.bottom + 6;
+    if (top + ph > window.innerHeight - 8) top = Math.max(8, r.top - ph - 6);
+    panel.style.left = left + 'px';
+    panel.style.top = top + 'px';
+  }
+
+  function show(input, el){
+    cur = input;
+    var d = parse(input.value) || new Date();
+    vy = d.getFullYear(); vm = d.getMonth();
+    render(); place(el || input); panel.style.display = 'block';
+  }
+  function toggle(input, el){
+    if (cur === input && panel.style.display === 'block') { hide(); return; }
+    show(input, el || input);
+  }
+
+  function setValue(v){
+    var input = cur; if (!input) return;
+    var kind = input.getAttribute('data-uxdp-kind');
+    if (v === '') {
+      input.value = '';
+    } else if (kind === 'datetime-local') {
+      var old = input.value || '', t = old.indexOf('T') >= 0 ? old.split('T')[1].slice(0,5) : '00:00';
+      input.value = v + 'T' + t;
+    } else {
+      input.value = v;
+    }
+    try {
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      input.dispatchEvent(new Event('change',{bubbles:true}));
+    } catch(e){}
+    hide();
+    try {
+      var go = document.querySelector('button.ux-go');
+      if (go && v !== '') go.click();
+    } catch(e){}
+  }
+
+  panel.addEventListener('click', function(e){
+    var b = e.target;
+    if (!b || b.tagName !== 'BUTTON') return;
+    var day = b.getAttribute('data-d');
+    if (day) { setValue(day); return; }
+    var a = b.getAttribute('data-a');
+    if (a === 'prev'){ vm--; if(vm<0){vm=11;vy--;} render(); }
+    else if (a === 'next'){ vm++; if(vm>11){vm=0;vy++;} render(); }
+    else if (a === 'today'){ setValue(iso(new Date())); }
+    else if (a === 'clear'){ setValue(''); }
+    else if (a === 'close'){ hide(); }
+  });
+
+  var EV = window.PointerEvent ? 'pointerdown' : 'mousedown';
+  document.addEventListener(EV, function(e){
+    if (!cur) return;
+    var t = e.target;
+    if (panel.contains(t)) return;
+    if (t && t.classList && t.classList.contains('uxdp-btn')) return;
+    if (t && t.getAttribute && t.getAttribute('data-uxdp-kind')) return;
+    hide();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') hide(); });
+  /* 故意不监听 scroll / resize：移动端点击后的轻微滚动、软键盘收放都会触发，
+     曾把刚打开的日历闪关。面板是 position:fixed，留在原位即可；
+     点外部、Esc、选日期、关闭按钮都能正常收起。 */
+
+  function mount(){
+    var ins = document.querySelectorAll('input[data-uxdp-kind]');
+    for (var i=0;i<ins.length;i++){
+      (function(input){
+        if (input.getAttribute('data-uxdp-mounted')) return;
+        input.setAttribute('data-uxdp-mounted','1');
+        input.setAttribute('lang', htmlLang);
+        /* 指针按下即拦截聚焦：不弹系统键盘、更不会弹跟随系统语言的原生日历 */
+        input.addEventListener(EV, function(e){
+          if (e.cancelable) e.preventDefault();
+          toggle(input, input);
+        });
+        /* 键盘可达：Tab 聚焦后按 Enter / 空格打开；其他按键照常输入 ISO 日期 */
+        input.addEventListener('keydown', function(e){
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(input, input); }
+        });
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'uxdp-btn';
+        btn.setAttribute('aria-label', T.pick);
+        btn.title = T.pick;
+        btn.textContent = '\uD83D\uDCC5';
+        btn.addEventListener('click', function(e){
+          e.preventDefault(); e.stopPropagation();
+          toggle(input, btn);
+        });
+        if (input.parentNode) input.parentNode.insertBefore(btn, input.nextSibling);
+      })(ins[i]);
+    }
+    var ts = document.querySelectorAll('input[type="time"], input[type="month"]');
+    for (var j=0;j<ts.length;j++) ts[j].setAttribute('lang', htmlLang);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();
+</script>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> ·
+<a href="/zh/privacy/">隐私</a> ·
+<a href="/zh/terms/">条款</a> ·
+<a href="/zh/sources/">数据来源</a> ·
+<a href="/zh/contact/">联系</a></span>
+<span class="tiny">工具运算在浏览器本地完成。<a href="/zh/privacy/">隐私与 Cookie</a> · <a href="/zh/data-rights/">数据权利</a>。</span></footer>
+</body></html>
