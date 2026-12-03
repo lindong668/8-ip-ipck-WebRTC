@@ -438,13 +438,17 @@ export const CLIENT_JS = `
 
       var timedOut = [h, a].some(function (x) { return x && !x.ok && /timeout/.test(x.err || ''); });
       if (h.ok && h.v && h.v.ok === true) {
-        var eo = !!(h.v.edge && h.v.edge.hasCfConnectingIp);
-        data.diag = { apiDown: false, apiTimeout: false, edgeOk: eo, edgeMissing: !eo, version: h.v.version };
+        // [v1.35] /api/health 已收敛为 5 字段，不再带 edge.hasCfConnectingIp。
+        // 改用 /api/ip 自带的 edgeOk（后端按 cf-connecting-ip 头判定）作为唯一判据，
+        // 否则会出现「下面已查出 IP、上面却报未取得本次连接 IP」的自相矛盾。
+        var ipProbeOk = !!(a.ok && a.v && typeof a.v === 'object' && ('ip' in a.v));
+        var eo = !!(ipProbeOk && a.v.edgeOk);
+        data.diag = { apiDown: false, apiTimeout: false, edgeOk: eo, edgeMissing: !!(ipProbeOk && !eo), version: h.v.version };
       } else {
         data.diag = { apiDown: true, apiTimeout: timedOut, edgeOk: false, edgeMissing: false };
       }
       if (a.ok && a.v && typeof a.v === 'object' && ('ip' in a.v)) {
-        a.v.edgeOk = !!(data.diag.edgeOk);
+        // [v1.35] 不再覆盖 /api/ip 返回的权威 edgeOk。
         data.ip = a.v;
       } else {
         data.ip = null; data.ipError = true;

@@ -40,7 +40,7 @@ const ROBOTS_TXT = [
 
 // [v50-r12] 部署自检口：纯文本、200、不进 sitemap、robots 已 Disallow。
 // 用于回答「线上到底跑的是不是这一版」——旧版此地址 404。
-const BUILD_ID = 'HUB-V134-20261203';
+const BUILD_ID = 'HUB-V135-20261203';
 const VERSION_TXT = [
   'BUILD_ID=' + BUILD_ID,
   'BUILD_DATE=2026-12-03T16:10:00+08:00',

@@ -429,7 +429,7 @@ async function handleFetch(req, env, ctx) {
         if (gm.ok) { const j = await gm.json(); geoV = j.version || 'unknown'; geoRows = j.rowCount || 'unknown'; }
       } catch (_) { /* 库未随包部署时如实报 unknown，不编值 */ }
       const v = [
-        'BUILD_ID=HUB-V134-20261203',
+        'BUILD_ID=HUB-V135-20261203',
         'BUILD_DATE=2026-12-03T16:10:00+08:00',
         'BUILD_SHA=2e14d06c',
         'GEO_VERSION=' + geoV,

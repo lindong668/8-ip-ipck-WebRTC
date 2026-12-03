@@ -1,0 +1,39 @@
+v135 · 「未取得本次连接 IP」误报修复
+=====================================
+现象：点「开始检测」后，下方 IP 归属已正常显示 116.193.156.157 及马来西亚/Selangor/
+AS262736/WISDOM CLOUD 等字段，页面上方却同时红字「未取得本次连接 IP，请稍后重试」。
+
+根因（与 IP 库、CF 缓存、网络、DNS 全无关）：
+  v1.31 把 /api/health 收敛成 5 个字段（ok/site/version/publicMode/libVersion），
+  删掉了 edge.hasCfConnectingIp。但 6 个 network-runtime 脚本和 src/client.js 里
+  仍然用 h.v.edge.hasCfConnectingIp 判定「本次连接 IP 有没有取到」：
+      var eo = !!(h.v.edge && h.v.edge.hasCfConnectingIp);
+      data.diag = { ..., edgeOk: eo, edgeMissing: !eo, ... };
+      a.v.edgeOk = !!(data.diag.edgeOk);   // 还把 /api/ip 的真实值覆盖成 false
+  health 里字段没了 -> eo=false -> edgeMissing=true -> 状态条报红字。
+  与此同时 /api/ip 本身是好的（ipck-handler.js 按 cf-connecting-ip 头回 edgeOk:true，
+  并返回 ip + fields），且 d.ip.ip 不为 null，所以下方归属卡片照常渲染 —— 于是上下矛盾。
+
+修法（最小改动，7 个文件各 3 行）：
+  改用 /api/ip 自带的 edgeOk（后端按 cf-connecting-ip 头判定，权威），不再绕到 health；
+  删掉对 a.v.edgeOk 的覆盖；接口本身失败时不再误报「未取得连接 IP」，改由 ipError 分支显示。
+  /api/health 保持收敛后的 5 字段，不恢复 edge，不重新公开任何信息。
+
+严格未动（上一轮口径全部原样）：
+  - 全站唯一联系邮箱 akk@dds.lxi.be，一个字符没改
+  - URL / canonical / hreflang / sitemap 232 条 / 0 lastmod
+  - 211 条 301、两个 CF 账号的 Worker
+  - IP 离线库、/geo/ 匿名 404、/api/* 与 /version.txt 的 no-store
+  - 三个 workflow、广告/统计脚本、任何法务与品牌文案
+
+验证：
+  三种状态模拟 PASS（正常态不再误报 / 接口挂掉不误报 / 真失败仍如实报）；
+  23 个 JS node 语法 0 错；check_release PASS（含 D2 邮箱硬口径）；
+  静态校验 PASS（232 canonical / 0 死链 / LD 0 错）；
+  BUILD_ID 同步 HUB-V135-20261203（3 处 + 发版卡点）。
+
+部署：整包覆盖 -> 整个 src/ 一起提交 -> push main -> Builds 绿。
+  验：curl -s https://hub.piccalc.com/version.txt 应见 BUILD_ID=HUB-V135-20261203；
+      开 /zh/network/ip/ 点「开始检测」，上方应显示「✓ 检测完成（本次连接）」，
+      下方归属照常显示，不再自相矛盾。
+  两个 CF 账号、GSC sitemap、「更改地址」一律不用动。
