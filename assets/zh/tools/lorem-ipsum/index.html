@@ -112,6 +112,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">占位文本生成器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数量</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 段</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 60 词</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>3 段</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 180 词</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">它是排版占位，不是可翻译的拉丁文</h3>
+<p style="margin:0 0 10px">标准 Lorem ipsum 由西塞罗文本裁切改写而来，用来占版面看字重和行距。把它当正文留在上线页面里会被当成未清理的占位内容，交付前务必替换。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">段数与长度分开控制</h3>
+<p style="margin:0 0 10px">要测长文滚动就加段落数，要测标题换行就调首段长度，两件事不要一起改，否则看不出是哪个变量导致的溢出。生成结果只在当前页面，不上传。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">中文排版别直接拿它测</h3>
+<p style="margin:0 0 10px">Lorem ipsum 的词长、空格和连字符都是拉丁文特征，用它测中文行高、标点挤压和断行会得出错误结论。中文页面请用真实中文样例文本测。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">上线前必须确认占位文本已经全部替换</h3>
+<p style="margin:0 0 10px">占位文被留在页面里，轻则显得没做完，重则被当成低质量批量内容。检查时别只看首屏，页脚、卡片副文案、空状态提示、表单 placeholder 都是常见漏点。搜索一遍 `lorem`、`ipsum`、`dolor`，比靠肉眼扫更可靠。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">测试中文排版要换中文样例，别拿它凑</h3>
+<p style="margin:0 0 10px">Lorem ipsum 的词长分布、空格位置、连字符都是拉丁文特征，用它测中文的行高、标点挤压、断行和字重会得出错误结论。中文页面请准备一段含数字、英文专名、全角标点的真实文本，长中短各一份，分别测标题、正文和窄栏卡片。</p>
+<p style="margin:0 0 10px">占位文里的词长分布会骗过很多布局检查：中文没有空格，长串英文单词却会触发英文断词规则。测窄栏卡片时，用真实中文长句再跑一遍，别因为占位文没溢出就认为中文也不会溢出。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">占位文本生成器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">占位文本生成器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">用途</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">排版占位</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">语义</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">不完整</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">上线前</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">必须替换</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

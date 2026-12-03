@@ -110,6 +110,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">二维码生成器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">内容</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">绘制结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>短 URL</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>较小的模块网格</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>长 URL</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>更大的模块网格</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">容错等级换的是抗损能力，不是清晰度</h3>
+<p style="margin:0 0 10px">L / M / Q / H 分别约可恢复 7% / 15% / 25% / 30% 的码元。等级越高，同样内容生成的矩阵越密，小尺寸打印反而更难扫；室内屏幕用 M 通常够，户外污损才上 H。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">内容越长，格子越多</h3>
+<p style="margin:0 0 10px">网址从 20 字符涨到 200 字符，版本会跳好几级，模块变细。若必须放长文本，先短链再生成；直接放大图片尺寸救不了模块太密的问题。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">静区留白被裁掉就扫不出来</h3>
+<p style="margin:0 0 10px">二维码四周要留约 4 个模块宽的白边。把它贴进深色海报或截掉边距，识别率会明显下降；导出后先在真机上扫一次再印刷。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">内容长度决定版本，尺寸决定能不能扫</h3>
+<p style="margin:0 0 10px">短网址生成低版本矩阵、格子大，小尺寸也扫得出；塞进一长段文本后版本跳高、模块变细，尺寸不变就很难识别。放大图片只是把每个格子画大一点，并不减少格子数量——真正该做的是先短链或精简内容，再谈贴多大。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">静区与对比度是印刷环节最常丢的两样</h3>
+<p style="margin:0 0 10px">四周约 4 个模块宽的留白被裁掉、或把码贴到深色底上不加白边，识别率都会明显下降。浅底深码最稳，反白码需要实测。导出后务必用真机在不同角度、不同距离各扫一次，别只看设计稿里「挺清楚」就送印。</p>
+<p style="margin:0 0 10px">同一个码印在名片和贴在大屏上，需要的静区比例与最小模块尺寸并不一样。批量印刷前按最终实际尺寸打一张样张试扫，别拿屏幕上的预览图判断户外场景能不能识别。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">二维码生成器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">二维码生成器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">L</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 7%</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">M</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 15%</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">H</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 30%，更密</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/qrcode-lib.js?v=20261113"></script>

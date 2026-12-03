@@ -116,6 +116,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">图片压缩工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">质量</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">典型输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0.9</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 900 KB</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0.7</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 420 KB</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">有损压缩改的是像素，不只是文件头</h3>
+<p style="margin:0 0 10px">JPEG 调低质量会丢高频细节，文字截图尤其容易糊；PNG 属于无损，压缩主要来自滤镜和编码参数，降不下去往往是图片本身已经是照片。页面在浏览器内处理，不上传原图。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">尺寸不变而体积变小，靠的是量化表</h3>
+<p style="margin:0 0 10px">同一张 1200×675 的图，质量从 90 降到 70 可能省一半体积但边缘开始出现色块。判断够不够用要看放大后的边缘，不是只看 KB 数字。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">透明与动画要换格式才保得住</h3>
+<p style="margin:0 0 10px">把带 alpha 的 PNG 转 JPEG 会丢透明并填成背景色；GIF 动画转成静态格式只保留首帧。导出前确认目标格式支持你要保留的特性，别压完才发现透明没了。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">先定目标格式，再调质量，顺序反了会白调</h3>
+<p style="margin:0 0 10px">照片用 JPEG、需要透明或线条文字用 PNG、动图才考虑 GIF/WebP 动画，这一步决定的体积上限比质量滑条大得多。把一张带 alpha 的图标存成 JPEG，质量拉到 100 也救不回透明；反过来把照片存成 PNG，质量再低也压不下来。先选对容器，再微调参数。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">验收标准应该看放大后的边缘，不是只看 KB</h3>
+<p style="margin:0 0 10px">文字截图在 JPEG 质量 70 时体积可能很漂亮，但笔画周围会出现色块和振铃。把结果放到 200% 看边缘、再看纯色区域有没有带状条纹，比盯着文件大小判断更靠谱。页面在浏览器内处理且不上传原图，压缩前后可以并排开两个窗口直接对比。</p>
+<p style="margin:0 0 10px">压完发现文字边缘发糊，先别把质量调回去——换成 PNG 或 WebP 无损往往体积更小且笔画更干净。格式选错时，把质量滑条从 70 拉到 95 只是在用更大的文件换一点改善，方向不对。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">图片压缩工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">图片压缩工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">JPEG</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">有损，质量敏感</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">PNG</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">无损</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">文字截图</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">优先 PNG</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

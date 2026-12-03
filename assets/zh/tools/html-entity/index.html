@@ -107,6 +107,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">HTML 实体转换工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">模式</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>转义 `&lt;`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>&amp;lt;</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>解码 `&amp;amp;`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>&amp;</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">转义的是字符，不是词</h3>
+<p style="margin:0 0 10px">`&amp;` 变成 `&amp;amp;`、`&amp;lt;` 表示 `&lt;`、`&amp;gt;` 表示 `&gt;`；在 HTML 文本里漏转义 `&amp;` 会让后面的字符被当成实体开头。页面逐字符处理，不会把整段词替换掉。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">双重转义是真实存在的坑</h3>
+<p style="margin:0 0 10px">把已经转义过的 `&amp;amp;` 再转义一次会得到 `&amp;amp;amp;`，页面上就会字面显示 `&amp;amp;`。本页的教学示例特意保留一组这种写法用来演示，其他页面不应出现。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">数字实体与命名实体指向同一个字</h3>
+<p style="margin:0 0 10px">`&amp;#169;` 和 `&amp;copy;` 都是 ©；中文字符也可以用 `&amp;#x4E2D;` 这样的码点写法。解码时按字符编码处理，别只替换有限几个命名实体就以为完事。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">转义与否取决于它出现在文档的哪个位置</h3>
+<p style="margin:0 0 10px">同样是 `&lt;`，写在元素文本内容里要转成 `&amp;lt;`，写在 `&lt;code&gt;` 里也一样要转；但写在标签名位置就不能转。属性值里还要额外处理引号。本页做的是字符级替换，不会判断上下文，所以把整段 HTML 丢进来会连标签一起转掉，正确用法是只贴需要显示的文本片段。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">实体名有历史包袱，数字码点更可靠</h3>
+<p style="margin:0 0 10px">`&amp;nbsp;`、`&amp;copy;` 这些命名实体依赖解析器支持的表，不同环境覆盖不全；`&amp;#160;`、`&amp;#169;` 直接给码点，行为更一致。中文和 emoji 也能写成 `&amp;#x4E2D;`、`&amp;#x1F600;`。生成给机器读的内容时优先数字实体，给人读的文档保留命名实体更好认。</p>
+<p style="margin:0 0 10px">在 `&lt;script&gt;` 或 `&lt;style&gt;` 这类原始文本元素里，HTML 实体的解析规则和普通文本不同，把 `&amp;lt;` 写进去未必会显示成 `&lt;`。本页只做字符替换，不判断目标位置；生成给模板引擎用的内容时，还要看引擎自己会不会再转义一次。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">HTML 实体转换工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">HTML 实体转换工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`&amp;`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">&amp;amp;</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`&lt;`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">&amp;lt;</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`&gt;`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">&amp;gt;</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

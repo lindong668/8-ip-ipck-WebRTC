@@ -109,6 +109,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">文本差异对比工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">改动</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Diff 显示</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>第 2 行 b → B</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 删 + 1 增</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>追加 d 行</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 增</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">按行还是按字符，结论会不一样</h3>
+<p style="margin:0 0 10px">改了一个标点，按行 diff 会显示整行被替换；按字符 diff 只标那一个字。长文档先看行级定位段落，再切字符级看具体改动。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">移动不等于删除加新增</h3>
+<p style="margin:0 0 10px">把一段从开头挪到末尾，朴素 diff 常显示「一大块删除 + 一大块新增」。看到大面积红绿时先找有没有相同内容的块被搬走，别急着逐字核对。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">空白与换行是最常见的假差异</h3>
+<p style="margin:0 0 10px">行尾多一个空格、CRLF 换成 LF，都会让两版看起来完全不同。比对前先统一换行符并决定是否忽略行尾空白，否则有效改动会被噪声淹没。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">大面积红绿常常只是同一段被搬了位置</h3>
+<p style="margin:0 0 10px">把一段从开头挪到末尾，朴素 diff 会显示「一大块删除 + 一大块新增」。看到整屏红绿先找有没有内容相同的块被移动，别急着逐字核对。长文档建议先看行级定位到段落，再切字符级看具体改动。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">换行符与行尾空白是最常见的假差异</h3>
+<p style="margin:0 0 10px">CRLF 换 LF、行尾多一个空格，都会让两版看起来完全不同。比对前先统一换行符，并决定是否忽略行尾空白；否则真正的一处改动会被几十行噪声淹没。页面给的是文本级差异，不含图片、二进制或编码层面的比较。</p>
+<p style="margin:0 0 10px">两版编码不同（UTF-8 与 GBK）时，即使内容一致也会整篇报差异。比对前先统一编码，再看行尾与空白；页面做的是文本级比较，不负责识别字符集。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">文本差异对比工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">文本差异对比工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">行级</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">整行替换</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">字符级</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">只标差异字</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">顺序</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先粗后细</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

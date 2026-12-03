@@ -108,6 +108,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">JSON 转 TypeScript 工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">JSON 值</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">推断类型</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 / &quot;Ada&quot; / true</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>number / string / boolean</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>[&quot;x&quot;]</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>string[]</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">推断的是形状，不是业务语义</h3>
+<p style="margin:0 0 10px">`&quot;id&quot;: 1` 会推成 `number`，但它可能是字符串型 ID 也可能是数据库自增；`null` 只能推成 `null` 或放宽到可选。生成的 interface 是起点，字段含义仍要人工确认。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">数组里元素不一致时会取联合</h3>
+<p style="margin:0 0 10px">同一数组同时出现 `1` 和 `&quot;a&quot;` 会推成 `(number | string)[]`。业务上这通常意味着数据不干净，与其接受联合类型，不如先回头修数据源。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">嵌套与可选要逐层核</h3>
+<p style="margin:0 0 10px">深层对象会生成嵌套 interface；某字段在部分记录里缺失时，应标注 `?` 而不是假定必填。把生成结果直接提交前，用几条真实样本各跑一遍，看有没有字段被漏推成必填。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">生成的是最小可用形状，不是完整领域模型</h3>
+<p style="margin:0 0 10px">一条样本里 `status` 只出现过 1，工具会推成 `number`，但业务上它可能是枚举或字符串码。空数组常被推成 `never[]`，可选字段是否被标成 `?` 也取决于样本里有没有缺失记录。用多条真实样本跑一遍、再把推断结果人工收紧，比直接提交生成物稳。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">联合类型往往是数据不干净的信号</h3>
+<p style="margin:0 0 10px">同一字段在不同记录里一会儿是数字一会儿是字符串，生成器会给出 `number | string`。这时候更该回头统一数据源，而不是让联合类型一路扩散到所有调用方。字段名含 `id`、`code`、`date` 的尤其要人工确认，它们最常被当成字符串却带着数字外观。</p>
+<p style="margin:0 0 10px">字段值出现 `&quot;2026-12-03&quot;` 时工具会推成 string，但业务上它可能是日期类型，需要你在接口层自己解析。类型推断只回答「这串 JSON 长什么样」，不回答「这个字段该是什么」，后者得由领域约定来定。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">JSON 转 TypeScript 工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">JSON 转 TypeScript 工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`1`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">number</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`null`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">null / 可选</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">语义</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">需人工确认</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

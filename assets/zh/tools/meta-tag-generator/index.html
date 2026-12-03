@@ -117,6 +117,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">Meta 标签生成器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">字段</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">生成的标签</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Canonical URL</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>&lt;link rel=&quot;canonical&quot;&gt;</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>描述</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>og + twitter:description</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">title 与 description 是两条不同的线</h3>
+<p style="margin:0 0 10px">搜索结果里通常显示 title 那一行、description 那一两行，两者写反或互相复制会让摘要变成标题的复读。本页分别生成，复制时别把整段 `&lt;head&gt;` 再嵌进已有 `&lt;head&gt;` 里。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">og 与 twitter 各读各的</h3>
+<p style="margin:0 0 10px">社交平台优先读 `og:title` / `og:image`，X 也会读 `twitter:card`。只填一半时，分享卡片可能取到页面里第一张无关图片。生成后把 og 与 twitter 的标题、图、描述三项对齐核一遍。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">canonical 要写绝对地址且带尾斜杠</h3>
+<p style="margin:0 0 10px">相对路径的 canonical 会被按当前目录解析，和站点里其他页面的 canonical 打架。本页输出绝对 URL，粘之前确认和你线上实际访问的那个地址一字不差，包括有没有斜杠。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">生成之后要按「实际线上那个 URL」逐条核</h3>
+<p style="margin:0 0 10px">canonical、og:url、twitter:url 三者都该是绝对地址，且和你浏览器地址栏里那个一字不差，包括尾斜杠与语言前缀。复制时把 `&lt;head&gt;` 整段再嵌进已有 `&lt;head&gt;`，会产生嵌套标签，部分爬虫读到一半就停。逐条插入比重贴整块安全。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">社交卡片至少核对标题、描述、图三样</h3>
+<p style="margin:0 0 10px">只填 og:title 而漏了 og:image，平台可能随手抓页面里第一张图，往往是导航图标。description 与 og:description 写成两句不同的话也会让读者在搜索结果和分享卡片里看到不一致。生成完把两组三项对齐读一遍，再确认图片 URL 是能公开访问的绝对地址。</p>
+<p style="margin:0 0 10px">改了 title 之后，社交平台缓存的仍是旧卡片，需要用它自己的调试工具强制重新抓取，光清浏览器缓存没用。生成标签只是第一步，分享出去之前把目标 URL 丢进对应平台的预览器核一眼。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Meta 标签生成器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Meta 标签生成器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`title`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">结果标题行</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`description`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">摘要行</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">复制粒度</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">逐条 tag</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

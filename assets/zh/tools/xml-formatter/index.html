@@ -108,6 +108,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">XML 格式化工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>单行 XML</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>缩进结构树</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>`&lt;r&gt;&lt;a&gt;`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>解析错误 + 行号</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">XML 比 HTML 严格，标签必须闭合</h3>
+<p style="margin:0 0 10px">`&lt;br&gt;` 在 HTML 里合法，在 XML 里必须写成 `&lt;br/&gt;`；属性必须加引号，且只能有一个根元素。格式化器不会替你补这些，解析失败先看是不是这几处。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">命名空间前缀不是装饰</h3>
+<p style="margin:0 0 10px">`&lt;p:x&gt;` 里的 `p` 要绑定到声明的 URI 才有意义。格式化只整理缩进，改前缀或丢掉 `xmlns` 会让下游按完全不同的元素处理。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">CDATA 里的内容不解析</h3>
+<p style="margin:0 0 10px">把含大量 `&lt;` 与 `&amp;` 的文本放进 CDATA 段可以免于逐处转义，但段内出现 `]]&gt;` 就会提前结束。格式化时留意 CDATA 边界有没有被缩进打断。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">XML 的严格程度高于 HTML，先查闭合与引号</h3>
+<p style="margin:0 0 10px">空元素要写 `&lt;br/&gt;`，属性必须加引号，整篇只能有一个根元素，标签大小写敏感。格式化器只整理缩进，不会替你补这些语法要求；解析失败时先看根元素数量、再看自闭合与属性引号，比盯着缩进有效。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">命名空间前缀和 CDATA 边界不能被排版改动</h3>
+<p style="margin:0 0 10px">`&lt;p:x&gt;` 里的 `p` 要绑定到声明的 URI，丢了 `xmlns` 下游会当成完全不同的元素；CDATA 段里的内容不解析，但出现 `]]&gt;` 就会提前结束。缩进若插进 CDATA 内部，文本内容其实被改了。格式化后把这两处单独扫一眼再提交。</p>
+<p style="margin:0 0 10px">XML 声明里的编码（如 `encoding=&quot;GBK&quot;`）与实际文件编码不一致时，格式化后看着整齐但解析器仍会报错。先确认声明与字节一致，再谈缩进；页面不改编码声明。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">XML 格式化工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">XML 格式化工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">空元素</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`&lt;br/&gt;`</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">属性</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">必须加引号</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">根元素</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">只能一个</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

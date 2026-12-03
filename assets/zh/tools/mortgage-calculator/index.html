@@ -129,6 +129,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">房贷计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">首付</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">本息月供</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>借 24 万</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 1,363 / 月</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>借 27 万</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 1,533 / 月</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">首付改变的是本金，不是利率</h3>
+<p style="margin:0 0 10px">总价 30 万、首付 6 万，贷款本金就是 24 万；把首付填成比例时先确认是占总价还是占贷款额，两者差一截。页面按本金计算月供，利率和年限不变的前提下，本金每增 10% 月供同向增约 10%。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">等额本息 240 000 的月供量级</h3>
+<p style="margin:0 0 10px">以本金 240 000、年利率按页面默认、30 年为例，月供约 1 363；其中早期大部分是利息。把年限从 30 年改成 20 年，月供会明显上升但总利息下降，这两个方向别只看一个。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">不含税费、保险与利率重定价</h3>
+<p style="margin:0 0 10px">真实月供常含物业费、保险、税费，浮动利率还会随重定价周期变化。本页是固定利率的等额模型，用来比较方案量级，不是银行还款计划表。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">首付填的是金额还是比例，先跟总价对齐</h3>
+<p style="margin:0 0 10px">总价 30 万、首付两成，贷款本金是 24 万；若把「20」误当 20 万填，本金就只剩 10 万，月供差一大截。页面按你输入的本金额算月供，不含评估费、契税与中介费。比较两套房时把总价、首付、利率、年限四项列成表，比只比月供更能看出总成本。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">缩短年限会同时抬高月供、压低总利息</h3>
+<p style="margin:0 0 10px">同一笔 24 万，30 年与 20 年的月供相差明显，但 30 年付出的利息总额多出一大块。选哪个不是数学题，取决于现金流能承受多少月供、以及是否打算提前还款。页面把两种口径并列，别只盯着首月数字做决定。</p>
+<p style="margin:0 0 10px">公积金、组合贷、商贷的利率与年限常常不同，硬合成一笔贷款会算出一个不存在的月供。分开三段各自算再相加，比把总额塞进一个利率框更贴近真实还款；页面按单笔模型输出，组合情况请逐笔处理。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">房贷计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">房贷计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">30 万 / 首付 6 万</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">本金 24 万</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">本金 +10%</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">月供约 +10%</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">首付口径</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">占总价</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

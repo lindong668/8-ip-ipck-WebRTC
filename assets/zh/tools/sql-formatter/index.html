@@ -107,6 +107,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">SQL 格式化工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">格式化</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>select a,b from t</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>SELECT a, b\nFROM t</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>where a=1</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>WHERE a = 1</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">格式化不改写语义，但会暴露写错的括号</h3>
+<p style="margin:0 0 10px">缩进把嵌套子查询摊开后，多一个或少一个右括号会一眼看出来。关键字大写、逗号换行都是排版；字符串里的空格和分号不会被碰。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">分号决定语句边界</h3>
+<p style="margin:0 0 10px">多条语句挤在一行时，格式化器按分号切分；漏写分号会让两段被当成一条，缩进看起来就会怪。粘贴前先确认末尾有没有分号。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">方言差异留在原样</h3>
+<p style="margin:0 0 10px">`LIMIT`、`TOP`、`::`、`IFNULL` 属于不同数据库的写法，格式化不会替你移植。跨库迁移时先改语法再看排版，别指望格式化器顺手兼容。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">排版能暴露括号错位，但不会替你修</h3>
+<p style="margin:0 0 10px">缩进把嵌套子查询摊开后，多一个或少一个右括号会一眼看出来；关键字大小写与逗号换行都只是排版，字符串里的空格、分号不会被碰。看到格式化后某一段缩进忽然整体左移，先去查上一层的括号，而不是去改缩进。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">分隔符和方言差异要留在原样</h3>
+<p style="margin:0 0 10px">多条语句挤一行时按分号切分，漏写分号会让两段被当成一条；字符串内的分号不该当边界。`LIMIT`、`TOP`、`::`、`IFNULL` 属于不同数据库的写法，格式化器不会替你移植。跨库迁移先改语法再看排版，别指望顺手兼容。</p>
+<p style="margin:0 0 10px">格式化不会给 SQL 做参数化，拼接出来的字符串照样有注入风险。排版只解决可读性；把查询交给生产环境之前，仍要检查值是否走绑定参数、表名列名是否来自白名单。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">SQL 格式化工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">SQL 格式化工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">改动</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">空白与关键字大小写</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">不变</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">字符串内容</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">副作用</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">括号错位更易发现</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

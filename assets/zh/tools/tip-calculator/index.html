@@ -117,6 +117,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">小费与账单分摊计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">账单 / 小费 / 人数</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">每人</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>96 / 18% / 3</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>37.76</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>96 / 18% / 1</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>113.28</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">小费基数是税前还是税后</h3>
+<p style="margin:0 0 10px">37.76 的账单按 15% 得 5.66，合计 43.42；若按税后金额算，基数会更大。页面按你填的账单额计算，先确认账单里是否已含税与服务费。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">多人分摊要在加完小费之后再除</h3>
+<p style="margin:0 0 10px">总额 43.42 除以 3 人约 14.47；先每人分账单再各自算小费， rounding 会差几分钱。页面先算合计再按人数均分，尾差落在最后一格。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">百分比与固定额不要叠加算两次</h3>
+<p style="margin:0 0 10px">账单已含 10% 服务费时再按 15% 给小费，实际付出接近 26.5%，不是 25%。看一眼账单明细里有没有 service charge 再决定比例。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">先确认账单里是否已经含了服务费</h3>
+<p style="margin:0 0 10px">不少地区的账单已列 service charge，再按 15% 给小费，实际支出会明显高于 15%。页面按你填的账单额算，不会自动识别明细；填之前看一眼小计下面那几行，含了就调低比例或不再另给。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">多人分摊要在加完小费之后才除</h3>
+<p style="margin:0 0 10px">先算总额再按人数均分，尾差归到最后一格；反过来每人先分账单再各自算小费，几轮四舍五入下来会差出几毛到几块。页面给的是均分值，若实际按点菜金额分摊，就得把每人的子账单分别走一遍，而不是直接除人数。</p>
+<p style="margin:0 0 10px">信用卡签购单上的小费栏常按税前小计算，而收银台可能已按税后金额预填了一个百分比。核对时把小计、税、预填小费三项分开看，别直接照抄预填值，否则容易给两次。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">小费与账单分摊计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">小费与账单分摊计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">37.76 × 15%</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 5.66</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">合计</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 43.42</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先确认</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">税前/税后</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

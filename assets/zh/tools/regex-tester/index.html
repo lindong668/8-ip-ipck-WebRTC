@@ -108,6 +108,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">正则表达式测试工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">模式</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">对 `Call 555-1234 now`</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>\d{3}-\d{4}</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 处匹配，位置 5</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>[A-Z]\w+</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 处：Call</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">默认按行还是按全文，匹配数会差很多</h3>
+<p style="margin:0 0 10px">不加 `m` 时 `^` / `$` 指整段文本的起止；加上 `m` 才按每行起止。测试多行日志时若忘了开，会出现「明明每行都有却只匹配到一处」。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">贪婪与懒惰差一个问号</h3>
+<p style="margin:0 0 10px">`.*` 会一路吃到最后一个符合条件的位置，`.*?` 在第一个就停。抓 HTML 标签或引号内内容时，贪婪写法经常把中间几段一起吞掉。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">转义层级有两层</h3>
+<p style="margin:0 0 10px">在字符串字面量里写 `\\d` 才等价于正则里的 `\d`；若你把模式贴进 JSON 或代码字符串，反斜杠还要再翻一倍。测试框里直接写正则本体，别带编程语言的转义层。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">标志位改变的是匹配边界，不是匹配内容</h3>
+<p style="margin:0 0 10px">`g` 决定找一处还是找全部，`m` 决定 `^$` 按全文还是按每行，`i` 决定大小写是否敏感，`s` 决定点号能否跨换行。多行日志「只匹配到一处」通常是忘了 `m` 或 `g`，而不是模式写错。测试时一次只改一个标志，才看得出是哪个在起作用。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">在测试框里写正则本体，别带编程语言的转义层</h3>
+<p style="margin:0 0 10px">测试框收到的是正则文本本身，`\d` 就该写成一个反斜杠加 d；若从 JS 字符串里复制 `\d` 过来，反而匹配不到数字。反过来，把测试通过的模式贴回代码字符串时，要再加一层转义。两层混用是「测试里好使、代码里不生效」的最常见原因。</p>
+<p style="margin:0 0 10px">测试样本只放两三行时，一个贪婪的 `.*` 常常看不出问题；换成长文本、含换行和重复片段的样本再跑，才容易暴露跨段误吞。模式上线前用真实日志的一段原文试，而不是用精心挑过的短例子。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">正则表达式测试工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">正则表达式测试工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">无 `m`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">^ $ 指全文</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">有 `m`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">^ $ 指每行</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`g`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">影响匹配个数</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

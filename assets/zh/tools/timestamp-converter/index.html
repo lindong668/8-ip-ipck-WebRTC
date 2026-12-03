@@ -118,6 +118,28 @@ var UX_LOCALE='zh-CN';(function(){try{var k='doviren-theme';var s=localStorage.g
 <h2 style="font-size:1.3rem;margin:24px 0 12px">Unix 时间戳转换器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">时间戳</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">UTC</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1700000000</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2023-11-14 22:13:20</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1970-01-01 00:00:00</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">秒与毫秒差 1000 倍</h3>
+<p style="margin:0 0 10px">1 700 000 000 是秒级 Unix 时间戳，1 700 000 000 000 是毫秒级。把毫秒当秒读会得到公元 5 万多年，这是最常见的一类错。看位数先判量级。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">时间戳本身不带时区</h3>
+<p style="margin:0 0 10px">同一数值在 UTC 与东八区显示成不同本地时间，但它表示的是同一瞬间。页面按你选的时区渲染，导出给别人时把时区一起写清楚。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">2038 年是 32 位系统的边界</h3>
+<p style="margin:0 0 10px">有符号 32 位秒数在 2038-01-19 之后溢出。本页用 64 位数值处理，不受此限；但把结果写进旧系统的 int 字段前要确认对方位宽。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">先看位数判断秒还是毫秒，再看数值</h3>
+<p style="margin:0 0 10px">10 位是秒、13 位是毫秒，这个判断要在换算之前做。把毫秒当秒读会得到公元五万年后的日期；把秒当毫秒则会落到 1970 年 1 月。来自不同语言的时间函数默认单位不同，跨系统传值时把单位写进字段名，比事后猜可靠。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">时间戳是同一瞬间，显示随时区变</h3>
+<p style="margin:0 0 10px">同一个数值在 UTC 与东八区显示成不同本地时间，但它表示的瞬间没变。页面按你选的时区渲染，导出给同事时把时区一并写清；反过来，若你手上只有「周五 15:00」而没有时区，任何转换都无从谈起。</p>
+<p style="margin:0 0 10px">数据库里存的是秒还是毫秒，看字段定义比看数值可靠：有些系统把秒级时间戳补零写成 13 位。写入前确认单位并在字段名里标出来（如 `created_at_ms`），比日后靠位数猜省很多事。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Unix 时间戳转换器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Unix 时间戳转换器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">10 位</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">秒</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">13 位</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">毫秒</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">换算</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">×1000</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

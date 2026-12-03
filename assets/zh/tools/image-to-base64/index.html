@@ -113,6 +113,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">图片转 Base64：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">来源</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">前缀</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>PNG</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>data:image/png;base64,</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>JPEG</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>data:image/jpeg;base64,</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">Data URL 的前缀不是数据的一部分</h3>
+<p style="margin:0 0 10px">`data:image/png;base64,iVBOR...` 里逗号之前是 MIME 声明，逗号之后才是编码内容。粘贴时漏掉前缀浏览器不会当图片渲染，多带一个换行则可能让解码失败。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">内联图片会让 HTML 体积涨约三分之一</h3>
+<p style="margin:0 0 10px">Base64 每 3 字节变 4 个字符，原本 100 KB 的图写进 HTML 约变成 133 KB，且无法被浏览器单独缓存。小图标可以内联，大图更适合作为独立文件引用。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">大图别整段贴进 CSS</h3>
+<p style="margin:0 0 10px">把几百 KB 的 data URL 塞进样式表会阻塞解析并让调试器很难读。真要用，先确认图片确实小、且不会被多个页面重复内联，否则每个页面都要重新下载一遍。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">内联适合小图，且要算清每个页面重复下载的代价</h3>
+<p style="margin:0 0 10px">同一张 30 KB 图标内联进 CSS，10 个页面就要重复传 10 次；作为独立文件则能被缓存复用。Data URL 还会让 HTML/CSS 体积涨约三分之一，并阻塞样式解析。经验做法是只内联几 KB 以内的关键图标，其余一律走带缓存的独立文件。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">前缀、MIME 与换行决定能不能直接渲染</h3>
+<p style="margin:0 0 10px">`data:image/png;base64,` 里的 MIME 要与实际格式一致，写成 jpeg 却塞 PNG 字节，部分浏览器会拒绝。复制时长串被自动折行插入的换行，严格解析器会判为非法字符；贴进 CSS 的 `url()` 时还要留意引号与括号，别把逗号后的内容截断。</p>
+<p style="margin:0 0 10px">把 Data URL 写进数据库字段时要留意长度限制：一张 100 KB 的图会变成约 13 万字符，超过某些文本字段的上限。内联前先估算最坏情况，长内容走对象存储再引用 URL，通常比塞进一行文本更可维护。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">图片转 Base64 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">图片转 Base64 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">前缀</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`data:image/png;base64,`</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">有效载荷</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">逗号之后</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">漏前缀</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">不渲染</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

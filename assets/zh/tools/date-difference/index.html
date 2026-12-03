@@ -116,6 +116,41 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">日期间隔计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">区间</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">差值</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2026-01-01 → 2026-12-31</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>364 天</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2024-01-01 → 2025-01-01</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>366 天</td></tr></tbody></table></div>
 </div>
 </section>
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">含不含结束日，要自己定</h3>
+<p style="margin:0 0 10px">从 12 月 1 日到 12 月 3 日，按「相差天数」是 2，按「覆盖日期数」是 3。页面给的是两个日期之间的日历差，不含结束日当天；排班、租期、账期常按含首含尾算，用之前先对齐口径。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">跨月跨年不能按 30 天估算</h3>
+<p style="margin:0 0 10px">1 月 31 日到 2 月 28 日只有 28 天，不是 30；跨过闰年 2 月 29 日会多一天。页面逐月按实际天数累加，所以 2024 年段的差值会比 2025 年同段多 1 天。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">时间戳与时区会让结果差一天</h3>
+<p style="margin:0 0 10px">同一瞬间在不同时区可能落在不同的日历日期上。本页按你填的日历日期计算，不读取设备时区；若你的输入来自 UTC 时间戳，先转换到目标时区再填，否则会出现「明明同一天却差 1」。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">日期间隔计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">日期间隔计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">12-01 → 12-03</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">相差 2 天</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">含首尾</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">3 个日期</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">口径</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先确认再引用</td></tr>
+</tbody></table></div></div>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">含不含结束日，要自己定</h3>
+<p style="margin:0 0 10px">从 12 月 1 日到 12 月 3 日，按「相差天数」是 2，按「覆盖日期数」是 3。页面给的是两个日期之间的日历差，不含结束日当天；排班、租期、账期常按含首含尾算，用之前先对齐口径。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">跨月跨年不能按 30 天估算</h3>
+<p style="margin:0 0 10px">1 月 31 日到 2 月 28 日只有 28 天，不是 30；跨过闰年 2 月 29 日会多一天。页面逐月按实际天数累加，所以 2024 年段的差值会比 2025 年同段多 1 天。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">时间戳与时区会让结果差一天</h3>
+<p style="margin:0 0 10px">同一瞬间在不同时区可能落在不同的日历日期上。本页按你填的日历日期计算，不读取设备时区；若你的输入来自 UTC 时间戳，先转换到目标时区再填，否则会出现「明明同一天却差 1」。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">「相差几天」与「覆盖几个日期」差一天，合同里最常踩</h3>
+<p style="margin:0 0 10px">租房、保修、账期常按含首含尾算天数，日历差按不含结束日算。12 月 1 日到 12 月 3 日，日历差 2 天，含首尾是 3 天。页面给的是前者，引用到有金额的场景前，把口径写进附注，或者直接在结果上加 1 再复核一次对方的计算规则。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">跨夏令时不会改变日历日期差，但会改变小时差</h3>
+<p style="margin:0 0 10px">按日历日期算，10 月 1 日到 11 月 1 日永远是 31 天；若改成按时间戳折算小时，某些时区这段会多一小时或少一小时。本页只处理日期，不读设备时区，所以不会出现「同一输入在不同电脑上差一天」。需要小时级精度时，请另用带时区的时间戳工具。</p>
+<p style="margin:0 0 10px">跨年时把「2026 年还剩几天」和「到 2027 年 1 月 1 日相差几天」当成同一个问题，会得到差一天的两个答案，因为后者不含结束日。报表里写清是哪一种，比让读的人自己猜更省事。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">日期间隔计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">日期间隔计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">12-01 → 12-03</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">相差 2 天</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">含首尾</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">3 个日期</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">口径</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先确认再引用</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

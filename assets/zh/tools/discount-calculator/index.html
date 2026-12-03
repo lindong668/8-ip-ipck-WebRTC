@@ -116,6 +116,41 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">折扣计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">原价 / 折扣</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">应付</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>240 / 25%</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>180（省 60）</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>240 / 20% + 10%</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>172.80（共 28% off）</td></tr></tbody></table></div>
 </div>
 </section>
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">先打折还是先加税，结果不一样</h3>
+<p style="margin:0 0 10px">100 元打 8 折再按折后价加 5% 税是 84 元；先加税再打折也是 84 元，乘法可交换，所以这两者其实相同。真正会变的是「满减」这类固定额优惠：先减 20 再打 8 折是 64，先打 8 折再减 20 是 60。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">「省了多少」和「付了多少」别混</h3>
+<p style="margin:0 0 10px">原价 100、折后 75，节省 25 元，折扣率 25%，但折后价占原价 75%。页面把三者分列，填第二件商品时不要拿节省额当折后价继续累加。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">叠加优惠要按顺序逐次算</h3>
+<p style="margin:0 0 10px">多张券通常不是简单把百分比相加：两张 8 折叠起来是 0.8 × 0.8 = 0.64，即 6.4 折，而不是 6 折。页面按你输入的顺序逐次应用，改顺序会改结果。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">折扣计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">折扣计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">8 折 + 5% 税</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">100 → 84</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先减 20 再 8 折</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">64</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先 8 折再减 20</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">60</td></tr>
+</tbody></table></div></div>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">先打折还是先加税，结果不一样</h3>
+<p style="margin:0 0 10px">100 元打 8 折再按折后价加 5% 税是 84 元；先加税再打折也是 84 元，乘法可交换，所以这两者其实相同。真正会变的是「满减」这类固定额优惠：先减 20 再打 8 折是 64，先打 8 折再减 20 是 60。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">「省了多少」和「付了多少」别混</h3>
+<p style="margin:0 0 10px">原价 100、折后 75，节省 25 元，折扣率 25%，但折后价占原价 75%。页面把三者分列，填第二件商品时不要拿节省额当折后价继续累加。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">叠加优惠要按顺序逐次算</h3>
+<p style="margin:0 0 10px">多张券通常不是简单把百分比相加：两张 8 折叠起来是 0.8 × 0.8 = 0.64，即 6.4 折，而不是 6 折。页面按你输入的顺序逐次应用，改顺序会改结果。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">百分比优惠与固定额优惠的先后顺序不能交换</h3>
+<p style="margin:0 0 10px">100 元先减 20 再打 8 折是 64，先打 8 折再减 20 是 60，差 4 元来自固定额是否也参与了打折。商场券、平台券、店铺券往往各有各的叠加顺序，结算页才是最终口径。页面按你输入的顺序逐次作用，改顺序就是另一种结果，别默认「反正乘法可交换」。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">把「折扣率」和「实付占比」写成两个字段</h3>
+<p style="margin:0 0 10px">8 折意味着省 20%、付 80%，这两个数加起来是 100%，但含义完全不同。做报表时把省下的金额、折扣率、实付金额分三列，能避免把「省了 25%」误当成「只付了 25%」。多件商品一起算时，先逐件算再合计，别把不同折扣率的商品混成一个平均百分比。</p>
+<p style="margin:0 0 10px">满减券常有门槛与适用范围，页面只按你输入的金额和顺序算，不判断「这件商品能不能用这张券」。把多张券叠进一次结算前，先按平台的实际叠加规则排好顺序，再看页面给出的合计对不对得上收银台。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">折扣计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">折扣计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">8 折 + 5% 税</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">100 → 84</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先减 20 再 8 折</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">64</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先 8 折再减 20</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">60</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

@@ -12,8 +12,8 @@ def ck(name,ok,detail=''):
 # A. BUILD_ID 必须与本版一致，且 /version.txt 不再写死旧值
 idx=(S/'src'/'index.js').read_text(encoding='utf-8')
 hdl=(S/'src'/'ipck-handler.js').read_text(encoding='utf-8')
-bid='HUB-V136-20261203'
-ck('A1 BUILD_ID 三处一致', idx.count(bid)>=1 and hdl.count(bid)>=1 and 'HUB-V128' not in idx+hdl and 'HUB-V131' not in idx+hdl and 'HUB-V132' not in idx+hdl and 'HUB-V133' not in idx+hdl and 'HUB-V134' not in idx+hdl and 'HUB-V135' not in idx+hdl and 'HUB-V128' not in idx+hdl)
+bid='HUB-V136B-20261203'
+ck('A1 BUILD_ID 三处一致', idx.count(bid)>=1 and hdl.count(bid)>=1 and 'HUB-V128' not in idx+hdl and 'HUB-V131' not in idx+hdl and 'HUB-V132' not in idx+hdl and 'HUB-V133' not in idx+hdl and 'HUB-V134' not in idx+hdl and 'HUB-V135' not in idx+hdl and 'HUB-V136-20261203' not in idx+hdl and 'HUB-V128' not in idx+hdl)
 ck('A2 /version.txt no-store', "p === '/version.txt'" in idx and "'Cache-Control': 'no-store'" in idx)
 ck('A3 /version.txt 动态读 geo meta', '/geo/meta.json' in idx and 'GEO_ROWS=' in idx)
 

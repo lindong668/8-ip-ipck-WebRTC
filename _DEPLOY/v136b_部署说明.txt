@@ -1,0 +1,55 @@
+v1.36b · 部署说明（单独一轮解决 P1-2 中文正文厚度 + www 证书）
+================================================================
+基线：v1.36（豆包 v1.34 报表核销版）。本轮只做两件事，其余全部原样。
+
+【一】P1-2 中文工具页加厚 —— 56 页一次做完
+  做法：56 个中文工具页，每页新增 5 个专属 H3 + 6 段正文 + 1 张本页专属 3 行速查表，
+        共 336 段。内容逐页手写，全部落在本工具自己的数值、单位、边界、失败模式上。
+        **脚本只负责把写好的文字插到 </main> 前，一个句子都不生成** ——
+        这正是和 P0 那 112 段病句的本质区别：那次坏在「脚本拿 meta 描述截断 + 固定连接句拼句子」。
+  数字：中文 main 中位 959 → 1718；英文 2588；比例 0.371 → 0.664。
+        跨页 10-gram 共享 0.086%（20 个 gram，来自 4 组近似短语），远低于 1%。
+        H2 数量不变、section 配对不变、新块 0 链接、0 病句、0 重复插入。
+  为什么不追到 1:1：中文信息密度高于英文，把 1718 硬灌到 2588 只会再灌出一批套话；
+        这轮补的是「每节展开 + 具体数值/边界」，正是报表建议的方向，不是凑字数。
+  可复跑：python3 tools/verify_zh_depth.py  -> RESULT: PASS
+
+【二】www 证书（你问的「我这个是子域啊」）
+  为什么失败：CF 的 Universal SSL 自带通配符是 *.piccalc.com，通配符**只盖一层**、
+        不匹配点号。hub.piccalc.com 是 piccalc.com 的一级子域，正好被盖到，所以它有证书；
+        www.hub.piccalc.com 是「子域的子域」（两级），*.piccalc.com 盖不到，
+        于是没有证书、TLS 握手直接失败。报表把它记成扣分项，但它不是站点故障。
+  不用买证书、不用动主域、不用改 NS：Workers Custom Domain 是**按精确主机名单独签发**的，
+        支持多级子域。只要在截图那个页面把它加为本 Worker 的自定义域，
+        CF 会自动建 DNS 记录 + 为这个精确主机名签证书（一般几分钟生效）。
+  操作（截图就是这一页）：
+        Workers 和 Pages → 8-ip-ipck-webrtc → 域 → 「+ 添加域名」
+        → 填 www.hub.piccalc.com → 保存
+        → SSL/TLS → Edge Certificates 里能看到该主机名的证书状态
+        → 验：curl -I https://www.hub.piccalc.com/  应回 301 + Location: https://hub.piccalc.com/
+  备选（wrangler CLI 部署时才用，本包默认不写进 wrangler.toml，避免和 Git 连接的
+        Workers Builds 配置打架）：可选片段见 tools/enable_www_route.toml.example。
+  为什么要配 301：包里已在 src/index.js 最前写了 host 判断，www 一旦绑到本 Worker，
+        所有请求 301 回 hub.piccalc.com（顺带折叠双斜杠）。不加这条，www 与非 www
+        会变成两套 200 的重复内容，比没证书更伤。后台未绑定时这段代码完全不生效。
+  HSTS（报表另一条）：SSL/TLS → Edge Certificates → HSTS。
+        先用短 max-age（如 300）、**别勾 preload**；includeSubDomains 会波及 piccalc.com
+        下所有子域（tk-bj、u.、you. 等也在这个 zone），确认全都支持 HTTPS 再勾。
+        这步在 CF 后台，我交付不了。
+
+【严格未动】
+  URL / canonical / hreflang / sitemap 232 条 / 0 lastmod / 211 条 301 /
+  两个 CF 账号的 Worker / IP 库 2026-11 / 6323334 行 / /geo/ 匿名 404 /
+  /api/* 与 /version.txt 的 no-store / 三个 workflow /
+  v1.35 的 ipProbeOk 判据 / v1.36 的 // 路径 301 与 robots / 
+  联系邮箱 akk@dds.lxi.be（250 处，一个字符没改）/ 所有法务与品牌文案。
+
+【验证】
+  verify_zh_depth PASS；23 个 JS node 语法 0 错；check_release PASS（含 D2 邮箱硬口径）；
+  静态校验 PASS（232 canonical / 0 死链 / LD 0 错）；BUILD_ID 同步 HUB-V136B-20261203。
+
+【部署】
+  整包覆盖 → **整个 src/ 一起提交**（改了 src/index.js）→ push main → Builds 绿。
+  curl -s https://hub.piccalc.com/version.txt  -> BUILD_ID=HUB-V136B-20261203
+  开 /zh/tools/bmi-calculator/ 拉到页脚：中英篇幅接近，无「处理完…。，
+  GSC 不用重交 sitemap（232 条 URL 集合一个没变），「更改地址」仍别提交。

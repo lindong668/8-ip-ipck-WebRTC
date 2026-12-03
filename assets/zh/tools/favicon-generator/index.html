@@ -102,6 +102,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">网站图标生成器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">尺寸</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">写出的文件</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>16 × 16</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>icon-16.png</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>512 × 512</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>icon-512.png</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">一个 ico 里可以装多个尺寸</h3>
+<p style="margin:0 0 10px">浏览器标签页常用 16×16，书签和高 DPI 场景会取 32×32 或更大。只导一张 16×16 放到高分屏上会发虚；页面按尺寸分别生成，再打包或分别引用。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">透明背景在深色标签栏上会翻车</h3>
+<p style="margin:0 0 10px">PNG 的 alpha 通道在浅色界面里看着干净，换到深色浏览器主题时深色线条可能 disappear。生成前先在深浅两种底上各看一眼，必要时给图标加一圈浅色描边。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">引用路径比文件格式更常出错</h3>
+<p style="margin:0 0 10px">把文件放在站点根目录并显式写 `&lt;link rel=&quot;icon&quot; href=&quot;/favicon.ico&quot;&gt;`，比依赖浏览器自动请求 `/favicon.ico` 稳。改了文件名却没改引用，缓存里还会留着旧图标。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">不同入口取的是不同尺寸，别只导一张</h3>
+<p style="margin:0 0 10px">标签页、书签栏、桌面快捷方式、移动端添加到主屏各自请求不同尺寸；只给 16×16 时，高 DPI 与添加主屏场景会放大同一张小图，边缘发虚。一个 ico 里放多个尺寸，再额外给一份 PNG 供 `rel=&quot;icon&quot;` 显式引用，比依赖单个文件覆盖所有场景稳。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">缓存比路径错误更常让「换了图标却没变」</h3>
+<p style="margin:0 0 10px">浏览器对 favicon 缓存很顽固，改了文件却没改 URL，标签页可能几小时甚至几天都还是旧图。上线时给引用加一个版本查询串或换文件名，再用无痕窗口验证一次；同时确认根目录没有另一个同名旧文件被优先命中。</p>
+<p style="margin:0 0 10px">苹果设备添加到主屏读的是 apple-touch-icon，不是 favicon.ico；只导 ico 会在 iOS 上回退到整页截图。要覆盖移动端，额外准备一张 180×180 的 PNG 并在 head 里显式引用，别指望一个文件通吃所有入口。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">网站图标生成器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">网站图标生成器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">标签页</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">16×16</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">高分屏</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">32×32 及以上</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">一张 ico</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">可含多尺寸</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

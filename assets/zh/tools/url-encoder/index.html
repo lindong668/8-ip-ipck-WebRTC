@@ -111,6 +111,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">URL 编码解码工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">模式</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">`a b&amp;c=d` 变为</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>组件</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>a%20b%26c%3Dd</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>二次编码</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>a%2520b</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">保留字符不编码，其余按字节编码</h3>
+<p style="margin:0 0 10px">`/`、`:`、`?`、`=` 在 URL 里有结构含义，不该一律变成 `%2F`、`%3A`。中文字符要先按 UTF-8 变成多个字节，再逐字节写成 `%XX`，所以一个汉字通常占三个 `%XX`。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">`+` 在查询串里是空格，在路径里不是</h3>
+<p style="margin:0 0 10px">表单编码把空格写成 `+`，但路径段里的 `+` 就是字面加号。把整条 URL 丢进表单模式的编码器，会把路径里的空格语义弄错。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">双重编码会让链接打不开</h3>
+<p style="margin:0 0 10px">已经编码过的 `%20` 再编一次变成 `%2520`，服务端解出来是字面 `%20` 而不是空格。拼接前确认哪一段已经编过，别对整串反复调用。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">结构字符不能一律编码，中文按字节编码</h3>
+<p style="margin:0 0 10px">`/`、`:`、`?`、`=` 在 URL 里有结构含义，整串编码会把链接本身改坏；中文字符要先按 UTF-8 变成多个字节再逐字节写成 `%XX`，所以一个汉字常占三个 `%XX`。正确做法是按「路径段」「查询参数值」分别编码，而不是把整条 URL 丢进同一个函数。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">双重编码是线上链接打不开的常见原因</h3>
+<p style="margin:0 0 10px">空格编一次是 `%20`，再编一次变 `%2520`，服务端解出来是字面 `%20` 而不是空格。拼接 URL 时先分清哪一段已经编过、哪一段是刚拼进去的原始文本，只对后者编码。另外 `+` 在查询串里代表空格、在路径段里是字面加号，两种模式别混用。</p>
+<p style="margin:0 0 10px">路径段里的空格应编成 `%20`，查询参数值里的空格用 `+` 或 `%20` 都常见，但同一套接口最好只用一种。整条 URL 交给编码器时，连 `?` 和 `=` 一起编掉会把查询结构破坏掉，按段处理才稳。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">URL 编码解码工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">URL 编码解码工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`/`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">通常保留</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">中文 1 字</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 3 个 %XX</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">空格</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`%20` 或 `+`</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

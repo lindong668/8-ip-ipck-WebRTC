@@ -268,6 +268,17 @@ async function handleFetch(req, env, ctx) {
     const u = new URL(req.url);
     const p = u.pathname;
 
+    // [v1.36b] www.hub.piccalc.com 是二级子域，Universal SSL 的 *.piccalc.com 盖不到，
+    // 需在本项目「自定义域和路由」把它作为精确主机名绑定，CF 会为它单独签证书。
+    // 绑定后请求进本 Worker：一律 301 回规范主机，避免 www / 非 www 两套 200 重复收录。
+    // 后台未绑定时这段代码完全不生效。
+    if (u.hostname === 'www.hub.piccalc.com' && (req.method === 'GET' || req.method === 'HEAD')) {
+      return new Response('', { status: 301, headers: {
+        'Location': 'https://hub.piccalc.com' + p.replace(/^\/+/, '/') + u.search,
+        'Cache-Control': 'public, max-age=3600',
+      } });
+    }
+
     // [v1.36] 折叠重复斜杠路径：//tools/ → /tools/。CF 边缘对 // 路径默认回 307，
     // 归一到 301 后与其它无斜杠变体口径一致；放在最前，不影响 /api、/geo 等分支。
     if (/^\/{2,}/.test(p) && (req.method === 'GET' || req.method === 'HEAD')) {
@@ -438,7 +449,7 @@ async function handleFetch(req, env, ctx) {
         if (gm.ok) { const j = await gm.json(); geoV = j.version || 'unknown'; geoRows = j.rowCount || 'unknown'; }
       } catch (_) { /* 库未随包部署时如实报 unknown，不编值 */ }
       const v = [
-        'BUILD_ID=HUB-V136-20261203',
+        'BUILD_ID=HUB-V136B-20261203',
         'BUILD_DATE=2026-12-03T16:10:00+08:00',
         'BUILD_SHA=2e14d06c',
         'GEO_VERSION=' + geoV,

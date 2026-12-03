@@ -117,6 +117,28 @@ Some **bold** and *italic* text.
 <h2 style="font-size:1.3rem;margin:24px 0 12px">Markdown 转 HTML：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Markdown</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">HTML</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>## Title</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>&lt;h2&gt;Title&lt;/h2&gt;</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>**bold**</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>&lt;strong&gt;bold&lt;/strong&gt;</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">块级与行内是两套规则</h3>
+<p style="margin:0 0 10px">前后有空行的 `#` 才是标题，行内的 `**text**` 只包住这几个字。把标题写成行内片段不会出现 `&lt;h1&gt;`；列表项之间不空行通常仍属同一列表，但不同实现有差异，先在本页预览再粘进 CMS。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">原样 HTML 会被保留还是转义，要先确认</h3>
+<p style="margin:0 0 10px">多数 Markdown 实现允许内嵌 HTML，但严格模式会把它当纯文本转义。若你的内容里既有 `&lt;div&gt;` 又有反引号代码块，预览里看一眼输出，别只看源码觉得「应该没问题」。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">代码块的反引号数量要对上</h3>
+<p style="margin:0 0 10px">三个反引号起、三个收，中间的空行和缩进都算内容。少一个收尾符会让后面整段都变成代码，这是长文转换里最容易出现的大面积错位。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">同一段源码在不同解析器下可能输出不同结构</h3>
+<p style="margin:0 0 10px">换行是否转成 `&lt;br&gt;`、表格要不要空行、任务列表和脚注是否支持，各家实现并不一致。页面按当前解析器预览，但粘进 CMS 之后最好再渲染一次确认。尤其别在预览里看着对，就把整篇文档直接发布到另一套 Markdown 引擎上。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">代码围栏与缩进代码块的边界要分清</h3>
+<p style="margin:0 0 10px">三个反引号起收之间，所有内容都按字面处理，包括看起来像 Markdown 的 `#` 和 `**`；而四空格缩进代码块遇到空行就可能提前结束。长文里少一个收尾反引号，后面整篇都会变成代码，这是转换后最明显也最容易漏查的一类错位。</p>
+<p style="margin:0 0 10px">表格、脚注、任务列表属于扩展语法，不是所有解析器都支持。若内容要同时发到多个平台，先用最保守的子集写，再在目标平台各预览一次；预览通过不代表另一套引擎也会给出同样的结构。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Markdown 转 HTML · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Markdown 转 HTML · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`# 标题`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">块级 → h1</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`**字**`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">行内 → strong</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">空行</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">决定块边界</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

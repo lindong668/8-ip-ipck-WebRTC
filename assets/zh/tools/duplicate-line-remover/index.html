@@ -123,6 +123,41 @@ date</textarea></div>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">重复行去重工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入行</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出行</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>a, b, a, c</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>a, b, c（保留 3 行）</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>A, a</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>A, a（保留 2 行）</td></tr></tbody></table></div>
 </div>
 </section>
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">去重前先决定「相同」怎么定义</h3>
+<p style="margin:0 0 10px">默认按整行逐字比较，行首多一个空格就是两行。需要忽略大小写、忽略首尾空白时得单独开启，否则 `Apple` 与 `apple ` 会被当成不同行保留。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">保留第一次还是最后一次</h3>
+<p style="margin:0 0 10px">常见做法是保留首次出现的位置，这样输出顺序与原文件一致；若改成保留最后一次，前几行的位置会被后面的重复项顶掉。页面默认保序保首，适合清理日志和名单。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">空行也是一行</h3>
+<p style="margin:0 0 10px">连续空行会被折叠成一行空行，而不是全部删掉；若你希望连空行一起清掉，要先单独处理。末尾换行符是否保留也会影响导出文件的字节数，粘贴进表格前看一眼。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">重复行去重工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">重复行去重工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">默认</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">逐字全等</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">行首空格</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">算不同</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">忽略大小写</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">需显式开启</td></tr>
+</tbody></table></div></div>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">去重前先决定「相同」怎么定义</h3>
+<p style="margin:0 0 10px">默认按整行逐字比较，行首多一个空格就是两行。需要忽略大小写、忽略首尾空白时得单独开启，否则 `Apple` 与 `apple ` 会被当成不同行保留。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">保留第一次还是最后一次</h3>
+<p style="margin:0 0 10px">常见做法是保留首次出现的位置，这样输出顺序与原文件一致；若改成保留最后一次，前几行的位置会被后面的重复项顶掉。页面默认保序保首，适合清理日志和名单。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">空行也是一行</h3>
+<p style="margin:0 0 10px">连续空行会被折叠成一行空行，而不是全部删掉；若你希望连空行一起清掉，要先单独处理。末尾换行符是否保留也会影响导出文件的字节数，粘贴进表格前看一眼。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">规范化要在去重之前做，顺序反了会留下一半重复</h3>
+<p style="margin:0 0 10px">先统一换行符、去掉行尾空格、按需转小写，再比较整行，才能把 `Apple` 与 `apple ` 认成同一条。反过来先去重再规范化，两类写法都会留下。页面按你勾选的规范化项处理，清理日志时建议先只开「忽略行尾空白」看一眼结果，再决定要不要开大小写折叠。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">去重会改变行数，下游若按行号引用要留意</h3>
+<p style="margin:0 0 10px">删掉重复行后，原来第 100 行可能变成第 87 行。若这份名单还关联着按行号定位的另一张表，直接覆盖会把对应关系错位。稳妥做法是另存一份去重结果，保留原文件，并在导出前记一下删了多少行，方便回查。</p>
+<p style="margin:0 0 10px">去重后的行数变了，但页面不会告诉你删掉了哪几行。名单用于发通知或核对名额时，先另存原文件、再把去重结果单独导出，并记下删了几行；直接覆盖原文件会让「谁被去掉了」变得不可追溯。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">重复行去重工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">重复行去重工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">默认</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">逐字全等</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">行首空格</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">算不同</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">忽略大小写</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">需显式开启</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

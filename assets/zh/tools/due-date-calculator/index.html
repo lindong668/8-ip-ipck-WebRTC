@@ -123,6 +123,41 @@ var UX_LOCALE='zh-CN';(function(){try{var k='doviren-theme';var s=localStorage.g
 <h2 style="font-size:1.3rem;margin:24px 0 12px">预产期计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">估算</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>末次月经 2026-04-01 / 28 天</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2027-01-06</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>末次月经 2026-04-01 / 32 天</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2027-01-10</td></tr></tbody></table></div>
 </div>
 </section>
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">预产期是估算日，不是到期日</h3>
+<p style="margin:0 0 10px">按末次月经首日加 280 天（40 周）得到的是统计意义上的参考日期；只有约 5% 的分娩发生在这一天。页面给日期与剩余周数，不给医学判断，产检以超声和医生核对为准。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">月经周期不是人人都 28 天</h3>
+<p style="margin:0 0 10px">标准算法按 28 天周期、排卵在第 14 天推算；周期偏长时排卵日相应后移，直接套 280 天会把预产期算早。若已知受孕日或超声孕周，应优先用那些信息修正。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">输入的是日期，不是周数</h3>
+<p style="margin:0 0 10px">本页接收末次月经首日这样的日历日期，逐日累加并按周拆分。若你手上是「已孕 12 周 3 天」，先反推或直接按周数换算，别把 12 当成月份填进日期框。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">预产期计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">预产期计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">常用算法</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">LMP + 280 天</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">足月范围</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">37–42 周</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">当天分娩</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 5%</td></tr>
+</tbody></table></div></div>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">预产期是估算日，不是到期日</h3>
+<p style="margin:0 0 10px">按末次月经首日加 280 天（40 周）得到的是统计意义上的参考日期；只有约 5% 的分娩发生在这一天。页面给日期与剩余周数，不给医学判断，产检以超声和医生核对为准。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">月经周期不是人人都 28 天</h3>
+<p style="margin:0 0 10px">标准算法按 28 天周期、排卵在第 14 天推算；周期偏长时排卵日相应后移，直接套 280 天会把预产期算早。若已知受孕日或超声孕周，应优先用那些信息修正。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">输入的是日期，不是周数</h3>
+<p style="margin:0 0 10px">本页接收末次月经首日这样的日历日期，逐日累加并按周拆分。若你手上是「已孕 12 周 3 天」，先反推或直接按周数换算，别把 12 当成月份填进日期框。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">280 天是统计中位，不是精确到日的承诺</h3>
+<p style="margin:0 0 10px">从末次月经首日加 280 天得到的是群体参考点，实际分娩分布在它前后数周。页面给的剩余周数也只是按这个参考点倒数。产检中一旦有早孕期超声核对，临床通常以那一版为准；把页面结果写进请假或待产计划时，前后留出的缓冲比具体哪一天更重要。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">周期长度改变的是排卵日假设，不是公式本身</h3>
+<p style="margin:0 0 10px">标准算法隐含「28 天周期、第 14 天排卵」。周期 35 天的人排卵大约在第 21 天，仍套 280 天会把参考日期提前约一周。若已知受孕日，从受孕日加 266 天是另一套常用口径。页面按你选的入口计算，切换入口前先想清楚手上那条信息到底是月经首日还是受孕日。</p>
+<p style="margin:0 0 10px">末次月经首日记错一两周，参考日期就整体平移一两周，这是本页最大的误差来源。若手上有早孕期超声报告，以报告里的孕周为准重新推算；把页面结果当唯一依据去安排产假或待产，缓冲留得比具体日期更重要。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">预产期计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">预产期计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">常用算法</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">LMP + 280 天</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">足月范围</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">37–42 周</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">当天分娩</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 5%</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

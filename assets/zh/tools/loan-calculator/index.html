@@ -116,6 +116,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">贷款与月供计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">期数</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">月供</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>36 期</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 608</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>60 期</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 387</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">月供里的利率要除以 12</h3>
+<p style="margin:0 0 10px">年利率 6%、20 年、等额本息，月利率是 0.5%、期数 240。把 6% 直接当月利率会让月供翻很多倍。页面按「年利率 ÷ 12」换算，等额本息每期金额固定，其中利息占比逐期下降。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">等额本息与等额本金不是同一条曲线</h3>
+<p style="margin:0 0 10px">等额本息月供不变、总利息较多；等额本金首月最高、逐月递减、总利息较少。比较两款产品时看总还款额，别只比首月月供。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">输出不含保险、手续费与提前还款</h3>
+<p style="margin:0 0 10px">实际合同里的费率、服务费、还款日规则都会改变现金流。本页只算理想等额模型，用来做量级对照；签约前以贷款机构给的还款计划表为准。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">等额本息的月供固定，但内部构成一直在变</h3>
+<p style="margin:0 0 10px">240 期里每期还款额相同，早期利息占大头、本金还得少，后期反过来。所以提前还款在前期省下的利息比后期多得多。页面给的是整条等额模型，若要看某一期的本金余额，需要按剩余期数另算，不能直接拿「已还月供 × 期数」当已还本金。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">名义利率之外还要看计息与还款日规则</h3>
+<p style="margin:0 0 10px">同样写 6%，按日计息与按月计息、月初还款与月末还款，实际现金流会有差别；部分产品还把手续费折进本金。页面按「年利率 ÷ 12」的理想模型算，适合用来比较两个方案的量级，签约前一定以机构出具的还款计划表逐期核对。</p>
+<p style="margin:0 0 10px">等额本息的「月供固定」前提是利率不变。浮动利率产品在重定价之后，剩余期数会按新利率重新算一遍月供，整条现金流随之改变。页面给的是单一利率下的对照值，签约前要向机构确认重定价规则。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">贷款与月供计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">贷款与月供计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">6% / 20 年</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">月 0.5%，240 期</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">首期</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">利息占比最高</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">末期</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">本金占比最高</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

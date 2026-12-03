@@ -110,6 +110,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">URL 别名生成器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">标题</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Slug</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>How to Read a DNS Lookup!</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>how-to-read-a-dns-lookup</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>A  B</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>a-b</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">小写与连字符是约定，不是语法要求</h3>
+<p style="margin:0 0 10px">搜索引擎并不强制 slug 必须小写，但大小写混用在部分服务器上会指向不同资源。中文标题转写时先决定用拼音还是保留编码，别让同一个页面出现两种写法。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">停用词删过头会丢掉查询词</h3>
+<p style="margin:0 0 10px">把 `how-to`、`best`、`vs` 一律砍掉，slug 是短了，但也丢了长尾意图。保留那些真正出现在搜索词里的介词和比较词，只删纯填充词。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">改 slug 等于换 URL</h3>
+<p style="margin:0 0 10px">已收录的页面改 slug 必须配 301，否则旧地址变 404、权重断掉。本页只生成字符串，不替你做跳转；上线前先想好这个地址会不会再改。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">生成之前先定好转写规则，别让同一页出现两种写法</h3>
+<p style="margin:0 0 10px">中文标题是用拼音、英译还是保留百分号编码，一旦选定就全站一致；混用会让同一内容在不同入口落成两个地址。大小写也建议统一小写，部分服务器把 `About` 与 `about` 当成不同资源。页面只输出字符串，规则要在你这边先定。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">改 slug 等于改 URL，已收录页面必须配 301</h3>
+<p style="margin:0 0 10px">把 `bmi-calculator` 改成 `bmi` 看着更短，但旧地址若已收录，不跳转就会变成 404、外链与权重一起断。生成结果先想清楚会不会再改，再写进路由；确需修改时，把旧到新的 301 一起排进发布清单，别等收录掉了才补。</p>
+<p style="margin:0 0 10px">生成结果里若含 `%`、空格或中文，还要再决定是百分号编码还是转写，这一步没做完就写进路由，会出现地址栏好看但实际打不开的情况。页面输出的是可读字符串，URL 安全化要在你这边收口。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">URL 别名生成器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">URL 别名生成器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">推荐</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">小写 + 连字符</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">大小写</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">可能区分资源</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">中文</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先定转写规则</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

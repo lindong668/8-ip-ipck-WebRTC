@@ -107,6 +107,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">速度换算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">原值</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">换算</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>100 km/h</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>27.78 m/s</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>100 km/h</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>62.14 mph</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">m/s 与 km/h 差 3.6 倍</h3>
+<p style="margin:0 0 10px">1 m/s = 3.6 km/h，因为 1 小时 3600 秒、1 公里 1000 米。把 100 km/h 写成 100 m/s 会高估 3.6 倍，这是最常见的量级错。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">节与英里每小时是另外两套</h3>
+<p style="margin:0 0 10px">1 节约 1.852 km/h，1 mph 约 1.609 km/h。航海、航空和部分国家的限速用不同单位，比较数值前先统一到同一套，别直接比数字大小。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">风速与车速不要混用口径</h3>
+<p style="margin:0 0 10px">同样是「每小时多少」，阵风、平均风速、限速的采样与统计方式不同。页面只做单位换算，不做物理含义上的等价，引用到报告里要写清原始单位。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">先确认原始单位里的「每」是什么</h3>
+<p style="margin:0 0 10px">km/h、m/s、mph、节都是速度，但采样与统计口径可能不同：阵风是瞬时值、平均风速是时段值、限速是法规值。页面只做单位数值换算，不把这些含义等价起来。引用到报告里保留原始单位与说明，比只写一个换算后的数字安全。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">复合单位要连分母一起换</h3>
+<p style="margin:0 0 10px">km/h 转 m/s 是 ×1000÷3600 ≈ ÷3.6；只把公里换成米而把小时留着，得到的是 m/h，数值差 3600 倍。加速度、流量这类带平方或立方的换算，因子还要跟着平方或立方。页面按整条单位逐级处理，手动算时最容易漏的就是分母那一步。</p>
+<p style="margin:0 0 10px">仪表显示 km/h、气象报告用 m/s、航海用节，三套数字放同一张图里比大小没有意义。先把所有值统一到一套单位并标出来源，再画曲线；换算后的数字保留一位小数即可，多写几位并不会更准。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">速度换算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">速度换算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 m/s</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">3.6 km/h</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">100 km/h</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 27.8 m/s</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">换算因子</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">3.6</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

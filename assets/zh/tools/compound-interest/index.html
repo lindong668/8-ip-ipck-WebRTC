@@ -122,6 +122,41 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">复利计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">复利频率</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">10 年后余额</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>按月</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 16,470</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>按年</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 16,289</td></tr></tbody></table></div>
 </div>
 </section>
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">复利期数比年利率更容易填错</h3>
+<p style="margin:0 0 10px">年利率 6%、每月计息、存 10 年，期数是 120，每期利率是 0.5%，不是把 6% 直接乘 10。本页按「每期利率 = 年利率 ÷ 每年期数」计算，年利率不变而计息频率变高，终值会变大但不会线性翻倍。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">定期追加投入要单独算，不能混进本金</h3>
+<p style="margin:0 0 10px">每期追加的款项各自只从投入那期开始计息，所以追加总额不等于「追加 × 期数」那么简单地再乘一次复利。页面把初始本金与每期追加分开累计，改追加金额时前期已产生的利息不会跟着重算。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">名义利率与实际年化不是一回事</h3>
+<p style="margin:0 0 10px">6% 名义年利率按月复利，实际年化约 6.17%。比较两款产品时用实际年化才有意义；另外本页不含税、不含通胀、不含提前支取罚息，输出是数学结果不是收益承诺。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">复利计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">复利计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">6% / 月计息 / 10 年</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">120 期，每期 0.5%</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">按年计息</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">10 期，每期 6%</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">频率提高</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">终值升，非线性</td></tr>
+</tbody></table></div></div>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">复利期数比年利率更容易填错</h3>
+<p style="margin:0 0 10px">年利率 6%、每月计息、存 10 年，期数是 120，每期利率是 0.5%，不是把 6% 直接乘 10。本页按「每期利率 = 年利率 ÷ 每年期数」计算，年利率不变而计息频率变高，终值会变大但不会线性翻倍。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">定期追加投入要单独算，不能混进本金</h3>
+<p style="margin:0 0 10px">每期追加的款项各自只从投入那期开始计息，所以追加总额不等于「追加 × 期数」那么简单地再乘一次复利。页面把初始本金与每期追加分开累计，改追加金额时前期已产生的利息不会跟着重算。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">名义利率与实际年化不是一回事</h3>
+<p style="margin:0 0 10px">6% 名义年利率按月复利，实际年化约 6.17%。比较两款产品时用实际年化才有意义；另外本页不含税、不含通胀、不含提前支取罚息，输出是数学结果不是收益承诺。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">计息频率改变的是指数，不是利率本身</h3>
+<p style="margin:0 0 10px">年利率 6% 按月复利，每期 0.5%、共 12 期，一年增长约 6.17%；按年复利就是 6%。期数进入指数位置，所以期限越长，频率差异被放得越大：10 年期两者终值差距会比 1 年期明显得多。比较产品时把「名义利率」「计息频率」「实际年化」三项分开记，别只比一个百分数。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">追加投入的时点会改变它吃到多少利息</h3>
+<p style="margin:0 0 10px">同样每年追加一笔，年初投入比年末投入多吃一整年的复利。页面按你选的时点逐期累加，改一次时点整条曲线都会平移。若你的实际现金流是季度或不定期，最好拆成几段分别算再相加，硬套「每期固定追加」会高估或低估末期的余额。</p>
+<p style="margin:0 0 10px">页面不建模税费、通胀与提前支取罚息，所以终值是「钱一直放在里面不动」的数学结果。真实产品还常有起息日、计息天数约定和最低余额要求，比较两款时把这些条件列成同一张表，比只比终值数字更能看出差别。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">复利计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">复利计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">6% / 月计息 / 10 年</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">120 期，每期 0.5%</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">按年计息</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">10 期，每期 6%</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">频率提高</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">终值升，非线性</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

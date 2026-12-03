@@ -114,6 +114,41 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">抛硬币：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">次数</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">看到的内容</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 次</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>单面 + 时间</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>20 次</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>序列 + 12/8 分布</td></tr></tbody></table></div>
 </div>
 </section>
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">单次结果与长期频率是两件事</h3>
+<p style="margin:0 0 10px">抛一次要么正面要么反面，各 0.5；连抛 10 次全正面的概率约 0.001，但它在已经发生之后并不影响第 11 次的 0.5。页面按次展示结果，不会因为你连出几次正面就「平衡」下一抛。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">随机源来自浏览器，不是服务端</h3>
+<p style="margin:0 0 10px">本页用浏览器的加密随机源取值，不向服务器发送次数或结果，因此刷新页面不会带走历史，也没有可导出的「实验记录」。要做统计实验请自行记录每轮次数，页面只负责给单次或批量结果。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">批量抛掷时怎么看偏差</h3>
+<p style="margin:0 0 10px">抛 100 次得到 43 次正面并不奇怪：标准差约为 5，43 落在两个标准差之内。只有当偏差随次数增大仍不收窄，才值得怀疑随机源或取模方式，而不是先怀疑「硬币有问题」。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">抛硬币 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">抛硬币 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">单次正面</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">0.5</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">10 连正</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 0.00098</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">第 11 次</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">仍是 0.5</td></tr>
+</tbody></table></div></div>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">单次结果与长期频率是两件事</h3>
+<p style="margin:0 0 10px">抛一次要么正面要么反面，各 0.5；连抛 10 次全正面的概率约 0.001，但它在已经发生之后并不影响第 11 次的 0.5。页面按次展示结果，不会因为你连出几次正面就「平衡」下一抛。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">随机源来自浏览器，不是服务端</h3>
+<p style="margin:0 0 10px">本页用浏览器的加密随机源取值，不向服务器发送次数或结果，因此刷新页面不会带走历史，也没有可导出的「实验记录」。要做统计实验请自行记录每轮次数，页面只负责给单次或批量结果。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">批量抛掷时怎么看偏差</h3>
+<p style="margin:0 0 10px">抛 100 次得到 43 次正面并不奇怪：标准差约为 5，43 落在两个标准差之内。只有当偏差随次数增大仍不收窄，才值得怀疑随机源或取模方式，而不是先怀疑「硬币有问题」。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">「连出五次正面」不提高下一次反面的概率</h3>
+<p style="margin:0 0 10px">独立事件没有记忆，第 6 次仍是 0.5。人们常把「该轮到反面了」当成规律，这叫赌徒谬误；真正会变的只有在你事先怀疑硬币本身不均匀、并用观察去更新这个怀疑的时候。页面按均匀随机源给结果，不引入任何补偿，所以短串里出现连续同一面是正常的。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">要检验偏差，先固定次数再看比例</h3>
+<p style="margin:0 0 10px">抛 20 次得到 14 次正面，离 10 次的期望差 4，而 20 次的标准差约 2.24，这已经接近两个标准差边缘，仍不算强证据。把次数提到 1000 次，比例若稳定停在 0.55 附近才值得怀疑随机源。做这类实验要事先定好抛多少次、按什么规则判，不能边抛边看、觉得差不多就停。</p>
+<p style="margin:0 0 10px">抛掷结果不写入浏览器存储，刷新即消失，所以「刚才是不是连出五次」无法从页面回溯。要做可公示范的随机抽样，先把次数和判定规则写下来再开始抛，别等结果出来后再挑一个看起来好看的说法。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">抛硬币 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">抛硬币 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">单次正面</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">0.5</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">10 连正</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 0.00098</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">第 11 次</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">仍是 0.5</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

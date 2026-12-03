@@ -109,6 +109,41 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">数据存储单位换算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">单位</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">折合字节</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 KiB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1,024 B</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 KB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1,000 B</td></tr></tbody></table></div>
 </div>
 </section>
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">1024 与 1000 是两套口径</h3>
+<p style="margin:0 0 10px">内存、文件系统常用二进制单位（1 KiB = 1024 B），硬盘厂商标称和部分网络计费用十进制（1 kB = 1000 B）。1 TB 的盘在系统里显示约 931 GiB，差的就是这两套换算，不是容量缩水。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">位与字节差 8 倍</h3>
+<p style="margin:0 0 10px">宽带 100 Mbps 是每秒 100 兆**位**，理论下载约 12.5 MB/s。把 Mb 当 MB 会算出八倍的预期，这是「网速不达标」投诉里最常见的一处误读。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">大数值注意浮点精度</h3>
+<p style="margin:0 0 10px">PB、EB 级别的换算连乘多次后，普通浮点数可能出现末位误差。页面按单位逐级换算并保留可读位数；如果你要拿结果做计费或对账，请回到原始字节数做整数运算。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数据存储单位换算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数据存储单位换算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 KiB</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1024 B</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 kB</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1000 B</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 TB 标称</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 931 GiB</td></tr>
+</tbody></table></div></div>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">1024 与 1000 是两套口径</h3>
+<p style="margin:0 0 10px">内存、文件系统常用二进制单位（1 KiB = 1024 B），硬盘厂商标称和部分网络计费用十进制（1 kB = 1000 B）。1 TB 的盘在系统里显示约 931 GiB，差的就是这两套换算，不是容量缩水。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">位与字节差 8 倍</h3>
+<p style="margin:0 0 10px">宽带 100 Mbps 是每秒 100 兆**位**，理论下载约 12.5 MB/s。把 Mb 当 MB 会算出八倍的预期，这是「网速不达标」投诉里最常见的一处误读。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">大数值注意浮点精度</h3>
+<p style="margin:0 0 10px">PB、EB 级别的换算连乘多次后，普通浮点数可能出现末位误差。页面按单位逐级换算并保留可读位数；如果你要拿结果做计费或对账，请回到原始字节数做整数运算。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">标称容量与系统显示容量差在进制，不在缺斤少两</h3>
+<p style="margin:0 0 10px">厂商标 1 TB 按 10^12 字节算，操作系统按 2^40 字节显示成 1 TiB，于是约等于 931 GiB。这个差值随容量增大而变大，1 GB 差约 7%，1 TB 差约 9%。看到「少了几十 G」先确认两边单位写的是 GB 还是 GiB，别急着走售后。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">传输时长要把协议开销算进去</h3>
+<p style="margin:0 0 10px">100 Mbps 的理论上限约 12.5 MB/s，但 TCP/IP 头、TLS 记录层、重传和磁盘写入都会吃掉一部分，实测常落在 10–11 MB/s。用页面换算出的「理想秒数」去承诺交付时间会偏乐观；做排期时留一成到两成余量，并把 MiB/s 与 MB/s 写清楚。</p>
+<p style="margin:0 0 10px">备份与容量规划里「1 TB」到底指 10^12 还是 2^40，合同和监控面板常常各说各话。把单位写全（TB / TiB、MB / MiB）比写「1 T」安全；对账时回到字节数做整数运算，别拿换算后的小数反复乘除。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数据存储单位换算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数据存储单位换算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 KiB</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1024 B</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 kB</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1000 B</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 TB 标称</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 931 GiB</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

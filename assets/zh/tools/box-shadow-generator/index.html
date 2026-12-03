@@ -118,6 +118,41 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">CSS 阴影生成器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">预设</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">复制到的 CSS</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>卡片轻浮起</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0 6px 18px 0 rgba(31,41,55,.25)</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>细描边</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0 0 0 2px rgba(37,99,235,.6)</td></tr></tbody></table></div>
 </div>
 </section>
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">五个值各有各的方向</h3>
+<p style="margin:0 0 10px">水平偏移为正往右、垂直偏移为正往下，模糊半径只管边缘虚化、不扩散尺寸，扩散半径才会把影子整体撑大或收小。把 blur 设成 0 会得到一个硬边矩形，这常常比「影子太淡」更像是填错了参数。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">颜色带透明度才不会盖住底下的内容</h3>
+<p style="margin:0 0 10px">用 `rgba(0,0,0,.18)` 这类带 alpha 的值，比纯黑更接近真实投影；alpha 调高会让卡片显得浮起而不是投下阴影。内阴影要加 `inset`，此时偏移方向的含义仍是「光源从哪边来」，不要和外阴影的直觉混用。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">复制出去前确认单位与前缀</h3>
+<p style="margin:0 0 10px">本页输出的是标准 `box-shadow` 声明，数值带 `px`。粘到旧项目时若目标浏览器很老，可能需要厂商前缀；多重阴影用逗号分隔，先写的那层盖在后面几层之上。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">CSS 阴影生成器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">CSS 阴影生成器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">水平偏移 +</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">影子往右</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">垂直偏移 +</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">影子往下</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">blur = 0</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">硬边，不虚化</td></tr>
+</tbody></table></div></div>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">五个值各有各的方向</h3>
+<p style="margin:0 0 10px">水平偏移为正往右、垂直偏移为正往下，模糊半径只管边缘虚化、不扩散尺寸，扩散半径才会把影子整体撑大或收小。把 blur 设成 0 会得到一个硬边矩形，这常常比「影子太淡」更像是填错了参数。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">颜色带透明度才不会盖住底下的内容</h3>
+<p style="margin:0 0 10px">用 `rgba(0,0,0,.18)` 这类带 alpha 的值，比纯黑更接近真实投影；alpha 调高会让卡片显得浮起而不是投下阴影。内阴影要加 `inset`，此时偏移方向的含义仍是「光源从哪边来」，不要和外阴影的直觉混用。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">复制出去前确认单位与前缀</h3>
+<p style="margin:0 0 10px">本页输出的是标准 `box-shadow` 声明，数值带 `px`。粘到旧项目时若目标浏览器很老，可能需要厂商前缀；多重阴影用逗号分隔，先写的那层盖在后面几层之上。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">偏移、模糊、扩散三者改的不是同一块区域</h3>
+<p style="margin:0 0 10px">偏移把整个影子平移，模糊只软化边缘，扩散在模糊之前把影子矩形整体撑大或收小。所以「影子不够明显」先调 alpha 和偏移，一味加大 blur 只会让影子糊成一片却仍贴在原处。多重阴影里第一层压在最上面，后写的层被盖住，调试时先只留一层再逐层加回来。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">内阴影与外阴影的方向直觉正好相反</h3>
+<p style="margin:0 0 10px">加 `inset` 之后，正的水平偏移看起来像光从左边打进来，而不是影子往右跑。卡片凹陷、输入框内陷常用这种写法；若同时给一个元素叠了外阴影和内阴影，先分别预览再合并，否则两层叠加会互相吃掉对比度。复制 CSS 时留意分号与逗号：`inset` 是值的一部分，不是另一个声明。</p>
+<p style="margin:0 0 10px">把生成值粘进组件库时留意单位：本页输出的是 px，若你的项目根字号或缩放方案把尺寸换算成 rem，直接照抄会让阴影在不同缩放下比例失真。多层级阴影用逗号分隔，第一层盖在最上面，改顺序比改数值更常改变观感。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">CSS 阴影生成器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">CSS 阴影生成器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">水平偏移 +</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">影子往右</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">垂直偏移 +</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">影子往下</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">blur = 0</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">硬边，不虚化</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

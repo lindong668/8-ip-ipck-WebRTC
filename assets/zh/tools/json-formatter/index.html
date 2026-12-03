@@ -111,6 +111,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">JSON 格式化与校验工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>单行对象</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>缩进结构树 + 有效标记</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>末尾逗号</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>带行列号的错误</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">缩进只改空白，不改值</h3>
+<p style="margin:0 0 10px">格式化把 `{&quot;a&quot;:1}` 展开成多行，字符串里的空格、转义和数字写法都原样保留。压缩回去时也不会把 `1.0` 改成 `1`，因为那属于改值不属排版。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">报错位置指的是「到哪一步读不下去」</h3>
+<p style="margin:0 0 10px">JSON 解析在遇到第一个非法字符时停止，所以提示的行列常常在真正错处之后：一个漏掉的尾逗号会让报错指向下一行的开头。先检查上一行末尾，再看报错行。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">键顺序不是语法的一部分</h3>
+<p style="margin:0 0 10px">对象是无需有序的，`{&quot;a&quot;:1,&quot;b&quot;:2}` 与 `{&quot;b&quot;:2,&quot;a&quot;:1}` 等价。本页按原文本顺序显示，不排序；若你的下游依赖键顺序，那是业务约定而不是 JSON 规范。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">解析报错的行列号常指向错处之后</h3>
+<p style="margin:0 0 10px">JSON 解析器读到第一个非法位置就停，所以漏写尾逗号时，报错往往落在下一行开头；注释、单引号、尾逗号这三样在标准 JSON 里都不允许。看到报错先往上翻一两行，再看提示位置，比死盯那一列更快定位。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">格式化不会替你修数据问题，只会让问题更好看见</h3>
+<p style="margin:0 0 10px">键重复、数字写成字符串、超长浮点精度丢失，这些在缩进后依然存在，只是缩进让层级和断点更明显。把格式化输出提交给下游之前，仍要按业务规则校验字段；别因为「看起来整齐了」就默认数据没问题。</p>
+<p style="margin:0 0 10px">格式化后的缩进空格也算字节，日志或接口对体积敏感时应该存压缩版、只在阅读时展开。页面两种方向都给，别把排好版的多行 JSON 直接当传输载荷发出去，那是拿带宽换 readability。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">JSON 格式化与校验工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">JSON 格式化与校验工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">格式化</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">只增删空白</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`1.0`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">保持 1.0</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">字符串内空格</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">原样保留</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

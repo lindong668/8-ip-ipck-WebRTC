@@ -110,6 +110,28 @@ var UX_LOCALE='zh-CN';(function(){try{var k='doviren-theme';var s=localStorage.g
 <h2 style="font-size:1.3rem;margin:24px 0 12px">时区转换器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">以上海为准</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">换算</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>13:00 → UTC</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>当日 05:00</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>13:00 → 纽约</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>当日 00:00</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">先定瞬间，再定显示</h3>
+<p style="margin:0 0 10px">「周五 15:00」没有时区就无法转换。页面把你输入的当地时间先按源时区定成一个瞬间，再在目标时区渲染；只改目标时区而忘了改源时区，结果会整体偏移。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">夏令时会让同一城市一年有两个偏移</h3>
+<p style="margin:0 0 10px">纽约冬令时 UTC−5、夏令时 UTC−4，固定写死 −5 会在夏季差一小时。页面按你给的日期查当天的实际偏移，跨夏令时切换日的会议尤其要核对。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">日期可能跟着跨过去</h3>
+<p style="margin:0 0 10px">东八区周五 08:00 换到 UTC−5 常变成周四晚上。转发会议邀请时把星期一起看，别只抄时刻，否则对方会按错误的那天出席。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">夏令时让同一城市一年有两个偏移</h3>
+<p style="margin:0 0 10px">纽约冬令时 UTC−5、夏令时 UTC−4，写死 −5 会在夏季整体差一小时。页面按你给的日期查当天实际偏移，切换日附近的会议尤其要逐日核对；有些地区还有半小时偏移和历史上的政策变更，别用「欧洲就是 +1」这类简化规则。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">跨日之后连星期都会变，别只抄时刻</h3>
+<p style="margin:0 0 10px">东八区周五 08:00 换到 UTC−5 常变成周四晚上。转发邀请时把星期与日期一起看，只抄时刻会让对方按错误的那天出席。页面同时给日期与时刻，复制到日历时建议直接带日期，而不是手写「晚上 7 点」。</p>
+<p style="margin:0 0 10px">会议邀请里写「UTC+8」不如写具体城市：同一偏移在不同日期可能实行不同的夏令时规则。页面按日期查实际偏移，转发时把城市名一起带上，对方才会按你指的那套规则换算。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">时区转换器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">时区转换器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">输入</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">当地时间 + 源时区</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">输出</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">目标时区当地时间</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先确认</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">源时区</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

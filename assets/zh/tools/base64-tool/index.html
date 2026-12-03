@@ -110,6 +110,41 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">Base64 编码解码工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">操作</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>编码 `Hello, world`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>SGVsbG8sIHdvcmxk</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>解码 `SGVsbG8=`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Hello</td></tr></tbody></table></div>
 </div>
 </section>
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">编码的是字节，不是字符</h3>
+<p style="margin:0 0 10px">Base64 把每 3 个字节切成 4 个 6 位组，所以 `Hello, world`（11 字节）出来是 16 个字符 `SGVsbG8sIHdvcmxk`，末尾没有 `=`：11 除以 3 余 2，按规则只补一个 `=` 位组里的 1 个填充位，这里恰好不落在末尾可见位上。中文字符要先按 UTF-8 变成多字节，编码结果会比字数长得多。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">末尾的等号不是脏数据</h3>
+<p style="margin:0 0 10px">输入字节数不是 3 的倍数时，Base64 用 `=` 补到 4 的倍数；一个 `=` 表示原数据余 2 字节，两个 `=` 表示余 1 字节。解码时删掉等号会让部分实现直接报错，粘进 URL 或 JSON 前别手贱去掉，也别把 `+` 和 `/` 当成空格或路径分隔符。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">解码失败先看这三类</h3>
+<p style="margin:0 0 10px">最常见的是把换行、全角空格一起贴进输入框；其次是字符串被截断导致长度不是 4 的倍数；再就是用了 URL 安全字符集却按标准表解。本页解码只回显解出来的文本，不猜测编码前的原始文件类型。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Base64 编码解码工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Base64 编码解码工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`Hello, world`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">SGVsbG8sIHdvcmxk</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`SGVsbG8=`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">Hello</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">每 3 字节</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">变成 4 个字符</td></tr>
+</tbody></table></div></div>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">编码的是字节，不是字符</h3>
+<p style="margin:0 0 10px">Base64 把每 3 个字节切成 4 个 6 位组，所以 `Hello, world`（11 字节）出来是 16 个字符 `SGVsbG8sIHdvcmxk`，末尾没有 `=`：11 除以 3 余 2，按规则只补一个 `=` 位组里的 1 个填充位，这里恰好不落在末尾可见位上。中文字符要先按 UTF-8 变成多字节，编码结果会比字数长得多。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">末尾的等号不是脏数据</h3>
+<p style="margin:0 0 10px">输入字节数不是 3 的倍数时，Base64 用 `=` 补到 4 的倍数；一个 `=` 表示原数据余 2 字节，两个 `=` 表示余 1 字节。解码时删掉等号会让部分实现直接报错，粘进 URL 或 JSON 前别手贱去掉，也别把 `+` 和 `/` 当成空格或路径分隔符。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">解码失败先看这三类</h3>
+<p style="margin:0 0 10px">最常见的是把换行、全角空格一起贴进输入框；其次是字符串被截断导致长度不是 4 的倍数；再就是用了 URL 安全字符集却按标准表解。本页解码只回显解出来的文本，不猜测编码前的原始文件类型。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">UTF-8 字节数决定编码长度，字数决定不了</h3>
+<p style="margin:0 0 10px">一个 ASCII 字符占 1 字节，一个常用汉字占 3 字节，一个 emoji 常占 4 字节。所以「中文」两个字编码后是 6 字节 → 8 个 Base64 字符，而不是 2 个字符。遇到「编码结果比想象中长」，先数 UTF-8 字节，别怀疑工具多补了填充。粘进邮件或配置文件时被自动折行插入换行，解码端要先去掉这些换行。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">前缀、换行与填充三处最容易被外部系统改坏</h3>
+<p style="margin:0 0 10px">Data URL 场景要在编码串前加 `data:;base64,`，而纯 Base64 字段不该带这个前缀；有些网关会把长串按 76 字符折行，标准解码器通常能忽略 CRLF，但严格实现会直接报错。末尾 `=` 被 URL 编码器再处理成 `%3D` 时，取用前要先做一次 URL 解码再交给 Base64 解码，顺序反了会解出空值。</p>
+<p style="margin:0 0 10px">同一段文本用 UTF-8 与 GBK 编码再转 Base64，得到的串完全不同，但解码回文本时若没按原编码还原就会乱码。页面按 UTF-8 处理；拿到别人给的编码串时，先问清原文的字符集，别只盯着那串字母数字猜内容。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Base64 编码解码工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Base64 编码解码工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`Hello, world`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">SGVsbG8sIHdvcmxk</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`SGVsbG8=`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">Hello</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">每 3 字节</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">变成 4 个字符</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

@@ -125,6 +125,41 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">卡路里与每日消耗计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">目标</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">每日数值</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>维持体重</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 2,124 kcal</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>每周减 0.5 kg</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 1,340 kcal</td></tr></tbody></table></div>
 </div>
 </section>
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">BMR 与 TDEE 是两步，不是同一个数</h3>
+<p style="margin:0 0 10px">先用 Mifflin-St Jeor 由性别、年龄、身高、体重算出基础代谢 BMR，再乘活动系数得到每日总消耗 TDEE。以 30 岁女性、165 cm、65 kg、轻度活动为例，BMR 约 1370 kcal，乘 1.375 后 TDEE 约 1884 kcal；把 BMR 直接当每日可摄入量会低估。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">公式里的性别项不是可忽略的小数</h3>
+<p style="margin:0 0 10px">Mifflin-St Jeor 的男性式在常数项上比女性式高 5，乘上体重、身高、年龄后，同体型男女的 BMR 会差出一百多千卡。切换性别后别沿用上一次的结果；年龄每增一岁，式中年龄项按 6.25 岁的系数往下走。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">减重缺口别直接照搬一个固定数字</h3>
+<p style="margin:0 0 10px">页面给的是估算值，不是处方。每日 500 kcal 缺口只是常见起点，实际会随体重下降、活动量变化和适应而变小；孕期、青少年、有代谢疾病的人不适用这套通用式。结果只用来做量级对照。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">卡路里与每日消耗计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">卡路里与每日消耗计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">女 30/165/65</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">BMR 约 1370 kcal</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">活动系数 1.375</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">轻度活动</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">久坐 1.2</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">系数最低一档</td></tr>
+</tbody></table></div></div>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">BMR 与 TDEE 是两步，不是同一个数</h3>
+<p style="margin:0 0 10px">先用 Mifflin-St Jeor 由性别、年龄、身高、体重算出基础代谢 BMR，再乘活动系数得到每日总消耗 TDEE。以 30 岁女性、165 cm、65 kg、轻度活动为例，BMR 约 1370 kcal，乘 1.375 后 TDEE 约 1884 kcal；把 BMR 直接当每日可摄入量会低估。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">公式里的性别项不是可忽略的小数</h3>
+<p style="margin:0 0 10px">Mifflin-St Jeor 的男性式在常数项上比女性式高 5，乘上体重、身高、年龄后，同体型男女的 BMR 会差出一百多千卡。切换性别后别沿用上一次的结果；年龄每增一岁，式中年龄项按 6.25 岁的系数往下走。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">减重缺口别直接照搬一个固定数字</h3>
+<p style="margin:0 0 10px">页面给的是估算值，不是处方。每日 500 kcal 缺口只是常见起点，实际会随体重下降、活动量变化和适应而变小；孕期、青少年、有代谢疾病的人不适用这套通用式。结果只用来做量级对照。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">活动系数描述的是整周状态，不是当天的运动</h3>
+<p style="margin:0 0 10px">1.2 是久坐、几乎无计划运动；1.375 是每周轻量运动数次；1.55 以上才对应较规律的体力活动或体力工作。把「今天跑了 5 公里」直接换成 1.725 会高估一整周。选系数时看过去一两个月的常态，而不是某一天；改了系数之后，TDEE 和后面所有减重/增重缺口都要一起重算。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">从 TDEE 到每日摄入还隔着一步取舍</h3>
+<p style="margin:0 0 10px">维持体重大致按 TDEE 吃，想减重就在它下面留缺口，想增重就在上面加余量。常见起点是每天 500 kcal，但体重下降后 BMR 会跟着变小，原来的缺口会自动收窄，所以同一份方案跑几个月后需要重新填一次当前体重。页面不记录历史，每次改参数都是一次全新估算。</p>
+<p style="margin:0 0 10px">同一份输入在两份工具里差几十千卡，多半是活动系数或公式版本不同，不算谁算错。把 BMR、系数、TDEE 三栏一起记录下来，下次复算才能对齐；只留一个「每日 1884」的数字，过两个月就查不出它是怎么来的了。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">卡路里与每日消耗计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">卡路里与每日消耗计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">女 30/165/65</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">BMR 约 1370 kcal</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">活动系数 1.375</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">轻度活动</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">久坐 1.2</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">系数最低一档</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

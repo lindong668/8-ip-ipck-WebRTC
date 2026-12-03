@@ -111,6 +111,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">UUID 生成器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数量</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 个 v4 UUID</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>5</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>5 个 v4 UUID + 版本校验</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">第 15 位固定是 4，不是随机出来的</h3>
+<p style="margin:0 0 10px">v4 的值形如 `xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx`，第 13 位十六进制是版本号 4，第四组首位是变体位（8/9/a/b）。看到第 15 位不是 4，说明这不是 v4 或已被改动。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">它是标识符，不是密钥</h3>
+<p style="margin:0 0 10px">v4 由浏览器加密随机源生成，目的是不碰撞，不是不可预测到能当口令用。需要抗猜测的令牌请用专门的密钥派生或口令生成器，别拿 UUID 当 session secret。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">去掉连字符会改变写法，不改变值</h3>
+<p style="margin:0 0 10px">36 字符的规范形式去掉 `-` 变成 32 个十六进制字符，仍是同一个 UUID；但要求标准写法的系统会拒绝。批量生成时先确认下游要哪种形式。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">版本位与变体位不是随机数，别拿它们判断熵</h3>
+<p style="margin:0 0 10px">v4 的第 13 个十六进制位固定为 4，第四组首位落在 8/9/a/b，剩下 122 位才是随机的。看到这两处「总是不变」不代表随机源有问题，恰恰是规范格式。把这 6 个固定位也算进「随机位数」会高估可猜测难度。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">批量生成时先确认下游要哪种写法</h3>
+<p style="margin:0 0 10px">规范形式是 36 字符带四段连字符，紧凑形式是去掉连字符的 32 个十六进制字符，两者值相同但校验规则不同。数据库字段若定长 36，紧凑形式会被拒；日志系统若按 32 位索引，带连字符又对不上。批量导出前用一两条样本先跑通写入链路。</p>
+<p style="margin:0 0 10px">按 UUID 排序不等于按生成时间排序：v4 没有时间序，拿它当数据库主键做范围扫描，插入顺序和索引局部性都不理想。需要时间有序的标识请另选方案，页面只按 v4 规范生成。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">UUID 生成器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">UUID 生成器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">第 13 个十六进制位</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">固定 4</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">变体位</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">8 / 9 / a / b</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">随机位</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">122 bit</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

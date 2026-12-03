@@ -1,0 +1,7 @@
+# 可选：仅当你是用 wrangler CLI 部署时才把下面这段追加到 wrangler.toml 末尾。
+# 本包默认不加，因为你当前是 Git → Workers Builds，域在 CF 后台绑定（见截图那一页），
+# 后台点「+ 添加域名」更直接，也不会和 Builds 的配置打架。
+# 两种方式二选一，不要同时做（会提示 hostname 已存在）。
+[[routes]]
+pattern = "www.hub.piccalc.com"
+custom_domain = true

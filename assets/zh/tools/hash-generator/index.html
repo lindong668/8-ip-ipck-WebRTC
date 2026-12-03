@@ -106,6 +106,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">哈希值生成器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">文本</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">SHA-256</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>hello</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2cf24dba…b9824</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>（空字符串）</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>e3b0c442…b855</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">哈希不是加密，没有「解回去」</h3>
+<p style="margin:0 0 10px">SHA-256 把任意长度输入压成 256 位定长串，同样的输入永远得到同样的输出，但过程不可逆。页面只做正向计算，不提供解密；想验证一致性就对两份文本分别求哈希再比对。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">MD5 与 SHA-1 只适合校验，不适合防碰撞</h3>
+<p style="margin:0 0 10px">这两个算法已有公开的碰撞构造方法，用来核对下载文件是否传输完整尚可，用来做口令存储或签名就不合适。页面保留它们是为了兼容旧数据，不推荐新项目选用。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">改一个标点，整串都会变</h3>
+<p style="margin:0 0 10px">雪崩效应让 `Hello` 与 `Hello.` 的输出毫无相似之处。复制时带进一个不可见空格也会对不上；若要比对，先确认两端都没有 BOM、换行和全角空格。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">选算法之前先想清楚要防的是哪种情况</h3>
+<p style="margin:0 0 10px">核对下载文件是否被改动，用 SHA-256 足够；存口令需要带盐的慢哈希，不是通用摘要；做数字签名要用密钥体系，光有哈希值证明不了来源。页面提供多种算法只是为了兼容旧数据，选错算法比算错值更难在事后发现。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">比对哈希时最容易输在不可见字符上</h3>
+<p style="margin:0 0 10px">复制时带的 BOM、尾部换行、全角空格都会进入输入字节，导致两串明明「看起来一样」却对不上。稳妥做法是把两端文本先存成文件再分别求哈希，而不是从网页里框选复制。若必须手贴，先去掉首尾空白，并确认没有把整个 JSON 对象的引号一起贴进来。</p>
+<p style="margin:0 0 10px">同一份文件在 Windows 与 Linux 上求哈希不一致，常见原因是换行符被版本控制自动转换了，不是算法有问题。比对前先固定文件的字节内容，必要时按二进制模式读取，别拿「文本内容看起来一样」当依据。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">哈希值生成器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">哈希值生成器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">SHA-256</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">256 位 / 64 个十六进制字符</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">同输入</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">同输出</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">反向</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">不可解</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

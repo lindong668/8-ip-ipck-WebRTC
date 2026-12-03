@@ -116,6 +116,41 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">颜色转换器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">转换结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>#2563EB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>rgb(37, 99, 235)</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>#2563EB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>hsl(221, 83%, 53%)</td></tr></tbody></table></div>
 </div>
 </section>
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">HEX、RGB、HSL 描述的是同一个颜色</h3>
+<p style="margin:0 0 10px">`#143a31` 拆成 14 / 3a / 31，即 RGB(20, 58, 49)；转 HSL 时先找三通道最大最小值，算出明度与饱和度，再按最大值落在哪个通道决定色相扇区。同一颜色在不同记法下数值看着差很多，但渲染结果一致。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">透明度要单独一路处理</h3>
+<p style="margin:0 0 10px">8 位 HEX 的最后两位是 alpha，`#143a3180` 的 `80` 是 128/255，约 0.5；用 `rgba()` 时同样的透明度写成小数。把 8 位值按 6 位解析会丢掉透明度，看起来像「颜色变错了」。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">舍入会让来回转换差 1</h3>
+<p style="margin:0 0 10px">RGB 都是整数，HSL 常带小数；转一圈再回来，某个通道可能差 1。这是舍入不是错误。若你要把结果写进 CSS 变量或设计稿标注，建议固定一种记法，别在两种记法之间反复来回存。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">颜色转换器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">颜色转换器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`#143a31`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">rgb(20, 58, 49)</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">3 位简写</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`#abc` = `#aabbcc`</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">HSL 色相</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">0–360 度</td></tr>
+</tbody></table></div></div>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">HEX、RGB、HSL 描述的是同一个颜色</h3>
+<p style="margin:0 0 10px">`#143a31` 拆成 14 / 3a / 31，即 RGB(20, 58, 49)；转 HSL 时先找三通道最大最小值，算出明度与饱和度，再按最大值落在哪个通道决定色相扇区。同一颜色在不同记法下数值看着差很多，但渲染结果一致。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">透明度要单独一路处理</h3>
+<p style="margin:0 0 10px">8 位 HEX 的最后两位是 alpha，`#143a3180` 的 `80` 是 128/255，约 0.5；用 `rgba()` 时同样的透明度写成小数。把 8 位值按 6 位解析会丢掉透明度，看起来像「颜色变错了」。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">舍入会让来回转换差 1</h3>
+<p style="margin:0 0 10px">RGB 都是整数，HSL 常带小数；转一圈再回来，某个通道可能差 1。这是舍入不是错误。若你要把结果写进 CSS 变量或设计稿标注，建议固定一种记法，别在两种记法之间反复来回存。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">色相环上 0 度和 360 度是同一个方向</h3>
+<p style="margin:0 0 10px">HSL/HSV 的色相是角度，0 与 360 都指红；饱和度为零时色相其实没有意义，此时把 H 从 0 改到 200 颜色仍是同一个灰。转换工具会把 H 保留成原值，所以两个看起来一样的灰可能带着完全不同的 H 数字，把它们写进设计规范前先统一。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">同一十六进制值在不同色彩空间里不是同一颜色</h3>
+<p style="margin:0 0 10px">本页按 sRGB 处理，这是网页的默认空间。设计软件若切到 Display P3，同样写 `#143a31` 在广色域屏上会更浓；把它交给原生 App 或印刷流程时还得带色彩配置。转换结果用于 CSS 没问题，跨平台交付时要额外写清色彩空间，否则「颜色对不上」查不到根因。</p>
+<p style="margin:0 0 10px">把颜色写进设计变量时，别在 HEX、RGB、HSL 之间来回存两份：两份一旦不同步，改色时只改一处就会出现「按钮变了但描边没变」。选定一种作为唯一来源，需要另一种记法时由构建脚本现算，而不是手工维护两套数值。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">颜色转换器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">颜色转换器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`#143a31`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">rgb(20, 58, 49)</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">3 位简写</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`#abc` = `#aabbcc`</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">HSL 色相</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">0–360 度</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

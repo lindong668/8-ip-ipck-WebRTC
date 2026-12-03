@@ -120,6 +120,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">工时计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">班次</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">工时</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>09–12 + 13–18</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>在岗 8:00</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>无薪 0:30</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>计薪 7:30</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">跨午夜的班次不能直接用结束减开始</h3>
+<p style="margin:0 0 10px">22:00 到次日 06:00 是 8 小时，直接相减会得到负数。页面按「结束时刻小于开始则加 24 小时」处理；若一班超过 24 小时，需要拆成两天分别填。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">午休扣除要落在班次内</h3>
+<p style="margin:0 0 10px">扣 1 小时午休只对确实跨过午休时段的班次生效。把 1 小时从夜班或短班里也扣掉，周合计会少算；先确认每段是否真的含休息。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">加班规则不是页面能定的</h3>
+<p style="margin:0 0 10px">超过 8 小时算加班、周末倍率、调休折算都取决于公司制度与当地法规。本页只累计时长，倍率与工资换算请按实际规则另行处理。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">跨午夜要加 24 小时，跨多天要拆开填</h3>
+<p style="margin:0 0 10px">22:00 到次日 06:00 是 8 小时，直接相减得到负数；页面按结束时刻小于开始则补 24 小时处理。若一个班次超过 24 小时，或中间跨了两天，就拆成两段分别录入再相加，硬塞进一行会绕不回来。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">扣除项只对确实含休息的班次生效</h3>
+<p style="margin:0 0 10px">午休 1 小时要从跨过午休时段的班次里扣，夜班或三小时短班照扣会让周合计少算。页面按每段是否落在休息区间判断；加班倍率、周末规则、调休折算属于公司制度，本页只累计时长，不替你套倍率。</p>
+<p style="margin:0 0 10px">跨午夜那一段若还跨了夏令时切换日，按钟表读数算出的时长会与真实经过时间差一小时。考勤以打卡系统记录为准；本页按钟表时刻计算，不读夏令时规则。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">工时计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">工时计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">22:00 → 06:00</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">8 小时</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">负差</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">加 24 小时</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">超 24 小时</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">拆两天</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

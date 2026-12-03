@@ -107,6 +107,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">JWT 解析工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">部分</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">显示为</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Header</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>alg / typ 的 JSON</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Payload</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>声明 + exp 状态</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">只拆三段，不验证签名</h3>
+<p style="margin:0 0 10px">JWT 是 header.payload.signature 三段 Base64URL。本页把前两段解出来给你看，第三段不校验——解码成功不代表令牌可信，签名要用服务端密钥或公钥验。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">Payload 只是 Base64，不是加密</h3>
+<p style="margin:0 0 10px">`exp`、`sub`、`iat` 任何人都能读出来，别把口令或敏感资料放进去。看到 `exp` 是 10 位数字时那是 Unix 秒，不是毫秒，直接当毫秒比会得出「早已过期」。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">URL 安全字符集与标准 Base64 不同</h3>
+<p style="margin:0 0 10px">JWT 用 `-` 替代 `+`、`_` 替代 `/`，并去掉末尾 `=`。按标准 Base64 表去解会失败或解出乱码；粘的时候也别把换行带进来。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">解码通过只说明格式对，不说明令牌可信</h3>
+<p style="margin:0 0 10px">前两段是 Base64URL 编码的 JSON，任何人都能改；第三段签名要用服务端密钥或公钥验证，本页不做这一步。所以看到 `&quot;admin&quot;: true` 不能当成权限依据。真要核验，把令牌交给后端或专门的验证库，页面输出只适合排查字段和过期时间。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">`exp` 用秒，别拿毫秒时间戳去比</h3>
+<p style="margin:0 0 10px">10 位数字是 Unix 秒，13 位是毫秒。把 `exp` 直接和 JavaScript 的 `Date.now()` 比，会得出「全部早已过期」；正确做法是先乘 1000 或直接除 1000 对齐量级。`nbf`、`iat` 同样按秒，且允许一点时钟偏差，边界附近别按整秒硬判。</p>
+<p style="margin:0 0 10px">Bearer 令牌粘进来时若连 `Bearer ` 前缀一起带上，三段拆分就会错位，页面会提示格式不对。只贴点号分隔的那三段；另外别把生产环境的有效令牌贴到任何在线工具里排查，用测试签发的样本更稳妥。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">JWT 解析工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">JWT 解析工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">第 1 段</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">header / 算法</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">第 2 段</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">payload / 声明</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">第 3 段</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">签名，本页不验</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

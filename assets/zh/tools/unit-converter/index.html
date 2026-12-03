@@ -112,6 +112,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">单位换算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">原值</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">换算</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 英里</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1.609344 公里</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 英寸</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2.54 厘米</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">同类才能换算，量纲要对齐</h3>
+<p style="margin:0 0 10px">长度换长度、质量换质量；把 kg 换成 cm 没有意义。页面按类别分组，跨类别的数值即使数字相同也不等价。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">精确定义与近似值要分清</h3>
+<p style="margin:0 0 10px">1 in 精确等于 2.54 cm，1 lb 精确等于 0.45359237 kg；而「1 杯 = 240 mL」是习惯值，不同国家不同。页面对精确常数用定义值，对习惯单位标注意口径。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">复合单位要逐次换，不能只换一个</h3>
+<p style="margin:0 0 10px">km/h 换 mph 要同时换长度和时间；只把 km 换成 mile 而把 /h 留着，得到的是 mile/h 而不是 mph 的正确数值。面积、体积的换算因子还要平方或立方。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">精确常数与习惯单位要分开对待</h3>
+<p style="margin:0 0 10px">1 in = 2.54 cm、1 lb = 0.45359237 kg 是定义值；「1 杯 = 240 mL」在不同国家、不同食谱里并不唯一。页面对前者用精确值、对后者标注为习惯口径。做计费、配方或实验记录时，把依据写进备注，别只留一个换算后的数字。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">面积、体积的换算因子要平方或立方</h3>
+<p style="margin:0 0 10px">1 m = 100 cm，但 1 m² = 10 000 cm²、1 m³ = 1 000 000 cm³。只把长度因子乘一次，是复合单位换算里最隐蔽的错。速度和密度这类带分母的单位，还要把分母那一侧一起换；手动算时把单位写成式子再约分，比心算稳。</p>
+<p style="margin:0 0 10px">把「1 亩」「1 坪」「1 英亩」这类地域性单位混进同一张表，要先写清是哪个地区的定义。页面覆盖的是通用公制与英制，遇到地方单位请另查当地法定换算值，别拿近似值当依据。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">单位换算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">单位换算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">长度</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">m / ft / in</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">质量</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">kg / lb</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">跨量纲</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">不允许</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

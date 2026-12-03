@@ -118,6 +118,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">成绩计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">分项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">最终成绩</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>85/90/78 按 30/30/40</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>83.7%</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>等权</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>84.3%</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">百分制转等级先看区间是否含端点</h3>
+<p style="margin:0 0 10px">90 分以上是 A 还是 89.5 四舍五入后算 A，各校不同。页面按你填的分界逐段判断，闭开区间写反会让刚好压线的那批人整体掉一档。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">加权总分与平均分是两种输出</h3>
+<p style="margin:0 0 10px">平时 30%、期末 70% 时，期末多考 10 分只带来 7 分的总分变化。页面同时给「按权重合成的总分」和「简单平均」，别把后者当成最终成绩提交。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">缺考项不能当 0 分直接算</h3>
+<p style="margin:0 0 10px">未计入成绩的项目应该从权重里剔除并重新归一化，否则一次缺考会把总成绩压到和实际完全不同的水平。检查权重之和是否为 100%，再核对缺考项。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">权重之和不等于 100% 时，先归一化再算</h3>
+<p style="margin:0 0 10px">平时 30、期中 30、期末 50，加起来 110，直接乘会把总分抬到 110 分制。要么把权重改到合计 100，要么按 30/110、30/110、50/110 归一化。页面会提示权重和异常，但最终按哪种口径处理仍要按课程大纲来。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">「还差多少分才能到目标」是另一道方程</h3>
+<p style="margin:0 0 10px">已知平时与期中成绩、期末权重，求期末至少考多少才能总评 90，是把总分方程倒过来解。页面给的是正向合成；要倒推目标分，先固定已确定的几项，再看剩下那一项的权重够不够把缺口补上——若权重太小，即使满分也到不了，这时该调整的是预期而不是复习计划。</p>
+<p style="margin:0 0 10px">「目标总分 90」在期末权重只有 20% 时可能根本达不到，倒推出来的期末需要考 130 分就是这种情况。先算可达性再定复习强度，比埋头按一个不可能的目标排计划有用；页面给正向合成，倒推时把权重单独列出来看。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">成绩计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">成绩计算器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">90 及以上</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">常见 A 起点</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">89.5</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">看是否四舍五入</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">端点</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先确认含不含</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

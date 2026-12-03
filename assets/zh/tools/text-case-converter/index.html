@@ -113,6 +113,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">英文大小写转换工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">形式</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">`hello WORLD` 变为</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>标题式</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Hello World</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>全大写</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>HELLO WORLD</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">全角与半角不是大小写问题</h3>
+<p style="margin:0 0 10px">ＡＢＣ 转小写仍是全角，普通 `toLowerCase()` 不会把它变成 abc。中文混排文本里先做全半角归一，再做大小写，顺序反了会出现半截全角。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">标题式大小写对专有名词不可靠</h3>
+<p style="margin:0 0 10px">`iPhone`、`eBay`、`McDonald` 按通用规则会被改坏；`API` 也可能被写成 `Api`。页面给的是机械规则，品牌名和缩写要人工复核一遍。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">驼峰与下划线互转要处理数字边界</h3>
+<p style="margin:0 0 10px">`user_id_2` 转驼峰是 `userId2` 还是 `userId_2`，取决于你对数字段的定义。批量改字段名之前先拿几条真实样本试跑，别直接全量替换。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">全半角归一要排在大小写转换之前</h3>
+<p style="margin:0 0 10px">全角 ＡＢＣ 不受 `toLowerCase()` 影响，先转大小写再归一，会出现半截全角半截半角。中文混排文本还常带全角标点与不间断空格，批量处理前先跑一遍字符归一，再决定大小写规则。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">机械规则对品牌名与缩写不可靠</h3>
+<p style="margin:0 0 10px">`iPhone`、`eBay`、`API` 按通用标题规则会被改坏；驼峰与下划线互转时，`user_id_2` 里的数字段怎么并也取决于你自己的约定。页面给的是一致可复现的结果，不是语义正确的结果，批量替换字段名之前先用几条真实样本试跑。</p>
+<p style="margin:0 0 10px">批量改标识符时，大小写一变可能让大小写敏感的文件系统上出现两个「同名」文件。改完先列一遍目录确认没有重复，再提交；页面只处理文本，不知道你的项目跑在哪种文件系统上。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">英文大小写转换工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">英文大小写转换工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">全角 Ａ</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">不受大小写影响</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">顺序</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先归一再转</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">中文</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">无大小写</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

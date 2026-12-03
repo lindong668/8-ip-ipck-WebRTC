@@ -116,6 +116,28 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">进制转换器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">进制</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">255 变为</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>16</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>FF</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>11111111</td></tr></tbody></table></div>
 </div>
 </section>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">2 / 8 / 10 / 16 之间不是等距跳</h3>
+<p style="margin:0 0 10px">二进制 `1010`、十进制 `10`、十六进制 `A` 是同一个数；八进制里它是 `12`。转换先统一到十进制整数再目标进制展开，别按字符逐位硬映射。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">负数与小数的表示各平台不同</h3>
+<p style="margin:0 0 10px">本页处理非负整数的进制记法。负号、小数点、补码、浮点十六进制属于另一套约定；把 `-10` 直接丢进来得到的多半不是你想要的补码。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">前导零会保留还是丢掉，看用途</h3>
+<p style="margin:0 0 10px">作为数值 `007` 和 `7` 相等，作为编号或颜色通道时前导零是有意义的。页面按数值换算输出，若你要保留固定宽度，得在结果外侧自行补零。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">先确认输入串属于哪个进制，字母才不会读错</h3>
+<p style="margin:0 0 10px">`A` 在十六进制里是 10，在十进制里根本非法；`1010` 在二进制是 10，在十进制是一千零一十。页面按你选的源进制解析，选错进制不会报错而会给出一个完全合理但毫不相关的数。粘贴前先看有没有超过该进制允许的字符。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">超过安全整数范围时，末位会开始失真</h3>
+<p style="margin:0 0 10px">浏览器里的普通数字在约 2^53 之外无法精确表示，把很长的十六进制串转成十进制整数可能末几位不对。做位运算、颜色通道、权限掩码这类用途时，建议按字符串分组处理，别先折成一个大整数；本页对超长输入给出提示，不假装结果是精确的。</p>
+<p style="margin:0 0 10px">颜色通道、权限掩码这类用途更在意固定宽度而不是数值：十进制 15 与十六进制 `0F` 等价，但后者少一位就会让颜色变掉。页面按数值换算，需要补零到固定长度时在外层补，别指望转换结果自己保留前导零。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">进制转换器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">进制转换器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`1010`₂</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">10₁₀</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`A`₁₆</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">10₁₀</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`12`₈</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">10₁₀</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

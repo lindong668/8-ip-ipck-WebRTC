@@ -113,6 +113,41 @@ Grace,admiral,45</textarea></div>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">CSV 与 JSON 互转工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2 行 2 列</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>含 2 个对象的数组</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>无表头</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>数组的数组</td></tr></tbody></table></div>
 </div>
 </section>
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">第一行当表头，还是当数据</h3>
+<p style="margin:0 0 10px">把首行当表头时，每个 JSON 对象的键来自列名；当数据是，键只能退化为列序号。同一个文件两种选法得到的数组长度会差 1，导入前先确认源文件到底有没有表头行。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">引号里的逗号不是分隔符</h3>
+<p style="margin:0 0 10px">CSV 允许用双引号包住含逗号、换行的单元格，字段内部的双引号要写成两个连续双引号。按 `split(',')` 硬切会把地址、备注这类字段切碎，页面按带引号状态的解析规则处理。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">数字、空值与布尔不会自动猜测类型</h3>
+<p style="margin:0 0 10px">默认把单元格当字符串输出，避免把 `0012` 变成 12、把空串变成 0。需要数值类型时请显式开启转换并检查前几行；JSON 里 `null`、空字符串和字符串 `&quot;null&quot;` 是三种不同值。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">CSV 与 JSON 互转工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">CSV 与 JSON 互转工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">有表头</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">键 = 列名</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">无表头</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">键 = 列序号</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">数组长度</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">可能差 1</td></tr>
+</tbody></table></div></div>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">第一行当表头，还是当数据</h3>
+<p style="margin:0 0 10px">把首行当表头时，每个 JSON 对象的键来自列名；当数据是，键只能退化为列序号。同一个文件两种选法得到的数组长度会差 1，导入前先确认源文件到底有没有表头行。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">引号里的逗号不是分隔符</h3>
+<p style="margin:0 0 10px">CSV 允许用双引号包住含逗号、换行的单元格，字段内部的双引号要写成两个连续双引号。按 `split(',')` 硬切会把地址、备注这类字段切碎，页面按带引号状态的解析规则处理。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">数字、空值与布尔不会自动猜测类型</h3>
+<p style="margin:0 0 10px">默认把单元格当字符串输出，避免把 `0012` 变成 12、把空串变成 0。需要数值类型时请显式开启转换并检查前几行；JSON 里 `null`、空字符串和字符串 `&quot;null&quot;` 是三种不同值。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">编码和分隔符比字段类型更早决定成败</h3>
+<p style="margin:0 0 10px">源文件是 GBK 还是 UTF-8、分隔符是逗号还是分号、有没有 BOM，这三项错了后面全错。中文 Excel 另存常得到 GBK 且带 BOM，直接按 UTF-8 读会整列乱码；欧洲地区导出的 CSV 常用分号。转换前先用纯文本看一眼首行，再决定参数，别一上来就点转换。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">导出成 JSON 之后，原来的表格语义会丢一部分</h3>
+<p style="margin:0 0 10px">CSV 只有单元格，没有「这一列是整数」「这一列可为空」的声明。转成对象数组时，所有值默认按字符串保留，正是为了避免把编号、邮编、手机号改坏。若下游明确要求数值或布尔，请在导入目标系统那一步做类型转换，并保留一份原始 CSV 便于回溯。</p>
+<p style="margin:0 0 10px">列名里带空格、点号或中文时，转成 JSON 键之后下游未必能直接用点语法访问。若目标是某个固定接口，先按接口要求的字段名把表头改好再转换，比转完再写一层字段映射省事，也少一处出错的地方。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">CSV 与 JSON 互转工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">CSV 与 JSON 互转工具 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">有表头</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">键 = 列名</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">无表头</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">键 = 列序号</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">数组长度</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">可能差 1</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

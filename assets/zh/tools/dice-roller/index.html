@@ -115,6 +115,41 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">骰子模拟器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">掷法</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1d6</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1–6 之间的一个数</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>3d6</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>三个数 + 总和 8</td></tr></tbody></table></div>
 </div>
 </section>
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">多个骰子的和不是均匀分布</h3>
+<p style="margin:0 0 10px">两个六面骰掷出 7 的组合有 6 种，掷出 2 只有 1 种，所以 7 的概率是 6/36，2 是 1/36。页面逐颗给点数再求和，别拿「每面 1/6」去推总和的分布。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">面数写法决定取值区间</h3>
+<p style="margin:0 0 10px">d6 是 1–6，d20 是 1–20，不存在 0 点。若某套规则用 0 起始的骰子，那是另一套记号，直接套用会让最小值偏 1。批量掷骰时结果按次列出，不合并成频率表。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">结果不上传，也不做「保底」</h3>
+<p style="margin:0 0 10px">本页用浏览器加密随机源，没有服务端记录，也没有为了避免连出低点而做的补偿。要做桌游模拟请自己记录轮次；页面不提供可复现的随机种子。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">骰子模拟器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">骰子模拟器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">2d6 和为 7</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">6/36</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">2d6 和为 2</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1/36</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">单颗 d6</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">每面 1/6</td></tr>
+</tbody></table></div></div>
+
+
+<!-- ZH_DEPTH_BEGIN -->
+<div class="zh-depth" style="margin-top:22px">
+<h3 style="font-size:1.05rem;margin:18px 0 6px">多个骰子的和不是均匀分布</h3>
+<p style="margin:0 0 10px">两个六面骰掷出 7 的组合有 6 种，掷出 2 只有 1 种，所以 7 的概率是 6/36，2 是 1/36。页面逐颗给点数再求和，别拿「每面 1/6」去推总和的分布。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">面数写法决定取值区间</h3>
+<p style="margin:0 0 10px">d6 是 1–6，d20 是 1–20，不存在 0 点。若某套规则用 0 起始的骰子，那是另一套记号，直接套用会让最小值偏 1。批量掷骰时结果按次列出，不合并成频率表。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">结果不上传，也不做「保底」</h3>
+<p style="margin:0 0 10px">本页用浏览器加密随机源，没有服务端记录，也没有为了避免连出低点而做的补偿。要做桌游模拟请自己记录轮次；页面不提供可复现的随机种子。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">骰子面数与记号写法要在规则书里对齐</h3>
+<p style="margin:0 0 10px">`3d6+2` 表示三颗六面骰求和再加 2，取值范围 5 到 20；`d66` 在某些规则里不是六面骰而是两位六进制数位。页面按你填的颗数与面数逐颗取值，不会解释这些约定。把结果用于跑团或抽样前，先确认记号含义，别让「多了一颗」悄悄改变分布。</p>
+<h3 style="font-size:1.05rem;margin:18px 0 6px">批量结果的波动要按次数判断，不是按眼看</h3>
+<p style="margin:0 0 10px">掷 60 次 d6，每个面期望出现 10 次，标准差约 2.9，某面出现 6 次或 14 次都在常见范围内。只有把次数提到几百次、偏差仍不收窄，才值得怀疑随机源或取模是否偏了。页面按次列出点数，不生成频率表，做统计请自行把结果导出累计。</p>
+<p style="margin:0 0 10px">页面不给随机种子，所以同一串点数无法复现。跑团或教学演示若需要「再演示一次刚才那轮」，得把结果整段复制下来，而不是指望重新掷一遍得到同样的序列。</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">骰子模拟器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">骰子模拟器 · 取值</th></tr></thead><tbody>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">2d6 和为 7</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">6/36</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">2d6 和为 2</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1/36</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">单颗 d6</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">每面 1/6</td></tr>
+</tbody></table></div></div>
+<!-- ZH_DEPTH_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>
