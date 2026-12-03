@@ -71,7 +71,7 @@ const CONFIG = {
   adsSlotInline: '',
   // 联系页与隐私页展示的邮箱：已与 1 号站 PicCalc 在用的对外联系邮箱一致。
   // 如需更换，只改这一行。
-  contactEmail: 'support@piccalc.com',
+  contactEmail: 'akk@dds.lxi.be',
   defaultLang: 'en',
   lastmod: '2026-11-21'
 };

@@ -12,8 +12,8 @@ def ck(name,ok,detail=''):
 # A. BUILD_ID 必须与本版一致，且 /version.txt 不再写死旧值
 idx=(S/'src'/'index.js').read_text(encoding='utf-8')
 hdl=(S/'src'/'ipck-handler.js').read_text(encoding='utf-8')
-bid='HUB-V133-20261203'
-ck('A1 BUILD_ID 三处一致', idx.count(bid)>=1 and hdl.count(bid)>=1 and 'HUB-V128' not in idx+hdl and 'HUB-V131' not in idx+hdl and 'HUB-V132' not in idx+hdl and 'HUB-V128' not in idx+hdl)
+bid='HUB-V134-20261203'
+ck('A1 BUILD_ID 三处一致', idx.count(bid)>=1 and hdl.count(bid)>=1 and 'HUB-V128' not in idx+hdl and 'HUB-V131' not in idx+hdl and 'HUB-V132' not in idx+hdl and 'HUB-V133' not in idx+hdl and 'HUB-V128' not in idx+hdl)
 ck('A2 /version.txt no-store', "p === '/version.txt'" in idx and "'Cache-Control': 'no-store'" in idx)
 ck('A3 /version.txt 动态读 geo meta', '/geo/meta.json' in idx and 'GEO_ROWS=' in idx)
 
@@ -48,9 +48,17 @@ for f in sorted(A.rglob('*.html')):
                 if isinstance(o,dict) and o.get('url') and cm and o['url'].rstrip('/')!=cm.group(1).rstrip('/'):
                     bad.append(r)
         except:pass
-    if ('akk'+'@') in t:akk.append(r)
+    if ('support'+'@piccalc.com') in t or ('yokok8'+'@outlook.com') in t:akk.append(r)
 ck('D1 LD url === canonical', len(bad)==0, bad[:5])
-ck('D2 旧邮箱清零', len(akk)==0, akk[:5])
+# D2：站长硬口径——全站唯一联系邮箱 akk@dds.lxi.be，旧占位邮箱一律不得出现
+alltext=''
+for pat in ('src/**/*.js','assets/**/*.js','assets/**/*.html','_DEPLOY/**/*','_VERIFY/**/*','tools/**/*'):
+    for f in S.glob(pat):
+        if f.is_file() and f.suffix.lower() in ('.js','.html','.md','.txt','.csv','.py','.mjs','.cjs','.json','.toml','.yml'):
+            try: alltext+=f.read_text(encoding='utf-8')
+            except Exception: pass
+ck('D2 联系邮箱统一 akk@dds.lxi.be', len(akk)==0 and ('support'+'@piccalc.com') not in alltext and ('yokok8'+'@outlook.com') not in alltext and alltext.count('akk@dds.lxi.be')>=100, akk[:5])
+ck('D2b contact 两语 mailto 正确', all(('mailto:akk@dds.lxi.be') in (A/x/'index.html').read_text(encoding='utf-8') for x in ('contact','zh/contact')))
 ck('D3 三个 workflow 在', len(list((S/'.github'/'workflows').glob('*.yml')))==3)
 
 print('\nRESULT:', 'PASS' if not errs else 'FAIL '+str(len(errs))+' 项')

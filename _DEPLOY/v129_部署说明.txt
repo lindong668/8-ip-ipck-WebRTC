@@ -6,7 +6,7 @@ v1.29 部署说明 · 豆包 v1.28 核查的无争议真问题
 
 【这轮改了什么】
 - 62 页 twitter:image 去重 + 2 页 og:image 去重
-- 188 页 Organization schema 移除公开邮箱 support@piccalc.com（contact 页文本保留）
+- 188 页 Organization schema 移除公开邮箱（【v134 已回退】站长确认 akk@dds.lxi.be 为唯一联系邮箱，现全站恢复该邮箱）
 - src/index.js：/assets/*.css|js 与根级图标加 public, max-age=86400, must-revalidate；
                  /version.txt 去掉 ACTIVE_WORKFLOWS=3 假报
 - wrangler.toml：注释里 447 / 311 统一成 289

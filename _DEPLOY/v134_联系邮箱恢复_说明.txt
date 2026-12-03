@@ -1,0 +1,31 @@
+v134 · 联系邮箱恢复说明
+============================
+原因：v1.26~v1.33 期间把站长一直指定的 akk@dds.lxi.be 当成「公开邮箱 / 隐私泄露」清掉，
+并擅自换成 support[at]piccalc.com。这是擅自改了硬口径，本版全部改回。
+
+统一口径：全站唯一联系邮箱 = akk@dds.lxi.be
+- contact / zh/contact 两页文本 + mailto
+- privacy / data-rights / nav / disclaimer 等法务页中英两语
+- src/content.js 的 MAIL 常量、src/i18n.js 的 SITE.contact 与全部法务字典、src/dns-handler.js
+- assets/assets/network-runtime/ 6 个运行时脚本
+- 全站 Organization 结构化数据（LD）恢复 email 字段
+- _DEPLOY / _VERIFY / tools 里所有文档与发版卡点口径
+- BUILD_ID 同步 HUB-V134-20261203
+
+保留不动（不是联系方式，改了会破坏示例/自动化）：
+- grace@test.org、ada@example.com（工具页演示输入）
+- dns-measure-bot / ipckit-bot @users.noreply.github.com（workflow 提交者）
+
+未改：/api/health 仍是收敛后的 5 字段，不重新公开邮箱；
+      示例邮箱不替换；URL / canonical / hreflang / sitemap 232 条 / 211 条 301 全不动。
+
+验收：check_release PASS（含新 D2「联系邮箱统一 akk@dds.lxi.be」+ D2b mailto）；
+      静态校验 PASS（232 canonical / 234 内链 / 0 死链 / LD 0 错）；
+      LD 372 块全合法，Organization email 226 处；
+      23 个 JS 文件 node 语法 0 错；
+      全盘 support[at]piccalc.com 残留 0、yokok8[at]outlook.com 残留 0。
+
+部署：整包覆盖 → 整个 src/ 一起提交 → git status 中 D 行应为 0 → push main → Builds 绿。
+      推完 curl -s https://hub.piccalc.com/version.txt 应见 BUILD_ID=HUB-V134-20261203。
+      contact 页应显示 akk@dds.lxi.be。
+      两个 CF 账号的 301 Worker、GSC sitemap、「更改地址」一律不用动。
