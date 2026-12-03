@@ -1,0 +1,72 @@
+v1.36 · 部署说明（对应豆包《v1.34 全量核查问题报表》）
+=====================================================
+基准说明：报表核的是仓库 HEAD 939e684 / 线上 BUILD_ID=HUB-V134。
+本包基线是我上一轮 v1.35（含「未取得本次连接 IP」误报修复），在其上做本轮整改，
+出 v1.36。推上去后线上会同时具备 v1.35 + v1.36 两批修复。
+
+【这轮修了什么】
+1. P0-1  112 个工具页页尾 `<section class="v131-netlink">` 整段删除。
+         该段是 v1.32 删图时一次性脚本拼接的：英文 56 页 meta 描述句中硬截后接
+         ", If you need..."，中文 56 页出现「。，」。112/112 全坏，0 页干净。
+         删段后不补替代链接——那 112 条链接全指向与工具无关的网络类页面，删掉反而干净。
+2. P1-4  交叉链接块里逐字相同的一句删掉：
+         EN "The three links below are the closest next steps..."（56 页）
+         ZH "下面三个链接按分类里的相邻关系挑出..."（56 页）
+         保留每页本来就已逐页化的前半句（EN 56/56 唯一、ZH 56/56 唯一），
+         链接列表按本页 category 指向同族工具，一个没动。
+3. P1-3  13 条最长的中文 title 逐页精简（去掉「免费在线工具」「评测：」等冗余），
+         保留核心长尾词与品牌后缀。中文整串 >=38 字符的页面：13 -> 0。
+4. P2-1  twitter:image 同步本页 og:image：og 唯一值 53 / tw 唯一值 53，逐页 0 不一致。
+5. P2-3  `//tools/` 一类重复斜杠路径在 Worker 最前面折叠为 301（原为 CF 自行 307）。
+6. P2-4  robots.txt 删掉 `Disallow: /404/`，只留 /api/ 与 /geo/。
+7. P1-1  新增 `tools\cleanup_legacy_shots.bat`：删桌面仓库里 v1.32 之前遗留的
+         `assets\shots\en\*.png` / `assets\shots\zh\*.png`（112 张工具假界面截图）。
+         部署包里这些文件早就没了；线上还 200 是因为「增量覆盖」从不删除仓库里多出来的文件。
+         脚本只删这两个目录，保留 guides / lab / nav 等 72 张真数据图（72/72 全部被引用）。
+8. P2-5  补本说明 + `_VERIFY/v136_验收报告.md`；BUILD_ID 同步 HUB-V136-20261203。
+
+【明确不修，及理由】
+- P1-2 中文工具页正文只有英文的 0.38 倍：属实，但**这轮不动**。
+  P0 那 112 段病句正是一次性脚本拼接出来的；再用脚本批量补 56 页中文正文，
+  就是重演同一个错误。要逐页手写、单独一批，不混进这版。
+- P1-1 的 B 方案「重拍工具界面截图」：不做。工具页放自己的假界面截图，
+  你已连续三轮要求撤掉，本轮按 A 方案收干净（删文件、不补图）。
+- P1-3 报表要 42 页整串 <=30：只做 13 条最长精简，不全量强压。
+  我的硬断言是「不含品牌后缀 <=30 全角字」，本就达标；整串强压到 30
+  会砍掉 Smallpdf/iLovePDF/PDF24、RFC 4122、A/AAAA/MX 这些正是要争的长尾词，
+  与「流量为大」冲突。
+- P1-4 报表说「链接只看网络类三页」：那是 P0 的 netlink 段，已整段删除；
+  保留下来的交叉块链接本来就按 category 指向同族工具（实测 BMI 页指向
+  date-difference / calorie / due-date），不是 defects。
+- P2-2 HSTS 与 www 子域证书：Cloudflare 后台操作，交付不了。preload 别先开。
+- 375px 导航换行两排：`.hubnav` 的 flex-wrap:wrap 正常行为。5 项中文导航
+  在 375px 单行放不下，强行 nowrap 会出横向滚动，比两排更差，不改。
+- 报表第七节「确认不是问题」全部不动，尤其 `akk@dds.lxi.be`（204 页 LD）——
+  是你上一轮明确要求恢复的唯一联系邮箱，一个字符没改。
+
+【严格未动】
+URL / canonical / hreflang / sitemap 232 条 / 0 lastmod / 211 条 301 /
+两个 CF 账号的 Worker / IP 库 2026-11 / 6323334 行 / /geo/ 匿名 404 /
+/api/* 与 /version.txt 的 no-store / 三个 workflow / v1.35 的 ipProbeOk 判据 /
+所有法务与品牌文案 / 广告与统计脚本。
+
+【验证】
+netlink 残留 0；病句（「。，」/ "about, If" / 共同句）残留 0；
+EN 交叉句 56/56 唯一、ZH 56/56 唯一；中文 title >=38 残留 0；
+og/twitter 逐页 0 不一致（唯一值各 53）；删段后 main/section 结构异常 0；
+`//tools/` 模拟 301 Location 正确；23 个 JS node 语法 0 错；
+check_release PASS（含 D2 邮箱硬口径）；静态校验 PASS（232 canonical / 0 死链 / LD 0 错）。
+
+【部署】
+1. 整包覆盖到仓库根目录（**整个 src/ 一起提交**，本轮改了 src/index.js）。
+2. 覆盖后先跑一次 `tools\cleanup_legacy_shots.bat`（桌面仓库若还有那 112 张）。
+3. `git status --short`：`D` 行数应为 0（清理脚本删的是遗留垃圾，不算）；
+   `.github/workflows/` 三个 yml 必须在。别用 `git add -A` 把 GBK 乱码文件带进去。
+4. push main -> 等 Workers Builds 绿。
+5. 验：
+   curl -s https://hub.piccalc.com/version.txt      -> BUILD_ID=HUB-V136-20261203
+   curl -I https://hub.piccalc.com//tools/           -> 301 Location: .../tools/
+   开 /tools/bmi-calculator/ 拉到页脚：不应再有 "After BMI ... about, If ..." 那一段
+   开 /zh/network/ip/ 点「开始检测」：上方「✓ 检测完成（本次连接）」，下方归属正常
+
+GSC 不用重交 sitemap（232 条 URL 集合一个没变），「更改地址」仍别提交。

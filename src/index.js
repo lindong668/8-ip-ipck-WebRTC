@@ -268,6 +268,15 @@ async function handleFetch(req, env, ctx) {
     const u = new URL(req.url);
     const p = u.pathname;
 
+    // [v1.36] 折叠重复斜杠路径：//tools/ → /tools/。CF 边缘对 // 路径默认回 307，
+    // 归一到 301 后与其它无斜杠变体口径一致；放在最前，不影响 /api、/geo 等分支。
+    if (/^\/{2,}/.test(p) && (req.method === 'GET' || req.method === 'HEAD')) {
+      return new Response('', { status: 301, headers: {
+        'Location': u.origin + '/' + p.replace(/^\/+/, '') + u.search,
+        'Cache-Control': 'public, max-age=3600',
+      } });
+    }
+
     // [v1.33] 尾斜杠归一：探测制，不依赖 Accept 头。
     // v1.31/v1.32 用 includes('text/html') 判定，导致 Accept:*/* 的社交卡片抓取、
     // Twitterbot、部分 CLI 直接落到 404 或 200 不归一（/network/ip、/dns 尤其明显）。
@@ -429,7 +438,7 @@ async function handleFetch(req, env, ctx) {
         if (gm.ok) { const j = await gm.json(); geoV = j.version || 'unknown'; geoRows = j.rowCount || 'unknown'; }
       } catch (_) { /* 库未随包部署时如实报 unknown，不编值 */ }
       const v = [
-        'BUILD_ID=HUB-V135-20261203',
+        'BUILD_ID=HUB-V136-20261203',
         'BUILD_DATE=2026-12-03T16:10:00+08:00',
         'BUILD_SHA=2e14d06c',
         'GEO_VERSION=' + geoV,

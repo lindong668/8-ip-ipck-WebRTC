@@ -94,7 +94,7 @@
 <h3 style="font-size:1rem;margin:18px 0 6px">去掉连字符有影响吗？</h3>
 <p style="margin:0 0 10px">只影响写法；要求标准 36 字符形式的系统还得把它加回来。</p>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">算完 UUID 生成器之后：三个相关页面</h2>
-<p style="margin:0 0 12px">这一页刚给出随机标识。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<p style="margin:0 0 12px">这一页刚给出随机标识。</p>
 <ul style="margin:0 0 12px;padding-left:22px">
 <li><a href="/zh/tools/qr-code-generator/">二维码生成器</a></li>
 <li><a href="/zh/tools/lorem-ipsum/">占位文本生成器</a></li>
@@ -111,9 +111,6 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">UUID 生成器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数量</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 个 v4 UUID</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>5</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>5 个 v4 UUID + 版本校验</td></tr></tbody></table></div>
 </div>
 </section>
-
-<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
-<p style="margin:0">处理完 UUID 是标识符，不是密钥，也不承诺在任何系统里绝对唯一。v4 值由浏览器加密随机源生成，版本位和变体位按固定位置写入，剩下 122 位随机。，关于当前连接，<a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 会给出另一组可核对的字段，同样不上传数据。</p></section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

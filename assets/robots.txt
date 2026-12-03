@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /404/
 Disallow: /geo/
 
 User-agent: AdsBot-Google

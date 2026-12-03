@@ -90,7 +90,7 @@
 <h3 style="font-size:1rem;margin:18px 0 6px">令牌会发出去吗？</h3>
 <p style="margin:0 0 10px">不会，解码就在页面里完成。即便如此，也别把生产凭证贴到共享屏幕上。</p>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">算完 JWT 解析工具之后：三个相关页面</h2>
-<p style="margin:0 0 12px">这一页刚给出 token 声明。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<p style="margin:0 0 12px">这一页刚给出 token 声明。</p>
 <ul style="margin:0 0 12px;padding-left:22px">
 <li><a href="/zh/tools/text-diff/">文本差异对比工具</a></li>
 <li><a href="/zh/tools/regex-tester/">正则表达式测试工具</a></li>
@@ -107,9 +107,6 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">JWT 解析工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">部分</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">显示为</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Header</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>alg / typ 的 JSON</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Payload</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>声明 + exp 状态</td></tr></tbody></table></div>
 </div>
 </section>
-
-<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
-<p style="margin:0">处理完 JWT 是三段 base64url 用点连起来，前两段谁拿到令牌都能读。头部和载荷按 base64url 解码并解析成 JSON，签名只展示不校验，因为本页没。，同一个网络出口还能用 <a href="/zh/dns/">DNS 查询</a> 交叉验证，查询内容不会离开浏览器。</p></section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

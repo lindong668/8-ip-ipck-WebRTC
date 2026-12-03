@@ -93,7 +93,7 @@
 <h3 style="font-size:1rem;margin:18px 0 6px">结尾的 = 能去掉吗？</h3>
 <p style="margin:0 0 10px">那是把最后一组补齐到 4 的倍数用的填充符，有些解析器能容忍缺失，有些不行。</p>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">算完 Base64 编码解码工具之后：三个相关页面</h2>
-<p style="margin:0 0 12px">这一页刚给出 Base64 文本。下面三个链接按分类里的相邻关系挑出，不是每页都一样的固定清单：</p>
+<p style="margin:0 0 12px">这一页刚给出 Base64 文本。</p>
 <ul style="margin:0 0 12px;padding-left:22px">
 <li><a href="/zh/tools/url-encoder/">URL 编码解码工具</a></li>
 <li><a href="/zh/tools/hash-generator/">哈希值生成器</a></li>
@@ -110,9 +110,6 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">Base64 编码解码工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">操作</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>编码 `Hello, world`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>SGVsbG8sIHdvcmxk</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>解码 `SGVsbG8=`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Hello</td></tr></tbody></table></div>
 </div>
 </section>
-
-<section class="v131-netlink prose" style="margin-top:18px;padding:12px 16px;border-left:3px solid #143a31;background:#f7f9fa">
-<p style="margin:0">处理完 Base64 是传输编码，不是锁。编码作用在 UTF-8 字节上，非 ASCII 字符会先变成 2～4 个字节，再按 6 位一组切分；解码把字节流经 UTF-。，关于当前连接，<a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 会给出另一组可核对的字段，同样不上传数据。</p></section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>
