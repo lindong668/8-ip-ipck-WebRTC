@@ -30,6 +30,13 @@ binding = "ASSETS"
 run_worker_first = true
 not_found_handling = "404-page"
 
+# [v1.47] CSP 报告收集：Report-Only 试运行的报告存这里（30 天过期，见 src/index.js）。
+# namespace 由站长在后台建好（doviren-csp-reports）；免费版 KV 全账号一天 1,000 写，
+# 本站端点自带每日 500 次软上限，不抢其他站的额度。
+[[kv_namespaces]]
+binding = "CSP_REPORTS"
+id = "bbc4f14a39704aaebf2ebd76366aaa2b"
+
 
 # cron 仅作轻量心跳：纯读状态，0 下载 / 0 解压 / 0 解析 / 0 写入。
 [triggers]

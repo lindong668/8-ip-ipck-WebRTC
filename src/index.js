@@ -249,6 +249,69 @@ function externalizeRuntime(html, path, nonce) {
 }
 
 
+// ---------------- v1.47 · CSP 报告收集（Report-Only 试运行） ----------------
+// 试运行只记录、不拦截，对访客零影响。报告由浏览器 POST 到 /api/csp-report，
+// 每条 1 次 KV 写（30 天过期）。免费版 KV 全账号一天 1,000 写，本站自带软上限
+// 500 次/天（计数放 Worker 内存、按 UTC 日期归零——isolate 重启会丢计数，
+// 属于软上限，超一点无妨；账号级 1,000 写是最后防线）。
+// 超限 / 超大 / 非法体一律回 204 直接丢弃；KV 异常回 500（仅上报通道受影响，
+// 页面照常打开）。绑定缺失时 env.CSP_REPORTS 为 undefined，同样回 500。
+const CSP_DAILY_CAP = 500;
+const CSP_MAX_BYTES = 16384;
+const CSP_TTL_SECONDS = 2592000; // 30 天
+const cspCount = { date: '', n: 0 };
+
+function cspToday() {
+  return new Date().toISOString().slice(0, 10); // UTC 日期，与免费额度重置口径一致
+}
+
+async function handleCspReport(req, env) {
+  if (req.method !== 'POST') {
+    return new Response('Method Not Allowed', { status: 405, headers: { 'Cache-Control': 'no-store' } });
+  }
+  let raw = '';
+  try {
+    raw = await req.text();
+  } catch (_) {
+    return new Response(null, { status: 204 });
+  }
+  if (!raw || raw.length > CSP_MAX_BYTES) return new Response(null, { status: 204 });
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch (_) {
+    return new Response(null, { status: 204 });
+  }
+  if (!body || typeof body !== 'object' || !body['csp-report']) {
+    return new Response(null, { status: 204 });
+  }
+  if (!env || !env.CSP_REPORTS) return new Response('KV binding missing', { status: 500 });
+  const today = cspToday();
+  if (cspCount.date !== today) { cspCount.date = today; cspCount.n = 0; }
+  if (cspCount.n >= CSP_DAILY_CAP) return new Response(null, { status: 204 });
+  const key = 'csp:' + new Date().toISOString() + ':' +
+    Math.random().toString(16).slice(2, 10);
+  try {
+    await env.CSP_REPORTS.put(key, JSON.stringify(body).slice(0, 8192),
+                              { expirationTtl: CSP_TTL_SECONDS });
+  } catch (_) {
+    return new Response('KV write failed', { status: 500 });
+  }
+  cspCount.n += 1;
+  return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+}
+
+// Report-Only 试点页：只开 3 个（首页、一个工具页、一篇指南），先看这三类页面
+// 在严格策略下会报多少违规。策略本身是不带 'unsafe-inline' 的严格版，
+// 但因为是 Report-Only，浏览器只上报、不拦截，页面功能不受影响。
+// 非试点页不加这个头；network 页自带的 nonce CSP 不动。
+const CSP_RO_PILOT = new Set(['/', '/tools/bmi-calculator/', '/guides/best-free-background-removers/']);
+const CSP_RO_POLICY = "default-src 'self'; script-src 'self'; style-src 'self'; "
+  + "img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; "
+  + "frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; "
+  + "report-uri /api/csp-report";
+
+
 export default {
   async fetch(req, env, ctx) {
     const res = await handleFetch(req, env, ctx);
@@ -452,6 +515,9 @@ async function handleFetch(req, env, ctx) {
       return new Response(body, { status: res.status, headers: nh });
     }
 
+    // [v1.47] CSP 报告上报口：必须放在 /api/ 委托之前，否则落到 ipck handler。
+    if (p === '/api/csp-report') return handleCspReport(req, env);
+
     // ---- 8 号原有接口 ----
     if (p.startsWith('/api/')) return ipck.fetch(req, env, ctx);
 
@@ -511,6 +577,13 @@ async function handleFetch(req, env, ctx) {
         h.set('X-Robots-Tag', 'noindex, nofollow');
         return new Response(nf.body, { status: 404, headers: h });
       }
+    }
+    // [v1.47] CSP Report-Only 试点：只在 3 个试点页的 200 HTML 响应上加头。
+    if (assetRes.status === 200 && CSP_RO_PILOT.has(p)
+        && (req.method === 'GET' || req.method === 'HEAD')) {
+      const ph = new Headers(assetRes.headers);
+      ph.set('Content-Security-Policy-Report-Only', CSP_RO_POLICY);
+      return new Response(assetRes.body, { status: 200, headers: ph });
     }
     return assetRes;
 }
