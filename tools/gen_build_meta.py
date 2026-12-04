@@ -28,7 +28,7 @@ except Exception:
 
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec='seconds')
 meta = {
-    'buildId': 'HUB-V139-20261204',
+    'buildId': 'HUB-V144-20261204',
     'buildDate': now,
     'buildSha': sha,
     'shaSource': source,

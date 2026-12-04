@@ -64,14 +64,13 @@ PILOT_ANSWERS = {
 def answers_allowed(loc):
     """Matrix staging (2026-12-04): only the 14 pilot /answers/ pages stay in
     the sitemap. The other 286 answers pages are noindex and must not be
-    listed. The bare /answers/ and /zh/answers/ index pages are reachable
-    via internal links and the pilot breadcrumb, so they stay out of the
-    sitemap for now (adding them would make the count 272, not 270)."""
+    the sitemap. The bare /answers/ and /zh/answers/ index pages entered the
+    sitemap in v1.44 (B04) as genuinely new URLs with first-publish lastmod."""
     if '/answers/' not in loc:
         return True
     if loc in ('https://hub.piccalc.com/answers/',
                'https://hub.piccalc.com/zh/answers/'):
-        return False
+        return True  # v1.44 B04: index pages enter the sitemap (first publish)
     return loc in PILOT_ANSWERS
 
 def url_to_file(loc):

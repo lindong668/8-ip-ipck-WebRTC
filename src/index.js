@@ -442,7 +442,7 @@ async function handleFetch(req, env, ctx) {
     if (p.startsWith('/api/')) return ipck.fetch(req, env, ctx);
 
     // [v1.28] 部署自检口：原先只在子 handler 里定义、index.js 不路由，线上实测 404。
-    // 这里直出，数字与当前仓库一致（232 个 URL / 235 个 HTML）。
+    // 这里直出，数字与当前仓库一致（248 个 URL / 274 个 HTML）。
     if (p === '/version.txt') {
       let geoV = 'unknown', geoRows = 'unknown';
       try {
