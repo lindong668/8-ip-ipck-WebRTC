@@ -14,6 +14,10 @@ Rules (unchanged since v1.26, clarified in v1.31)
 * Dates are always the real Beijing (UTC+8) build date. No invented history,
   no backfilling, no 200-pages-same-day.
 
+Staging rule (2026-12-04): /answers/ URLs are allowlisted to the 14 pilot
+pages only (PILOT_ANSWERS). All other answers pages are noindex and excluded
+from the sitemap. Run with --stamp <14 pilot files> to lastmod just the pilots.
+
 Usage (from repo root)
 ----------------------
   python3 tools/gen_sitemap.py
@@ -35,6 +39,37 @@ SM = ASSETS / 'sitemap.xml'
 BASE = 'https://hub.piccalc.com'
 MAX_STAMP = 40
 
+
+PILOT_ANSWERS = {
+    "https://hub.piccalc.com/answers/bmi-value-175cm-72kg-3f1a98/",
+    "https://hub.piccalc.com/zh/answers/bmi-value-175cm-72kg-3f1a98/",
+    "https://hub.piccalc.com/answers/loan-value-10000-principal-5-5-apr-36months-e42f74/",
+    "https://hub.piccalc.com/zh/answers/loan-value-10000-principal-5-5-apr-36months-e42f74/",
+    "https://hub.piccalc.com/answers/tip-value-86-4-bill-18-3people-50f2fe/",
+    "https://hub.piccalc.com/zh/answers/tip-value-86-4-bill-18-3people-50f2fe/",
+    "https://hub.piccalc.com/answers/discount-value-199-price-25-off-eb05d8/",
+    "https://hub.piccalc.com/zh/answers/discount-value-199-price-25-off-eb05d8/",
+    "https://hub.piccalc.com/answers/temp-value-32-f-862ae9/",
+    "https://hub.piccalc.com/zh/answers/temp-value-32-f-862ae9/",
+    "https://hub.piccalc.com/answers/unit-km-value-1km-5f34d3/",
+    "https://hub.piccalc.com/zh/answers/unit-km-value-1km-5f34d3/",
+    "https://hub.piccalc.com/answers/storage-value-1gib-951784/",
+    "https://hub.piccalc.com/zh/answers/storage-value-1gib-951784/",
+}
+
+
+def answers_allowed(loc):
+    """Matrix staging (2026-12-04): only the 14 pilot /answers/ pages stay in
+    the sitemap. The other 286 answers pages are noindex and must not be
+    listed. The bare /answers/ and /zh/answers/ index pages are reachable
+    via internal links and the pilot breadcrumb, so they stay out of the
+    sitemap for now (adding them would make the count 272, not 270)."""
+    if '/answers/' not in loc:
+        return True
+    if loc in ('https://hub.piccalc.com/answers/',
+               'https://hub.piccalc.com/zh/answers/'):
+        return False
+    return loc in PILOT_ANSWERS
 
 def url_to_file(loc):
     path = loc.replace(BASE, '', 1).split('?')[0].split('#')[0].strip('/')
@@ -87,7 +122,7 @@ def main():
         stamp_files = []
 
     old = SM.read_text(encoding='utf-8') if SM.exists() else ''
-    locs = re.findall(r'<loc>([^<]+)</loc>', old)
+    locs = [l for l in re.findall(r'<loc>([^<]+)</loc>', old) if answers_allowed(l)]
     prev = dict(re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', old))
     # First release: every URL would look "new". Do NOT write 200 identical dates.
     is_first_release = '<loc>' not in old
@@ -100,7 +135,7 @@ def main():
             if f == 'index.html':
                 rel = os.path.relpath(os.path.join(dp, f), ROOT).replace(os.sep, '/')
                 loc = loc_of_file(rel)
-                if loc and loc not in locs and '/404' not in loc:
+                if loc and loc not in locs and '/404' not in loc and answers_allowed(loc):
                     locs.append(loc)
                     new_locs.add(loc)
 
