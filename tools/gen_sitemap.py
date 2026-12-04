@@ -18,6 +18,9 @@ Staging rule (2026-12-04): /answers/ URLs are allowlisted to the 14 pilot
 pages only (PILOT_ANSWERS). All other answers pages are noindex and excluded
 from the sitemap. Run with --stamp <14 pilot files> to lastmod just the pilots.
 
+Batch 1 (2026-12-04): /lab/slices/ pages are thin template slices, now
+noindex and excluded from the sitemap (270 -> 246). Files stay online.
+
 Usage (from repo root)
 ----------------------
   python3 tools/gen_sitemap.py
@@ -122,7 +125,7 @@ def main():
         stamp_files = []
 
     old = SM.read_text(encoding='utf-8') if SM.exists() else ''
-    locs = [l for l in re.findall(r'<loc>([^<]+)</loc>', old) if answers_allowed(l)]
+    locs = [l for l in re.findall(r'<loc>([^<]+)</loc>', old) if answers_allowed(l) and '/lab/slices/' not in l]
     prev = dict(re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', old))
     # First release: every URL would look "new". Do NOT write 200 identical dates.
     is_first_release = '<loc>' not in old
@@ -135,7 +138,7 @@ def main():
             if f == 'index.html':
                 rel = os.path.relpath(os.path.join(dp, f), ROOT).replace(os.sep, '/')
                 loc = loc_of_file(rel)
-                if loc and loc not in locs and '/404' not in loc and answers_allowed(loc):
+                if loc and loc not in locs and '/404' not in loc and answers_allowed(loc) and '/lab/slices/' not in loc:
                     locs.append(loc)
                     new_locs.add(loc)
 
