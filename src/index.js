@@ -256,13 +256,48 @@ function externalizeRuntime(html, path, nonce) {
 // 属于软上限，超一点无妨；账号级 1,000 写是最后防线）。
 // 超限 / 超大 / 非法体一律回 204 直接丢弃；KV 异常回 500（仅上报通道受影响，
 // 页面照常打开）。绑定缺失时 env.CSP_REPORTS 为 undefined，同样回 500。
+// [v1.48] 去重：同一天内“页面路径 + 指令 + 被拦截来源 + 来源文件 + 行号”
+// 相同的报告只存第一条，其余回 204 丢弃（不计入 500 上限）。去重标记 key 带
+// 当天日期、2 天过期，每天约 10 个不同组合，多花的写可忽略。
+// [v1.48] 试点策略的 style-src 放宽为 'self' 'unsafe-inline'：站内 206 页
+// 都在用行内 style，本来也不打算去掉——实测 BMI 页每访问 45 条报告里 42 条
+// 是 style 噪声，放宽后只剩 3 条脚本类报告，500 条上限才够观察用。
+// script-src 保持严格，那几段内联脚本正是以后要处理的。
 const CSP_DAILY_CAP = 500;
 const CSP_MAX_BYTES = 16384;
 const CSP_TTL_SECONDS = 2592000; // 30 天
+const CSP_DEDUP_TTL_SECONDS = 172800; // 2 天
 const cspCount = { date: '', n: 0 };
 
 function cspToday() {
   return new Date().toISOString().slice(0, 10); // UTC 日期，与免费额度重置口径一致
+}
+
+// FNV-1a 32 位 hash（同步、无依赖），只用于去重 key 的定长化。
+function fnv1aHex(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+// 去重 key：页面路径 + 生效指令（无则用违规指令）+ 被拦截来源 + 来源文件 + 行号。
+// document-uri 只取 pathname，避免同一页带不同 query 被当成不同组合。
+function cspDedupKey(rep) {
+  let path = '';
+  try {
+    path = new URL(rep['document-uri'] || '').pathname;
+  } catch (_) {
+    path = String(rep['document-uri'] || '');
+  }
+  const dir = rep['effective-directive'] || rep['violated-directive'] || '';
+  const blocked = rep['blocked-uri'] || '';
+  const file = rep['source-file'] || '';
+  const line = rep['line-number'] != null ? String(rep['line-number']) : '';
+  return 'csp:seen:' + cspToday() + ':' +
+    fnv1aHex([path, dir, blocked, file, line].join('|'));
 }
 
 async function handleCspReport(req, env) {
@@ -289,11 +324,24 @@ async function handleCspReport(req, env) {
   const today = cspToday();
   if (cspCount.date !== today) { cspCount.date = today; cspCount.n = 0; }
   if (cspCount.n >= CSP_DAILY_CAP) return new Response(null, { status: 204 });
+  // [v1.48] 去重：今天已存过同一组合 → 204 丢弃，不计入上限。
+  // get 失败时按“未见过”处理继续写（put 失败自会回 500），避免读抖动丢报告。
+  const rep = body['csp-report'];
+  const seenKey = cspDedupKey(rep);
+  let seen = false;
+  try {
+    seen = (await env.CSP_REPORTS.get(seenKey)) != null;
+  } catch (_) {
+    seen = false;
+  }
+  if (seen) return new Response(null, { status: 204 });
   const key = 'csp:' + new Date().toISOString() + ':' +
     Math.random().toString(16).slice(2, 10);
   try {
     await env.CSP_REPORTS.put(key, JSON.stringify(body).slice(0, 8192),
                               { expirationTtl: CSP_TTL_SECONDS });
+    await env.CSP_REPORTS.put(seenKey, '1',
+                              { expirationTtl: CSP_DEDUP_TTL_SECONDS });
   } catch (_) {
     return new Response('KV write failed', { status: 500 });
   }
@@ -302,11 +350,12 @@ async function handleCspReport(req, env) {
 }
 
 // Report-Only 试点页：只开 3 个（首页、一个工具页、一篇指南），先看这三类页面
-// 在严格策略下会报多少违规。策略本身是不带 'unsafe-inline' 的严格版，
-// 但因为是 Report-Only，浏览器只上报、不拦截，页面功能不受影响。
+// 在严格策略下会报多少违规。style-src 自 v1.48 起放宽 'unsafe-inline'
+// （行内 style 本来就不打算去掉，见上）；script-src 保持严格。
+// 因为是 Report-Only，浏览器只上报、不拦截，页面功能不受影响。
 // 非试点页不加这个头；network 页自带的 nonce CSP 不动。
 const CSP_RO_PILOT = new Set(['/', '/tools/bmi-calculator/', '/guides/best-free-background-removers/']);
-const CSP_RO_POLICY = "default-src 'self'; script-src 'self'; style-src 'self'; "
+const CSP_RO_POLICY = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
   + "img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; "
   + "frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; "
   + "report-uri /api/csp-report";

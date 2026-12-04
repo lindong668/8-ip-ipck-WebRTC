@@ -40,6 +40,8 @@
 <li><strong>flag-icons</strong> — MIT 许可证，随站本地打包，不引外部图标 CDN。</li>
 </ul><h2>DNS 解析服务</h2><p>Cloudflare DNS、Google DNS 与阿里 DNS 的公共 DoH 端点；只做转发，不附加本站自己的数据。</p>
 <h2>广告服务（规划中）</h2><p>本站由广告支持。本版尚未启用广告脚本，因此暂不列发布号。广告上线前，会把服务商名称、其隐私政策与 <code>ads.txt</code> 发布号补到本页和<a href="/zh/privacy/">隐私政策</a>里；没拿到手的号，不编。</p>
+<h2>Lab 实测数据</h2><p>DNS 实测数据是本站自己跑的：2026 年 12 月 2 日一次跑了 560 次 UDP/53 查询，8 个解析器 × 10 个域名 × 7 种记录类型（A、AAAA、MX、TXT、NS、SOA、CNAME），每种组合只测一次，不重试；519 次有返回，41 次超时，24 次返回的答案里没有要查的那种记录。原始 CSV 与 JSON 都在<a href="/lab/data/measurement-2026-12-02.csv">实测文件</a>里，分析页在<a href="/zh/lab/">实测实验室</a>；每次实测都标日期与方法，旧数据不改，只追加新批次。</p>
+<h2>如何核对本站的数字</h2><p>IP 归属看查询结果页脚的快照版本；DNS 实测看实测实验室里对应日期的原始文件；工具结果看各页链出的一手来源。三处对不上，按<a href="/zh/contact/">联系页</a>的方式把页面 URL、原句、源页上印的值、源 URL 发来。</p>
 <h2>内容来源</h2><p>每个工具页与指南页都链了它所依据的一手来源。</p>
 </main>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
