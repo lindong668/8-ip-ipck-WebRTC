@@ -15,9 +15,9 @@ hdl=(S/'src'/'ipck-handler.js').read_text(encoding='utf-8')
 bm=(S/'src'/'build-meta.js').read_text(encoding='utf-8')
 _bm=re.search(r'"buildId":\s*"([^"]+)"',bm)
 bid=_bm.group(1) if _bm else ''
-OLD_IDS=('HUB-V128','HUB-V131','HUB-V132','HUB-V133','HUB-V134','HUB-V135','HUB-V136','HUB-V137')
+OLD_IDS=('HUB-V128','HUB-V131','HUB-V132','HUB-V133','HUB-V134','HUB-V135','HUB-V136','HUB-V137','HUB-V138')
 ck('A1 BUILD_ID 由构建元数据提供且源码无旧值',
-   'build-meta.js' in idx and bid.startswith('HUB-V138')
+   'build-meta.js' in idx and bid.startswith('HUB-V139')
    and all(x not in idx+hdl for x in OLD_IDS), bid)
 ck('A2 /version.txt no-store', "p === '/version.txt'" in idx and "'Cache-Control': 'no-store'" in idx)
 ck('A3 /version.txt 动态读 geo meta', '/geo/meta.json' in idx and 'GEO_ROWS=' in idx)

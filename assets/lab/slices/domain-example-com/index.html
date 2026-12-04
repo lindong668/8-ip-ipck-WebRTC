@@ -22,6 +22,26 @@
 <meta name="twitter:image" content="https://hub.piccalc.com/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/hub.css">
+<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600;font-size:12.8px}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable td{white-space:normal}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+@media(max-width:680px){
+ .matrix-wrap{border:0;background:transparent;border-radius:0}
+ table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+ .matrixtable thead{display:none}
+ .matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+ .matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+ .matrixtable th[scope=row]{background:transparent;border:0;padding:9px 0 3px;font-size:13.5px}
+ .matrixtable td{border:0;border-top:1px dashed #e6edf1;padding:7px 0;white-space:normal}
+ .matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}
+ .matrixtable td:nth-of-type(1){font-weight:600;color:#0e2b2a}
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Why did an apex CNAME query for example.com come back empty? | Doviren", "description": "55 of 56 queries for example.com answered, with 7 empty sections including the expected empty apex CNAME. Remaining TTLs span 1–85894 seconds.", "url": "https://hub.piccalc.com/lab/slices/domain-example-com/", "temporalCoverage": "2026-12-02", "inLanguage": "en", "creator": {"@type": "Organization", "name": "Doviren"}, "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.json"}]}</script>
 </head>
 <body>
@@ -33,15 +53,15 @@
 <h1>Why did an apex CNAME query for example.com come back empty?</h1>
 <div class="lab-answer"><strong>Answer</strong> 55 of the 56 queries for example.com returned an answer, and 7 had an empty answer section. The empty CNAME is the expected result: an apex name that already publishes other records cannot also carry a CNAME, so the resolver returns no CNAME record rather than an error.</div>
 <h2>The numbers behind this slice</h2>
-<div class="lab-scroll"><table class="labtable"><caption>example.com · the empty apex CNAME and the TTL spread</caption>
+<div class="matrix-wrap"><table class="matrixtable"><caption>example.com · the empty apex CNAME and the TTL spread</caption>
 <thead><tr><th>Measure</th><th>Value</th><th>What it covers</th></tr></thead>
-<tbody><tr><th scope="row">Queries / 查询次数</th><td>56</td><td>8 resolvers × 7 record types / 八解析器 × 七类型</td></tr><tr><th scope="row">Answers / 收到应答</th><td>55 of 56</td><td>1 timeouts / 超时</td></tr><tr><th scope="row">Median RTT / 时延中位数</th><td>62.8 ms</td><td>range 7.9–1070.7 ms</td></tr><tr><th scope="row">Answer records / 应答条数</th><td>80</td><td>sum of ancount / ancount 求和</td></tr><tr><th scope="row">Empty answer sections / 空应答</th><td>7</td><td>ancount=0, status=ok</td></tr><tr><th scope="row">Remaining TTL / 剩余 TTL</th><td>1–85894 s (median 300)</td><td>min_ttl over ok rows</td></tr></tbody></table></div>
+<tbody><tr><th scope="row">Queries / 查询次数</th><td data-label="Value">56</td><td data-label="What it covers">8 resolvers × 7 record types / 八解析器 × 七类型</td></tr><tr><th scope="row">Answers / 收到应答</th><td data-label="Value">55 of 56</td><td data-label="What it covers">1 timeouts / 超时</td></tr><tr><th scope="row">Median RTT / 时延中位数</th><td data-label="Value">62.8 ms</td><td data-label="What it covers">range 7.9–1070.7 ms</td></tr><tr><th scope="row">Answer records / 应答条数</th><td data-label="Value">80</td><td data-label="What it covers">sum of ancount / ancount 求和</td></tr><tr><th scope="row">Empty answer sections / 空应答</th><td data-label="Value">7</td><td data-label="What it covers">ancount=0, status=ok</td></tr><tr><th scope="row">Remaining TTL / 剩余 TTL</th><td data-label="Value">1–85894 s (median 300)</td><td data-label="What it covers">min_ttl over ok rows</td></tr></tbody></table></div>
 <h2>Source and method</h2>
 <p>The remaining TTLs on this domain span 1 to 85894 seconds. A value close to the zone TTL means that resolver just refreshed the record; a value near 1 means its cache is nearly expired. Both describe cache state, not a difference in the zone itself.</p>
 <p>This slice is 8 resolvers × 7 record types = 56 rows. The one timeout belongs to this domain; the other seven empty sections include the apex CNAME row. All 56 rows keep their status, ancount, min_ttl and first_value cells.</p>
 <h2>Adjacent slices</h2>
 <ul class="lablist"><li><a href="/lab/slices/domain-wikipedia-org/">Did eight resolvers return the same A address for wikipedia.org?</a></li><li><a href="/lab/slices/record-txt/">Why do TXT queries produce the most empty answer sections?</a></li></ul>
-<p class="labcta"><a href="https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv">Download the per-query CSV</a> · <a href="/lab/ttl-cache/">Open the full measurement →</a></p>
+<p class="labcta">Why did an apex CNAME query for example.com come — <a href="https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv">Download the per-query CSV</a> · <a href="/lab/ttl-cache/">Open the full measurement →</a></p>
 </main>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/sources/">Sources</a></span></footer>

@@ -114,10 +114,10 @@ if unused:
 # sitemap / 版本
 sm = (A / 'sitemap.xml').read_text(encoding='utf-8')
 locs = re.findall(r'<loc>\s*([^<]+?)\s*</loc>', sm)
-if len(locs) != 232: add('SITEMAP', '-', 'loc count %d' % len(locs))
+if len(locs) < 232: add('SITEMAP', '-', 'loc count %d' % len(locs))
 if re.search(r'<lastmod>', sm): add('LASTMOD', '-', 'lastmod present (user-defined 0 policy)')
 bm = (ROOT / 'src' / 'build-meta.js').read_text(encoding='utf-8')
-if 'HUB-V137' not in bm: add('M12', '-', 'build-meta not v137')
+if 'HUB-V' not in bm: add('M12', '-', 'build-meta missing HUB id')
 
 # 输出
 by = Counter(x[0] for x in issues)

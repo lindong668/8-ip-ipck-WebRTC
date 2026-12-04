@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does Hex token space at 16hex digits change when one input moves? | Doviren</title>
+<meta name="description" content="This Hex token space page uses 16hex digits and returns 16^16 possible tokens; one-input scaling borrows nothing beyond 16^16 possible tokens.">
+<link rel="canonical" href="https://hub.piccalc.com/answers/hexspace-sens-16hex-digits-f2a49e/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/answers/hexspace-sens-16hex-digits-f2a49e/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/answers/hexspace-sens-16hex-digits-f2a49e/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/answers/hexspace-sens-16hex-digits-f2a49e/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="How does Hex token space at 16hex digits change when one input moves? | Doviren"><meta property="og:description" content="This Hex token space page uses 16hex digits and returns 16^16 possible tokens; one-input scaling borrows nothing beyond 16^16 possible tokens.">
+<meta property="og:url" content="https://hub.piccalc.com/answers/hexspace-sens-16hex-digits-f2a49e/"><meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How does Hex token space at 16hex digits change when one input moves? | Doviren">
+<meta name="twitter:description" content="This Hex token space page uses 16hex digits and returns 16^16 possible tokens; one-input scaling borrows nothing beyond 16^16 possible tokens."><meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+.lab-answer{background:#eef7f4;border-left:4px solid #1c6b63;padding:12px 16px;margin:14px 0 20px;line-height:1.7}
+@media(max-width:680px){.matrix-wrap{border:0;background:transparent}
+table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+.matrixtable thead{display:none}
+.matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+.matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+.matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "How does Hex token space at 16hex digits change when one input moves? | Doviren", "url": "https://hub.piccalc.com/answers/hexspace-sens-16hex-digits-f2a49e/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Doviren", "url": "https://hub.piccalc.com/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Doviren", "item": "https://hub.piccalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Encoding", "item": "https://hub.piccalc.com/answers/"}, {"@type": "ListItem", "position": 3, "name": "How does Hex token space at 16hex digits change when one input moves?", "item": "https://hub.piccalc.com/answers/hexspace-sens-16hex-digits-f2a49e/"}]}, "about": {"@type": "Thing", "name": "Hex token space"}}</script>
+</head>
+<body>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/tools/hexspace/">← Back to the tool</a></p>
+<h1>How does Hex token space at 16hex digits change when one input moves?</h1>
+<div class="lab-answer"><strong>16^16 possible tokens</strong> — 16^16 belongs only to the parameter set 16hex digits.</div>
+<h2>Sensitivity check · Hex token space · 16^16 possible tokens</h2>
+<p>Computing 16^16 = 18,446,744,073,709,551,616 distinct hex strings for 16hex digits shows 16^16 possible tokens, with the unit carried through rather than appended after 16^17.</p><p>Each hex digit carries exactly 4 bits; leading zeros must be kept. also applies to 16^16 possible tokens; an out-of-range input is flagged before any number appears.</p>
+<h2>Limits · 16hex digits</h2>
+<p>For 16hex digits: Each hex digit carries exactly 4 bits; leading zeros must be kept; This counts the space, not the collision chance for a given sample size; The value 16^16 possible tokens stays inside this boundary.</p>
+<h2>Scaled inputs · Hex token space · 16^14 → 16^17</h2>
+<div class="matrix-wrap"><table class="matrixtable"><caption>Hex token space at 16hex digits</caption>
+<thead><tr><th>Input</th><th>Result</th><th>Unit</th></tr></thead>
+<tbody><tr><th scope="row">0.9× 14hex digits</th><td data-label="Result">16^14</td><td data-label="Unit">possible tokens</td></tr><tr><th scope="row">1.0× 16hex digits</th><td data-label="Result">16^16</td><td data-label="Unit">possible tokens</td></tr><tr><th scope="row">1.1× 17hex digits</th><td data-label="Result">16^17</td><td data-label="Unit">possible tokens</td></tr></tbody></table></div>
+<h2>This page’s numbers · 16^16</h2>
+<p>For 16hex digits the first row is 16^14, ending at 16^17; the headline 16^16 possible tokens belongs only to 16hex digits, and the one-input scaling view changes only the substitution while moving the input to 16^17. 0.9× 14hex digits gives 16^14, 1.0× 16hex digits gives 16^16, 1.1× 17hex digits gives 16^17 — each holds only for 16hex digits.</p>
+<h2>Method · 16^16</h2>
+<p>Using 16hex digits: 16^16 = 18,446,744,073,709,551,616 distinct hex strings → 16^16 possible tokens. Input fingerprint 280673283</p>
+<h2>A neighbouring input · 16^14 → 16^17</h2>
+<p>Only 16hex digits is covered here; the six rows run from 16^14 to 16^17 computed row by row from 16^14.</p>
+<h2>Related pages · Hex token space · 16^16</h2>
+<p><a href="/tools/hexspace/">Hex token space</a> · <a href="https://hub.piccalc.com/lab/">Measurement lab</a> · 16hex digits</p>
+</main>
+</body></html>

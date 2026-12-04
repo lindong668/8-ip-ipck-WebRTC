@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working backwards from Line delta at 0 lines A · 1 lines B | Doviren</title>
+<meta name="description" content="Line delta with 0 lines A · 1 lines B returns 1 line delta; invertibility covers 1 line delta and no other value.">
+<link rel="canonical" href="https://hub.piccalc.com/answers/diff-inverse-0-lines-a-1-lines-b-d9c3bd/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/answers/diff-inverse-0-lines-a-1-lines-b-d9c3bd/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/answers/diff-inverse-0-lines-a-1-lines-b-d9c3bd/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/answers/diff-inverse-0-lines-a-1-lines-b-d9c3bd/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="Working backwards from Line delta at 0 lines A · 1 lines B | Doviren"><meta property="og:description" content="Line delta with 0 lines A · 1 lines B returns 1 line delta; invertibility covers 1 line delta and no other value.">
+<meta property="og:url" content="https://hub.piccalc.com/answers/diff-inverse-0-lines-a-1-lines-b-d9c3bd/"><meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Working backwards from Line delta at 0 lines A · 1 lines B | Doviren">
+<meta name="twitter:description" content="Line delta with 0 lines A · 1 lines B returns 1 line delta; invertibility covers 1 line delta and no other value."><meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+.lab-answer{background:#eef7f4;border-left:4px solid #1c6b63;padding:12px 16px;margin:14px 0 20px;line-height:1.7}
+@media(max-width:680px){.matrix-wrap{border:0;background:transparent}
+table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+.matrixtable thead{display:none}
+.matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+.matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+.matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Working backwards from Line delta at 0 lines A · 1 lines B | Doviren", "url": "https://hub.piccalc.com/answers/diff-inverse-0-lines-a-1-lines-b-d9c3bd/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Doviren", "url": "https://hub.piccalc.com/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Doviren", "item": "https://hub.piccalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Text tools", "item": "https://hub.piccalc.com/answers/"}, {"@type": "ListItem", "position": 3, "name": "Working backwards from Line delta at 0 lines A · 1 lines B", "item": "https://hub.piccalc.com/answers/diff-inverse-0-lines-a-1-lines-b-d9c3bd/"}]}, "about": {"@type": "Thing", "name": "Line delta"}}</script>
+</head>
+<body>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/tools/diff/">← Back to the tool</a></p>
+<h1>Working backwards from Line delta at 0 lines A · 1 lines B</h1>
+<div class="lab-answer"><strong>1 line delta</strong> — 1 is computed from 0 lines A · 1 lines B without intermediate rounding.</div>
+<h2>Inverse calculation · Line delta · 1 line delta</h2>
+<p>Substituting 0 lines A · 1 lines B gives 1 line delta with unit handling before the arithmetic; 1 uses the same precision.</p><p>Line count alone cannot tell a moved line from an edit. also applies to 1 line delta; an out-of-range input is flagged before any number appears.</p>
+<h2>Limits · 0 lines A · 1 lines B</h2>
+<p>For 0 lines A · 1 lines B: Line count alone cannot tell a moved line from an edit; Word-level diff needs a different granularity; The value 1 line delta stays inside this boundary.</p>
+<h2>Scaled inputs · Line delta · 1 → 1</h2>
+<div class="matrix-wrap"><table class="matrixtable"><caption>Line delta at 0 lines A · 1 lines B</caption>
+<thead><tr><th>Input</th><th>Result</th><th>Unit</th></tr></thead>
+<tbody><tr><th scope="row">0.9× 0 lines A · 1 lines B</th><td data-label="Result">1</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">1.0× 0 lines A · 1 lines B</th><td data-label="Result">1</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">1.1× 0 lines A · 1 lines B</th><td data-label="Result">1</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">0.9× 0 lines A · 0 lines B</th><td data-label="Result">0</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">1.0× 0 lines A · 1 lines B</th><td data-label="Result">1</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">1.1× 0 lines A · 1 lines B</th><td data-label="Result">1</td><td data-label="Unit">line delta</td></tr></tbody></table></div>
+<h2>This page’s numbers · 1</h2>
+<p>Six scaled values begin with 1, ending at 1; the headline 1 line delta belongs only to 0 lines A · 1 lines B, and the invertibility view runs one unchanged equation while moving the input to 1. 0.9× 0 lines A · 1 lines B gives 1, 1.0× 0 lines A · 1 lines B gives 1, 1.1× 0 lines A · 1 lines B gives 1 — each holds only for 0 lines A · 1 lines B.</p>
+<h2>Method · 1</h2>
+<p>Using 0 lines A · 1 lines B: 0 lines vs 1 lines → 1 line delta → 1 line delta. Input fingerprint 138725330</p>
+<h2>A neighbouring input · 1 → 1</h2>
+<p>Only 0 lines A · 1 lines B is covered here; the six rows run from 1 to 1 sharing one formula with 1.</p>
+<h2>Related pages · Line delta · 1</h2>
+<p><a href="/tools/diff/">Line delta</a> · <a href="https://hub.piccalc.com/lab/">Measurement lab</a> · 0 lines A · 1 lines B</p>
+</main>
+</body></html>

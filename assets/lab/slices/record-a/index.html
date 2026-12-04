@@ -22,6 +22,26 @@
 <meta name="twitter:image" content="https://hub.piccalc.com/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/hub.css">
+<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600;font-size:12.8px}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable td{white-space:normal}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+@media(max-width:680px){
+ .matrix-wrap{border:0;background:transparent;border-radius:0}
+ table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+ .matrixtable thead{display:none}
+ .matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+ .matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+ .matrixtable th[scope=row]{background:transparent;border:0;padding:9px 0 3px;font-size:13.5px}
+ .matrixtable td{border:0;border-top:1px dashed #e6edf1;padding:7px 0;white-space:normal}
+ .matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}
+ .matrixtable td:nth-of-type(1){font-weight:600;color:#0e2b2a}
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "How often did an A query return at least one address? | Doviren", "description": "79 of 80 A queries returned an answer and none had an empty answer section, the only type in this run with zero empties. 170 A records in total.", "url": "https://hub.piccalc.com/lab/slices/record-a/", "temporalCoverage": "2026-12-02", "inLanguage": "en", "creator": {"@type": "Organization", "name": "Doviren"}, "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.json"}]}</script>
 </head>
 <body>
@@ -33,15 +53,15 @@
 <h1>How often did an A query return at least one address?</h1>
 <div class="lab-answer"><strong>Answer</strong> 79 of 80 A queries returned an answer, and none of them had an empty answer section — the only record type in this run with zero empty answers. The 80 queries produced 170 A records in total.</div>
 <h2>The numbers behind this slice</h2>
-<div class="lab-scroll"><table class="labtable"><caption>A records · 80 queries across ten domains and eight resolvers</caption>
+<div class="matrix-wrap"><table class="matrixtable"><caption>A records · 80 queries across ten domains and eight resolvers</caption>
 <thead><tr><th>Measure</th><th>Value</th><th>What it covers</th></tr></thead>
-<tbody><tr><th scope="row">Queries / 查询次数</th><td>80</td><td>10 domains × 8 resolvers / 十域名 × 八解析器</td></tr><tr><th scope="row">Answers / 收到应答</th><td>79 of 80</td><td>1 timeouts / 超时</td></tr><tr><th scope="row">Answer records / 应答条数</th><td>170</td><td>sum of ancount / ancount 求和</td></tr><tr><th scope="row">Empty answer sections / 空应答</th><td>0</td><td>ancount=0, status=ok</td></tr><tr><th scope="row">Median RTT / 时延中位数</th><td>54.3 ms</td><td>range 5.5–624.5 ms</td></tr><tr><th scope="row">Remaining TTL / 剩余 TTL</th><td>7–601 s (median 291)</td><td>min_ttl over ok rows</td></tr></tbody></table></div>
+<tbody><tr><th scope="row">Queries / 查询次数</th><td data-label="Value">80</td><td data-label="What it covers">10 domains × 8 resolvers / 十域名 × 八解析器</td></tr><tr><th scope="row">Answers / 收到应答</th><td data-label="Value">79 of 80</td><td data-label="What it covers">1 timeouts / 超时</td></tr><tr><th scope="row">Answer records / 应答条数</th><td data-label="Value">170</td><td data-label="What it covers">sum of ancount / ancount 求和</td></tr><tr><th scope="row">Empty answer sections / 空应答</th><td data-label="Value">0</td><td data-label="What it covers">ancount=0, status=ok</td></tr><tr><th scope="row">Median RTT / 时延中位数</th><td data-label="Value">54.3 ms</td><td data-label="What it covers">range 5.5–624.5 ms</td></tr><tr><th scope="row">Remaining TTL / 剩余 TTL</th><td data-label="Value">7–601 s (median 291)</td><td data-label="What it covers">min_ttl over ok rows</td></tr></tbody></table></div>
 <h2>Source and method</h2>
 <p>Zero empty A answers in this ten-domain sample does not mean A records always exist. A name with only AAAA, or a domain that does not resolve at all, would break that pattern; the sample deliberately includes well-known domains that publish A records.</p>
 <p>Each of the eight resolvers was asked for A on each of the ten domains, giving 8 × 10 = 80 rows. ancount counts addresses inside the answer section, so a query returning two A addresses contributes 2 to the 170 total.</p>
 <h2>Adjacent slices</h2>
 <ul class="lablist"><li><a href="/lab/slices/record-aaaa/">How many AAAA queries came back with no IPv6 address?</a></li><li><a href="/lab/slices/resolver-8-8-8-8/">How did 8.8.8.8 answer 70 plain UDP/53 queries from one egress?</a></li></ul>
-<p class="labcta"><a href="https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv">Download the per-query CSV</a> · <a href="/lab/record-coverage/">Open the full measurement →</a></p>
+<p class="labcta">How often did an A query return at least one add — <a href="https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv">Download the per-query CSV</a> · <a href="/lab/record-coverage/">Open the full measurement →</a></p>
 </main>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/sources/">Sources</a></span></footer>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does Password entropy at 8chars · 26alphabet change when one input moves? | Doviren</title>
+<meta name="description" content="Password entropy with 8chars · 26alphabet returns 37.6 bits; one-input scaling covers 37.6 bits and no other value.">
+<link rel="canonical" href="https://hub.piccalc.com/answers/password-sens-8chars-26alphabet-b5b94e/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/answers/password-sens-8chars-26alphabet-b5b94e/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/answers/password-sens-8chars-26alphabet-b5b94e/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/answers/password-sens-8chars-26alphabet-b5b94e/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="How does Password entropy at 8chars · 26alphabet change when one input moves? | Doviren"><meta property="og:description" content="Password entropy with 8chars · 26alphabet returns 37.6 bits; one-input scaling covers 37.6 bits and no other value.">
+<meta property="og:url" content="https://hub.piccalc.com/answers/password-sens-8chars-26alphabet-b5b94e/"><meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How does Password entropy at 8chars · 26alphabet change when one input moves? | Doviren">
+<meta name="twitter:description" content="Password entropy with 8chars · 26alphabet returns 37.6 bits; one-input scaling covers 37.6 bits and no other value."><meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+.lab-answer{background:#eef7f4;border-left:4px solid #1c6b63;padding:12px 16px;margin:14px 0 20px;line-height:1.7}
+@media(max-width:680px){.matrix-wrap{border:0;background:transparent}
+table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+.matrixtable thead{display:none}
+.matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+.matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+.matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "How does Password entropy at 8chars · 26alphabet change when one input moves? | Doviren", "url": "https://hub.piccalc.com/answers/password-sens-8chars-26alphabet-b5b94e/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Doviren", "url": "https://hub.piccalc.com/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Doviren", "item": "https://hub.piccalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Probability", "item": "https://hub.piccalc.com/answers/"}, {"@type": "ListItem", "position": 3, "name": "How does Password entropy at 8chars · 26alphabet change when one input moves?", "item": "https://hub.piccalc.com/answers/password-sens-8chars-26alphabet-b5b94e/"}]}, "about": {"@type": "Thing", "name": "Password entropy"}}</script>
+</head>
+<body>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/tools/password/">← Back to the tool</a></p>
+<h1>How does Password entropy at 8chars · 26alphabet change when one input moves?</h1>
+<div class="lab-answer"><strong>37.6 bits</strong> — 37.6 is computed from 8chars · 26alphabet without intermediate rounding.</div>
+<h2>Sensitivity check · Password entropy · 37.6 bits</h2>
+<p>Substituting 8chars · 26alphabet gives 37.6 bits with unit handling before the arithmetic; 32.9 uses the same precision.</p><p>The 32.9–38.5 gap comes from the inputs, not from how 37.6 bits is displayed.</p>
+<h2>Limits · 8chars · 26alphabet</h2>
+<p>For 8chars · 26alphabet: Entropy assumes uniform random choice; human-chosen words are far weaker; No protection against rate-limited online guessing; These inputs give 37.6 bits; the boundary is checked before display.</p>
+<h2>Scaled inputs · Password entropy · 32.9 → 38.5</h2>
+<div class="matrix-wrap"><table class="matrixtable"><caption>Password entropy at 8chars · 26alphabet</caption>
+<thead><tr><th>Input</th><th>Result</th><th>Unit</th></tr></thead>
+<tbody><tr><th scope="row">0.9× 7chars · 26alphabet</th><td data-label="Result">32.9</td><td data-label="Unit">bits</td></tr><tr><th scope="row">1.0× 8chars · 26alphabet</th><td data-label="Result">37.6</td><td data-label="Unit">bits</td></tr><tr><th scope="row">1.1× 8chars · 26alphabet</th><td data-label="Result">37.6</td><td data-label="Unit">bits</td></tr><tr><th scope="row">0.9× 8chars · 23alphabet</th><td data-label="Result">36.2</td><td data-label="Unit">bits</td></tr><tr><th scope="row">1.0× 8chars · 26alphabet</th><td data-label="Result">37.6</td><td data-label="Unit">bits</td></tr><tr><th scope="row">1.1× 8chars · 28alphabet</th><td data-label="Result">38.5</td><td data-label="Unit">bits</td></tr></tbody></table></div>
+<h2>This page’s numbers · 37.6</h2>
+<p>The six rows here start at 32.9, ending at 38.5; the headline 37.6 bits belongs only to 8chars · 26alphabet, and the one-input scaling view keeps the formula while moving the input to 37.6. 0.9× 7chars · 26alphabet gives 32.9, 1.0× 8chars · 26alphabet gives 37.6, 1.1× 8chars · 26alphabet gives 37.6 — each holds only for 8chars · 26alphabet.</p>
+<h2>Method · 37.6</h2>
+<p>Using 8chars · 26alphabet: 8 × log2(26) = 37.6 bits → 37.6 bits. Input fingerprint 119461465</p>
+<h2>A neighbouring input · 32.9 → 37.6</h2>
+<p>Only 8chars · 26alphabet is covered here; the six rows run from 32.9 to 38.5 valid only under 8chars · 26alphabet.</p>
+<h2>Related pages · Password entropy · 37.6</h2>
+<p><a href="/tools/password/">Password entropy</a> · <a href="https://hub.piccalc.com/lab/">Measurement lab</a> · 8chars · 26alphabet</p>
+</main>
+</body></html>

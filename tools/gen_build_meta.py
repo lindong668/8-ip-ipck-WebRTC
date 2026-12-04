@@ -9,7 +9,7 @@
 打包环境没有 .git，交付包里的 buildSha 是 src/*.js 的 sha256[:12]（可核、非伪造），
 shaSource 字段会写明来源，不会假装是 git SHA。
 """
-import json, subprocess, datetime, hashlib
+import json, re, subprocess, datetime, hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,14 +28,15 @@ except Exception:
 
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec='seconds')
 meta = {
-    'buildId': 'HUB-V138-20261204',
+    'buildId': 'HUB-V139-20261204',
     'buildDate': now,
     'buildSha': sha,
     'shaSource': source,
-    'sitemapUrls': 256,
-    'staticHtmlPages': 259,
+    'sitemapUrls': len(re.findall(r'<loc>', (ROOT/'assets'/'sitemap.xml').read_text(encoding='utf-8'))),
+    'staticHtmlPages': len(list((ROOT/'assets').rglob('index.html'))),
     'dynamicPages': 8,
-    'matrixPages': 24,
+    'matrixPages': len(list((ROOT/'assets').glob('lab/slices/*/index.html'))) + len(list((ROOT/'assets').glob('zh/lab/slices/*/index.html'))),
+    'answersPages': len(list((ROOT/'assets').glob('answers/*/index.html'))) + len(list((ROOT/'assets').glob('zh/answers/*/index.html'))),
 }
 (SRC / 'build-meta.js').write_text(
     '// 由 tools/gen_build_meta.py 生成 · 勿手改\nexport default ' +

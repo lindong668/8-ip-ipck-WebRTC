@@ -1,0 +1,237 @@
+=== audit_templates ===
+{
+  "total_pages": 558,
+  "answers_pages": 300,
+  "slice_pages": 24,
+  "title_skeleton_en": {
+    "groups": 0,
+    "max_group": 1,
+    "pages_in_groups": 0
+  },
+  "title_skeleton_zh": {
+    "groups": 0,
+    "max_group": 1,
+    "pages_in_groups": 0
+  },
+  "h1_skeleton_en": {
+    "groups": 0,
+    "max_group": 1,
+    "pages_in_groups": 0
+  },
+  "h1_skeleton_zh": {
+    "groups": 0,
+    "max_group": 1,
+    "pages_in_groups": 0
+  },
+  "desc_prefix24_en": {
+    "groups": 5,
+    "max_group": 3,
+    "pages_in_groups": 11
+  },
+  "desc_prefix24_zh": {
+    "groups": 0,
+    "max_group": 1,
+    "pages_in_groups": 0
+  },
+  "desc_weak_tail_pages": 0,
+  "desc_tail14_top5": [
+    [
+      "o other value.",
+      21
+    ],
+    [
+      "encoded chars.",
+      4
+    ],
+    [
+      "fter discount.",
+      4
+    ],
+    [
+      "eric entities.",
+      4
+    ],
+    [
+      " approx chars.",
+      4
+    ]
+  ],
+  "zh_english_label_pages": 0,
+  "zh_english_label_samples": [],
+  "sentences_gt3pages_en": {
+    "count": 0,
+    "max_pages": 0,
+    "top": []
+  },
+  "sentences_gt3pages_zh": {
+    "count": 0,
+    "max_pages": 0,
+    "top": []
+  },
+  "shingle10_en": {
+    "pages": 150,
+    "shingles": 60012,
+    "shared_gt3": 6471,
+    "rate_pct": 10.783,
+    "max_pages": 150,
+    "top": [
+      [
+        "esixrowsru",
+        150
+      ],
+      [
+        "ldsonlyfor",
+        150
+      ],
+      [
+        "ixrowsrunf",
+        150
+      ]
+    ]
+  },
+  "shingle10_zh": {
+    "pages": 150,
+    "shingles": 58831,
+    "shared_gt3": 2045,
+    "rate_pct": 3.476,
+    "max_pages": 50,
+    "top": [
+      [
+        "数这一组参数，六行从",
+        50
+      ],
+      [
+        "这一组参数，六行从1",
+        38
+      ],
+      [
+        "两条路径的差把输入换",
+        30
+      ]
+    ]
+  },
+  "h2_sequence": {
+    "groups": 0,
+    "max_group": 1,
+    "pages_in_groups": 0
+  },
+  "h2_sequence_top": [
+    [
+      "Method comparison · Days lived · 15253 days lived",
+      "Limits · 1985-03-01 birth · 2026-12-04 on",
+      "Scaled inputs · Days lived · 15255 → 15256",
+      "This page’s numbers · 15253",
+      "Method · 15253",
+      "A neighbouring input · 15255 → 15250",
+      "Related pages · Days lived · 15253"
+    ],
+    [
+      "Failure boundary · Days lived · 5899 days lived",
+      "Limits · 2010-10-10 birth · 2026-12-04 on",
+      "Scaled inputs · Days lived · 5901 → 5902",
+      "This page’s numbers · 5899",
+      "Method · 5899",
+      "A neighbouring input · 5901 → 5896",
+      "Related pages · Days lived · 5899"
+    ]
+  ],
+  "h3_sequence": {
+    "groups": 0,
+    "max_group": 0,
+    "pages_in_groups": 0
+  },
+  "h3_sequence_top": [],
+  "answers_without_unique_number": 0,
+  "body_chars_en": {
+    "min": 718,
+    "median": 969,
+    "max": 1716
+  },
+  "body_chars_zh": {
+    "min": 408,
+    "median": 579,
+    "max": 1565
+  }
+}
+
+=== verify_matrix_v2 ===
+new pages: 300 | 10-gram shingles: 151404 | over-threshold: 11522 (7.61%)
+answer recompute: 300/300 ok
+main chars min/median: 716/1428 | thin: 0
+manifest: 300 pages, 300 unique URLs, 6 batch files
+
+TOTAL PAGES SCANNED: 558 | ISSUES: 0
+EXIT=0
+
+=== verify_v138 ===
+{
+  "pages": 558,
+  "matrix_pages": 24,
+  "slices_in_sitemap": 24,
+  "zh_tools_min": 1815,
+  "zh_tools_ge1800": 57,
+  "sitemap_locs": 556,
+  "lastmod": 0,
+  "shots": 72,
+  "unused_shots": 0,
+  "matrix_shared_10gram": 75,
+  "matrix_shared_rate_pct": 0.8,
+  "matrix_dup_sentences": 0,
+  "issue_counts": {},
+  "total": 0
+}
+EXIT=0
+
+=== verify_v137 ===
+{
+  "pages": 558,
+  "shots": 72,
+  "unused_shots": 0,
+  "sitemap_locs": 556,
+  "issue_counts": {
+    "SITEMAP": 1,
+    "M12": 1
+  },
+  "total": 2
+}
+  SITEMAP   -                                                       loc count 556
+  M12       -                                                       build-meta not v137
+EXIT=1
+
+=== check_release ===
+PASS A1 BUILD_ID 由构建元数据提供且源码无旧值  HUB-V139-20261204
+PASS A2 /version.txt no-store
+PASS A3 /version.txt 动态读 geo meta
+INFO 精简包 geo 为占位，跳过 B（全量包才带库）
+PASS C1 /geo/ 匿名 404
+PASS C2 尾斜杠探测制 301（非名单）
+PASS C3 HTML charset
+PASS C4 health 收敛无邮箱/contact
+PASS D1 LD url === canonical
+PASS D2 联系邮箱统一 akk@dds.lxi.be
+PASS D2b contact 两语 mailto 正确
+PASS D3 三个 workflow 在
+
+RESULT: PASS
+EXIT=0
+
+=== sitemap ===
+sitemap: 556 urls, 0 with lastmod (0 newly stamped today 2026-12-04)
+
+=== node syntax ===
+JS CHECK DONE
+=== verify_v137 (after sync) ===
+{
+  "pages": 558,
+  "shots": 72,
+  "unused_shots": 0,
+  "sitemap_locs": 556,
+  "issue_counts": {},
+  "total": 0
+}
+EXIT=0
+
+=== check_release ===
+PASS D3 三个 workflow 在
+
+RESULT: PASS

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从密码熵（20长度、94字符集大小）反推输入 | Doviren</title>
+<meta name="description" content="按 20长度、94字符集大小 算 密码熵 得 131.1 bits；反向可解性在 131.1 bits 上只走一遍公式。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/answers/password-inverse-20chars-94alphabet-ec0529/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/answers/password-inverse-20chars-94alphabet-ec0529/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/answers/password-inverse-20chars-94alphabet-ec0529/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/answers/password-inverse-20chars-94alphabet-ec0529/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="从密码熵（20长度、94字符集大小）反推输入 | Doviren"><meta property="og:description" content="按 20长度、94字符集大小 算 密码熵 得 131.1 bits；反向可解性在 131.1 bits 上只走一遍公式。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/answers/password-inverse-20chars-94alphabet-ec0529/"><meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="从密码熵（20长度、94字符集大小）反推输入 | Doviren">
+<meta name="twitter:description" content="按 20长度、94字符集大小 算 密码熵 得 131.1 bits；反向可解性在 131.1 bits 上只走一遍公式。"><meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+.lab-answer{background:#eef7f4;border-left:4px solid #1c6b63;padding:12px 16px;margin:14px 0 20px;line-height:1.7}
+@media(max-width:680px){.matrix-wrap{border:0;background:transparent}
+table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+.matrixtable thead{display:none}
+.matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+.matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+.matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "从密码熵（20长度、94字符集大小）反推输入 | Doviren", "url": "https://hub.piccalc.com/zh/answers/password-inverse-20chars-94alphabet-ec0529/", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Doviren", "url": "https://hub.piccalc.com/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Doviren", "item": "https://hub.piccalc.com/"}, {"@type": "ListItem", "position": 2, "name": "概率类", "item": "https://hub.piccalc.com/zh/answers/"}, {"@type": "ListItem", "position": 3, "name": "从密码熵（20长度、94字符集大小）反推输入", "item": "https://hub.piccalc.com/zh/answers/password-inverse-20chars-94alphabet-ec0529/"}]}, "about": {"@type": "Thing", "name": "密码熵"}}</script>
+</head>
+<body>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/tools/password/">← 返回工具</a></p>
+<h1>从密码熵（20长度、94字符集大小）反推输入</h1>
+<div class="lab-answer"><strong>131.1 bits</strong> — 131.1 由 20长度、94字符集大小 实算，未做中间取整。</div>
+<h2>反向求解 · 密码熵 · 131.1 bits</h2>
+<p>20长度、94字符集大小 固定时返回 131.1 bits；换成 118.0 那一行要重算，不能按比例外推。</p><p>熵假设均匀随机；人挑的单词弱得多。 这条边界在 118.0 与 133.7 之间都要先查。</p>
+<h2>适用边界 · 20长度、94字符集大小</h2>
+<p>对 20长度、94字符集大小：熵假设均匀随机；人挑的单词弱得多；不能防在线限速爆破；131.1 bits 仍落在 20长度、94字符集大小 的适用范围里。</p>
+<h2>参数缩放 · Password entropy · 118.0 → 133.7</h2>
+<div class="matrix-wrap"><table class="matrixtable"><caption>密码熵（20长度、94字符集大小）</caption>
+<thead><tr><th>输入</th><th>结果</th><th>单位</th></tr></thead>
+<tbody><tr><th scope="row">0.9× 18chars · 94alphabet</th><td data-label="Result">118.0</td><td data-label="Unit">bits</td></tr><tr><th scope="row">1.0× 20chars · 94alphabet</th><td data-label="Result">131.1</td><td data-label="Unit">bits</td></tr><tr><th scope="row">1.1× 22chars · 94alphabet</th><td data-label="Result">144.2</td><td data-label="Unit">bits</td></tr><tr><th scope="row">0.9× 20chars · 84alphabet</th><td data-label="Result">127.8</td><td data-label="Unit">bits</td></tr><tr><th scope="row">1.0× 20chars · 94alphabet</th><td data-label="Result">131.1</td><td data-label="Unit">bits</td></tr><tr><th scope="row">1.1× 20chars · 103alphabet</th><td data-label="Result">133.7</td><td data-label="Unit">bits</td></tr></tbody></table></div>
+<h2>本页数值 · 131.1</h2>
+<p>20长度、94字符集大小 的六行自 118.0，末行 133.7；正页答案 131.1 bits 只对应 20长度、94字符集大小，反向可解性把输入换到 144.2 时没有另起公式。0.9× 18chars · 94alphabet 给 118.0，1.0× 20chars · 94alphabet 给 131.1，1.1× 22chars · 94alphabet 给 144.2。</p>
+<h2>方法说明 · 131.1</h2>
+<p>按 20长度、94字符集大小 代入：20 × log2(94) = 131.1 bits → 131.1 bits。 参数指纹 724077972</p>
+<h2>相邻输入 · 118.0 → 144.2</h2>
+<p>把 0.9× 18chars · 94alphabet 代入得 118.0，换成 1.1× 22chars · 94alphabet 得 144.2；本页只覆盖 20长度、94字符集大小 这一组参数，六行从 118.0 到 133.7，从 118.0 起逐行实算。</p>
+<h2>相关页面 · 密码熵 · 131.1</h2>
+<p><a href="/zh/tools/password/">密码熵</a> · <a href="https://hub.piccalc.com/zh/lab/">实测实验室</a> · 20长度、94字符集大小</p>
+</main>
+</body></html>

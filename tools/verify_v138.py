@@ -102,7 +102,7 @@ for f in slices:
         add('MATRIX', rel, 'canonical not self: ' + str(can))
     if '"@type": "Dataset"' not in t: add('MATRIX', rel, 'no Dataset LD')
     if '/lab/data/measurement-2026-12-02.csv' not in t: add('MATRIX', rel, 'no source CSV link')
-    rows = re.findall(r'<tr><th scope="row">[^<]+</th><td>([^<]+)</td>', t)
+    rows = re.findall(r'<tr><th scope="row">[^<]+</th><td[^>]*>([^<]+)</td>', t)
     if len(rows) < 6: add('MATRIX', rel, 'data table < 6 rows')
     if '/lab/slices/' not in t: add('MATRIX', rel, 'no adjacent slice link')
     if '<img' in t: add('MATRIX', rel, 'matrix page has image (withdrawn by user)')
@@ -158,13 +158,13 @@ for bad in ('support' + '@piccalc.com', 'yokok8' + '@outlook.com'):
     if bad in alltext: add('MAIL', '-', 'stale email ' + bad)
 sm = (A / 'sitemap.xml').read_text(encoding='utf-8')
 locs = re.findall(r'<loc>\s*([^<]+?)\s*</loc>', sm)
-if len(locs) != 256: add('SITEMAP', '-', 'loc count %d != 256' % len(locs))
+if len(locs) != 556: add('SITEMAP', '-', 'loc count %d != 556' % len(locs))
 if '<lastmod>' in sm: add('LASTMOD', '-', 'lastmod present (0-policy)')
 for f in slices:
     can = HOST + '/' + f.relative_to(A).as_posix().rsplit('/index.html', 1)[0] + '/'
     if can not in locs: add('SITEMAP', '-', 'slice missing from sitemap: ' + can)
 bm = (ROOT / 'src' / 'build-meta.js').read_text(encoding='utf-8')
-if 'HUB-V138' not in bm: add('M12', '-', 'build-meta not V138')
+if 'HUB-V139' not in bm: add('M12', '-', 'build-meta not V139')
 
 zh_lens = [len(main_text(f.read_text(encoding='utf-8'))) for f in files
            if f.relative_to(A).as_posix().startswith('zh/tools/')

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两种算法算行数差（1A 行数、1B 行数），差多少？ | Doviren</title>
+<meta name="description" content="这一页把 1A 行数、1B 行数 交给 行数差，得到 0 line delta；两条路径的差按 0 line delta 实算写。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/answers/diff-compare-1-lines-a-1-lines-b-915e52/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/answers/diff-compare-1-lines-a-1-lines-b-915e52/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/answers/diff-compare-1-lines-a-1-lines-b-915e52/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/answers/diff-compare-1-lines-a-1-lines-b-915e52/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="两种算法算行数差（1A 行数、1B 行数），差多少？ | Doviren"><meta property="og:description" content="这一页把 1A 行数、1B 行数 交给 行数差，得到 0 line delta；两条路径的差按 0 line delta 实算写。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/answers/diff-compare-1-lines-a-1-lines-b-915e52/"><meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="两种算法算行数差（1A 行数、1B 行数），差多少？ | Doviren">
+<meta name="twitter:description" content="这一页把 1A 行数、1B 行数 交给 行数差，得到 0 line delta；两条路径的差按 0 line delta 实算写。"><meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+.lab-answer{background:#eef7f4;border-left:4px solid #1c6b63;padding:12px 16px;margin:14px 0 20px;line-height:1.7}
+@media(max-width:680px){.matrix-wrap{border:0;background:transparent}
+table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+.matrixtable thead{display:none}
+.matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+.matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+.matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "两种算法算行数差（1A 行数、1B 行数），差多少？ | Doviren", "url": "https://hub.piccalc.com/zh/answers/diff-compare-1-lines-a-1-lines-b-915e52/", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Doviren", "url": "https://hub.piccalc.com/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Doviren", "item": "https://hub.piccalc.com/"}, {"@type": "ListItem", "position": 2, "name": "文本类", "item": "https://hub.piccalc.com/zh/answers/"}, {"@type": "ListItem", "position": 3, "name": "两种算法算行数差（1A 行数、1B 行数），差多少？", "item": "https://hub.piccalc.com/zh/answers/diff-compare-1-lines-a-1-lines-b-915e52/"}]}, "about": {"@type": "Thing", "name": "行数差"}}</script>
+</head>
+<body>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/tools/diff/">← 返回工具</a></p>
+<h1>两种算法算行数差（1A 行数、1B 行数），差多少？</h1>
+<div class="lab-answer"><strong>0 line delta</strong> — 0 由 1A 行数、1B 行数 一次算出，未借别页数值。</div>
+<h2>算法对照 · 行数差 · 0 line delta</h2>
+<p>对 1A 行数、1B 行数 保留全精度算到 0 line delta 才显示，这与 1、0 的两段式取整不同。</p><p>行数差 的通用结论不在这里复述，本页只回答 1A 行数、1B 行数。</p>
+<h2>适用边界 · 1A 行数、1B 行数</h2>
+<p>对 1A 行数、1B 行数：只比行数分不清「移动一行」和「改一行」；按词比较要换粒度；0 line delta 与 1 都要先过边界检查。</p>
+<h2>参数缩放 · Line delta · 1 → 0</h2>
+<div class="matrix-wrap"><table class="matrixtable"><caption>行数差（1A 行数、1B 行数）</caption>
+<thead><tr><th>输入</th><th>结果</th><th>单位</th></tr></thead>
+<tbody><tr><th scope="row">0.9× 0 lines A · 1 lines B</th><td data-label="Result">1</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">1.0× 1 lines A · 1 lines B</th><td data-label="Result">0</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">1.1× 1 lines A · 1 lines B</th><td data-label="Result">0</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">0.9× 1 lines A · 0 lines B</th><td data-label="Result">1</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">1.0× 1 lines A · 1 lines B</th><td data-label="Result">0</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">1.1× 1 lines A · 1 lines B</th><td data-label="Result">0</td><td data-label="Unit">line delta</td></tr></tbody></table></div>
+<h2>本页数值 · 0</h2>
+<p>从 1 起共六行，末行 0；正页答案 0 line delta 只对应 1A 行数、1B 行数，两条路径的差把输入换到 0 时式子保持原样。0.9× 0 lines A · 1 lines B 给 1，1.0× 1 lines A · 1 lines B 给 0，1.1× 1 lines A · 1 lines B 给 0。</p>
+<h2>方法说明 · 0</h2>
+<p>按 1A 行数、1B 行数 代入：1 lines vs 1 lines → 0 line delta → 0 line delta。 参数指纹 953814235</p>
+<h2>相邻输入 · 1 → 0</h2>
+<p>同一公式下 0.9× 0 lines A · 1 lines B 给 1，1.1× 1 lines A · 1 lines B 给 0；本页只覆盖 1A 行数、1B 行数 这一组参数，六行从 1 到 0，从 1 起逐行实算。</p>
+<h2>相关页面 · 行数差 · 0</h2>
+<p><a href="/zh/tools/diff/">行数差</a> · <a href="https://hub.piccalc.com/zh/lab/">实测实验室</a> · 1A 行数、1B 行数</p>
+</main>
+</body></html>

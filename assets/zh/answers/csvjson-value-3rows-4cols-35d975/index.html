@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV 单元格数（3数据行、4列数），结果是多少？ | Doviren</title>
+<meta name="description" content="CSV 单元格数 对 3数据行、4列数 的返回值是 12 cells，逐项代入核算逐项列在 12 cells 后面。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/answers/csvjson-value-3rows-4cols-35d975/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/answers/csvjson-value-3rows-4cols-35d975/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/answers/csvjson-value-3rows-4cols-35d975/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/answers/csvjson-value-3rows-4cols-35d975/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="CSV 单元格数（3数据行、4列数），结果是多少？ | Doviren"><meta property="og:description" content="CSV 单元格数 对 3数据行、4列数 的返回值是 12 cells，逐项代入核算逐项列在 12 cells 后面。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/answers/csvjson-value-3rows-4cols-35d975/"><meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CSV 单元格数（3数据行、4列数），结果是多少？ | Doviren">
+<meta name="twitter:description" content="CSV 单元格数 对 3数据行、4列数 的返回值是 12 cells，逐项代入核算逐项列在 12 cells 后面。"><meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+.lab-answer{background:#eef7f4;border-left:4px solid #1c6b63;padding:12px 16px;margin:14px 0 20px;line-height:1.7}
+@media(max-width:680px){.matrix-wrap{border:0;background:transparent}
+table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+.matrixtable thead{display:none}
+.matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+.matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+.matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "CSV 单元格数（3数据行、4列数），结果是多少？ | Doviren", "url": "https://hub.piccalc.com/zh/answers/csvjson-value-3rows-4cols-35d975/", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Doviren", "url": "https://hub.piccalc.com/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Doviren", "item": "https://hub.piccalc.com/"}, {"@type": "ListItem", "position": 2, "name": "文本类", "item": "https://hub.piccalc.com/zh/answers/"}, {"@type": "ListItem", "position": 3, "name": "CSV 单元格数（3数据行、4列数），结果是多少？", "item": "https://hub.piccalc.com/zh/answers/csvjson-value-3rows-4cols-35d975/"}]}, "about": {"@type": "Thing", "name": "CSV 单元格数"}}</script>
+</head>
+<body>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/tools/csvjson/">← 返回工具</a></p>
+<h1>CSV 单元格数（3数据行、4列数），结果是多少？</h1>
+<div class="lab-answer"><strong>12 cells</strong> — 按 3数据行、4列数 算到 12，没有两段式取整。</div>
+<h2>直接结果 · CSV 单元格数 · 12 cells</h2>
+<p>把 3数据行、4列数 逐项代入，先处理单位再运算得 12 cells，中间不取整，8 也按同一精度算。</p><p>8 → 12 这一段只在 12 cells 附近有效，别拿去外推。</p>
+<h2>适用边界 · 3数据行、4列数</h2>
+<p>对 3数据行、4列数：表头不算数据行；0 行数据得到空数组；引号内逗号不能算成新列；12 cells 仍落在 3数据行、4列数 的适用范围里。</p>
+<h2>参数缩放 · CSV cells · 8 → 12</h2>
+<div class="matrix-wrap"><table class="matrixtable"><caption>CSV 单元格数（3数据行、4列数）</caption>
+<thead><tr><th>输入</th><th>结果</th><th>单位</th></tr></thead>
+<tbody><tr><th scope="row">0.9× 2rows · 4cols</th><td data-label="Result">8</td><td data-label="Unit">cells</td></tr><tr><th scope="row">1.0× 3rows · 4cols</th><td data-label="Result">12</td><td data-label="Unit">cells</td></tr><tr><th scope="row">1.1× 3rows · 4cols</th><td data-label="Result">12</td><td data-label="Unit">cells</td></tr><tr><th scope="row">0.9× 3rows · 3cols</th><td data-label="Result">9</td><td data-label="Unit">cells</td></tr><tr><th scope="row">1.0× 3rows · 4cols</th><td data-label="Result">12</td><td data-label="Unit">cells</td></tr><tr><th scope="row">1.1× 3rows · 4cols</th><td data-label="Result">12</td><td data-label="Unit">cells</td></tr></tbody></table></div>
+<h2>本页数值 · 12</h2>
+<p>3数据行、4列数 的六行自 8，末行 12；正页答案 12 cells 只对应 3数据行、4列数，逐项代入核算把输入换到 12 时仍是同一个算式。0.9× 2rows · 4cols 给 8，1.0× 3rows · 4cols 给 12，1.1× 3rows · 4cols 给 12。</p>
+<h2>方法说明 · 12</h2>
+<p>按 3数据行、4列数 代入：3 data rows × 4 columns = 12 cells, JSON has 3 objects → 12 cells。 参数指纹 579891893</p>
+<h2>相邻输入 · 8 → 12</h2>
+<p>先看 0.9× 2rows · 4cols → 8，再看 1.1× 3rows · 4cols → 12；本页只覆盖 3数据行、4列数 这一组参数，六行从 8 到 12，以 12 收尾。</p>
+<h2>相关页面 · CSV 单元格数 · 12</h2>
+<p><a href="/zh/tools/csvjson/">CSV 单元格数</a> · <a href="https://hub.piccalc.com/zh/lab/">实测实验室</a> · 3数据行、4列数</p>
+</main>
+</body></html>

@@ -1,0 +1,63 @@
+v1.39 · 多轮矩阵（300 页）与全库模板化核查 · 部署说明
+==========================================================
+
+一、这版是什么
+--------------
+在 v1.38 的 24 个 lab 切片之外，铺了 300 个 answers 矩阵页：
+  30 个工具 × 5 个角度 × 中英 = 300 页
+  URL: /answers/<slug>/ 与 /zh/answers/<slug>/
+  每页一个具体输入→输出，全部由 Python 实算（fn(p)），页面数字不手写。
+sitemap: 556 loc / 0 lastmod（沿用「不编日期、不批量刷」口径）。
+BUILD_ID: HUB-V139-20261204
+
+二、生成器（关键：随包交付，不是只留产物）
+------------------------------------------
+  tools/matrix_v2.py            # 30 工具真计算 + 5 角度 + 逐页文案池
+  tools/verify_matrix_v2.py     # 全库闸门，每次扫全部 558 页，不只扫当批
+  tools/audit_templates.py      # 独立模板化核查（骨架归一化 / 整句 / 10-gram）
+  tools/gen_sitemap.py          # URL 集合；默认 0 lastmod
+  tools/gen_build_meta.py       # 构建元数据，sitemapUrls/staticHtmlPages 已改实算
+  tools/check_release.py        # 发版卡点
+
+  重生成（幂等，URL 不变）：
+      python3 tools/matrix_v2.py --all
+  只重跑一批（独立 commit 可回滚）：
+      python3 tools/matrix_v2.py --batch 3
+  核查：
+      python3 tools/audit_templates.py
+      python3 tools/verify_matrix_v2.py
+      python3 tools/verify_v138.py
+      python3 tools/check_release.py
+
+  分批清单：_DEPLOY/matrix_batches/batch_1.json … batch_6.json + all_batches.json
+  每批 25 主题 × 中英 = 50 页；按族打散，族内不重、族间不撞。
+
+三、上线节奏（多轮的正确用法）
+------------------------------
+多轮不是「分几次跑同一台生成器」，是「每批独立上线、独立回滚、闸门每次扫全库」。
+建议按 batch_1 → batch_6 逐批提交，每批一个 commit；不要一天把 300 个 URL 全塞给新域名。
+本包已含全部 6 批文件，可一次覆盖；是否分批上线由你定。
+闸门不管分几轮，只认全库数字：整句跨页 >3 页 = 0、H2 序列重复组 = 0。
+
+四、部署步骤
+------------
+1. 整包覆盖到仓库根目录（不要只盖 assets/）
+2. git status：三个 .github/workflows/*.yml 必须还在，D 行数 = 0
+   （桌面工作区若有一堆 GBK 乱码 ?? 文件，先清干净，别 git add -A）
+3. 整个 src/ 一起提交（本版改了 src/build-meta.js，且生成器在 tools/）
+4. push → 等 Workers Builds 绿
+5. 验：
+      curl -s https://hub.piccalc.com/version.txt      # BUILD_ID=HUB-V139-...
+      curl -I https://hub.piccalc.com/answers/        # 200
+6. GSC 重新提交一次 sitemap.xml —— 这版新增 300 个 URL，跟 lastmod 无关
+
+五、不用动
+----------
+211 条 301、两个 CF 账号的 301 Worker、HSTS（仍不开）、www 的 301、
+akk@dds.lxi.be、IP 库、三个 workflow、「更改地址」工具。
+
+六、如实说明
+------------
+整句级跨页复用已归零；10-gram 字符级共享 EN 10.783% / ZH 3.476%，
+残留是统一 UI 标签与术语片段，不是整句复制。详见 _VERIFY/v139_验收报告.md。
+线上 CF 边缘、Googlebot 渲染、GSC 收录/点击、真机 LCP 未验证，本地核查不替代线上实抓。

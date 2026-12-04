@@ -289,6 +289,28 @@ def table_rows(sl, s, key, kind):
     ]
 
 
+
+MATRIX_CSS = """<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600;font-size:12.8px}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable td{white-space:normal}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+@media(max-width:680px){
+ .matrix-wrap{border:0;background:transparent;border-radius:0}
+ table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+ .matrixtable thead{display:none}
+ .matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+ .matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+ .matrixtable th[scope=row]{background:transparent;border:0;padding:9px 0 3px;font-size:13.5px}
+ .matrixtable td{border:0;border-top:1px dashed #e6edf1;padding:7px 0;white-space:normal}
+ .matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}
+ .matrixtable td:nth-of-type(1){font-weight:600;color:#0e2b2a}
+}
+</style>"""
+
 def ld_for(sl, zh, title, desc, canon):
     return {
         '@context': 'https://schema.org', '@type': 'Dataset',
@@ -325,7 +347,9 @@ def page(sl, zh):
            % (pre or '', ''.join('<a href="%s">%s</a>' % x for x in zip(hrefs, nav)),
               '中文 ▾' if zh else 'English ▾', en_path, zh_path))
 
-    tr = ''.join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % r
+    tr = ''.join('<tr><th scope="row">%s</th>'
+                 '<td data-label="%s">%s</td><td data-label="%s">%s</td></tr>'
+                 % (r[0], c['heads'][1], r[1], c['heads'][2], r[2])
                  for r in table_rows(sl, s, sl['key'], sl['kind']))
     parent = pre + '/' + sl['parent']
     peers = ''.join('<li><a href="%s/lab/slices/%s/">%s</a></li>'
@@ -362,12 +386,13 @@ def page(sl, zh):
 <meta name="twitter:image" content="%s">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/hub.css">
+%s
 <script type="application/ld+json">%s</script>
 </head>
 <body>
 ''' % ('zh-CN' if zh else 'en', full_title, desc, canon,
        HOST, en_path, HOST, zh_path, HOST, en_path,
-       full_title, desc, canon, og, full_title, desc, og, ld))
+       full_title, desc, canon, og, full_title, desc, og, MATRIX_CSS, ld))
 
     body = ('''%s
 <main class="wrap lab-main">
@@ -375,7 +400,7 @@ def page(sl, zh):
 <h1>%s</h1>
 <div class="lab-answer"><strong>%s</strong> %s</div>
 <h2>%s</h2>
-<div class="lab-scroll"><table class="labtable"><caption>%s</caption>
+<div class="matrix-wrap"><table class="matrixtable"><caption>%s</caption>
 <thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead>
 <tbody>%s</tbody></table></div>
 <h2>%s</h2>

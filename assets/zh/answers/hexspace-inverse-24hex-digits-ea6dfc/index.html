@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从十六进制令牌空间（24十六进制位数）反推输入 | Doviren</title>
+<meta name="description" content="本页 十六进制令牌空间 的输入是 24十六进制位数，结果 16^24 possible tokens；反向可解性不套用 16^24 possible tokens 以外的参数。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/answers/hexspace-inverse-24hex-digits-ea6dfc/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/answers/hexspace-inverse-24hex-digits-ea6dfc/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/answers/hexspace-inverse-24hex-digits-ea6dfc/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/answers/hexspace-inverse-24hex-digits-ea6dfc/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="从十六进制令牌空间（24十六进制位数）反推输入 | Doviren"><meta property="og:description" content="本页 十六进制令牌空间 的输入是 24十六进制位数，结果 16^24 possible tokens；反向可解性不套用 16^24 possible tokens 以外的参数。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/answers/hexspace-inverse-24hex-digits-ea6dfc/"><meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="从十六进制令牌空间（24十六进制位数）反推输入 | Doviren">
+<meta name="twitter:description" content="本页 十六进制令牌空间 的输入是 24十六进制位数，结果 16^24 possible tokens；反向可解性不套用 16^24 possible tokens 以外的参数。"><meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+.lab-answer{background:#eef7f4;border-left:4px solid #1c6b63;padding:12px 16px;margin:14px 0 20px;line-height:1.7}
+@media(max-width:680px){.matrix-wrap{border:0;background:transparent}
+table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+.matrixtable thead{display:none}
+.matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+.matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+.matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "从十六进制令牌空间（24十六进制位数）反推输入 | Doviren", "url": "https://hub.piccalc.com/zh/answers/hexspace-inverse-24hex-digits-ea6dfc/", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Doviren", "url": "https://hub.piccalc.com/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Doviren", "item": "https://hub.piccalc.com/"}, {"@type": "ListItem", "position": 2, "name": "编码类", "item": "https://hub.piccalc.com/zh/answers/"}, {"@type": "ListItem", "position": 3, "name": "从十六进制令牌空间（24十六进制位数）反推输入", "item": "https://hub.piccalc.com/zh/answers/hexspace-inverse-24hex-digits-ea6dfc/"}]}, "about": {"@type": "Thing", "name": "十六进制令牌空间"}}</script>
+</head>
+<body>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/tools/hexspace/">← 返回工具</a></p>
+<h1>从十六进制令牌空间（24十六进制位数）反推输入</h1>
+<div class="lab-answer"><strong>16^24 possible tokens</strong> — 这组 24十六进制位数 给 16^24，与相邻页不共用中间值。</div>
+<h2>反向求解 · 十六进制令牌空间 · 16^24 possible tokens</h2>
+<p>24十六进制位数 代进同一公式给 16^24 possible tokens，展示前只格式化一次，16^26 同理。</p><p>十六进制令牌空间 对 24十六进制位数 的六行结果从 16^21 排到 16^26。</p>
+<h2>适用边界 · 24十六进制位数</h2>
+<p>对 24十六进制位数：每位十六进制恰好 4 位；前导零不能丢；这里算的是空间大小，不是某个样本量的碰撞概率；本页 16^24 possible tokens 未越过这条边界。</p>
+<h2>参数缩放 · Hex token space · 16^21 → 16^26</h2>
+<div class="matrix-wrap"><table class="matrixtable"><caption>十六进制令牌空间（24十六进制位数）</caption>
+<thead><tr><th>输入</th><th>结果</th><th>单位</th></tr></thead>
+<tbody><tr><th scope="row">0.9× 21hex digits</th><td data-label="Result">16^21</td><td data-label="Unit">possible tokens</td></tr><tr><th scope="row">1.0× 24hex digits</th><td data-label="Result">16^24</td><td data-label="Unit">possible tokens</td></tr><tr><th scope="row">1.1× 26hex digits</th><td data-label="Result">16^26</td><td data-label="Unit">possible tokens</td></tr></tbody></table></div>
+<h2>本页数值 · 16^24</h2>
+<p>本页六行依次是 16^21，末行 16^26；正页答案 16^24 possible tokens 只对应 24十六进制位数，反向可解性把输入换到 16^26 时运算结构不变。0.9× 21hex digits 给 16^21，1.0× 24hex digits 给 16^24，1.1× 26hex digits 给 16^26。</p>
+<h2>方法说明 · 16^24</h2>
+<p>按 24十六进制位数 代入：16^24 = 79,228,162,514,264,337,593,543,950,336 distinct hex strings → 16^24 possible tokens。 参数指纹 106236833</p>
+<h2>相邻输入 · 16^21 → 16^26</h2>
+<p>0.9× 21hex digits 的返回是 16^21，1.1× 26hex digits 的返回是 16^26；本页只覆盖 24十六进制位数 这一组参数，六行从 16^21 到 16^26，只在这组 16^24 下成立。</p>
+<h2>相关页面 · 十六进制令牌空间 · 16^24</h2>
+<p><a href="/zh/tools/hexspace/">十六进制令牌空间</a> · <a href="https://hub.piccalc.com/zh/lab/">实测实验室</a> · 24十六进制位数</p>
+</main>
+</body></html>

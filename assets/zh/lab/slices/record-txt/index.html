@@ -22,6 +22,26 @@
 <meta name="twitter:image" content="https://hub.piccalc.com/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/hub.css">
+<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600;font-size:12.8px}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable td{white-space:normal}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+@media(max-width:680px){
+ .matrix-wrap{border:0;background:transparent;border-radius:0}
+ table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+ .matrixtable thead{display:none}
+ .matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+ .matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+ .matrixtable th[scope=row]{background:transparent;border:0;padding:9px 0 3px;font-size:13.5px}
+ .matrixtable td{border:0;border-top:1px dashed #e6edf1;padding:7px 0;white-space:normal}
+ .matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}
+ .matrixtable td:nth-of-type(1){font-weight:600;color:#0e2b2a}
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "为什么 TXT 查询的空应答最多？ | Doviren", "description": "80 次 TXT 查询里 74 次应答、26 次空段，共 165 条记录。没公布 SPF 或验证令牌的区域，本来就会返回空 TXT 应答。", "url": "https://hub.piccalc.com/zh/lab/slices/record-txt/", "temporalCoverage": "2026-12-02", "inLanguage": "zh-CN", "creator": {"@type": "Organization", "name": "Doviren"}, "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.json"}]}</script>
 </head>
 <body>
@@ -33,9 +53,9 @@
 <h1>为什么 TXT 查询的空应答最多？</h1>
 <div class="lab-answer"><strong>结论</strong> 80 次 TXT 查询里 74 次收到应答，其中 26 次 answer 段为空，是本页四个类型切片里最多的；共带回 165 条 TXT 记录。一个域名没公布 SPF 策略、也没放站点验证令牌，就会直接返回空 TXT 应答。</div>
 <h2>这一页用到的数字</h2>
-<div class="lab-scroll"><table class="labtable"><caption>TXT 记录 · 短串、长串，以及根本没有</caption>
+<div class="matrix-wrap"><table class="matrixtable"><caption>TXT 记录 · 短串、长串，以及根本没有</caption>
 <thead><tr><th>指标</th><th>本轮取值</th><th>口径</th></tr></thead>
-<tbody><tr><th scope="row">Queries / 查询次数</th><td>80</td><td>10 domains × 8 resolvers / 十域名 × 八解析器</td></tr><tr><th scope="row">Answers / 收到应答</th><td>74 of 80</td><td>6 timeouts / 超时</td></tr><tr><th scope="row">Answer records / 应答条数</th><td>165</td><td>sum of ancount / ancount 求和</td></tr><tr><th scope="row">Empty answer sections / 空应答</th><td>26</td><td>ancount=0, status=ok</td></tr><tr><th scope="row">Median RTT / 时延中位数</th><td>66.3 ms</td><td>range 5.6–1103.2 ms</td></tr><tr><th scope="row">Remaining TTL / 剩余 TTL</th><td>1–7200 s (median 300)</td><td>min_ttl over ok rows</td></tr></tbody></table></div>
+<tbody><tr><th scope="row">Queries / 查询次数</th><td data-label="本轮取值">80</td><td data-label="口径">10 domains × 8 resolvers / 十域名 × 八解析器</td></tr><tr><th scope="row">Answers / 收到应答</th><td data-label="本轮取值">74 of 80</td><td data-label="口径">6 timeouts / 超时</td></tr><tr><th scope="row">Answer records / 应答条数</th><td data-label="本轮取值">165</td><td data-label="口径">sum of ancount / ancount 求和</td></tr><tr><th scope="row">Empty answer sections / 空应答</th><td data-label="本轮取值">26</td><td data-label="口径">ancount=0, status=ok</td></tr><tr><th scope="row">Median RTT / 时延中位数</th><td data-label="本轮取值">66.3 ms</td><td data-label="口径">range 5.6–1103.2 ms</td></tr><tr><th scope="row">Remaining TTL / 剩余 TTL</th><td data-label="本轮取值">1–7200 s (median 300)</td><td data-label="口径">min_ttl over ok rows</td></tr></tbody></table></div>
 <h2>数据来源与采集方法</h2>
 <p>很多区域返回空 TXT 本来就是预期结果，不能拿它判断域名是不是健康。另有 6 次 TXT 查询超时，那是没收到回包，不是「没有 TXT 记录」，两者在 CSV 里分列。</p>
 <p>一次 TXT 查询可以带回好几条字符串，每条都计进 ancount。像 "v=spf1 -all" 这种十来个字符的策略，已经是完整且有意义的一条应答；字符串长短并不代表内容完整不完整。</p>

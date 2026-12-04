@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does Coin streak at 10flips change when one input moves? | Doviren</title>
+<meta name="description" content="Coin streak = 0.0977 % all heads under 10flips; one-input scaling leaves the formula for 0.0977 % all heads unchanged.">
+<link rel="canonical" href="https://hub.piccalc.com/answers/coin-sens-10flips-dc3dbd/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/answers/coin-sens-10flips-dc3dbd/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/answers/coin-sens-10flips-dc3dbd/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/answers/coin-sens-10flips-dc3dbd/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="How does Coin streak at 10flips change when one input moves? | Doviren"><meta property="og:description" content="Coin streak = 0.0977 % all heads under 10flips; one-input scaling leaves the formula for 0.0977 % all heads unchanged.">
+<meta property="og:url" content="https://hub.piccalc.com/answers/coin-sens-10flips-dc3dbd/"><meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How does Coin streak at 10flips change when one input moves? | Doviren">
+<meta name="twitter:description" content="Coin streak = 0.0977 % all heads under 10flips; one-input scaling leaves the formula for 0.0977 % all heads unchanged."><meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+.lab-answer{background:#eef7f4;border-left:4px solid #1c6b63;padding:12px 16px;margin:14px 0 20px;line-height:1.7}
+@media(max-width:680px){.matrix-wrap{border:0;background:transparent}
+table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+.matrixtable thead{display:none}
+.matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+.matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+.matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "How does Coin streak at 10flips change when one input moves? | Doviren", "url": "https://hub.piccalc.com/answers/coin-sens-10flips-dc3dbd/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Doviren", "url": "https://hub.piccalc.com/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Doviren", "item": "https://hub.piccalc.com/"}, {"@type": "ListItem", "position": 2, "name": "Probability", "item": "https://hub.piccalc.com/answers/"}, {"@type": "ListItem", "position": 3, "name": "How does Coin streak at 10flips change when one input moves?", "item": "https://hub.piccalc.com/answers/coin-sens-10flips-dc3dbd/"}]}, "about": {"@type": "Thing", "name": "Coin streak"}}</script>
+</head>
+<body>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/tools/coin/">← Back to the tool</a></p>
+<h1>How does Coin streak at 10flips change when one input moves?</h1>
+<div class="lab-answer"><strong>0.0977 % all heads</strong> — Computing 10flips reaches 0.0977 with no two-stage rounding.</div>
+<h2>Sensitivity check · Coin streak · 0.0977 % all heads</h2>
+<p>This page changes only 10flips, runs the formula once for 0.0977 % all heads, and the six rows span 0.1953 to 0.0488.</p><p>The 0.1953–0.0488 gap comes from the inputs, not from how 0.0977 % all heads is displayed.</p>
+<h2>Limits · 10flips</h2>
+<p>For 10flips: Independent trials; the probability does not reset after a streak; A biased coin needs a different p; Both 0.0977 % all heads and 0.1953 pass the boundary check first.</p>
+<h2>Scaled inputs · Coin streak · 0.1953 → 0.0488</h2>
+<div class="matrix-wrap"><table class="matrixtable"><caption>Coin streak at 10flips</caption>
+<thead><tr><th>Input</th><th>Result</th><th>Unit</th></tr></thead>
+<tbody><tr><th scope="row">0.9× 9flips</th><td data-label="Result">0.1953</td><td data-label="Unit">% all heads</td></tr><tr><th scope="row">1.0× 10flips</th><td data-label="Result">0.0977</td><td data-label="Unit">% all heads</td></tr><tr><th scope="row">1.1× 11flips</th><td data-label="Result">0.0488</td><td data-label="Unit">% all heads</td></tr></tbody></table></div>
+<h2>This page’s numbers · 0.0977</h2>
+<p>The six rows here start at 0.1953, ending at 0.0488; the headline 0.0977 % all heads belongs only to 10flips, and the one-input scaling view holds the arithmetic fixed while moving the input to 0.0488. 0.9× 9flips gives 0.1953, 1.0× 10flips gives 0.0977, 1.1× 11flips gives 0.0488 — each holds only for 10flips.</p>
+<h2>Method · 0.0977</h2>
+<p>Using 10flips: (1/2)^10 = 0.0977% → 0.0977 % all heads. Input fingerprint 195701148</p>
+<h2>A neighbouring input · 0.1953 → 0.0488</h2>
+<p>Only 10flips is covered here; the six rows run from 0.1953 to 0.0488 across 0.1953 to 0.0488.</p>
+<h2>Related pages · Coin streak · 0.0977</h2>
+<p><a href="/tools/coin/">Coin streak</a> · <a href="https://hub.piccalc.com/lab/">Measurement lab</a> · 10flips</p>
+</main>
+</body></html>

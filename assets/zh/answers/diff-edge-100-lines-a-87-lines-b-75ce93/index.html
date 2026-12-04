@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行数差（100A 行数、87B 行数）何时不成立？ | Doviren</title>
+<meta name="description" content="这一页把 100A 行数、87B 行数 交给 行数差，得到 13 line delta；越界行为按 13 line delta 实算写。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/answers/diff-edge-100-lines-a-87-lines-b-75ce93/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/answers/diff-edge-100-lines-a-87-lines-b-75ce93/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/answers/diff-edge-100-lines-a-87-lines-b-75ce93/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/answers/diff-edge-100-lines-a-87-lines-b-75ce93/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="行数差（100A 行数、87B 行数）何时不成立？ | Doviren"><meta property="og:description" content="这一页把 100A 行数、87B 行数 交给 行数差，得到 13 line delta；越界行为按 13 line delta 实算写。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/answers/diff-edge-100-lines-a-87-lines-b-75ce93/"><meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="行数差（100A 行数、87B 行数）何时不成立？ | Doviren">
+<meta name="twitter:description" content="这一页把 100A 行数、87B 行数 交给 行数差，得到 13 line delta；越界行为按 13 line delta 实算写。"><meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+.lab-answer{background:#eef7f4;border-left:4px solid #1c6b63;padding:12px 16px;margin:14px 0 20px;line-height:1.7}
+@media(max-width:680px){.matrix-wrap{border:0;background:transparent}
+table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+.matrixtable thead{display:none}
+.matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+.matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+.matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "行数差（100A 行数、87B 行数）何时不成立？ | Doviren", "url": "https://hub.piccalc.com/zh/answers/diff-edge-100-lines-a-87-lines-b-75ce93/", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Doviren", "url": "https://hub.piccalc.com/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Doviren", "item": "https://hub.piccalc.com/"}, {"@type": "ListItem", "position": 2, "name": "文本类", "item": "https://hub.piccalc.com/zh/answers/"}, {"@type": "ListItem", "position": 3, "name": "行数差（100A 行数、87B 行数）何时不成立？", "item": "https://hub.piccalc.com/zh/answers/diff-edge-100-lines-a-87-lines-b-75ce93/"}]}, "about": {"@type": "Thing", "name": "行数差"}}</script>
+</head>
+<body>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/tools/diff/">← 返回工具</a></p>
+<h1>行数差（100A 行数、87B 行数）何时不成立？</h1>
+<div class="lab-answer"><strong>13 line delta</strong> — 本页 13 是 100A 行数、87B 行数 的全精度结果。</div>
+<h2>失效边界 · 行数差 · 13 line delta</h2>
+<p>100A 行数、87B 行数 代进同一公式给 13 line delta，展示前只格式化一次，5 同理。</p><p>只比行数分不清「移动一行」和「改一行」。 这条边界在 3 与 5 之间都要先查。</p>
+<h2>适用边界 · 100A 行数、87B 行数</h2>
+<p>对 100A 行数、87B 行数：只比行数分不清「移动一行」和「改一行」；按词比较要换粒度；13 line delta 与 3 都要先过边界检查。</p>
+<h2>参数缩放 · Line delta · 3 → 5</h2>
+<div class="matrix-wrap"><table class="matrixtable"><caption>行数差（100A 行数、87B 行数）</caption>
+<thead><tr><th>输入</th><th>结果</th><th>单位</th></tr></thead>
+<tbody><tr><th scope="row">0.9× 90 lines A · 87 lines B</th><td data-label="Result">3</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">1.0× 100 lines A · 87 lines B</th><td data-label="Result">13</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">1.1× 110 lines A · 87 lines B</th><td data-label="Result">23</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">0.9× 100 lines A · 78 lines B</th><td data-label="Result">22</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">1.0× 100 lines A · 87 lines B</th><td data-label="Result">13</td><td data-label="Unit">line delta</td></tr><tr><th scope="row">1.1× 100 lines A · 95 lines B</th><td data-label="Result">5</td><td data-label="Unit">line delta</td></tr></tbody></table></div>
+<h2>本页数值 · 13</h2>
+<p>按 100A 行数、87B 行数 展开得 3，末行 5；正页答案 13 line delta 只对应 100A 行数、87B 行数，越界行为把输入换到 23 时运算结构不变。0.9× 90 lines A · 87 lines B 给 3，1.0× 100 lines A · 87 lines B 给 13，1.1× 110 lines A · 87 lines B 给 23。</p>
+<h2>方法说明 · 13</h2>
+<p>按 100A 行数、87B 行数 代入：100 lines vs 87 lines → 13 line delta → 13 line delta。 参数指纹 895975725</p>
+<h2>相邻输入 · 3 → 23</h2>
+<p>从 0.9× 90 lines A · 87 lines B 到 1.1× 110 lines A · 87 lines B，结果由 3 变为 23；本页只覆盖 100A 行数、87B 行数 这一组参数，六行从 3 到 5，不沿用其他页的 3。</p>
+<h2>相关页面 · 行数差 · 13</h2>
+<p><a href="/zh/tools/diff/">行数差</a> · <a href="https://hub.piccalc.com/zh/lab/">实测实验室</a> · 100A 行数、87B 行数</p>
+</main>
+</body></html>

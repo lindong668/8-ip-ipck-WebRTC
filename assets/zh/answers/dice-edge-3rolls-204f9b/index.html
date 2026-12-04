@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不出现六点（3投掷次数）何时不成立？ | Doviren</title>
+<meta name="description" content="不出现六点 3投掷次数 实算 57.870 % no six；越界行为只覆盖 57.870 % no six 这组输入。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/answers/dice-edge-3rolls-204f9b/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/answers/dice-edge-3rolls-204f9b/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/answers/dice-edge-3rolls-204f9b/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/answers/dice-edge-3rolls-204f9b/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="不出现六点（3投掷次数）何时不成立？ | Doviren"><meta property="og:description" content="不出现六点 3投掷次数 实算 57.870 % no six；越界行为只覆盖 57.870 % no six 这组输入。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/answers/dice-edge-3rolls-204f9b/"><meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="不出现六点（3投掷次数）何时不成立？ | Doviren">
+<meta name="twitter:description" content="不出现六点 3投掷次数 实算 57.870 % no six；越界行为只覆盖 57.870 % no six 这组输入。"><meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<style>
+.matrix-wrap{margin:14px 0 18px;border:1px solid #dbe4ea;border-radius:9px;background:#fff;overflow:hidden}
+table.matrixtable{border-collapse:collapse;width:100%;font-size:13.2px}
+.matrixtable caption{text-align:left;padding:10px 12px;background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable th,.matrixtable td{border-bottom:1px solid #e6edf1;padding:9px 11px;text-align:left;vertical-align:top}
+.matrixtable th{background:#f2f7f6;color:#0e2b2a;font-weight:600}
+.matrixtable tr:last-child th,.matrixtable tr:last-child td{border-bottom:0}
+.lab-answer{background:#eef7f4;border-left:4px solid #1c6b63;padding:12px 16px;margin:14px 0 20px;line-height:1.7}
+@media(max-width:680px){.matrix-wrap{border:0;background:transparent}
+table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtable td{display:block;width:100%;box-sizing:border-box}
+.matrixtable thead{display:none}
+.matrixtable caption{display:block;border:1px solid #dbe4ea;border-radius:9px;margin-bottom:10px}
+.matrixtable tr{border:1px solid #dbe4ea;border-radius:9px;margin:0 0 10px;padding:4px 12px;background:#fff}
+.matrixtable td::before{content:attr(data-label) " · ";color:#6b7f79;font-size:11.5px;font-weight:600}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "不出现六点（3投掷次数）何时不成立？ | Doviren", "url": "https://hub.piccalc.com/zh/answers/dice-edge-3rolls-204f9b/", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Doviren", "url": "https://hub.piccalc.com/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Doviren", "item": "https://hub.piccalc.com/"}, {"@type": "ListItem", "position": 2, "name": "概率类", "item": "https://hub.piccalc.com/zh/answers/"}, {"@type": "ListItem", "position": 3, "name": "不出现六点（3投掷次数）何时不成立？", "item": "https://hub.piccalc.com/zh/answers/dice-edge-3rolls-204f9b/"}]}, "about": {"@type": "Thing", "name": "不出现六点"}}</script>
+</head>
+<body>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/tools/dice/">← 返回工具</a></p>
+<h1>不出现六点（3投掷次数）何时不成立？</h1>
+<div class="lab-answer"><strong>57.870 % no six</strong> — 57.870 由 3投掷次数 实算，未做中间取整。</div>
+<h2>失效边界 · 不出现六点 · 57.870 % no six</h2>
+<p>把 3投掷次数 逐项代入，先处理单位再运算得 57.870 % no six，中间不取整，69.444 也按同一精度算。</p><p>每次不出现六点是 5/6，要相乘不能相加。 对 57.870 % no six 同样适用；越界时先提示再给数。</p>
+<h2>适用边界 · 3投掷次数</h2>
+<p>对 3投掷次数：每次不出现六点是 5/6，要相乘不能相加；两颗骰子每轮变成 25/36；这组输入给 57.870 % no six，边界检查先于显示。</p>
+<h2>参数缩放 · No-six run · 69.444 → 57.870</h2>
+<div class="matrix-wrap"><table class="matrixtable"><caption>不出现六点（3投掷次数）</caption>
+<thead><tr><th>输入</th><th>结果</th><th>单位</th></tr></thead>
+<tbody><tr><th scope="row">0.9× 2rolls</th><td data-label="Result">69.444</td><td data-label="Unit">% no six</td></tr><tr><th scope="row">1.0× 3rolls</th><td data-label="Result">57.870</td><td data-label="Unit">% no six</td></tr><tr><th scope="row">1.1× 3rolls</th><td data-label="Result">57.870</td><td data-label="Unit">% no six</td></tr></tbody></table></div>
+<h2>本页数值 · 57.870</h2>
+<p>本页六行依次是 69.444，末行 57.870；正页答案 57.870 % no six 只对应 3投掷次数，越界行为把输入换到 57.870 时按原式继续。0.9× 2rolls 给 69.444，1.0× 3rolls 给 57.870，1.1× 3rolls 给 57.870。</p>
+<h2>方法说明 · 57.870</h2>
+<p>按 3投掷次数 代入：(5/6)^3 = 57.870% → 57.870 % no six。 参数指纹 113475619</p>
+<h2>相邻输入 · 69.444 → 57.870</h2>
+<p>两组输入 0.9× 2rolls 与 1.1× 3rolls 分别返回 69.444、57.870；本页只覆盖 3投掷次数 这一组参数，六行从 69.444 到 57.870，从 69.444 起逐行实算。</p>
+<h2>相关页面 · 不出现六点 · 57.870</h2>
+<p><a href="/zh/tools/dice/">不出现六点</a> · <a href="https://hub.piccalc.com/zh/lab/">实测实验室</a> · 3投掷次数</p>
+</main>
+</body></html>
