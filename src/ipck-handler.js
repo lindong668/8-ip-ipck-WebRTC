@@ -8,7 +8,7 @@ import { renderPage } from './ui.js';
 import { readIpInfo, readArbitraryIp } from './core/ip.js';
 import { libMeta, libMetaLight, ATTRIBUTION, ipKind } from './core/geodb.js';
 import { autoInstall, lastError, installedMonth, RUNTIME_NOTE } from './core/autolib.js';
-import BUILD from './build-meta.js';
+// [v1.45 C04] 已删：import BUILD（仅供已删的 VERSION_TXT 使用）。
 // [v33] 站点功能收敛为 IP 归属查询 + WebRTC 自查；其余模块整体移除。
 
 // ---------------------------------------------------------------------------
@@ -25,68 +25,14 @@ const NOINDEX = 'noindex, nofollow, noarchive';
 // 站点功能收敛为两项：IP 归属查询 + 浏览器地址暴露自查（rtc.js 真 ICE 候选采集）。
 // 采集只在同意 + 点击后执行；解析路径相关页面、入口、字典、接口全部移除，
 // 以后要加回按 git 历史恢复即可，当前不留任何半成品页。
-const SITEMAP_LASTMOD = '2026-11-20';
-
-
-const ROBOTS_TXT = [
-  'User-agent: *',
-  'Allow: /',
-  'Disallow: /api/',
-  'Disallow: /version.txt',
-  'Disallow: /geo/',
-  '',
-  'Sitemap: ' + CANON_ORIGIN + '/sitemap.xml',
-  '',
-].join('\n');
-
-// [v50-r12] 部署自检口：纯文本、200、不进 sitemap、robots 已 Disallow。
-// 用于回答「线上到底跑的是不是这一版」——旧版此地址 404。
-const BUILD_ID = BUILD.buildId;
-const VERSION_TXT = [
-  'BUILD_ID=' + BUILD_ID,
-  'BUILD_DATE=2026-12-03T16:10:00+08:00',
-  'SITE=Doviren / hub.piccalc.com',
-  'SITEMAP_URLS=232',
-  'STATIC_CONTENT_PAGES=235',
-  'GEO_VERSION=see /version.txt (read from /geo/meta.json at request time)',
-  'LOOP_REDIRECT=none',
-  '',
-].join('\n');
-
-function buildSitemapXml() {
-  const langs = Object.values(LANGS);
-  const out = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-  ];
-  for (const s of STRUCTURES) {
-    for (const l of langs) {
-      const loc = CANON_ORIGIN + pathFor(l.slug, s.slug);
-      const pri = s.key === 'overview' ? '1.0' : (LEGAL_KEYS.indexOf(s.key) >= 0 ? '0.4' : '0.8');
-      out.push('  <url>');
-      out.push('    <loc>' + loc + '</loc>');
-      out.push('    <lastmod>' + SITEMAP_LASTMOD + '</lastmod>');
-      out.push('    <changefreq>weekly</changefreq>');
-      out.push('    <priority>' + pri + '</priority>');
-      for (const a of langs) {
-        out.push('    <xhtml:link rel="alternate" hreflang="' + a.hreflang + '" href="' + CANON_ORIGIN + pathFor(a.slug, s.slug) + '"/>');
-      }
-      out.push('    <xhtml:link rel="alternate" hreflang="x-default" href="' + CANON_ORIGIN + pathFor(LANGS[XDEFAULT].slug, s.slug) + '"/>');
-      out.push('  </url>');
-    }
-  }
-  out.push('</urlset>');
-  return out.join('\n') + '\n';
-}
-
-// Google 支持的纯文本站点地图备用入口；每行一个绝对 URL，无标签、无空格、无日期。
-function buildSitemapTxt() {
-  const out = [];
-  for (const s of STRUCTURES) {
-    for (const l of Object.values(LANGS)) out.push(CANON_ORIGIN + pathFor(l.slug, s.slug));
-  }
-  return out.join('\n') + '\n';
-}
+// [v1.45 C04] 已删本文件自带的 SEO 三件套：SITEMAP_LASTMOD / ROBOTS_TXT /
+//   buildSitemapXml / buildSitemapTxt / BUILD_ID / VERSION_TXT 全部不可达——
+//   index.js 只把 /network/*（经 ipckPath 改写为 /en|zh/...）与 /api/* 交给
+//   ipck.fetch，永远到不了 pathname === '/sitemap.xml'|'/robots.txt'|
+//   '/version.txt' 的分支（线上 /network/sitemap.xml 等实测 404）。根目录
+//   三件套由 index.js + assets/sitemap.xml、assets/robots.txt、
+//   /version.txt（index.js:446）直出。SITEMAP_LASTMOD 评估结论是删而非
+//   同步：其唯一消费者已删，且无法核实 network 页的真实改动日，同步只能编日期。
 
 // 默认即公开；只有显式 PUBLIC_MODE="false" 才回到隔离测试态。
 function isPublic(env) {
@@ -161,11 +107,9 @@ export default {
     const reqEnv = isCanonHost ? env : Object.assign({}, env || {}, { __IPCK_NOINDEX_HOST__: true });
     const publicMode = isPublic(reqEnv);
 
-    // 0) SEO 文件：排在所有 301 / 404 / API 判断之前，任何 host 访问都直出 200。
-    if (pathname === '/sitemap.xml') return seoText(buildSitemapXml(), 'application/xml; charset=utf-8');
-    if (pathname === '/sitemap.txt') return seoText(buildSitemapTxt(), 'text/plain; charset=utf-8');
-    if (pathname === '/robots.txt') return seoText(ROBOTS_TXT, 'text/plain; charset=utf-8');
-    if (pathname === '/version.txt') return seoText(VERSION_TXT, 'text/plain; charset=utf-8');
+    // 0) [v1.45 C04] 本文件自带的 SEO 三件套分支已删（不可达，见文件顶部注释）。
+    //     根目录 /sitemap.xml、/sitemap.txt、/robots.txt、/version.txt 由
+    //     index.js + assets/ 直出；/network/* 与 /api/* 到不了这些路径。
     // 0a) [v37] GSC 所有权验证文件：优先读 env.GSC_VERIFY_FILE（新域重新验证时填新文件名），
     //     未配置时保留历史 token 兼容；内容可用 GSC_VERIFY_CONTENT 覆盖。
     //     排在所有 .html 301 / 404 之前，直出 200，不可 noindex、不可 301。

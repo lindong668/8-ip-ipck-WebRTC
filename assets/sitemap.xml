@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hub.piccalc.com/</loc></url>
+  <url><loc>https://hub.piccalc.com/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://hub.piccalc.com/about/</loc></url>
   <url><loc>https://hub.piccalc.com/contact/</loc></url>
   <url><loc>https://hub.piccalc.com/data-rights/</loc><lastmod>2026-12-04</lastmod></url>
@@ -54,46 +54,46 @@
   <url><loc>https://hub.piccalc.com/privacy/</loc></url>
   <url><loc>https://hub.piccalc.com/sources/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://hub.piccalc.com/terms/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/tools/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/age-calculator/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/base64-tool/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/bmi-calculator/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/box-shadow-generator/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/calorie-calculator/</loc></url>
+  <url><loc>https://hub.piccalc.com/tools/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/age-calculator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/base64-tool/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/bmi-calculator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/box-shadow-generator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/calorie-calculator/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://hub.piccalc.com/tools/category/convert/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/category/finance/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/category/generate/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/category/health/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/category/text/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/coin-flip/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/color-converter/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/color-picker/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/compound-interest/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/csv-json-converter/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/data-storage-converter/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/date-difference/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/dice-roller/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/discount-calculator/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/due-date-calculator/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/duplicate-line-remover/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/favicon-generator/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/gpa-calculator/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/grade-calculator/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/hash-generator/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/html-entity/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/image-compressor/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/image-to-base64/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/json-formatter/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/json-to-typescript/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/jwt-decoder/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/loan-calculator/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/lorem-ipsum/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/markdown-to-html/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/meta-tag-generator/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/mortgage-calculator/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/number-base-converter/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/number-to-words/</loc></url>
-  <url><loc>https://hub.piccalc.com/tools/password-generator/</loc></url>
+  <url><loc>https://hub.piccalc.com/tools/category/finance/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/category/generate/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/category/health/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/category/text/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/coin-flip/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/color-converter/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/color-picker/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/compound-interest/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/csv-json-converter/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/data-storage-converter/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/date-difference/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/dice-roller/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/discount-calculator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/due-date-calculator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/duplicate-line-remover/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/favicon-generator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/gpa-calculator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/grade-calculator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/hash-generator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/html-entity/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/image-compressor/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/image-to-base64/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/json-formatter/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/json-to-typescript/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/jwt-decoder/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/loan-calculator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/lorem-ipsum/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/markdown-to-html/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/meta-tag-generator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/mortgage-calculator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/number-base-converter/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/number-to-words/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/password-generator/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://hub.piccalc.com/tools/percentage-calculator/</loc></url>
   <url><loc>https://hub.piccalc.com/tools/qr-code-generator/</loc></url>
   <url><loc>https://hub.piccalc.com/tools/random-name-picker/</loc></url>
