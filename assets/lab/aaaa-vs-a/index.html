@@ -32,12 +32,12 @@
 <details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/lab/aaaa-vs-a/" lang="en">English</a><a href="/zh/lab/aaaa-vs-a/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
 <p class="lab-back"><a href="/lab/">← Measurement lab</a> · <a href="/">Home</a></p>
 <h1>A, AAAA, and why one domain is many addresses</h1>
-<div class="lab-answer">A answered 100.0% of successful queries; AAAA answered 69.3%. And a single name is rarely a single address: in this run &lt;code&gt;wikipedia.org&lt;/code&gt; returned 7 distinct A values across the resolvers, because load balancing and DNS-based routing hand out different addresses to different callers.</div>
+<div class="lab-answer">A answered 100.0% of successful queries; AAAA answered 69.3%. And a single name is rarely a single address: in this run <code>wikipedia.org</code> returned 7 distinct A values across the resolvers, because load balancing and DNS-based routing hand out different addresses to different callers.</div>
 <h2>Distinct A values per domain</h2>
 <p>Collected from all successful A responses for each name. The sample column shows one of the values, not "the" address.</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-aaaa-vs-a.png" alt="aaaa-vs-a — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>Article illustration</b> · Drawn from the A, AAAA, and why one domai measurements published on this page. Click to enlarge in place — no separate image URL.</figcaption>
+  <figcaption>Chart · A and AAAA answer rates across ten domains and eight resolvers. Source: /lab/data/measurement-2026-12-02.csv.</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>Domain</th><th>Distinct A values</th><th>One observed value</th></tr></thead><tbody><tr><td>wikipedia.org</td><td>7</td><td>199.16.158.182</td></tr><tr><td>github.com</td><td>5</td><td>140.82.121.3</td></tr><tr><td>python.org</td><td>4</td><td>151.101.0.223</td></tr><tr><td>baidu.com</td><td>4</td><td>110.242.74.102</td></tr><tr><td>qq.com</td><td>3</td><td>113.108.81.189</td></tr><tr><td>example.com</td><td>2</td><td>104.20.23.154</td></tr><tr><td>cloudflare.com</td><td>2</td><td>104.16.132.229</td></tr><tr><td>piccalc.com</td><td>2</td><td>104.21.78.98</td></tr><tr><td>hub.piccalc.com</td><td>2</td><td>104.21.78.98</td></tr><tr><td>mozilla.org</td><td>1</td><td>35.190.14.201</td></tr></tbody></table></div>
 <h2>Two record types, two address families</h2>
@@ -49,7 +49,7 @@
 <div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/">Back to the lab index →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">
-<h2>Check your own connection</h2><p>Measured A and AAAA coverage across ten domains and eight resolvers, plus how many distinct addresses a. For the aaaa-vs-a batch, These rows come from plain UDP/53 queries. To check your own connection, use <a href="/dns/">DNS lookup</a>、<a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a>; none uploads what you query.</p></section>
+<h2>Check your own connection</h2><p>Measured A and AAAA coverage across ten domains and eight resolvers, plus how many distinct addresses a single name returned in this run. These rows come from plain UDP/53 queries. To check your own connection, run <a href="/dns/">DNS lookup</a>, <a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — none of them uploads what you query.</p></section>
 
 <section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "A, AAAA, and why one domain " are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;A, AAAA, and why one domain &rdquo;, the specifications above cover the fields used; this page's own measurements and collection limits are stated in the body and do not replace those specs.</p></section>
 </main>

@@ -130,6 +130,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`g`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">影响匹配个数</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>默认按行还是全局匹配会影响 ^ 与 $ 的行为；点号默认不匹配换行，开 dotall 后才跨行。</p>
+<p>模式 \d+ 对文本 "a12 b345" 全局匹配得到 12 与 345 两处；改成 ^\d+ 且不开多行模式，只匹配开头的数字串。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>锚点与点号的行为边界</h2>
+<table><caption>锚点与点号的行为边界 · 本页参数与边界</caption><thead><tr><th>模式</th><th>文本</th><th>匹配数</th></tr></thead><tbody><tr><th scope="row">\d+</th><td>a12 b345</td><td>2 处：12、345</td></tr><tr><th scope="row">^\d+</th><td>a12 b345</td><td>0 处（不开多行）</td></tr><tr><th scope="row">^\d+ /m</th><td>12\nb345</td><td>1 处</td></tr><tr><th scope="row">a.b / dotall</th><td>a\nb</td><td>跨行匹配</td></tr></tbody></table>
+<p>模式 \d+ 对文本「a12 b345」全局匹配得到 12 与 345 两处；改成 ^\d+ 且不开多行模式，只匹配开头，这里是 0 处。开 /m 后 ^ 才对每一行生效。</p>
+<p>默认按行还是全局匹配会影响 ^ 与 $ 的行为；点号默认不匹配换行，开 dotall 后才跨行。本页在浏览器本地跑，用的是 JavaScript 正则引擎，回溯、命名组与 \p{...} 的支持度和 PCRE / Python 不完全一样，别拿这里的结果当后端行为保证。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

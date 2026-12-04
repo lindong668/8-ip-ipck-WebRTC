@@ -37,7 +37,7 @@
 <p>每组都在同一时段向所有解析器问了同一个问题。最低、最高两列是实际收到的剩余 TTL 端点。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-ttl-cache.png" alt="ttl-cache — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图取自本页公布的 同一条记录，不同的剩余 TTL 实测数据，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · 同一条 NS 记录在八个解析器上的剩余 TTL。数据：/lab/data/measurement-2026-12-02.csv。</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>域名</th><th>类型</th><th>解析器数</th><th>最低 TTL</th><th>最高 TTL</th><th>差值（秒）</th></tr></thead><tbody><tr><td>qq.com</td><td>NS</td><td>8</td><td>748</td><td>86393</td><td>85645</td></tr><tr><td>cloudflare.com</td><td>NS</td><td>8</td><td>879</td><td>86400</td><td>85521</td></tr><tr><td>example.com</td><td>NS</td><td>8</td><td>1230</td><td>85894</td><td>84664</td></tr><tr><td>piccalc.com</td><td>NS</td><td>8</td><td>2763</td><td>86400</td><td>83637</td></tr><tr><td>python.org</td><td>NS</td><td>7</td><td>3245</td><td>86400</td><td>83155</td></tr><tr><td>baidu.com</td><td>NS</td><td>8</td><td>1354</td><td>81581</td><td>80227</td></tr></tbody></table></div>
 <h2>一条记录，八个时钟</h2>

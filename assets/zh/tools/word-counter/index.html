@@ -135,6 +135,26 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">分列</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">字符 / 词 / 段</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>中英文混排时「词」按空白切分，中文连续汉字算 1 个词；字符数含空格与标点，字数统计口径要在结果里写清。</p>
+<p>输入 11 个英文单词加 6 个连续汉字，词数显示 12、字符数按实际字符计；删掉末尾换行，行数从 2 变回 1。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>中英混排的计数口径</h2>
+<table><caption>中英混排的计数口径 · 本页参数与边界</caption><thead><tr><th>输入</th><th>词数</th><th>字符数</th></tr></thead><tbody><tr><th scope="row">11 个英文词</th><td>11</td><td>含空格与标点</td></tr><tr><th scope="row">加 6 个连续汉字</th><td>12</td><td>汉字串算 1 词</td></tr><tr><th scope="row">删末尾换行</th><td>行数 2 → 1</td><td>空行也计行</td></tr><tr><th scope="row">全角标点</th><td>不切词</td><td>按字符计</td></tr></tbody></table>
+<p>输入 11 个英文单词加 6 个连续汉字，词数显示 12、字符数按实际字符（含空格与标点）计；删掉末尾换行，行数从 2 变回 1。中文连续汉字按空白切分算 1 个词，与分词工具的结果不同。</p>
+<p>「词」按空白切分，中文没有空格所以一整串算 1 个；需要中文词数请用专门的分词口径。字符数包含空格和标点，字数统计不含，两个数字对不上时先看是不是把空格算进去了。</p>
+</section>
+<!-- ZH1800_END -->
+
+<!-- ZH1800_TAIL -->
+<p class="zh-param-tail">同一段文字在「含空格」与「不含空格」两种字符数口径下会差一个空格数，中文段落里差得少、英文段落里差得多，因为英文词间必有空格。全角标点占 1 个字符但不切词，半角连字符连接的 well-known 在按空白切分时算 1 个词，这两个细节是词数与字符数对不上的常见原因。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

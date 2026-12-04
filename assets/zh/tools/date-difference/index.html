@@ -116,19 +116,7 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">日期间隔计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">区间</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">差值</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2026-01-01 → 2026-12-31</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>364 天</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2024-01-01 → 2025-01-01</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>366 天</td></tr></tbody></table></div>
 </div>
 </section>
-<div class="zh-depth" style="margin-top:22px">
-<h3 style="font-size:1.05rem;margin:18px 0 6px">含不含结束日，要自己定</h3>
-<p style="margin:0 0 10px">从 12 月 1 日到 12 月 3 日，按「相差天数」是 2，按「覆盖日期数」是 3。页面给的是两个日期之间的日历差，不含结束日当天；排班、租期、账期常按含首含尾算，用之前先对齐口径。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">跨月跨年不能按 30 天估算</h3>
-<p style="margin:0 0 10px">1 月 31 日到 2 月 28 日只有 28 天，不是 30；跨过闰年 2 月 29 日会多一天。页面逐月按实际天数累加，所以 2024 年段的差值会比 2025 年同段多 1 天。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">时间戳与时区会让结果差一天</h3>
-<p style="margin:0 0 10px">同一瞬间在不同时区可能落在不同的日历日期上。本页按你填的日历日期计算，不读取设备时区；若你的输入来自 UTC 时间戳，先转换到目标时区再填，否则会出现「明明同一天却差 1」。</p>
-<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">日期间隔计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">日期间隔计算器 · 取值</th></tr></thead><tbody>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">12-01 → 12-03</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">相差 2 天</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">含首尾</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">3 个日期</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">口径</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先确认再引用</td></tr>
-</tbody></table></div></div>
+
 
 
 <!-- ZH_DEPTH_BEGIN -->
@@ -151,6 +139,31 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">口径</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先确认再引用</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>两个日期相差天数按公历实日计，含闰年 2 月 29 日；起止同一天返回 0 天，倒序输入取绝对值并标注方向。</p>
+<p>2025-12-31 到 2026-12-03 相差 337 天；把起始日改成 2026-01-01，结果变 336 天，正好少掉 1 月 1 日这一天。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- RESDEMO_BEGIN -->
+<section class="resdemo">
+<h2>结果示例</h2>
+<table><caption>2025-12-31 → 2026-12-03</caption><tbody><tr><th scope="row">相差天数</th><td>337 天</td></tr><tr><th scope="row">起始改 2026-01-01</th><td>336 天</td></tr><tr><th scope="row">同日相减</th><td>0 天</td></tr></tbody></table>
+<p class="resdemo-note">下表数字由本页同一套公式算出，可直接用上方工具复现。</p>
+</section>
+<!-- RESDEMO_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>公历实日与闰年</h2>
+<table><caption>公历实日与闰年 · 本页参数与边界</caption><thead><tr><th>起止</th><th>相差天数</th><th>说明</th></tr></thead><tbody><tr><th scope="row">2025-12-31 → 2026-12-03</th><td>337 天</td><td>跨一个平年</td></tr><tr><th scope="row">2026-01-01 → 2026-12-03</th><td>336 天</td><td>少 1 月 1 日</td></tr><tr><th scope="row">同日相减</th><td>0 天</td><td>起止相同</td></tr><tr><th scope="row">2024-02-28 → 2024-03-01</th><td>2 天</td><td>含 2 月 29 日</td></tr></tbody></table>
+<p>2025-12-31 到 2026-12-03 相差 337 天；把起始日改成 2026-01-01，结果变 336 天，正好少掉 1 月 1 日这一天。2024-02-28 到 2024-03-01 是 2 天，因为 2024 是闰年、中间多一个 2 月 29 日。</p>
+<p>两个日期相差天数按公历实日计，含闰年 2 月 29 日，不是按每月 30 天估。起止同一天返回 0 天；倒序输入取绝对值并标注方向。周岁、工龄这类按周年算的需求不能用这个天数除以 365。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

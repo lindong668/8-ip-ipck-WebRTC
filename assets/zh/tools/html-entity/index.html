@@ -129,6 +129,14 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`&gt;`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">&amp;gt;</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>实体编码针对 & < > " 等字符，&amp; 已经是转义后的形式，再编一次会变成 &amp;amp;；解码只还原标准实体。</p>
+<p>输入 &lt;b&gt; 得到 &lt;b&gt;；把结果原样再编码一次得到 &amp;lt;b&amp;gt;，页面标注这是二次编码，不推荐用于输出。</p>
+</section>
+<!-- ZHEXTRA_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

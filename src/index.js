@@ -4,6 +4,7 @@
 import ipck from './ipck-handler.js';
 import dns from './dns-handler.js';
 import { DYNAMIC_SEO, ldFor } from './seo.js';
+import BUILD from './build-meta.js';
 
 const DNS_PREFIX = /^\/(zh\/)?dns(\/|$)/;
 const NET_PREFIX = /^\/(zh\/)?network(\/|$)/;
@@ -449,15 +450,16 @@ async function handleFetch(req, env, ctx) {
         if (gm.ok) { const j = await gm.json(); geoV = j.version || 'unknown'; geoRows = j.rowCount || 'unknown'; }
       } catch (_) { /* 库未随包部署时如实报 unknown，不编值 */ }
       const v = [
-        'BUILD_ID=HUB-V136B-20261203',
-        'BUILD_DATE=2026-12-03T16:10:00+08:00',
-        'BUILD_SHA=2e14d06c',
+        'BUILD_ID=' + BUILD.buildId,
+        'BUILD_DATE=' + BUILD.buildDate,
+        'BUILD_SHA=' + BUILD.buildSha,
+        'SHA_SOURCE=' + BUILD.shaSource,
         'GEO_VERSION=' + geoV,
         'GEO_ROWS=' + geoRows,
         'SITE=Doviren / hub.piccalc.com',
-        'SITEMAP_URLS=232',
-        'STATIC_HTML_PAGES=235',
-        'DYNAMIC_PAGES=8',
+        'SITEMAP_URLS=' + BUILD.sitemapUrls,
+        'STATIC_HTML_PAGES=' + BUILD.staticHtmlPages,
+        'DYNAMIC_PAGES=' + BUILD.dynamicPages,
         '',
       ].join('\n');
       return new Response(v, { status: 200, headers: {

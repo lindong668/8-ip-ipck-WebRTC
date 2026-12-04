@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why do TXT queries produce the most empty answer sections? | Doviren</title>
+<meta name="description" content="74 of 80 TXT queries answered, 26 with empty sections and 165 TXT records. A zone with no SPF or verification token simply returns no TXT answer.">
+<link rel="canonical" href="https://hub.piccalc.com/lab/slices/record-txt/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/slices/record-txt/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/slices/record-txt/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/slices/record-txt/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="Why do TXT queries produce the most empty answer sections? | Doviren">
+<meta property="og:description" content="74 of 80 TXT queries answered, 26 with empty sections and 165 TXT records. A zone with no SPF or verification token simply returns no TXT answer.">
+<meta property="og:url" content="https://hub.piccalc.com/lab/slices/record-txt/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why do TXT queries produce the most empty answer sections? | Doviren">
+<meta name="twitter:description" content="74 of 80 TXT queries answered, 26 with empty sections and 165 TXT records. A zone with no SPF or verification token simply returns no TXT answer.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Why do TXT queries produce the most empty answer sections? | Doviren", "description": "74 of 80 TXT queries answered, 26 with empty sections and 165 TXT records. A zone with no SPF or verification token simply returns no TXT answer.", "url": "https://hub.piccalc.com/lab/slices/record-txt/", "temporalCoverage": "2026-12-02", "inLanguage": "en", "creator": {"@type": "Organization", "name": "Doviren"}, "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.json"}]}</script>
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/lab/slices/record-txt/" lang="en">English</a><a href="/zh/lab/slices/record-txt/" lang="zh-CN">中文</a></div></details></div>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/lab/">← Measurement lab</a></p>
+<h1>Why do TXT queries produce the most empty answer sections?</h1>
+<div class="lab-answer"><strong>Answer</strong> 74 of 80 TXT queries returned an answer, with 26 empty sections — the highest of the four types sliced here — and 165 TXT records in total. A domain that publishes no SPF policy or verification token simply returns no TXT answer.</div>
+<h2>The numbers behind this slice</h2>
+<div class="lab-scroll"><table class="labtable"><caption>TXT records · short strings, long strings, and none at all</caption>
+<thead><tr><th>Measure</th><th>Value</th><th>What it covers</th></tr></thead>
+<tbody><tr><th scope="row">Queries / 查询次数</th><td>80</td><td>10 domains × 8 resolvers / 十域名 × 八解析器</td></tr><tr><th scope="row">Answers / 收到应答</th><td>74 of 80</td><td>6 timeouts / 超时</td></tr><tr><th scope="row">Answer records / 应答条数</th><td>165</td><td>sum of ancount / ancount 求和</td></tr><tr><th scope="row">Empty answer sections / 空应答</th><td>26</td><td>ancount=0, status=ok</td></tr><tr><th scope="row">Median RTT / 时延中位数</th><td>66.3 ms</td><td>range 5.6–1103.2 ms</td></tr><tr><th scope="row">Remaining TTL / 剩余 TTL</th><td>1–7200 s (median 300)</td><td>min_ttl over ok rows</td></tr></tbody></table></div>
+<h2>Source and method</h2>
+<p>An empty TXT answer is expected for many zones and says nothing about whether the domain is healthy. Six TXT queries timed out; those are missing replies, not zones without TXT records, and are listed separately in the CSV.</p>
+<p>One TXT query can return several strings, each counted in ancount. An SPF policy like "v=spf1 -all" is a complete, meaningful answer even though it is only a dozen characters; length is not a proxy for completeness.</p>
+<h2>Adjacent slices</h2>
+<ul class="lablist"><li><a href="/lab/slices/record-mx/">Does an MX answer tell you the IP a browser connects to?</a></li><li><a href="/lab/slices/domain-example-com/">Why did an apex CNAME query for example.com come back empty?</a></li></ul>
+<p class="labcta"><a href="https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv">Download the per-query CSV</a> · <a href="/lab/txt-records/">Open the full measurement →</a></p>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/sources/">Sources</a></span></footer>
+</body></html>

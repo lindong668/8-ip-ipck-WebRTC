@@ -32,12 +32,12 @@
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/txt-records/" lang="en">English</a><a href="/zh/lab/txt-records/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
 <p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a> · <a href="/zh/">返回主页</a></p>
 <h1>DNS TXT 记录里到底装了什么</h1>
-<div class="lab-answer">TXT 就是区域里放「机器可读文本」的抽屉。本轮拿到的是 &lt;code&gt;v=spf1 -all&lt;/code&gt; 这类 SPF 策略、&lt;code&gt;google-site-verification=&lt;/code&gt; 令牌，以及几串看不出含义的验证字符串——没有一条是写给人读的说明。</div>
+<div class="lab-answer">TXT 就是区域里放「机器可读文本」的抽屉。本轮拿到的是 <code>v=spf1 -all</code> 这类 SPF 策略、<code>google-site-verification=</code> 令牌，以及几串看不出含义的验证字符串——没有一条是写给人读的说明。</div>
 <h2>收到的 TXT 值</h2>
 <p>2026-12-02 实测里每个域名取一条真实 TXT 应答，为显示做了截断；完整长值在 JSON 里。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-txt-records.png" alt="txt-records — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图取自本页公布的 DNS TXT 记录里到底装了什么 实测数据，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · 十个域名返回的不同 TXT 应答形态。数据：/lab/data/measurement-2026-12-02.csv。</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>域名</th><th>值（显示截断）</th><th>TTL</th></tr></thead><tbody><tr><td>baidu.com</td><td>google-site-verification=GHb98-6msqyx_qqjGl5eRatD3QTHyVB6-xQ3gJB5UwM</td><td>7200</td></tr><tr><td>cloudflare.com</td><td>MS=ms70274184</td><td>300</td></tr><tr><td>example.com</td><td>_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9</td><td>300</td></tr><tr><td>github.com</td><td>MS=ms44452932</td><td>300</td></tr><tr><td>mozilla.org</td><td>MS=ms14343235</td><td>60</td></tr><tr><td>piccalc.com</td><td>v=spf1 -all</td><td>300</td></tr><tr><td>python.org</td><td>libera-1298aas</td><td>300</td></tr><tr><td>qq.com</td><td>v=spf1 include:spf.mail.qq.com ~all</td><td>424</td></tr></tbody></table></div>
 <h2>同一种字符串，好几件不相干的事</h2>

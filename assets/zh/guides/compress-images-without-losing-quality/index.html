@@ -39,7 +39,7 @@
 <section class="catsection" id="why-images-are-so-large"><h2>一张图为什么会这么大</h2><div class="module"><p>图像文件要给每个像素存一个值。1200 万像素的照片就是一千两百万个，压缩之前每个还要占三个颜色通道，原始数据量约 36MB，编码都还没开始。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/guides/compress-images-without-losing-quality.png" alt="compress images without losing quality — 本页对比表转成的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图取自本页 图片压缩怎么不掉画质 的对比表，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · 三档压缩设置下的文件体积与观感对照。来源：上文的对照表。</figcaption>
 </figure>
 <p>把这个数字压到能用的范围，靠的是压缩；而压缩分成两条完全不同的路，绝大多数误会都从这里来。</p></div></section>
 <section class="catsection" id="lossy-vs-lossless"><h2>有损与无损，差在哪</h2><div class="module"><p>「有损」听着吓人，但用得克制时，丢掉的信息本来就是人眼看不见的。质量档 80 左右的一张 JPEG，在正常观看尺寸下很难和原片区分，体积却常常只剩零头。</p><p>需要精确的地方就得用无损。带文字的截图拿 JPEG 一压，字边缘会发毛发糊；PNG 能把笔画留得干净，这条经验就是这么来的。</p><div class="nav-tw"><table><tr><th>类型</th><th>做了什么</th><th>典型体积变化</th><th>用在</th></tr><tr><th>无损</th><td>把数据写得更省，每个像素都能原样还原</td><td>5–20%</td><td>Logo、带文字的截图、源文件</td></tr><tr><th>有损</th><td>丢掉人眼不易察觉的细节</td><td>50–80%</td><td>照片、网页配图</td></tr></table></div></div></section>

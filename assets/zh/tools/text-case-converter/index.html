@@ -135,6 +135,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">中文</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">无大小写</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>标题式大小写对连字符与撇号的处理各家不同，工具按空格分词；全角字母不参与 ASCII 大小写转换。</p>
+<p>输入 hello WORLD 转成句首大写得到 Hello world，转成全大写 HELLO WORLD；输入含连字符的 well-known，标题式得到 Well-Known。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>分词依据与全角边界</h2>
+<table><caption>分词依据与全角边界 · 本页参数与边界</caption><thead><tr><th>输入</th><th>句首大写</th><th>全大写</th></tr></thead><tbody><tr><th scope="row">hello WORLD</th><td>Hello world</td><td>HELLO WORLD</td></tr><tr><th scope="row">well-known</th><td>Well-Known</td><td>WELL-KNOWN</td></tr><tr><th scope="row">全角 ＡＢＣ</th><td>不参与转换</td><td>保持全角</td></tr><tr><th scope="row">含撇号 don't</th><td>Don'T</td><td>DON'T</td></tr></tbody></table>
+<p>输入 hello WORLD 转成句首大写得到 Hello world，转成全大写 HELLO WORLD；输入含连字符的 well-known，标题式得到 Well-Known，连字符两侧都首字母大写。</p>
+<p>标题式大小写对连字符与撇号的处理各家不同，本页按空格与连字符分词，所以 don't 会变成 Don'T 这种看着别扭的结果。全角字母不参与 ASCII 大小写转换，会原样保留；需要出版级标题大小写请人工过一遍。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

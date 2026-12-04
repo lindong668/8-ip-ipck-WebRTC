@@ -137,6 +137,31 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">100 → 80</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">−20%</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>「A 是 B 的百分之几」与「B 增加百分之几」是两个不同公式；分母为 0 时结果无定义，工具不给 0%。</p>
+<p>求 200 的 15% 得到 30；求 30 是 200 的百分之几得到 15%；把 230 相对 200 算增幅得到 15%，三个方向可互验。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- RESDEMO_BEGIN -->
+<section class="resdemo">
+<h2>结果示例</h2>
+<table><caption>200 的 15%</caption><tbody><tr><th scope="row">结果</th><td>30</td></tr><tr><th scope="row">30 占 200</th><td>15%</td></tr><tr><th scope="row">230 相对 200 增幅</th><td>15%</td></tr></tbody></table>
+<p class="resdemo-note">下表数字由本页同一套公式算出，可直接用上方工具复现。</p>
+</section>
+<!-- RESDEMO_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>三个方向的不同公式</h2>
+<table><caption>三个方向的不同公式 · 本页参数与边界</caption><thead><tr><th>问题</th><th>输入</th><th>结果</th></tr></thead><tbody><tr><th scope="row">求部分</th><td>200 的 15%</td><td>30</td></tr><tr><th scope="row">求占比</th><td>30 是 200 的几分之几</td><td>15%</td></tr><tr><th scope="row">求增幅</th><td>200 → 230</td><td>15%</td></tr><tr><th scope="row">分母为 0</th><td>30 是 0 的几分之几</td><td>无定义</td></tr></tbody></table>
+<p>求 200 的 15% 得到 30；求 30 是 200 的百分之几得到 15%；把 230 相对 200 算增幅也得到 15%，三个方向可以互验，但公式并不相同。</p>
+<p>「A 是 B 的百分之几」用 A÷B，「B 增加百分之几」用 (新−旧)÷旧，混用会差一个基数。分母为 0 时结果无定义，工具不给 0%。降幅用同一个增幅公式，结果带负号，不要先把两个数交换位置再算。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

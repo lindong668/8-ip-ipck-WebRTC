@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAAA 查询里有多少次没带回 IPv6 地址？ | Doviren</title>
+<meta name="description" content="80 次 AAAA 查询里 75 次应答、23 次空 answer 段，是四个类型切片里最多。空应答不等于超时，两者分列。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/lab/slices/record-aaaa/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/slices/record-aaaa/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/slices/record-aaaa/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/slices/record-aaaa/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="AAAA 查询里有多少次没带回 IPv6 地址？ | Doviren">
+<meta property="og:description" content="80 次 AAAA 查询里 75 次应答、23 次空 answer 段，是四个类型切片里最多。空应答不等于超时，两者分列。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/lab/slices/record-aaaa/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AAAA 查询里有多少次没带回 IPv6 地址？ | Doviren">
+<meta name="twitter:description" content="80 次 AAAA 查询里 75 次应答、23 次空 answer 段，是四个类型切片里最多。空应答不等于超时，两者分列。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "AAAA 查询里有多少次没带回 IPv6 地址？ | Doviren", "description": "80 次 AAAA 查询里 75 次应答、23 次空 answer 段，是四个类型切片里最多。空应答不等于超时，两者分列。", "url": "https://hub.piccalc.com/zh/lab/slices/record-aaaa/", "temporalCoverage": "2026-12-02", "inLanguage": "zh-CN", "creator": {"@type": "Organization", "name": "Doviren"}, "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.json"}]}</script>
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/slices/record-aaaa/" lang="en">English</a><a href="/zh/lab/slices/record-aaaa/" lang="zh-CN">中文</a></div></details></div>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a></p>
+<h1>AAAA 查询里有多少次没带回 IPv6 地址？</h1>
+<div class="lab-answer"><strong>结论</strong> 80 次 AAAA 查询里 75 次收到应答，但其中 23 次 answer 段是空的，是本页四个类型切片里空应答最多的。这 80 次查询一共带回 101 条 AAAA 记录。</div>
+<h2>这一页用到的数字</h2>
+<div class="lab-scroll"><table class="labtable"><caption>AAAA 记录 · 空应答不等于超时</caption>
+<thead><tr><th>指标</th><th>本轮取值</th><th>口径</th></tr></thead>
+<tbody><tr><th scope="row">Queries / 查询次数</th><td>80</td><td>10 domains × 8 resolvers / 十域名 × 八解析器</td></tr><tr><th scope="row">Answers / 收到应答</th><td>75 of 80</td><td>5 timeouts / 超时</td></tr><tr><th scope="row">Answer records / 应答条数</th><td>101</td><td>sum of ancount / ancount 求和</td></tr><tr><th scope="row">Empty answer sections / 空应答</th><td>23</td><td>ancount=0, status=ok</td></tr><tr><th scope="row">Median RTT / 时延中位数</th><td>57.4 ms</td><td>range 5.3–1101.6 ms</td></tr><tr><th scope="row">Remaining TTL / 剩余 TTL</th><td>1–3600 s (median 300)</td><td>min_ttl over ok rows</td></tr></tbody></table></div>
+<h2>数据来源与采集方法</h2>
+<p>空 AAAA 应答说的是这个域名在本批里没有公布 IPv6 地址，不是你网络上的 IPv6 坏了。另有 5 次 AAAA 查询超时，和这 23 次空应答分开统计，没有混在一起。</p>
+<p>空应答是 status=ok 且 ancount=0；超时是 status≠ok。总览页把两者放在不同列里，所以「没有 AAAA 记录」不会被悄悄并进「没收到回包」。</p>
+<h2>相邻切片</h2>
+<ul class="lablist"><li><a href="/zh/lab/slices/record-a/">A 查询有多少次真的带回了地址？</a></li><li><a href="/zh/lab/slices/record-mx/">MX 应答能告诉你浏览器连的是哪个 IP 吗？</a></li></ul>
+<p class="labcta"><a href="https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv">下载逐行 CSV</a> · <a href="/zh/lab/aaaa-vs-a/">查看该主题的实测总览 →</a></p>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> · <a href="/zh/privacy/">隐私</a> · <a href="/zh/sources/">数据来源</a></span></footer>
+</body></html>

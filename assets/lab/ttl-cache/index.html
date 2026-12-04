@@ -37,7 +37,7 @@
 <p>For each group, every resolver was asked the same question at roughly the same time. The low and high columns are the smallest and largest remaining TTL actually returned.</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-ttl-cache.png" alt="ttl-cache — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>Article illustration</b> · Drawn from the The same record, different measurements published on this page. Click to enlarge in place — no separate image URL.</figcaption>
+  <figcaption>Chart · remaining TTL for one identical NS record across eight resolvers. Source: /lab/data/measurement-2026-12-02.csv.</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>Domain</th><th>Type</th><th>Resolvers</th><th>Lowest TTL</th><th>Highest TTL</th><th>Spread (s)</th></tr></thead><tbody><tr><td>qq.com</td><td>NS</td><td>8</td><td>748</td><td>86393</td><td>85645</td></tr><tr><td>cloudflare.com</td><td>NS</td><td>8</td><td>879</td><td>86400</td><td>85521</td></tr><tr><td>example.com</td><td>NS</td><td>8</td><td>1230</td><td>85894</td><td>84664</td></tr><tr><td>piccalc.com</td><td>NS</td><td>8</td><td>2763</td><td>86400</td><td>83637</td></tr><tr><td>python.org</td><td>NS</td><td>7</td><td>3245</td><td>86400</td><td>83155</td></tr><tr><td>baidu.com</td><td>NS</td><td>8</td><td>1354</td><td>81581</td><td>80227</td></tr></tbody></table></div>
 <h2>One record, eight clocks</h2>
@@ -49,7 +49,7 @@
 <div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/record-coverage/">Which types answer →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">
-<h2>Check your own connection</h2><p>A measurement of how remaining DNS TTL for one identical record varies between eight public resolvers. For the ttl-cache batch, Before applying these findings to your network, run <a href="/dns/">DNS lookup</a>、<a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — all three stay local.</p></section>
+<h2>Check your own connection</h2><p>A measurement of how the remaining DNS TTL for one identical record varies between eight public resolvers. Before applying these findings to your own network, run <a href="/dns/">DNS lookup</a>, <a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — all three stay local.</p></section>
 
 <section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "The same record, different r" are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;The same record, different r&rdquo;, the specifications above cover the fields used; this page's own measurements and collection limits are stated in the body and do not replace those specs.</p></section>
 </main>

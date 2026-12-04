@@ -37,7 +37,7 @@
 <section class="catsection" id="s1"><h2>时间戳到底在数什么</h2><div class="module"><p>Unix 时间戳是从 1970 年 1 月 1 日 UTC 起算的秒数，紧凑、跨时区不含糊，所以日志和接口都爱用它。真正让人翻车的是单位：十位数通常是秒，十三位通常是毫秒，弄错就会得到 1970 年或者几万年后的日期。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/nav/zh-epoch-converter.png" alt="EpochConverter 评测：秒与毫秒、时区的坑 — 本页评测要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图是本页 EpochConverter 评测 的要点整理，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · Unix 秒、毫秒与 UTC 可读时间并排。来源：上文的评测对照。</figcaption>
 </figure>
 <p>工具两个方向都支持，也把秒与毫秒分开处理；页面上的当前时间戳显示，适合需要立刻拿一个「现在」的值去复现问题的场合。</p><p><a class="nav-cta" href="https://www.epochconverter.com/" target="_blank" rel="noopener nofollow">打开 EpochConverter 官网 →</a></p></div></section>
 <section class="catsection" id="s2"><h2>两个方向怎么用</h2><div class="module"><ol><li>打开 epochconverter.com。</li><li>把时间戳贴进转换器，或直接看页面上的当前值。</li><li>先确认它是十位（秒）还是十三位（毫秒）。</li><li>反向用时输入日期时间，拿到对应时间戳。</li><li>跨时区排查时，把 UTC 与本地时间一起看，别只盯一个。</li></ol><div class="nav-tip"><b>动手前核对</b> 看到 1700000000 这类十位数先按秒算；十三位先除以 1000 再贴进去。</div></div></section>

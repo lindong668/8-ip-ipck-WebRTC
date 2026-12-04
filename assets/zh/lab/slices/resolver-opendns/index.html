@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么 OpenDNS 在这一批里应答条数最多？ | Doviren</title>
+<meta name="description" content="OpenDNS 在 64 次成功应答里带回 133 条记录，为八个解析器最多；其中 15 次成功应答的 answer 段仍是空的。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/lab/slices/resolver-opendns/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/slices/resolver-opendns/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/slices/resolver-opendns/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/slices/resolver-opendns/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="为什么 OpenDNS 在这一批里应答条数最多？ | Doviren">
+<meta property="og:description" content="OpenDNS 在 64 次成功应答里带回 133 条记录，为八个解析器最多；其中 15 次成功应答的 answer 段仍是空的。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/lab/slices/resolver-opendns/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="为什么 OpenDNS 在这一批里应答条数最多？ | Doviren">
+<meta name="twitter:description" content="OpenDNS 在 64 次成功应答里带回 133 条记录，为八个解析器最多；其中 15 次成功应答的 answer 段仍是空的。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "为什么 OpenDNS 在这一批里应答条数最多？ | Doviren", "description": "OpenDNS 在 64 次成功应答里带回 133 条记录，为八个解析器最多；其中 15 次成功应答的 answer 段仍是空的。", "url": "https://hub.piccalc.com/zh/lab/slices/resolver-opendns/", "temporalCoverage": "2026-12-02", "inLanguage": "zh-CN", "creator": {"@type": "Organization", "name": "Doviren"}, "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.json"}]}</script>
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/slices/resolver-opendns/" lang="en">English</a><a href="/zh/lab/slices/resolver-opendns/" lang="zh-CN">中文</a></div></details></div>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a></p>
+<h1>为什么 OpenDNS 在这一批里应答条数最多？</h1>
+<div class="lab-answer"><strong>结论</strong> 208.67.222.222 在 64 次成功应答里一共带回 133 条记录，是八个解析器里最多的，尽管它 70 次查询中有 6 次超时。往返时延中位数 188.4 毫秒。</div>
+<h2>这一页用到的数字</h2>
+<div class="lab-scroll"><table class="labtable"><caption>208.67.222.222 · 应答条数与空应答是两回事</caption>
+<thead><tr><th>指标</th><th>本轮取值</th><th>口径</th></tr></thead>
+<tbody><tr><th scope="row">Queries / 查询次数</th><td>70</td><td>10 domains × 7 record types / 十域名 × 七类型</td></tr><tr><th scope="row">Answers / 收到应答</th><td>64 of 70</td><td>6 timeouts / 超时</td></tr><tr><th scope="row">Median RTT / 时延中位数</th><td>188.4 ms</td><td>range 5.3–376.4 ms / 单次范围</td></tr><tr><th scope="row">Answer records / 应答条数</th><td>133</td><td>sum of ancount / ancount 求和</td></tr><tr><th scope="row">Empty answer sections / 空应答</th><td>15</td><td>ancount=0, status=ok</td></tr><tr><th scope="row">Remaining TTL / 剩余 TTL</th><td>50–86393 s (median 300)</td><td>min_ttl over ok rows</td></tr></tbody></table></div>
+<h2>数据来源与采集方法</h2>
+<p>应答条数多不等于质量高。一条 TXT 或 MX 应答里可能带好几个字符串或主机，一次查询就能贡献多条记录；这 64 次成功应答里仍有 15 次 answer 段是空的。</p>
+<p>「一条应答记录」指 DNS answer 段里的一行，按 ancount 计。133 是把成功查询的 ancount 加起来，超时的贡献为 0 且不进这个和；但算应答率时分母仍是 70，两者别混。</p>
+<h2>相邻切片</h2>
+<ul class="lablist"><li><a href="/zh/lab/slices/resolver-9-9-9-9/">Quad9 那 6 次超时在原始行里长什么样？</a></li><li><a href="/zh/lab/slices/resolver-alidns/">AliDNS 那个 1389 毫秒的离群值说明了什么？</a></li></ul>
+<p class="labcta"><a href="https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv">下载逐行 CSV</a> · <a href="/zh/lab/public-resolvers/">查看该主题的实测总览 →</a></p>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> · <a href="/zh/privacy/">隐私</a> · <a href="/zh/sources/">数据来源</a></span></footer>
+</body></html>

@@ -151,6 +151,31 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">首付口径</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">占总价</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>月供按年利率/12 复利折现，30 年期总利息常超过本金；只改首付比例会同时改本金与月供，不会改利率。</p>
+<p>房价 400000、首付 20%、年利率 6%、30 年，贷款本金 320000、月供约 1918.56；首付提到 25%，本金变 300000、月供约 1798.65。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- RESDEMO_BEGIN -->
+<section class="resdemo">
+<h2>结果示例</h2>
+<table><caption>房价 400,000 · 首付 20% · 6% · 30 年</caption><tbody><tr><th scope="row">贷款本金</th><td>320,000</td></tr><tr><th scope="row">月供</th><td>1918.56</td></tr><tr><th scope="row">总利息</th><td>370682.20</td></tr></tbody></table>
+<p class="resdemo-note">下表数字由本页同一套公式算出，可直接用上方工具复现。</p>
+</section>
+<!-- RESDEMO_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>首付比例如何改变本金与月供</h2>
+<table><caption>首付比例如何改变本金与月供 · 本页参数与边界</caption><thead><tr><th>输入</th><th>贷款本金</th><th>月供</th></tr></thead><tbody><tr><th scope="row">房价 400000，首付 20%</th><td>320000</td><td>1918.56</td></tr><tr><th scope="row">首付 25%</th><td>300000</td><td>1798.65</td></tr><tr><th scope="row">首付 20%，利率 5%</th><td>320000</td><td>1717.83</td></tr><tr><th scope="row">首付 20%，15 年</th><td>320000</td><td>2701.58</td></tr></tbody></table>
+<p>房价 400000、首付 20%、年利率 6%、30 年，贷款本金 320000、月供约 1918.56；首付提到 25%，本金变 300000、月供约 1798.65，利率没动，变化只来自本金。</p>
+<p>月供按年利率/12 复利折现，30 年期总利息常超过本金；把期限从 30 年缩到 15 年，月供升到约 2701.58 但总利息大幅下降。本页只算本息，不含税费、保险与 PMI，实际还款额会更高。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

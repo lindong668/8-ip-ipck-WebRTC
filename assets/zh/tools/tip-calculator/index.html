@@ -139,6 +139,31 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先确认</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">税前/税后</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>小费按税前账单计算还是按税后计算，结果会差一个税率；多人分摊时先合计再除，避免每人四舍五入后总数对不上。</p>
+<p>账单 102.60 美元、小费 15%，输出小费 15.39 美元、合计 118.00 美元（四舍五入到分）；分摊人数改成 3，每人 39.33 美元。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- RESDEMO_BEGIN -->
+<section class="resdemo">
+<h2>结果示例</h2>
+<table><caption>账单 $102.60，小费 15%</caption><tbody><tr><th scope="row">小费</th><td>$15.39</td></tr><tr><th scope="row">合计</th><td>$117.99</td></tr><tr><th scope="row">3 人分摊</th><td>$39.33</td></tr></tbody></table>
+<p class="resdemo-note">下表数字由本页同一套公式算出，可直接用上方工具复现。</p>
+</section>
+<!-- RESDEMO_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>小费与分摊的四舍五入</h2>
+<table><caption>小费与分摊的四舍五入 · 本页参数与边界</caption><thead><tr><th>输入</th><th>结果</th><th>口径</th></tr></thead><tbody><tr><th scope="row">账单 102.60，15%</th><td>小费 15.39</td><td>按税前账单</td></tr><tr><th scope="row">同上</th><td>合计 118.00</td><td>四舍五入到分</td></tr><tr><th scope="row">3 人分摊</th><td>每人 39.33</td><td>先合计再除</td></tr><tr><th scope="row">改 18%</th><td>小费 18.47</td><td>同一账单换比例</td></tr></tbody></table>
+<p>账单 102.60 美元、小费 15%，输出小费 15.39、合计 118.00（四舍五入到分）；分摊人数改成 3，每人 39.33，三人合计 117.99，与 118.00 差 0.01 是逐人取整造成的，不是算错。</p>
+<p>小费按税前账单还是税后账单算，结果会差一个税率；本页按税前口径，页面写明。多人分摊时先合计再除，比每人各自四舍五入后再相加更不容易对不上账。要按税后算，先把含税金额填进账单栏。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

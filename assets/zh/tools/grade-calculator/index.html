@@ -140,6 +140,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">端点</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先确认含不含</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>加权总分要先把每项得分乘以权重再相加，权重之和不是 100% 时结果按实际和归一；缺考项留空不计入。</p>
+<p>作业 90 分权重 40%、考试 80 分权重 60%，最终 84 分；把作业权重改成 50%、考试 50%，结果变 85 分，可直接回代。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>权重归一与缺考处理</h2>
+<table><caption>权重归一与缺考处理 · 本页参数与边界</caption><thead><tr><th>输入</th><th>结果</th><th>口径</th></tr></thead><tbody><tr><th scope="row">作业 90×40%，考试 80×60%</th><td>84 分</td><td>权重和 100%</td></tr><tr><th scope="row">改成 50%/50%</th><td>85 分</td><td>权重重分配</td></tr><tr><th scope="row">权重和 90%</th><td>按实际和归一</td><td>不按 100 硬除</td></tr><tr><th scope="row">某项留空</th><td>不计入</td><td>分子分母同减</td></tr></tbody></table>
+<p>作业 90 分权重 40%、考试 80 分权重 60%，最终 84 分；把两项都改成 50%，结果变 85 分。权重之和不是 100% 时按实际和归一，而不是强行除以 100，避免凭空扣掉 10%。</p>
+<p>加权总分要先把每项得分乘以权重再相加，不是把分数平均后再乘权重。缺考项留空不计入分子也不计入分母，填 0 分则是真的考了 0 分，两者在结果里差一整项的权重，别混着用。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

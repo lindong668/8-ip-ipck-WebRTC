@@ -144,6 +144,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">关键变量</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">长度 &gt; 排列花样</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>长度 16 且只勾小写字母时，空间是 26 的 16 次方；加入数字与符号后每位可选字符变多，熵按 log2(可选数^长度) 计。</p>
+<p>设长度 16、勾选大小写+数字，生成串含 4 类字符且长度恰为 16；去掉数字后仍是 16 位，但估算熵从约 95 bit 降到约 91 bit。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>字符集长度与估算熵</h2>
+<table><caption>字符集长度与估算熵 · 本页参数与边界</caption><thead><tr><th>设置</th><th>本页取值</th><th>估算熵</th></tr></thead><tbody><tr><th scope="row">长度 16，大小写+数字</th><td>62 个可选</td><td>约 95 bit</td></tr><tr><th scope="row">去掉数字</th><td>52 个可选</td><td>约 91 bit</td></tr><tr><th scope="row">长度 12，全字符集</th><td>94 个可选</td><td>约 79 bit</td></tr><tr><th scope="row">长度 8，仅小写</th><td>26 个可选</td><td>约 38 bit</td></tr></tbody></table>
+<p>设长度 16、勾选大小写与数字，生成串含 3 类字符且长度恰为 16；去掉数字后仍是 16 位，但每位可选字符从 62 降到 52，估算熵从约 95 bit 降到约 91 bit。</p>
+<p>熵按 log2(可选字符数^长度) 估算，前提是每位独立均匀；把长度从 16 砍到 8，即使字符集不变熵也直接减半。工具不保证生成的串没在别处出现过，也不上传生成结果，需要长期保存请自己放密码管理器。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

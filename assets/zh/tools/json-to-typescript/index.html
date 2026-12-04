@@ -130,6 +130,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">语义</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">需人工确认</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>推导只依据样例里的值，数组为空时无法判断元素类型，生成 unknown[] 而不是 any；字段值有时为 null 会合并成联合类型。</p>
+<p>输入 {"id":1,"name":"a","tags":[]} 生成 id: number、name: string、tags: unknown[]；把 tags 改成 ["x"]，同一字段变成 string[]。数字 1.5 会推成 number，不会细分整数。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>空数组与 null 的推导边界</h2>
+<table><caption>空数组与 null 的推导边界 · 本页参数与边界</caption><thead><tr><th>样例</th><th>推导类型</th><th>原因</th></tr></thead><tbody><tr><th scope="row">{"id":1,"name":"a"}</th><td>number / string</td><td>按值推</td></tr><tr><th scope="row">"tags":[]</th><td>unknown[]</td><td>无元素可判</td></tr><tr><th scope="row">"tags":["x"]</th><td>string[]</td><td>有样例值</td></tr><tr><th scope="row">字段有时为 null</th><td>T | null</td><td>合并联合类型</td></tr></tbody></table>
+<p>输入 {"id":1,"name":"a","tags":[]} 生成 id: number、name: string、tags: unknown[]；把 tags 改成 ["x"]，同一字段变成 string[]。数字 1.5 会推成 number，不会细分整数与浮点。</p>
+<p>推导只依据样例里的值，数组为空时无法判断元素类型，生成 unknown[] 而不是 any，避免把不确定性藏起来。字段在不同样例里有时为 null 会合并成联合类型；样例没覆盖到的可选字段不会自动加 ?，需要人工补。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

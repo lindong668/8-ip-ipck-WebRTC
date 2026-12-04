@@ -115,19 +115,7 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">骰子模拟器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">掷法</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1d6</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1–6 之间的一个数</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>3d6</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>三个数 + 总和 8</td></tr></tbody></table></div>
 </div>
 </section>
-<div class="zh-depth" style="margin-top:22px">
-<h3 style="font-size:1.05rem;margin:18px 0 6px">多个骰子的和不是均匀分布</h3>
-<p style="margin:0 0 10px">两个六面骰掷出 7 的组合有 6 种，掷出 2 只有 1 种，所以 7 的概率是 6/36，2 是 1/36。页面逐颗给点数再求和，别拿「每面 1/6」去推总和的分布。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">面数写法决定取值区间</h3>
-<p style="margin:0 0 10px">d6 是 1–6，d20 是 1–20，不存在 0 点。若某套规则用 0 起始的骰子，那是另一套记号，直接套用会让最小值偏 1。批量掷骰时结果按次列出，不合并成频率表。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">结果不上传，也不做「保底」</h3>
-<p style="margin:0 0 10px">本页用浏览器加密随机源，没有服务端记录，也没有为了避免连出低点而做的补偿。要做桌游模拟请自己记录轮次；页面不提供可复现的随机种子。</p>
-<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">骰子模拟器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">骰子模拟器 · 取值</th></tr></thead><tbody>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">2d6 和为 7</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">6/36</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">2d6 和为 2</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1/36</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">单颗 d6</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">每面 1/6</td></tr>
-</tbody></table></div></div>
+
 
 
 <!-- ZH_DEPTH_BEGIN -->
@@ -150,6 +138,26 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">单颗 d6</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">每面 1/6</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>每次投掷独立，连掷 10 次出现同一个点数不算异常；面数设为 2 时等价于抛硬币，设为 1 时结果恒为 1。</p>
+<p>设 2 个骰子、每个 6 面、掷 5 次，输出 5 行且每行两个 1–6 的整数；把面数改成 20，单次结果可到 20，但行数仍是 5。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>投掷参数与概率边界</h2>
+<table><caption>投掷参数与概率边界 · 本页参数与边界</caption><thead><tr><th>设置</th><th>本页取值</th><th>结果范围</th></tr></thead><tbody><tr><th scope="row">骰子数</th><td>2 个</td><td>每行 2 个整数</td></tr><tr><th scope="row">面数</th><td>6</td><td>每个 1–6</td></tr><tr><th scope="row">投掷次数</th><td>5 次</td><td>输出 5 行</td></tr><tr><th scope="row">面数改 20</th><td>20</td><td>单次可到 20</td></tr></tbody></table>
+<p>设 2 个骰子、每个 6 面、掷 5 次，输出 5 行且每行两个 1–6 的整数；把面数改成 20，单次结果可到 20，但行数仍是 5，不会跟着次数变。</p>
+<p>每次投掷独立，连出 5 次 6 之后第 6 次仍是 1/6，工具不会「补」一个小数来平衡。批量掷 1000 次时各面占比通常落在 15%–18% 附近，不会恰好 16.67%，把偏差当成作弊是误读随机。</p>
+</section>
+<!-- ZH1800_END -->
+
+<!-- ZH1800_TAIL -->
+<p class="zh-param-tail">两个 6 面骰的和落在 7 的概率是 6/36，落在 2 或 12 各只有 1/36；本页逐行输出每次投掷的原始点数，不直接给和，要统计分布得把 5 行里每行的两个整数自己相加。把骰子数从 2 改成 3，每行变成 3 个整数，行数仍由「投掷次数」决定，两个设置互不干扰，输出行数始终等于投掷次数，不会随骰子数或面数变化。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

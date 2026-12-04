@@ -134,6 +134,31 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">跨量纲</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">不允许</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>美制加仑与英制加仑不同，1 美制加仑 = 3.785411784 L、1 英制加仑 = 4.54609 L，选错单位会差约 20%。</p>
+<p>输入 1 美制加仑得到 3.785 L、128 美制液盎司；切换成英制加仑，同一数值变成 4.546 L，页面同时显示所用换算常数。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- RESDEMO_BEGIN -->
+<section class="resdemo">
+<h2>结果示例</h2>
+<table><caption>1 美制加仑</caption><tbody><tr><th scope="row">升</th><td>3.785 L</td></tr><tr><th scope="row">美制液盎司</th><td>128</td></tr><tr><th scope="row">英制加仑</th><td>4.546 L</td></tr></tbody></table>
+<p class="resdemo-note">下表数字由本页同一套公式算出，可直接用上方工具复现。</p>
+</section>
+<!-- RESDEMO_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>美制与英制容量常数</h2>
+<table><caption>美制与英制容量常数 · 本页参数与边界</caption><thead><tr><th>输入</th><th>换算结果</th><th>口径</th></tr></thead><tbody><tr><th scope="row">1 US gal</th><td>3.785411784 L</td><td>美制</td></tr><tr><th scope="row">1 US gal</th><td>128 US fl oz</td><td>美制液盎司</td></tr><tr><th scope="row">1 imp gal</th><td>4.54609 L</td><td>英制</td></tr><tr><th scope="row">1 L</th><td>0.264172 US gal</td><td>反向回代</td></tr></tbody></table>
+<p>输入 1 美制加仑得到 3.785 L 与 128 美制液盎司；切换成英制加仑，同一数值变成 4.546 L，两者差 0.761 L、约 20%。把 3.785 L 反算回 0.264172 美制加仑，再乘回去能回到 1。</p>
+<p>体积单位里同名不同值最容易出错：美制加仑与英制加仑差约 20%，美制液盎司与英制液盎司也不是同一个数。本页把所用常数写在结果旁边，选错单位时能一眼看出是哪套口径，而不是只给一个没有上下文的数字。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

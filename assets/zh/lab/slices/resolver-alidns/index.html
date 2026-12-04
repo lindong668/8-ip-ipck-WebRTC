@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AliDNS 那个 1389 毫秒的离群值说明了什么？ | Doviren</title>
+<meta name="description" content="223.5.5.5 的 70 次查询里 68 次应答，中位数 64.0 毫秒，但单次最慢到 1389.3 毫秒。中位数与最坏情况并列公开。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/lab/slices/resolver-alidns/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/slices/resolver-alidns/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/slices/resolver-alidns/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/slices/resolver-alidns/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="AliDNS 那个 1389 毫秒的离群值说明了什么？ | Doviren">
+<meta property="og:description" content="223.5.5.5 的 70 次查询里 68 次应答，中位数 64.0 毫秒，但单次最慢到 1389.3 毫秒。中位数与最坏情况并列公开。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/lab/slices/resolver-alidns/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AliDNS 那个 1389 毫秒的离群值说明了什么？ | Doviren">
+<meta name="twitter:description" content="223.5.5.5 的 70 次查询里 68 次应答，中位数 64.0 毫秒，但单次最慢到 1389.3 毫秒。中位数与最坏情况并列公开。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "AliDNS 那个 1389 毫秒的离群值说明了什么？ | Doviren", "description": "223.5.5.5 的 70 次查询里 68 次应答，中位数 64.0 毫秒，但单次最慢到 1389.3 毫秒。中位数与最坏情况并列公开。", "url": "https://hub.piccalc.com/zh/lab/slices/resolver-alidns/", "temporalCoverage": "2026-12-02", "inLanguage": "zh-CN", "creator": {"@type": "Organization", "name": "Doviren"}, "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.json"}]}</script>
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/slices/resolver-alidns/" lang="en">English</a><a href="/zh/lab/slices/resolver-alidns/" lang="zh-CN">中文</a></div></details></div>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a></p>
+<h1>AliDNS 那个 1389 毫秒的离群值说明了什么？</h1>
+<div class="lab-answer"><strong>结论</strong> 223.5.5.5 的 70 次查询里 68 次收到应答，中位数只有 64.0 毫秒，但有一次单条响应花了 1389.3 毫秒，是中位数的二十多倍；另有 2 次超时。</div>
+<h2>这一页用到的数字</h2>
+<div class="lab-scroll"><table class="labtable"><caption>223.5.5.5 · 中位数与最慢单次要分开看</caption>
+<thead><tr><th>指标</th><th>本轮取值</th><th>口径</th></tr></thead>
+<tbody><tr><th scope="row">Queries / 查询次数</th><td>70</td><td>10 domains × 7 record types / 十域名 × 七类型</td></tr><tr><th scope="row">Answers / 收到应答</th><td>68 of 70</td><td>2 timeouts / 超时</td></tr><tr><th scope="row">Median RTT / 时延中位数</th><td>64.0 ms</td><td>range 6.9–1389.3 ms / 单次范围</td></tr><tr><th scope="row">Answer records / 应答条数</th><td>127</td><td>sum of ancount / ancount 求和</td></tr><tr><th scope="row">Empty answer sections / 空应答</th><td>20</td><td>ancount=0, status=ok</td></tr><tr><th scope="row">Remaining TTL / 剩余 TTL</th><td>1–3600 s (median 300)</td><td>min_ttl over ok rows</td></tr></tbody></table></div>
+<h2>数据来源与采集方法</h2>
+<p>中位数和最坏情况讲的不是一回事。如果你在意「页面偶尔卡一下」，1389.3 毫秒这一行比 64.0 毫秒更值得看；两个数都公开，就不用谁替你猜。</p>
+<p>1389.3 是 CSV 里一个真实测到的 rtt_ms 单元格，不是平均值也不是估出来的数。把它删掉，均值会明显变、中位数几乎不动——这正是本页报中位数而不是均值的原因。</p>
+<h2>相邻切片</h2>
+<ul class="lablist"><li><a href="/zh/lab/slices/resolver-opendns/">为什么 OpenDNS 在这一批里应答条数最多？</a></li><li><a href="/zh/lab/slices/resolver-114dns/">这一批 41 次超时里，有 23 次来自哪里？</a></li></ul>
+<p class="labcta"><a href="https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv">下载逐行 CSV</a> · <a href="/zh/lab/public-resolvers/">查看该主题的实测总览 →</a></p>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> · <a href="/zh/privacy/">隐私</a> · <a href="/zh/sources/">数据来源</a></span></footer>
+</body></html>

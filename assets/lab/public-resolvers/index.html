@@ -37,7 +37,7 @@
 <p>Three A queries for <code>example.com</code> per resolver; the median of the three is shown. The completion column counts all 70 queries per resolver across seven record types.</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-public-resolvers.png" alt="public-resolvers — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>Article illustration</b> · Drawn from the Eight public DNS resolvers measurements published on this page. Click to enlarge in place — no separate image URL.</figcaption>
+  <figcaption>Chart · median latency per resolver, 70 queries each, single egress. Source: /lab/data/measurement-2026-12-02.csv.</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>Resolver</th><th>IP</th><th>Median ms</th><th>Responses</th><th>Timeouts</th></tr></thead><tbody><tr><td>DNSPod</td><td>119.29.29.29</td><td>8.4</td><td>70 / 70</td><td>0</td></tr><tr><td>AliDNS</td><td>223.5.5.5</td><td>9.9</td><td>68 / 70</td><td>2</td></tr><tr><td>114DNS</td><td>114.114.114.114</td><td>28.3</td><td>47 / 70</td><td>23</td></tr><tr><td>Cloudflare secondary</td><td>1.0.0.1</td><td>51.0</td><td>70 / 70</td><td>0</td></tr><tr><td>Cloudflare 1.1.1.1</td><td>1.1.1.1</td><td>52.1</td><td>70 / 70</td><td>0</td></tr><tr><td>Google Public DNS</td><td>8.8.8.8</td><td>167.5</td><td>66 / 70</td><td>4</td></tr><tr><td>Quad9</td><td>9.9.9.9</td><td>211.5</td><td>64 / 70</td><td>6</td></tr><tr><td>OpenDNS</td><td>208.67.222.222</td><td>227.7</td><td>64 / 70</td><td>6</td></tr></tbody></table></div>
 <h2>Timeouts cluster on specific resolvers</h2>
@@ -49,7 +49,7 @@
 <div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/ttl-cache/">Why TTLs disagree →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">
-<h2>Check your own connection</h2><p>Real UDP/53 latency and success rates for eight public resolvers from one egress, with per-query raw. For the public-resolvers batch, These rows come from plain UDP/53 queries. To check your own connection, use <a href="/dns/">DNS lookup</a>、<a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a>; none uploads what you query.</p></section>
+<h2>Check your own connection</h2><p>Real UDP/53 latency and success rates for eight public resolvers from one egress, with the per-query raw data published alongside. These rows come from plain UDP/53 queries. To check your own connection, run <a href="/dns/">DNS lookup</a>, <a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — none of them uploads what you query.</p></section>
 
 <section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "Eight public DNS resolvers, " are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;Eight public DNS resolvers, &rdquo;, the specifications above cover the fields used; this page's own measurements and collection limits are stated in the body and do not replace those specs.</p></section>
 </main>

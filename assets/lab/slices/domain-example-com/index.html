@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why did an apex CNAME query for example.com come back empty? | Doviren</title>
+<meta name="description" content="55 of 56 queries for example.com answered, with 7 empty sections including the expected empty apex CNAME. Remaining TTLs span 1–85894 seconds.">
+<link rel="canonical" href="https://hub.piccalc.com/lab/slices/domain-example-com/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/slices/domain-example-com/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/slices/domain-example-com/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/slices/domain-example-com/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="Why did an apex CNAME query for example.com come back empty? | Doviren">
+<meta property="og:description" content="55 of 56 queries for example.com answered, with 7 empty sections including the expected empty apex CNAME. Remaining TTLs span 1–85894 seconds.">
+<meta property="og:url" content="https://hub.piccalc.com/lab/slices/domain-example-com/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why did an apex CNAME query for example.com come back empty? | Doviren">
+<meta name="twitter:description" content="55 of 56 queries for example.com answered, with 7 empty sections including the expected empty apex CNAME. Remaining TTLs span 1–85894 seconds.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Why did an apex CNAME query for example.com come back empty? | Doviren", "description": "55 of 56 queries for example.com answered, with 7 empty sections including the expected empty apex CNAME. Remaining TTLs span 1–85894 seconds.", "url": "https://hub.piccalc.com/lab/slices/domain-example-com/", "temporalCoverage": "2026-12-02", "inLanguage": "en", "creator": {"@type": "Organization", "name": "Doviren"}, "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.json"}]}</script>
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/lab/slices/domain-example-com/" lang="en">English</a><a href="/zh/lab/slices/domain-example-com/" lang="zh-CN">中文</a></div></details></div>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/lab/">← Measurement lab</a></p>
+<h1>Why did an apex CNAME query for example.com come back empty?</h1>
+<div class="lab-answer"><strong>Answer</strong> 55 of the 56 queries for example.com returned an answer, and 7 had an empty answer section. The empty CNAME is the expected result: an apex name that already publishes other records cannot also carry a CNAME, so the resolver returns no CNAME record rather than an error.</div>
+<h2>The numbers behind this slice</h2>
+<div class="lab-scroll"><table class="labtable"><caption>example.com · the empty apex CNAME and the TTL spread</caption>
+<thead><tr><th>Measure</th><th>Value</th><th>What it covers</th></tr></thead>
+<tbody><tr><th scope="row">Queries / 查询次数</th><td>56</td><td>8 resolvers × 7 record types / 八解析器 × 七类型</td></tr><tr><th scope="row">Answers / 收到应答</th><td>55 of 56</td><td>1 timeouts / 超时</td></tr><tr><th scope="row">Median RTT / 时延中位数</th><td>62.8 ms</td><td>range 7.9–1070.7 ms</td></tr><tr><th scope="row">Answer records / 应答条数</th><td>80</td><td>sum of ancount / ancount 求和</td></tr><tr><th scope="row">Empty answer sections / 空应答</th><td>7</td><td>ancount=0, status=ok</td></tr><tr><th scope="row">Remaining TTL / 剩余 TTL</th><td>1–85894 s (median 300)</td><td>min_ttl over ok rows</td></tr></tbody></table></div>
+<h2>Source and method</h2>
+<p>The remaining TTLs on this domain span 1 to 85894 seconds. A value close to the zone TTL means that resolver just refreshed the record; a value near 1 means its cache is nearly expired. Both describe cache state, not a difference in the zone itself.</p>
+<p>This slice is 8 resolvers × 7 record types = 56 rows. The one timeout belongs to this domain; the other seven empty sections include the apex CNAME row. All 56 rows keep their status, ancount, min_ttl and first_value cells.</p>
+<h2>Adjacent slices</h2>
+<ul class="lablist"><li><a href="/lab/slices/domain-wikipedia-org/">Did eight resolvers return the same A address for wikipedia.org?</a></li><li><a href="/lab/slices/record-txt/">Why do TXT queries produce the most empty answer sections?</a></li></ul>
+<p class="labcta"><a href="https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv">Download the per-query CSV</a> · <a href="/lab/ttl-cache/">Open the full measurement →</a></p>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/sources/">Sources</a></span></footer>
+</body></html>

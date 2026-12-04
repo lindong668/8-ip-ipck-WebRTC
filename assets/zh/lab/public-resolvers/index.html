@@ -32,12 +32,12 @@
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/public-resolvers/" lang="en">English</a><a href="/zh/lab/public-resolvers/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
 <p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a> · <a href="/zh/">返回主页</a></p>
 <h1>八个公共 DNS 解析器实测</h1>
-<div class="lab-answer">在发起探测的这个出口上，最快的解析器 A 探测中位数 8.4 毫秒，最慢的 227.7 毫秒，相差 27.1 倍；519 次查询里有 560 次收到应答、41 次超时，而且超时并不是平均分布的。</div>
+<div class="lab-answer">在发起探测的这个出口上，最快的解析器 A 探测中位数 8.4 毫秒，最慢的 227.7 毫秒，相差 27.1 倍；560 次查询里 519 次收到应答、41 次超时，而且超时并不是平均分布的。</div>
 <h2>A 探测时延中位数与完成情况</h2>
 <p>每个解析器对 <code>example.com</code> 发三次 A 查询，取中位数；完成列统计的是该解析器在七种记录类型上的全部 70 次查询。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-public-resolvers.png" alt="public-resolvers — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图取自本页公布的 八个公共 DNS 解析器实测 实测数据，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · 每个解析器 70 次查询的时延中位数，同一出口。数据：/lab/data/measurement-2026-12-02.csv。</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>解析器</th><th>IP</th><th>中位数 ms</th><th>收到应答</th><th>超时</th></tr></thead><tbody><tr><td>DNSPod</td><td>119.29.29.29</td><td>8.4</td><td>70 / 70</td><td>0</td></tr><tr><td>AliDNS</td><td>223.5.5.5</td><td>9.9</td><td>68 / 70</td><td>2</td></tr><tr><td>114DNS</td><td>114.114.114.114</td><td>28.3</td><td>47 / 70</td><td>23</td></tr><tr><td>Cloudflare secondary</td><td>1.0.0.1</td><td>51.0</td><td>70 / 70</td><td>0</td></tr><tr><td>Cloudflare 1.1.1.1</td><td>1.1.1.1</td><td>52.1</td><td>70 / 70</td><td>0</td></tr><tr><td>Google Public DNS</td><td>8.8.8.8</td><td>167.5</td><td>66 / 70</td><td>4</td></tr><tr><td>Quad9</td><td>9.9.9.9</td><td>211.5</td><td>64 / 70</td><td>6</td></tr><tr><td>OpenDNS</td><td>208.67.222.222</td><td>227.7</td><td>64 / 70</td><td>6</td></tr></tbody></table></div>
 <h2>超时集中在少数解析器上</h2>

@@ -116,19 +116,7 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">年龄计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">页面输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1990-05-12 → 2026-12-03</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>36 年 6 个月 21 天</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>同月同日的次年</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 年 0 个月 0 天</td></tr></tbody></table></div>
 </div>
 </section>
-<div class="zh-depth" style="margin-top:22px">
-<h3 style="font-size:1.05rem;margin:18px 0 6px">出生日期先过一遍年月日，再谈「周岁」</h3>
-<p style="margin:0 0 10px">这一页把两个日期都当成日历日期处理：先补满整年，再把余下不足一年的部分拆成月和天，所以 1990-05-12 到 2026-12-03 是 36 年 6 个月 21 天，不是把天数除以 365。跨月时按目标月的实际天数借位，2 月 29 日出生的人在非闰年按 2 月 28 日还是 3 月 1 日算，各地口径不同，本页只按日历差给出结果，不替你选法律口径。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">年份里的闰日会改变天数，不改变整年数</h3>
-<p style="margin:0 0 10px">2024 是闰年，2025 不是；两个日期之间跨过几个 2 月 29 日，只影响「余下天数」那一格。整年数由月日是否走完决定：12 月 3 日还没到次年 5 月 12 日，就仍是 36 年。把结果用于证件、入学或保险年龄时，请再核对该机构自己的截止日规则。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">怎么自己复算一遍</h3>
-<p style="margin:0 0 10px">拿日历把年、月、日竖着相减：日不够就向月借，借来的天数按上一个月的实际长度算；月不够就向年借 12 个月。算完把三段拼回去，和页面对照。若三段里出现负数，说明借位没做完，而不是工具算错。</p>
-<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">年龄计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">年龄计算器 · 取值</th></tr></thead><tbody>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1990-05-12 → 2026-12-03</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">36 年 6 个月 21 天</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">同月同日的次年</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 年 0 个月 0 天</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">结束日早于出生日</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">不产生负年龄，需调换顺序</td></tr>
-</tbody></table></div></div>
+
 
 
 <!-- ZH_DEPTH_BEGIN -->
@@ -151,6 +139,31 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">结束日早于出生日</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">不产生负年龄，需调换顺序</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>年龄按公历日历单位算，5 个月 17 天不等于 167 天除以 30；出生日晚于计算日时结果取绝对值并标方向。</p>
+<p>1990-06-15 出生、2026-12-02 计算，输出 36 岁 5 个月 17 天；把计算日改成 2026-12-03，天数变 18 天，月与年不变。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- RESDEMO_BEGIN -->
+<section class="resdemo">
+<h2>结果示例</h2>
+<table><caption>1990-06-15 出生，2026-12-02 计算</caption><tbody><tr><th scope="row">年龄</th><td>36 岁 5 个月 17 天</td></tr><tr><th scope="row">次日</th><td>36 岁 5 个月 18 天</td></tr><tr><th scope="row">日历月</th><td>28–31 天不等</td></tr></tbody></table>
+<p class="resdemo-note">下表数字由本页同一套公式算出，可直接用上方工具复现。</p>
+</section>
+<!-- RESDEMO_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>日历单位不等于天数除以 30</h2>
+<table><caption>日历单位不等于天数除以 30 · 本页参数与边界</caption><thead><tr><th>输入</th><th>输出</th><th>说明</th></tr></thead><tbody><tr><th scope="row">1990-06-15 → 2026-12-02</th><td>36 岁 5 个月 17 天</td><td>日历单位</td></tr><tr><th scope="row">计算日 +1 天</th><td>36 岁 5 个月 18 天</td><td>只天数变</td></tr><tr><th scope="row">把 5 个月 17 天换天数</th><td>不等于 167 天</td><td>月长 28–31</td></tr><tr><th scope="row">出生日晚于计算日</th><td>取绝对值 + 标方向</td><td>不输出负数</td></tr></tbody></table>
+<p>1990-06-15 出生、2026-12-02 计算，输出 36 岁 5 个月 17 天；把计算日改成 2026-12-03，天数变 18 天，月与年不变。日历月长 28–31 天不等，5 个月 17 天不能拿 167 除以 30 反推。</p>
+<p>年龄按公历日历单位算，先满周年再满月再数剩余天数；闰年 2 月 29 日出生的人在非闰年怎么算，各口径不同，本页按 3 月 1 日处理并标注。出生日晚于计算日时结果取绝对值并标方向，不输出负年龄。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

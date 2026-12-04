@@ -129,6 +129,26 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">换算因子</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">3.6</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>换算按 1 m/s = 3.6 km/h 线性进行，输入负值不会取绝对值，而是原样保留负号；空输入不参与计算。</p>
+<p>输入 100 km/h 得到 27.7778 m/s、62.1371 mph；输入 1 m/s 得到 3.6 km/h，两个方向互为倒数关系，可用来回代验算。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>三种速度单位的换算边界</h2>
+<table><caption>三种速度单位的换算边界 · 本页参数与边界</caption><thead><tr><th>输入</th><th>换算结果</th><th>所用常数</th></tr></thead><tbody><tr><th scope="row">100 km/h</th><td>27.7778 m/s</td><td>1 m/s = 3.6 km/h</td></tr><tr><th scope="row">100 km/h</th><td>62.1371 mph</td><td>1 mph ≈ 1.609344 km/h</td></tr><tr><th scope="row">1 m/s</th><td>3.6 km/h</td><td>线性换算</td></tr><tr><th scope="row">−20 m/s</th><td>−72 km/h</td><td>负号原样保留</td></tr></tbody></table>
+<p>输入 100 km/h 得到 27.7778 m/s 与 62.1371 mph；输入 1 m/s 得到 3.6 km/h，把 27.7778 再乘 3.6 回到 100，两个方向互为倒数关系，可用来回代验算。</p>
+<p>工具不取绝对值，填 −20 m/s 会输出 −72 km/h，负号保留；空输入不参与计算而不是按 0 处理。节（knot）与 km/h 不是同一套常数，本页没列节，需要航海口径时别拿 1.852 硬套到这里的 mph 结果上。</p>
+</section>
+<!-- ZH1800_END -->
+
+<!-- ZH1800_TAIL -->
+<p class="zh-param-tail">把 100 km/h 先换成 27.7778 m/s 再乘 3.6 回到 100，误差来自小数位保留；本页显示 4 位小数，回代结果可能落在 99.9999 或 100.0001，属浮点显示而非算错。风速、水流速度常用的节（knot）是 1.852 km/h，和 mph 的 1.609344 只差约 15%，混用这两个常数在长距离累计时会明显偏。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

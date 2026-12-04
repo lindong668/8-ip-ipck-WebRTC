@@ -139,6 +139,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">错写</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">3/2 = 150%</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>ROI 用（收益−成本）/成本，成本为 0 时无定义；年化收益与总收益率不是一回事，持有 6 个月不能直接和年化 12% 比。</p>
+<p>投入 5000、收回 6200，ROI 为 24%、净收益 1200；把收回改成 4500，ROI 变成 −10%，净收益 −500，符号与金额一致。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>收益率与年化的区别</h2>
+<table><caption>收益率与年化的区别 · 本页参数与边界</caption><thead><tr><th>输入</th><th>结果</th><th>口径</th></tr></thead><tbody><tr><th scope="row">投入 5000，收回 6200</th><td>ROI 24%</td><td>(收益−成本)/成本</td></tr><tr><th scope="row">同上</th><td>净收益 1200</td><td>差额</td></tr><tr><th scope="row">投入 5000，收回 4500</th><td>ROI −10%</td><td>负收益</td></tr><tr><th scope="row">成本填 0</th><td>无定义</td><td>分母为零</td></tr></tbody></table>
+<p>投入 5000、收回 6200，ROI 为 24%、净收益 1200；把收回改成 4500，ROI 变成 −10%、净收益 −500，符号与金额一致。把成本填 0 时公式分母为零，工具不给 0% 而是标注无定义。</p>
+<p>ROI 是总收益率，不是年化收益；持有 6 个月赚 12% 不能直接和年化 12% 的产品比。本页按单期投入与单期收回计算，中途追加资金、分批赎回的现金流需要另用 IRR 口径，不要把这个百分数当年化读数。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A、AAAA，以及一个域名为什么有很多地址 — Doviren</title>
-<meta name="description" content="实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同。">
+<title>A、AAAA 以及一个域名为什么有很多地址 — Doviren</title>
+<meta name="description" content="实测 10 个域名、8 个解析器上的 A 与 AAAA 覆盖，并统计同一名字返回的不同地址数。">
 <link rel="canonical" href="https://hub.piccalc.com/zh/lab/aaaa-vs-a/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/aaaa-vs-a/">
 <link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/aaaa-vs-a/">
@@ -12,7 +12,7 @@
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Doviren">
-<meta property="og:title" content="A、AAAA，以及一个域名为什么有很多地址 — Doviren">
+<meta property="og:title" content="A、AAAA 以及一个域名为什么有很多地址 — Doviren">
 <meta property="og:description" content="实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同。">
 <meta property="og:url" content="https://hub.piccalc.com/zh/lab/aaaa-vs-a/">
 <meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-aaaa-vs-a.png">
@@ -20,9 +20,9 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/hub.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"A、AAAA，以及一个域名为什么有很多地址 — Doviren","description":"实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同问题。","url":"https://hub.piccalc.com/zh/lab/aaaa-vs-a/","mainEntityOfPage":"https://hub.piccalc.com/zh/lab/aaaa-vs-a/","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"},"image":"https://hub.piccalc.com/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"A、AAAA 以及一个域名为什么有很多地址 — Doviren","description":"实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同问题。","url":"https://hub.piccalc.com/zh/lab/aaaa-vs-a/","mainEntityOfPage":"https://hub.piccalc.com/zh/lab/aaaa-vs-a/","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"},"image":"https://hub.piccalc.com/og.png"}</script>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="A、AAAA，以及一个域名为什么有很多地址 — Doviren">
+<meta name="twitter:title" content="A、AAAA 以及一个域名为什么有很多地址 — Doviren">
 <meta name="twitter:description" content="实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/lab/lab-aaaa-vs-a.png">
 </head>
@@ -32,12 +32,12 @@
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/aaaa-vs-a/" lang="en">English</a><a href="/zh/lab/aaaa-vs-a/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
 <p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a> · <a href="/zh/">返回主页</a></p>
 <h1>A、AAAA，以及一个域名为什么有很多地址</h1>
-<div class="lab-answer">A 在成功查询里应答 100.0%，AAAA 是 69.3%。而且一个名字很少只对应一个地址：本轮 &lt;code&gt;wikipedia.org&lt;/code&gt; 在不同解析器上共出现 7 个不同的 A 值——负载均衡与基于 DNS 的调度本来就会给不同调用方不同地址。</div>
+<div class="lab-answer">A 在成功查询里应答 100.0%，AAAA 是 69.3%。而且一个名字很少只对应一个地址：本轮 <code>wikipedia.org</code> 在不同解析器上共出现 7 个不同的 A 值——负载均衡与基于 DNS 的调度本来就会给不同调用方不同地址。</div>
 <h2>每个域名出现过的不同 A 值</h2>
 <p>汇总该名字所有成功的 A 应答。样例列只是其中一个值，不是「那个」地址。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-aaaa-vs-a.png" alt="aaaa-vs-a — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图取自本页公布的 A、AAAA，以及一个域名为什么有很多地址 实测数据，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · 十个域名、八个解析器上 A 与 AAAA 的应答率。数据：/lab/data/measurement-2026-12-02.csv。</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>域名</th><th>不同 A 值个数</th><th>其中一个观测值</th></tr></thead><tbody><tr><td>wikipedia.org</td><td>7</td><td>199.16.158.182</td></tr><tr><td>github.com</td><td>5</td><td>140.82.121.3</td></tr><tr><td>python.org</td><td>4</td><td>151.101.0.223</td></tr><tr><td>baidu.com</td><td>4</td><td>110.242.74.102</td></tr><tr><td>qq.com</td><td>3</td><td>113.108.81.189</td></tr><tr><td>example.com</td><td>2</td><td>104.20.23.154</td></tr><tr><td>cloudflare.com</td><td>2</td><td>104.16.132.229</td></tr><tr><td>piccalc.com</td><td>2</td><td>104.21.78.98</td></tr><tr><td>hub.piccalc.com</td><td>2</td><td>104.21.78.98</td></tr><tr><td>mozilla.org</td><td>1</td><td>35.190.14.201</td></tr></tbody></table></div>
 <h2>两种记录，两个地址族</h2>

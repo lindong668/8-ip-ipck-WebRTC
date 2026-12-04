@@ -130,6 +130,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">根元素</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">只能一个</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>XML 要求单一根元素，两个并列根节点会被判为格式错误；属性里的尖括号必须写成实体，格式化不会替你转义。</p>
+<p>输入压缩的 &lt;r&gt;&lt;a x="1"/&gt;&lt;/r&gt;，输出 3 行缩进；删掉外层 &lt;r&gt; 只留两个 &lt;a&gt;，解析报错并给出行列号，不生成半截文档。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>单一根元素与实体转义</h2>
+<table><caption>单一根元素与实体转义 · 本页参数与边界</caption><thead><tr><th>输入</th><th>结果</th><th>说明</th></tr></thead><tbody><tr><th scope="row"><r><a x="1"/></r></th><td>3 行缩进结构</td><td>合法</td></tr><tr><th scope="row">两个并列 <a></th><td>解析报错</td><td>缺单一根</td></tr><tr><th scope="row">属性含 <</th><td>需写成 &lt;</td><td>格式化不代转义</td></tr><tr><th scope="row">自闭合标签</th><td>保留 <a/></td><td>不展开成成对</td></tr></tbody></table>
+<p>输入压缩的 <r><a x="1"/></r>，输出 3 行缩进；删掉外层 <r> 只留两个并列的 <a>，解析报错并给出行列号，不生成半截文档。</p>
+<p>XML 要求单一根元素，两个并列根节点就是格式错误；属性值里的尖括号必须写成实体，格式化不会替你转义，转义错了会直接解析失败。本页只做排版，不做 XSD 校验，也不处理 DTD 外部实体。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

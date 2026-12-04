@@ -119,19 +119,7 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">BMI 身体质量指数计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">单位</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">同一人的结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>公制：72 kg / 175 cm</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>23.5 · 正常范围</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>英制：160 lb / 5 ft 9 in</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>23.6 · 正常范围</td></tr></tbody></table></div>
 </div>
 </section>
-<div class="zh-depth" style="margin-top:22px">
-<h3 style="font-size:1.05rem;margin:18px 0 6px">公式里是身高的平方，不是身高</h3>
-<p style="margin:0 0 10px">72 kg、175 cm 要先把 175 cm 写成 1.75 m，再算 72 ÷ (1.75 × 1.75) = 23.5。直接用 175 当分母会得到 0.002 这类明显不对的数，这是最常见的填错。体重变 10% 时结果同向变 10%；身高变 10% 时因为被平方，结果大约反向变 19%，不是 20%。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">WHO 的分界只适用于 20 岁以上成人</h3>
-<p style="margin:0 0 10px">18.5、25、30 这三个界值来自人群统计，用来筛查体重区间，不是诊断。儿童青少年要看年龄性别百分位曲线；肌肉量高的人数值可能偏高但体脂并不高；孕期也不适用这套分段。本页只按成人区间标注，不输出医学结论。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">英制输入为什么会差 0.1</h3>
-<p style="margin:0 0 10px">160 lb / 5 ft 9 in 换算成公制再算得到 23.6，和 72 kg / 175 cm 的 23.5 差 0.1，是因为这两组输入并不是同一个人：160 lb 约 72.6 kg，5 ft 9 in 约 175.3 cm。差在换算取整，不在公式。填表时别把磅和厘米混着用。</p>
-<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">BMI 身体质量指数计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">BMI 身体质量指数计算器 · 取值</th></tr></thead><tbody>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">72 kg / 175 cm</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">23.5</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">160 lb / 5 ft 9 in</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">23.6</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">身高 10% 变化</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">BMI 约反向 19%</td></tr>
-</tbody></table></div></div>
+
 
 
 <!-- ZH_DEPTH_BEGIN -->
@@ -154,6 +142,31 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">身高 10% 变化</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">BMI 约反向 19%</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>BMI 用千克除以米平方，身高填厘米要先除以 100；肌肉量高的人会被归到超重，孕妇与儿童不适用 WHO 成人分级。</p>
+<p>72 kg、175 cm 得到 23.5，落在 WHO「正常范围」18.5–24.9；把身高误填成 1.75 m 当作 175 cm 重复换算，结果会差 10000 倍，页面会拦截。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- RESDEMO_BEGIN -->
+<section class="resdemo">
+<h2>结果示例</h2>
+<table><caption>72 千克、175 厘米</caption><tbody><tr><th scope="row">BMI</th><td>23.5</td></tr><tr><th scope="row">WHO 分级</th><td>正常范围 18.5–24.9</td></tr><tr><th scope="row">健康体重区间</th><td>约 56.7–76.6 千克</td></tr></tbody></table>
+<p class="resdemo-note">下表数字由本页同一套公式算出，可直接用上方工具复现。</p>
+</section>
+<!-- RESDEMO_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>单位换算与适用人群边界</h2>
+<table><caption>单位换算与适用人群边界 · 本页参数与边界</caption><thead><tr><th>输入</th><th>BMI</th><th>WHO 成人分级</th></tr></thead><tbody><tr><th scope="row">72 kg，175 cm</th><td>23.5</td><td>正常 18.5–24.9</td></tr><tr><th scope="row">72 kg，1.75 m 当厘米填</th><td>被拦截</td><td>会差 10000 倍</td></tr><tr><th scope="row">90 kg，175 cm</th><td>29.4</td><td>超重区间</td></tr><tr><th scope="row">孕妇 / 儿童</th><td>不适用成人分级</td><td>页面标注</td></tr></tbody></table>
+<p>72 kg、175 cm 得到 23.5，落在 WHO「正常范围」18.5–24.9；对应的健康体重区间约 56.7–76.6 kg。把身高误填成 1.75（当成米）再按厘米换算，结果会差 10000 倍，页面会拦截这类明显越界的输入。</p>
+<p>BMI 用千克除以米平方，身高填厘米要先除以 100；肌肉量高的人会被归到超重，孕妇与儿童不适用 WHO 成人分级，页面对这些情况单独标注。它只是筛查指标，不区分脂肪与肌肉，不能拿来下临床结论。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

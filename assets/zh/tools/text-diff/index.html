@@ -131,6 +131,26 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">顺序</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先粗后细</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>逐行对比按换行切分，Windows 的 CRLF 与 Unix 的 LF 会被当成不同字符；把两段都转成 LF 再比，才不会整篇标红。</p>
+<p>左侧输入 3 行、右侧输入 4 行且第 2 行改了一个词，结果只标出 1 处删除、1 处新增与 1 处行内替换，其余 2 行保持未变。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>逐行对比的参数边界</h2>
+<table><caption>逐行对比的参数边界 · 本页参数与边界</caption><thead><tr><th>检查项</th><th>本页取值</th><th>越界时会怎样</th></tr></thead><tbody><tr><th scope="row">换行符</th><td>CRLF 与 LF 视为不同</td><td>整段标红，需先统一成 LF</td></tr><tr><th scope="row">比较粒度</th><td>按行，不按词</td><td>同行改一个词也只标整行</td></tr><tr><th scope="row">空行</th><td>计入行数</td><td>末尾多一个空行会多一行差异</td></tr><tr><th scope="row">大小写</th><td>默认区分</td><td>A 与 a 算两处改动</td></tr></tbody></table>
+<p>一段 3 行、另一段 4 行且第 2 行改了一个词时，输出是 1 处删除、1 处新增与 1 处行内替换，剩下 2 行保持未变。把左侧末尾的空行删掉，行数差异从 1 处变成 0 处，这个变化可以拿来验工具是否把空行算进去。</p>
+<p>两侧都从 Windows 文件粘贴时，CRLF 一致，结果正常；一侧来自 macOS 的 LF、另一侧来自 Windows 的 CRLF，即使肉眼文字完全相同也会被整篇标红。先把两段都过一遍换行转换，再看差异，比反复调比较选项省事。</p>
+</section>
+<!-- ZH1800_END -->
+
+<!-- ZH1800_TAIL -->
+<p class="zh-param-tail">两段各 200 行时，工具先按换行切成行数组再逐行比较，时间复杂度随行数线性增长，不会做词级 LCS，所以移动一整段文字会被记成「删一段 + 加一段」而不是「移动」。需要词级差异请先用编辑器把长段落拆成短行，再看结果会更接近人眼的改动位置。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

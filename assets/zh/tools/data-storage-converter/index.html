@@ -109,19 +109,7 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">数据存储单位换算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">单位</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">折合字节</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 KiB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1,024 B</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 KB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1,000 B</td></tr></tbody></table></div>
 </div>
 </section>
-<div class="zh-depth" style="margin-top:22px">
-<h3 style="font-size:1.05rem;margin:18px 0 6px">1024 与 1000 是两套口径</h3>
-<p style="margin:0 0 10px">内存、文件系统常用二进制单位（1 KiB = 1024 B），硬盘厂商标称和部分网络计费用十进制（1 kB = 1000 B）。1 TB 的盘在系统里显示约 931 GiB，差的就是这两套换算，不是容量缩水。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">位与字节差 8 倍</h3>
-<p style="margin:0 0 10px">宽带 100 Mbps 是每秒 100 兆**位**，理论下载约 12.5 MB/s。把 Mb 当 MB 会算出八倍的预期，这是「网速不达标」投诉里最常见的一处误读。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">大数值注意浮点精度</h3>
-<p style="margin:0 0 10px">PB、EB 级别的换算连乘多次后，普通浮点数可能出现末位误差。页面按单位逐级换算并保留可读位数；如果你要拿结果做计费或对账，请回到原始字节数做整数运算。</p>
-<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数据存储单位换算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数据存储单位换算器 · 取值</th></tr></thead><tbody>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 KiB</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1024 B</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 kB</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1000 B</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 TB 标称</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 931 GiB</td></tr>
-</tbody></table></div></div>
+
 
 
 <!-- ZH_DEPTH_BEGIN -->
@@ -144,6 +132,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 TB 标称</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 931 GiB</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>1 KiB = 1024 B 而 1 KB = 1000 B，两套进制差 2.4%；按二进制换算时单位要写 KiB/MiB，不写 KB/MB。</p>
+<p>输入 1 GiB 得到 1024 MiB、1073741824 B；切到十进制 1 GB 得到 1000 MB、1000000000 B，两个结果差 73741824 B。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>二进制与十进制单位差 2.4%</h2>
+<table><caption>二进制与十进制单位差 2.4% · 本页参数与边界</caption><thead><tr><th>输入</th><th>二进制口径</th><th>十进制口径</th></tr></thead><tbody><tr><th scope="row">1 GiB / 1 GB</th><td>1024 MiB</td><td>1000 MB</td></tr><tr><th scope="row">同上转字节</th><td>1073741824 B</td><td>1000000000 B</td></tr><tr><th scope="row">差值</th><td>—</td><td>73741824 B</td></tr><tr><th scope="row">1 KiB</th><td>1024 B</td><td>—</td></tr></tbody></table>
+<p>输入 1 GiB 得到 1024 MiB、1073741824 B；切到十进制 1 GB 得到 1000 MB、1000000000 B，两个结果差 73741824 B，约 2.4%。把 1073741824 除以 1024 三次能回到 1 GiB。</p>
+<p>1 KiB = 1024 B 而 1 KB = 1000 B，按二进制换算时单位要写 KiB/MiB，不写 KB/MB。硬盘厂商标称用的是十进制，操作系统常按二进制显示，所以「500 GB 硬盘只看到 465 GiB」不是坏盘，是两套单位。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

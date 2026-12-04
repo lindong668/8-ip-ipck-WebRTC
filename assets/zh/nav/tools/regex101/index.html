@@ -37,7 +37,7 @@
 <section class="catsection" id="s1"><h2>解释面板解决了什么</h2><div class="module"><p>多数工具只告诉你有没有匹配，这里会把每个组成部分讲清楚，量词、分组、断言、回溯各自干什么，一眼能看出来。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/nav/zh-regex101.png" alt="Regex101 评测：引擎选择、解释面板与匹配调试 — 本页评测要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图是本页 Regex101 评测 的要点整理，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · 各正则引擎流派及匹配行为差异。来源：上文的评测对照。</figcaption>
 </figure>
 <p>支持 PCRE（PHP）、JavaScript、Python、Go 等多个引擎。同一条表达式在不同语言里行为并不完全一致，先选对目标语言再写，能省掉大量莫名奇妙的线上问题。还提供代码生成、保存模式和单元测试。</p><p><a class="nav-cta" href="https://regex101.com/" target="_blank" rel="noopener nofollow">打开 Regex101 官网 →</a></p></div></section>
 <section class="catsection" id="s2"><h2>从选引擎到读解释</h2><div class="module"><ol><li>打开 regex101.com。</li><li>先选与你目标语言一致的引擎。</li><li>在表达式栏写模式。</li><li>把样本文本贴进测试区，看实时高亮命中了哪些。</li><li>读右侧解释面板逐段核对，必要时用调试器看回溯过程。</li></ol><div class="nav-tip"><b>这里要慢一点</b> 线上出问题时，先把代码里那门语言的引擎选上再贴表达式，别默认用第一个。</div></div></section>

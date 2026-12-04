@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MX 记录不是网站地址 — Doviren</title>
-<meta name="description" content="10 个域名实测拿到的真实 MX 应答、null MX 的含义，以及为什么 MX 主机名和浏览器连接的 IP 无关；每条带剩余 TTL 与提供它的解析器，配邮。">
+<meta name="description" content="10 个域名实测的真实 MX 应答、null MX 的含义，以及 MX 主机名为何与浏览器连接的 IP 无关。">
 <link rel="canonical" href="https://hub.piccalc.com/zh/lab/mx-lookup/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/mx-lookup/">
 <link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/mx-lookup/">
@@ -32,12 +32,12 @@
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/mx-lookup/" lang="en">English</a><a href="/zh/lab/mx-lookup/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
 <p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a> · <a href="/zh/">返回主页</a></p>
 <h1>MX 记录不是网站地址</h1>
-<div class="lab-answer">MX 记录写的是「替这个域名收信的主机」，不是「提供网站的服务器」。本轮 &lt;code&gt;github.com&lt;/code&gt; 指向 Outlook 的邮件防护主机，&lt;code&gt;mozilla.org&lt;/code&gt; 指向 Google 邮件服务器，而 &lt;code&gt;example.com&lt;/code&gt; 发布的是 null MX——一条明确的「本域名不收邮件」声明。</div>
+<div class="lab-answer">MX 记录写的是「替这个域名收信的主机」，不是「提供网站的服务器」。本轮 <code>github.com</code> 指向 Outlook 的邮件防护主机，<code>mozilla.org</code> 指向 Google 邮件服务器，而 <code>example.com</code> 发布的是 null MX——一条明确的「本域名不收邮件」声明。</div>
 <h2>解析器实际返回了什么</h2>
 <p>2026-12-02 这一轮里，每个域名取一条真实 MX 应答，连同剩余 TTL 和提供它的解析器。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-mx-lookup.png" alt="mx-lookup — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图取自本页公布的 MX 记录不是网站地址 实测数据，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · 十个域名实测的 MX 应答类型分布。数据：/lab/data/measurement-2026-12-02.csv。</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>域名</th><th>MX 交换主机</th><th>TTL</th><th>解析器</th></tr></thead><tbody><tr><td>baidu.com</td><td>10 mx.maillb.baidu.com</td><td>415</td><td>8.8.8.8</td></tr><tr><td>baidu.com</td><td>20 mx.baidu.com</td><td>415</td><td>8.8.8.8</td></tr><tr><td>cloudflare.com</td><td>5 mxa-canary.global.inbound.cf-emailsecurity.net</td><td>1079</td><td>1.1.1.1</td></tr><tr><td>cloudflare.com</td><td>5 mxb-canary.global.inbound.cf-emailsecurity.net</td><td>1079</td><td>1.1.1.1</td></tr><tr><td>cloudflare.com</td><td>10 mxa.global.inbound.cf-emailsecurity.net</td><td>1079</td><td>1.1.1.1</td></tr><tr><td>cloudflare.com</td><td>10 mxb.global.inbound.cf-emailsecurity.net</td><td>1079</td><td>1.1.1.1</td></tr><tr><td>example.com</td><td>0 </td><td>300</td><td>8.8.8.8</td></tr><tr><td>github.com</td><td>0 github-com.mail.protection.outlook.com</td><td>73</td><td>8.8.8.8</td></tr><tr><td>mozilla.org</td><td>5 alt2.aspmx.l.google.com</td><td>60</td><td>8.8.8.8</td></tr><tr><td>mozilla.org</td><td>1 aspmx.l.google.com</td><td>60</td><td>8.8.8.8</td></tr><tr><td>mozilla.org</td><td>5 alt1.aspmx.l.google.com</td><td>60</td><td>8.8.8.8</td></tr><tr><td>mozilla.org</td><td>10 aspmx3.googlemail.com</td><td>60</td><td>8.8.8.8</td></tr><tr><td>python.org</td><td>50 mail.python.org</td><td>60</td><td>8.8.8.8</td></tr><tr><td>qq.com</td><td>10 mx3.qq.com</td><td>1050</td><td>8.8.8.8</td></tr><tr><td>qq.com</td><td>20 mx2.qq.com</td><td>1050</td><td>8.8.8.8</td></tr><tr><td>qq.com</td><td>30 mx1.qq.com</td><td>1050</td><td>8.8.8.8</td></tr></tbody></table></div>
 <h2>example.com 的 null MX</h2>

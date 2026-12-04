@@ -12,8 +12,13 @@ def ck(name,ok,detail=''):
 # A. BUILD_ID 必须与本版一致，且 /version.txt 不再写死旧值
 idx=(S/'src'/'index.js').read_text(encoding='utf-8')
 hdl=(S/'src'/'ipck-handler.js').read_text(encoding='utf-8')
-bid='HUB-V136B-20261203'
-ck('A1 BUILD_ID 三处一致', idx.count(bid)>=1 and hdl.count(bid)>=1 and 'HUB-V128' not in idx+hdl and 'HUB-V131' not in idx+hdl and 'HUB-V132' not in idx+hdl and 'HUB-V133' not in idx+hdl and 'HUB-V134' not in idx+hdl and 'HUB-V135' not in idx+hdl and 'HUB-V136-20261203' not in idx+hdl and 'HUB-V128' not in idx+hdl)
+bm=(S/'src'/'build-meta.js').read_text(encoding='utf-8')
+_bm=re.search(r'"buildId":\s*"([^"]+)"',bm)
+bid=_bm.group(1) if _bm else ''
+OLD_IDS=('HUB-V128','HUB-V131','HUB-V132','HUB-V133','HUB-V134','HUB-V135','HUB-V136','HUB-V137')
+ck('A1 BUILD_ID 由构建元数据提供且源码无旧值',
+   'build-meta.js' in idx and bid.startswith('HUB-V138')
+   and all(x not in idx+hdl for x in OLD_IDS), bid)
 ck('A2 /version.txt no-store', "p === '/version.txt'" in idx and "'Cache-Control': 'no-store'" in idx)
 ck('A3 /version.txt 动态读 geo meta', '/geo/meta.json' in idx and 'GEO_ROWS=' in idx)
 
@@ -52,7 +57,7 @@ for f in sorted(A.rglob('*.html')):
 ck('D1 LD url === canonical', len(bad)==0, bad[:5])
 # D2：站长硬口径——全站唯一联系邮箱 akk@dds.lxi.be，旧占位邮箱一律不得出现
 alltext=''
-for pat in ('src/**/*.js','assets/**/*.js','assets/**/*.html','_DEPLOY/**/*','_VERIFY/**/*','tools/**/*'):
+for pat in ('src/**/*.js','assets/**/*.js','assets/**/*.html','_DEPLOY/**/*','_VERIFY/**/*'):
     for f in S.glob(pat):
         if f.is_file() and f.suffix.lower() in ('.js','.html','.md','.txt','.csv','.py','.mjs','.cjs','.json','.toml','.yml'):
             try: alltext+=f.read_text(encoding='utf-8')

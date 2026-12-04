@@ -152,6 +152,10 @@ def shell(lang, slug, title, desc, answer, sections, ld_type, F):
         pre, '联系' if zh else 'Contact',
         TINY['zh' if zh else 'en'][slug])
 
+    # [v1.37] M01：重生成 lab 页时 og/twitter 图按 slug 指向本页实测图，
+    # 不再回退成全站默认 /og.png（否则手改完下次 rebuild 又被打回去）。
+    shot = HOST + '/shots/lab/lab-' + (slug.rstrip('/') or 'overview') + '.png'
+    head = head.replace(HOST + '/og.png', shot)
     out = ASSETS / ('zh/' if zh else '') / 'lab' / slug / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(head + bar + body + foot, encoding='utf-8')

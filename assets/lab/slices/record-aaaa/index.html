@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many AAAA queries came back with no IPv6 address? | Doviren</title>
+<meta name="description" content="75 of 80 AAAA queries answered, with 23 empty answer sections — the highest of the four types sliced here. Empty answers are not timeouts.">
+<link rel="canonical" href="https://hub.piccalc.com/lab/slices/record-aaaa/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/slices/record-aaaa/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/slices/record-aaaa/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/slices/record-aaaa/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="How many AAAA queries came back with no IPv6 address? | Doviren">
+<meta property="og:description" content="75 of 80 AAAA queries answered, with 23 empty answer sections — the highest of the four types sliced here. Empty answers are not timeouts.">
+<meta property="og:url" content="https://hub.piccalc.com/lab/slices/record-aaaa/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How many AAAA queries came back with no IPv6 address? | Doviren">
+<meta name="twitter:description" content="75 of 80 AAAA queries answered, with 23 empty answer sections — the highest of the four types sliced here. Empty answers are not timeouts.">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "How many AAAA queries came back with no IPv6 address? | Doviren", "description": "75 of 80 AAAA queries answered, with 23 empty answer sections — the highest of the four types sliced here. Empty answers are not timeouts.", "url": "https://hub.piccalc.com/lab/slices/record-aaaa/", "temporalCoverage": "2026-12-02", "inLanguage": "en", "creator": {"@type": "Organization", "name": "Doviren"}, "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.json"}]}</script>
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/">Doviren</a>
+<nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">Network</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
+<details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/lab/slices/record-aaaa/" lang="en">English</a><a href="/zh/lab/slices/record-aaaa/" lang="zh-CN">中文</a></div></details></div>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/lab/">← Measurement lab</a></p>
+<h1>How many AAAA queries came back with no IPv6 address?</h1>
+<div class="lab-answer"><strong>Answer</strong> 75 of 80 AAAA queries returned an answer, but 23 of those had an empty answer section — the highest empty-answer count of the four types sliced here. The 80 queries produced 101 AAAA records.</div>
+<h2>The numbers behind this slice</h2>
+<div class="lab-scroll"><table class="labtable"><caption>AAAA records · empty sections are not timeouts</caption>
+<thead><tr><th>Measure</th><th>Value</th><th>What it covers</th></tr></thead>
+<tbody><tr><th scope="row">Queries / 查询次数</th><td>80</td><td>10 domains × 8 resolvers / 十域名 × 八解析器</td></tr><tr><th scope="row">Answers / 收到应答</th><td>75 of 80</td><td>5 timeouts / 超时</td></tr><tr><th scope="row">Answer records / 应答条数</th><td>101</td><td>sum of ancount / ancount 求和</td></tr><tr><th scope="row">Empty answer sections / 空应答</th><td>23</td><td>ancount=0, status=ok</td></tr><tr><th scope="row">Median RTT / 时延中位数</th><td>57.4 ms</td><td>range 5.3–1101.6 ms</td></tr><tr><th scope="row">Remaining TTL / 剩余 TTL</th><td>1–3600 s (median 300)</td><td>min_ttl over ok rows</td></tr></tbody></table></div>
+<h2>Source and method</h2>
+<p>An empty AAAA answer means the zone published no IPv6 address for that name in this sample, not that IPv6 is broken on your network. Five AAAA queries timed out and are counted separately from the 23 empty answers.</p>
+<p>Empty answers carry status=ok and ancount=0; timeouts carry status≠ok. The overview page keeps them in different columns so "no AAAA record" is never silently merged with "no reply arrived".</p>
+<h2>Adjacent slices</h2>
+<ul class="lablist"><li><a href="/lab/slices/record-a/">How often did an A query return at least one address?</a></li><li><a href="/lab/slices/record-mx/">Does an MX answer tell you the IP a browser connects to?</a></li></ul>
+<p class="labcta"><a href="https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv">Download the per-query CSV</a> · <a href="/lab/aaaa-vs-a/">Open the full measurement →</a></p>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
+<span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/sources/">Sources</a></span></footer>
+</body></html>

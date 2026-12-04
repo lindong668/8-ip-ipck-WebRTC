@@ -113,19 +113,7 @@ Grace,admiral,45</textarea></div>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">CSV 与 JSON 互转工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2 行 2 列</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>含 2 个对象的数组</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>无表头</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>数组的数组</td></tr></tbody></table></div>
 </div>
 </section>
-<div class="zh-depth" style="margin-top:22px">
-<h3 style="font-size:1.05rem;margin:18px 0 6px">第一行当表头，还是当数据</h3>
-<p style="margin:0 0 10px">把首行当表头时，每个 JSON 对象的键来自列名；当数据是，键只能退化为列序号。同一个文件两种选法得到的数组长度会差 1，导入前先确认源文件到底有没有表头行。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">引号里的逗号不是分隔符</h3>
-<p style="margin:0 0 10px">CSV 允许用双引号包住含逗号、换行的单元格，字段内部的双引号要写成两个连续双引号。按 `split(',')` 硬切会把地址、备注这类字段切碎，页面按带引号状态的解析规则处理。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">数字、空值与布尔不会自动猜测类型</h3>
-<p style="margin:0 0 10px">默认把单元格当字符串输出，避免把 `0012` 变成 12、把空串变成 0。需要数值类型时请显式开启转换并检查前几行；JSON 里 `null`、空字符串和字符串 `&quot;null&quot;` 是三种不同值。</p>
-<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">CSV 与 JSON 互转工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">CSV 与 JSON 互转工具 · 取值</th></tr></thead><tbody>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">有表头</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">键 = 列名</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">无表头</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">键 = 列序号</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">数组长度</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">可能差 1</td></tr>
-</tbody></table></div></div>
+
 
 
 <!-- ZH_DEPTH_BEGIN -->
@@ -148,6 +136,23 @@ Grace,admiral,45</textarea></div>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">数组长度</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">可能差 1</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>CSV 里带逗号或换行的字段必须用引号包住，引号内部用两个引号表示；首行是否当表头会改变输出的键名。</p>
+<p>2 行 3 列且表头为 a,b,c 的 CSV 转成 2 个对象、每个 3 个键；取消「首行作表头」，输出变成数组套数组，没有键名。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>引号、逗号与表头开关</h2>
+<table><caption>引号、逗号与表头开关 · 本页参数与边界</caption><thead><tr><th>输入</th><th>输出</th><th>规则</th></tr></thead><tbody><tr><th scope="row">2 行 3 列，首行作表头</th><td>2 个对象、各 3 键</td><td>键来自首行</td></tr><tr><th scope="row">取消表头</th><td>数组套数组</td><td>没有键名</td></tr><tr><th scope="row">字段含逗号</th><td>需用引号包住</td><td>否则错列</td></tr><tr><th scope="row">引号内引号</th><td>写两个 ""</td><td>转义规则</td></tr></tbody></table>
+<p>2 行 3 列且表头为 a,b,c 的 CSV 转成 2 个对象、每个 3 个键；取消「首行作表头」，输出变成数组套数组，没有键名。字段里带逗号或换行时必须用引号包住，否则会被切成多列。</p>
+<p>CSV 没有官方单一标准，引号内部的引号写成两个连续引号，不是反斜杠转义。本页按 UTF-8 读取，带 BOM 的文件首列键名可能多出不可见字符，转换前先确认有没有 BOM。空行默认跳过，不生成一条全空对象。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>网络实测实验室 — Doviren</title>
-<meta name="description" content="向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与。">
+<meta name="description" content="向 8 个公共解析器发出 560 次明文 UDP/53 查询，应答率、时延、TTL 分歧与反常行逐行公开，附采集脚本与原始 CSV。">
 <link rel="canonical" href="https://hub.piccalc.com/zh/lab/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/">
 <link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/">
@@ -37,7 +37,7 @@
 <p>向 8 个解析器分别查询 10 个域名的 A、AAAA、MX、TXT、NS、SOA、CNAME 共七种记录：example.com、cloudflare.com、wikipedia.org、github.com 等。每个组合只发一次，不重试、不带 EDNS0、不做 DNSSEC 校验。时延另用每个解析器对 <code>example.com</code> 的三次 A 查询取中位数。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-overview.png" alt="index.html — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图取自本页公布的 网络实测实验室 实测数据，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · 八个公共解析器 A 查询的时延中位数与应答率，单一出口，2026-12-02。数据：/lab/data/measurement-2026-12-02.csv。</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>观测项</th><th>实测结果</th></tr></thead><tbody><tr><td>560 次查询</td><td>519 次有应答，41 次超时</td></tr><tr><td>8 个解析器</td><td>A 探测时延中位数 8.4–227.7 毫秒（同一出口）</td></tr><tr><td>7 种记录类型</td><td>A 每次都应答；对裸域查 CNAME 一次都没命中</td></tr><tr><td>45 / 53 组</td><td>同一条记录在不同解析器上剩余 TTL 不同</td></tr><tr><td>24 次异常</td><td>应答段里不含所查类型</td></tr></tbody></table></div>
 <h2>从哪一页开始看</h2>
@@ -57,6 +57,24 @@ python3 tools/build_lab.py</code></pre><p><a href="/lab/data/measurement-2026-12
 <h2>自己动手复核</h2><p>向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与。. 本页「index」这一组数据里，如果你怀疑自己的出口不同，<a href="/zh/dns/">DNS 查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 提供三个本地复核入口，不会保存查询。</p></section>
 
 <section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「网络实测实验室」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「网络实测实验室」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>
+
+<!-- SLICES_BEGIN -->
+<h2>按解析器、记录类型与域名下钻的十二个切片</h2>
+<ul class="lablist">
+<li><a href="/zh/lab/slices/resolver-8-8-8-8/">同一出口下，8.8.8.8 的 70 次明文 UDP/53 查询答得怎么样？</a></li>
+<li><a href="/zh/lab/slices/resolver-1-1-1-1/">1.1.1.1 在这轮 70 次查询里有没有超时？</a></li>
+<li><a href="/zh/lab/slices/resolver-9-9-9-9/">Quad9 那 6 次超时在原始行里长什么样？</a></li>
+<li><a href="/zh/lab/slices/resolver-opendns/">为什么 OpenDNS 在这一批里应答条数最多？</a></li>
+<li><a href="/zh/lab/slices/resolver-alidns/">AliDNS 那个 1389 毫秒的离群值说明了什么？</a></li>
+<li><a href="/zh/lab/slices/resolver-114dns/">这一批 41 次超时里，有 23 次来自哪里？</a></li>
+<li><a href="/zh/lab/slices/record-a/">A 查询有多少次真的带回了地址？</a></li>
+<li><a href="/zh/lab/slices/record-aaaa/">AAAA 查询里有多少次没带回 IPv6 地址？</a></li>
+<li><a href="/zh/lab/slices/record-mx/">MX 应答能告诉你浏览器连的是哪个 IP 吗？</a></li>
+<li><a href="/zh/lab/slices/record-txt/">为什么 TXT 查询的空应答最多？</a></li>
+<li><a href="/zh/lab/slices/domain-wikipedia-org/">八个解析器给 wikipedia.org 返回的 A 地址一样吗？</a></li>
+<li><a href="/zh/lab/slices/domain-example-com/">example.com 裸域查 CNAME 为什么是空应答？</a></li>
+</ul>
+<!-- SLICES_END -->
 </main>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> · <a href="/zh/privacy/">隐私</a> · <a href="/zh/terms/">条款</a> · <a href="/zh/sources/">数据来源</a> · <a href="/zh/contact/">联系</a></span>

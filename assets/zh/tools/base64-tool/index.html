@@ -110,19 +110,7 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">Base64 编码解码工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">操作</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>编码 `Hello, world`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>SGVsbG8sIHdvcmxk</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>解码 `SGVsbG8=`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Hello</td></tr></tbody></table></div>
 </div>
 </section>
-<div class="zh-depth" style="margin-top:22px">
-<h3 style="font-size:1.05rem;margin:18px 0 6px">编码的是字节，不是字符</h3>
-<p style="margin:0 0 10px">Base64 把每 3 个字节切成 4 个 6 位组，所以 `Hello, world`（11 字节）出来是 16 个字符 `SGVsbG8sIHdvcmxk`，末尾没有 `=`：11 除以 3 余 2，按规则只补一个 `=` 位组里的 1 个填充位，这里恰好不落在末尾可见位上。中文字符要先按 UTF-8 变成多字节，编码结果会比字数长得多。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">末尾的等号不是脏数据</h3>
-<p style="margin:0 0 10px">输入字节数不是 3 的倍数时，Base64 用 `=` 补到 4 的倍数；一个 `=` 表示原数据余 2 字节，两个 `=` 表示余 1 字节。解码时删掉等号会让部分实现直接报错，粘进 URL 或 JSON 前别手贱去掉，也别把 `+` 和 `/` 当成空格或路径分隔符。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">解码失败先看这三类</h3>
-<p style="margin:0 0 10px">最常见的是把换行、全角空格一起贴进输入框；其次是字符串被截断导致长度不是 4 的倍数；再就是用了 URL 安全字符集却按标准表解。本页解码只回显解出来的文本，不猜测编码前的原始文件类型。</p>
-<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Base64 编码解码工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Base64 编码解码工具 · 取值</th></tr></thead><tbody>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`Hello, world`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">SGVsbG8sIHdvcmxk</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`SGVsbG8=`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">Hello</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">每 3 字节</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">变成 4 个字符</td></tr>
-</tbody></table></div></div>
+
 
 
 <!-- ZH_DEPTH_BEGIN -->
@@ -145,6 +133,14 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">每 3 字节</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">变成 4 个字符</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>Base64 把 3 个字节编成 4 个字符，输入长度不是 3 的倍数时末尾补 1 或 2 个 =；中文按 UTF-8 字节编码，一个汉字占 3 字节，不能按字符数估长度。</p>
+<p>输入 Hello, world 得到 SGVsbG8sIHdvcmxk；输入「中」得到 5Lit 共 4 个字符且无填充，解码后回到原字。删掉末尾的 = 再解码，多数实现仍能还原，但严格校验会报长度错误。</p>
+</section>
+<!-- ZHEXTRA_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

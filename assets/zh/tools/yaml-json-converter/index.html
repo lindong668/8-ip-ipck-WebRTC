@@ -140,6 +140,30 @@ owner:
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">注释</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">转换后丢失</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 YAML 与 JSON 互转之后：三个相关页面</h2>
+<p style="margin:0 0 12px">这一页处理的是缩进决定层级的两种数据格式，下面三页分别管格式化、表格互转和另一种标记语言的结构。</p>
+<ul style="margin:0 0 12px;padding-left:22px">
+<li><a href="/zh/tools/json-formatter/">JSON 格式化</a></li>
+<li><a href="/zh/tools/csv-json-converter/">CSV 与 JSON 互转</a></li>
+<li><a href="/zh/tools/xml-formatter/">XML 格式化</a></li>
+</ul>
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>YAML 靠缩进分层，Tab 不能当缩进；yes/no 在 YAML 1.1 里可能被解析成布尔，引号包住才是字符串。转换不校验语义，只保证结构等价。</p>
+<p>输入 a: 1 换行 b: [2,3] 得到 {"a":1,"b":[2,3]}；把 b 多缩进两格，变成 {"a":{"b":[2,3]}}。数字写成 "1"（带引号）时输出字符串 "1"，与数值 1 的 JSON 类型不同。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>缩进决定层级</h2>
+<table><caption>缩进决定层级 · 本页参数与边界</caption><thead><tr><th>输入</th><th>JSON 输出</th><th>说明</th></tr></thead><tbody><tr><th scope="row">a: 1 换行 b: [2,3]</th><td>{"a":1,"b":[2,3]}</td><td>同级</td></tr><tr><th scope="row">b 多缩进两格</th><td>{"a":{"b":[2,3]}}</td><td>变成子对象</td></tr><tr><th scope="row">Tab 缩进</th><td>解析报错</td><td>Tab 不合法</td></tr><tr><th scope="row">值写 "1"</th><td>字符串 "1"</td><td>与数值 1 不同</td></tr></tbody></table>
+<p>输入 a: 1 换行 b: [2,3] 转成 {"a":1,"b":[2,3]}；把 b 的缩进多两格，层级变成 a 的子对象，输出结构随之不同。数字写成 "1"（带引号）时输出字符串 "1"，与数值 1 的 JSON 类型不同。</p>
+<p>YAML 的缩进决定层级，Tab 不能当缩进；布尔值 yes/no 在 YAML 1.1 里会被当布尔，在 1.2 里是字符串，取决于解析器。本页只保证结构等价，不校验语义，日期写成 2026-12-02 会被当字符串而不是 Date 对象。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

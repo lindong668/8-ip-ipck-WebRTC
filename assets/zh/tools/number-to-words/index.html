@@ -129,6 +129,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">英文级</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">thousand / million</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>中文大写与英文单词是两套口径，小数部分按「点」后逐位读；超过 12 位整数时按万亿分级，不再继续往上堆单位。</p>
+<p>输入 1234.56 输出「一千二百三十四点五六」；输入 1000000 输出「一百万」，英文口径同样是 one million，可对照切换。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>中文大写与英文单词两套口径</h2>
+<table><caption>中文大写与英文单词两套口径 · 本页参数与边界</caption><thead><tr><th>输入</th><th>中文读法</th><th>英文读法</th></tr></thead><tbody><tr><th scope="row">1234.56</th><td>一千二百三十四点五六</td><td>one thousand…</td></tr><tr><th scope="row">1000000</th><td>一百万</td><td>one million</td></tr><tr><th scope="row">0.07</th><td>零点零七</td><td>zero point zero seven</td></tr><tr><th scope="row">10^13</th><td>按万亿分级</td><td>不再往上堆单位</td></tr></tbody></table>
+<p>输入 1234.56 输出「一千二百三十四点五六」，小数部分按「点」后逐位读，不读成「五十六」；输入 1000000 输出「一百万」，英文口径是 one million，可对照切换。</p>
+<p>中文大写（壹贰叁）与中文读数是两套口径，财务场景要的是前者，本页给的是后者。超过 12 位整数时按万亿分级，不再继续往上堆单位，避免把京、垓这类少用单位混进来。负数先输出「负」再读绝对值。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

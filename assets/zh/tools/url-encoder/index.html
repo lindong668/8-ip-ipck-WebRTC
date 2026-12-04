@@ -133,6 +133,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">空格</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`%20` 或 `+`</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>编码按 UTF-8 字节逐字节转 %XX，空格可编成 %20 或 +，两者不等价于同一个字符串；中文一个字占 3 个字节。</p>
+<p>输入 "a b&c" 得到 a%20b%26c；输入「中」得到 %E4%B8%AD 共 3 组 %XX，解码后回到原字，不会丢字节。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>UTF-8 字节与 %XX 组数</h2>
+<table><caption>UTF-8 字节与 %XX 组数 · 本页参数与边界</caption><thead><tr><th>输入</th><th>编码结果</th><th>字节数</th></tr></thead><tbody><tr><th scope="row">a b&c</th><td>a%20b%26c</td><td>5 字节</td></tr><tr><th scope="row">中</th><td>%E4%B8%AD</td><td>3 字节</td></tr><tr><th scope="row">空格（表单口径）</th><td>+</td><td>与 %20 不等价</td></tr><tr><th scope="row">% 本身</th><td>%25</td><td>字面量也要编</td></tr></tbody></table>
+<p>输入「a b&c」得到 a%20b%26c；输入「中」得到 %E4%B8%AD 共 3 组 %XX，因为一个汉字在 UTF-8 里占 3 字节，解码后回到原字，不会丢字节。</p>
+<p>编码按 UTF-8 字节逐字节转 %XX，空格可编成 %20 或 +，两者不等价于同一个字符串：表单提交用 +，路径与查询参数用 %20。已经编过一次的字符串再编会把 % 变成 %25，出现 %2520 就是双重编码。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

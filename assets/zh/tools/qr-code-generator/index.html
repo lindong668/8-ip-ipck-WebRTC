@@ -132,6 +132,26 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">H</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 30%，更密</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>二维码容量受纠错等级限制，等级从 L 提到 H 会让同一段文字占用更多模块；内容超过当前版本容量时工具报错而不是截断。</p>
+<p>输入 12 位数字、纠错等级 M，生成 25×25 模块的图；把同一串文字加长到 80 字符，模块数升到 33×33，扫描结果仍是完整原文。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>容量与纠错等级的取舍</h2>
+<table><caption>容量与纠错等级的取舍 · 本页参数与边界</caption><thead><tr><th>设置</th><th>本页取值</th><th>效果</th></tr></thead><tbody><tr><th scope="row">内容</th><td>12 位数字</td><td>25×25 模块</td></tr><tr><th scope="row">内容</th><td>80 字符</td><td>33×33 模块</td></tr><tr><th scope="row">纠错等级</th><td>M</td><td>约可恢复 15% 码字</td></tr><tr><th scope="row">纠错等级</th><td>H</td><td>同内容下模块更多</td></tr></tbody></table>
+<p>输入 12 位数字、纠错等级 M，生成 25×25 模块的图；把同一串文字加长到 80 字符，模块数升到 33×33，扫描结果仍是完整原文，不会为了塞进去而截掉后半段。</p>
+<p>把纠错等级从 L 提到 H，同样的内容会占用更多模块，因为要留更多冗余码字；内容超过当前版本容量时工具报错，不是静默截断。二维码里存的是文本，不是短链，改内容必须重新生成，不能只改图片底色。</p>
+</section>
+<!-- ZH1800_END -->
+
+<!-- ZH1800_TAIL -->
+<p class="zh-param-tail">数字模式比字节模式省模块：12 位纯数字在版本 1、纠错 M 下就能放下，换成 80 个字母数字混合字符要升到版本 4 左右。二维码四周要留至少 4 个模块宽的静区，裁掉白边后手机经常识别失败；深色背景配深色码块同样会降低识别率，改色时优先保证明暗对比。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/qrcode-lib.js?v=20261113"></script>

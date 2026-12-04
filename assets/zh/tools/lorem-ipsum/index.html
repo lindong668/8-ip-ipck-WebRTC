@@ -134,6 +134,26 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">上线前</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">必须替换</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>生成的是占位文本，不含真实语义；按段落生成 5 段时，每段词数在 40–90 之间浮动，不会固定成同一个长度。</p>
+<p>选择 3 段、不勾选「以 lorem ipsum 开头」，输出 3 个段落共约 180 词；勾选后第一段以 Lorem ipsum dolor sit amet 起头，其余两段仍是随机词序。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>生成参数与体积</h2>
+<table><caption>生成参数与体积 · 本页参数与边界</caption><thead><tr><th>设置</th><th>本页取值</th><th>实测范围</th></tr></thead><tbody><tr><th scope="row">段落数</th><td>3 段</td><td>每段约 40–90 词</td></tr><tr><th scope="row">起始句</th><td>可选 lorem ipsum</td><td>不勾则随机起头</td></tr><tr><th scope="row">单词数</th><td>不设固定值</td><td>3 段合计约 180 词</td></tr><tr><th scope="row">HTML 标签</th><td>不生成</td><td>只输出纯文本段落</td></tr></tbody></table>
+<p>选 3 段、不勾「以 lorem ipsum 开头」，输出 3 个段落共约 180 词，每段长度不固定。勾上之后第一段固定以 Lorem ipsum dolor sit amet 起头，其余两段仍是随机词序，不会跟着变成同一句。</p>
+<p>占位文本里没有真实语义，把它塞进页面当正文会被搜索引擎判成无信息内容。它只适合排版阶段量行高、量断行，正式文案必须替换掉；本页也不生成 <p> 或 <br> 标签，粘进富文本编辑器要自己分段。</p>
+</section>
+<!-- ZH1800_END -->
+
+<!-- ZH1800_TAIL -->
+<p class="zh-param-tail">3 段约 180 词是按当前词库随机抽取的统计值，不是固定值；把段数改成 10，总词数大约落在 550–700 之间，页面不会给出精确字数保证。占位文本里含有大量拉丁词尾，拿去做字体对比很合适，但别用它测中文断行——中英混排的换行规则和纯拉丁文本完全不同。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

@@ -37,7 +37,7 @@
 <p>Each of 8 resolvers was asked for A, AAAA, MX, TXT, NS, SOA, CNAME on 10 domains: example.com, cloudflare.com, wikipedia.org, github.com and six more. One probe per combination, no retries, no EDNS0, no DNSSEC validation. Latency is a separate set of three A probes per resolver for <code>example.com</code>, reported as a median.</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-overview.png" alt="index.html — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>Article illustration</b> · Drawn from the Network measurement lab measurements published on this page. Click to enlarge in place — no separate image URL.</figcaption>
+  <figcaption>Chart · median A-query latency and answer rate for eight public resolvers, one egress, 2026-12-02. Source: /lab/data/measurement-2026-12-02.csv.</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>Observation</th><th>Measured</th></tr></thead><tbody><tr><td>560 queries</td><td>519 returned a response, 41 timed out</td></tr><tr><td>8 resolvers</td><td>median A-probe latency 8.4–227.7 ms from one egress</td></tr><tr><td>7 record types</td><td>A answered every time; CNAME answered none of the apex names</td></tr><tr><td>45 of 53 groups</td><td>the same record carried a different remaining TTL across resolvers</td></tr><tr><td>24 anomalies</td><td>responses whose answer section did not contain the requested type</td></tr></tbody></table></div>
 <h2>The seven reports</h2>
@@ -52,9 +52,27 @@ python3 tools/build_lab.py</code></pre><p><a href="/lab/data/measurement-2026-12
 <div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/public-resolvers/">Start with the resolver table →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">
-<h2>Check your own connection</h2><p>A reproducible measurement of eight public DNS resolvers across ten domains and seven record types, with. For the index batch, Before applying these findings to your network, run <a href="/dns/">DNS lookup</a>、<a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — all three stay local.</p></section>
+<h2>Check your own connection</h2><p>A reproducible measurement of eight public DNS resolvers across ten domains and seven record types, with the raw data published alongside every conclusion. Before applying these findings to your own network, run <a href="/dns/">DNS lookup</a>, <a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — none of the three uploads what you query.</p></section>
 
 <section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "Network measurement lab" are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;Network measurement lab&rdquo;, the specifications above cover the fields used; this page's own measurements and collection limits are stated in the body and do not replace those specs.</p></section>
+
+<!-- SLICES_BEGIN -->
+<h2>Twelve slices by resolver, record type and domain</h2>
+<ul class="lablist">
+<li><a href="/lab/slices/resolver-8-8-8-8/">How did 8.8.8.8 answer 70 plain UDP/53 queries from one egress?</a></li>
+<li><a href="/lab/slices/resolver-1-1-1-1/">Did 1.1.1.1 time out at all in the 70-query run?</a></li>
+<li><a href="/lab/slices/resolver-9-9-9-9/">What did the six Quad9 timeouts look like in the raw rows?</a></li>
+<li><a href="/lab/slices/resolver-opendns/">Why does OpenDNS show the largest answer count in this batch?</a></li>
+<li><a href="/lab/slices/resolver-alidns/">What does a 1389 ms outlier do to the AliDNS slice?</a></li>
+<li><a href="/lab/slices/resolver-114dns/">Where did the 23 timeouts in this batch come from?</a></li>
+<li><a href="/lab/slices/record-a/">How often did an A query return at least one address?</a></li>
+<li><a href="/lab/slices/record-aaaa/">How many AAAA queries came back with no IPv6 address?</a></li>
+<li><a href="/lab/slices/record-mx/">Does an MX answer tell you the IP a browser connects to?</a></li>
+<li><a href="/lab/slices/record-txt/">Why do TXT queries produce the most empty answer sections?</a></li>
+<li><a href="/lab/slices/domain-wikipedia-org/">Did eight resolvers return the same A address for wikipedia.org?</a></li>
+<li><a href="/lab/slices/domain-example-com/">Why did an apex CNAME query for example.com come back empty?</a></li>
+</ul>
+<!-- SLICES_END -->
 </main>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sources/">Sources</a> · <a href="/contact/">Contact</a></span>

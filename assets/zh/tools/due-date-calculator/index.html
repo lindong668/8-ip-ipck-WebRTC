@@ -123,19 +123,7 @@ var UX_LOCALE='zh-CN';(function(){try{var k='doviren-theme';var s=localStorage.g
 <h2 style="font-size:1.3rem;margin:24px 0 12px">预产期计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">估算</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>末次月经 2026-04-01 / 28 天</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2027-01-06</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>末次月经 2026-04-01 / 32 天</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2027-01-10</td></tr></tbody></table></div>
 </div>
 </section>
-<div class="zh-depth" style="margin-top:22px">
-<h3 style="font-size:1.05rem;margin:18px 0 6px">预产期是估算日，不是到期日</h3>
-<p style="margin:0 0 10px">按末次月经首日加 280 天（40 周）得到的是统计意义上的参考日期；只有约 5% 的分娩发生在这一天。页面给日期与剩余周数，不给医学判断，产检以超声和医生核对为准。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">月经周期不是人人都 28 天</h3>
-<p style="margin:0 0 10px">标准算法按 28 天周期、排卵在第 14 天推算；周期偏长时排卵日相应后移，直接套 280 天会把预产期算早。若已知受孕日或超声孕周，应优先用那些信息修正。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">输入的是日期，不是周数</h3>
-<p style="margin:0 0 10px">本页接收末次月经首日这样的日历日期，逐日累加并按周拆分。若你手上是「已孕 12 周 3 天」，先反推或直接按周数换算，别把 12 当成月份填进日期框。</p>
-<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">预产期计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">预产期计算器 · 取值</th></tr></thead><tbody>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">常用算法</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">LMP + 280 天</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">足月范围</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">37–42 周</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">当天分娩</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 5%</td></tr>
-</tbody></table></div></div>
+
 
 
 <!-- ZH_DEPTH_BEGIN -->
@@ -158,6 +146,23 @@ var UX_LOCALE='zh-CN';(function(){try{var k='doviren-theme';var s=localStorage.g
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">当天分娩</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 5%</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>预产期按末次月经首日加 280 天估算，周期不是 28 天时要按实际周期偏移；结果只是估算，不是医学诊断。</p>
+<p>末次月经 2026-03-01、周期 28 天，预产期约 2026-12-06；周期改成 32 天往后推 4 天，页面同时给出「约 40 周」的口径说明。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>280 天估算与周期偏移</h2>
+<table><caption>280 天估算与周期偏移 · 本页参数与边界</caption><thead><tr><th>输入</th><th>预产期</th><th>口径</th></tr></thead><tbody><tr><th scope="row">末次月经 2026-03-01，28 天</th><td>约 2026-12-06</td><td>+280 天</td></tr><tr><th scope="row">周期 32 天</th><td>往后推 4 天</td><td>按实际周期偏移</td></tr><tr><th scope="row">周期 24 天</th><td>往前推 4 天</td><td>同上</td></tr><tr><th scope="row">末次月经留空</th><td>不给结果</td><td>缺基准日</td></tr></tbody></table>
+<p>末次月经 2026-03-01、周期 28 天，预产期约 2026-12-06；周期改成 32 天往后推 4 天，改成 24 天往前推 4 天，页面同时给出「约 40 周」的口径说明。</p>
+<p>预产期按末次月经首日加 280 天估算，周期不是 28 天时按实际周期偏移；它只是人群统计上的估计，不是医学诊断，也不等于受精日加 266 天在所有情况下都一致。末次月经日期留空时没有基准日，工具不给结果。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

@@ -129,6 +129,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">副作用</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">括号错位更易发现</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>格式化只调整空白与缩进，不改关键字大小写之外的语义；字符串字面量里的分号不会被当成语句结束。</p>
+<p>输入压缩成一行的 SELECT a,b FROM t WHERE a=1;，输出 4 行缩进结构；把 WHERE 值改成含分号的字符串，仍只生成 1 条语句。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>格式化不改语义的边界</h2>
+<table><caption>格式化不改语义的边界 · 本页参数与边界</caption><thead><tr><th>输入</th><th>输出</th><th>说明</th></tr></thead><tbody><tr><th scope="row">SELECT a,b FROM t WHERE a=1;</th><td>4 行缩进结构</td><td>只调空白</td></tr><tr><th scope="row">字符串含分号</th><td>仍是 1 条语句</td><td>字面量不切分</td></tr><tr><th scope="row">关键字小写</th><td>保留或统一大写</td><td>视设置</td></tr><tr><th scope="row">尾逗号</th><td>原样保留</td><td>不替你修语法</td></tr></tbody></table>
+<p>输入压缩成一行的 SELECT a,b FROM t WHERE a=1;，输出 4 行缩进结构；把 WHERE 值改成含分号的字符串字面量，仍只生成 1 条语句，分号在引号里不被当结束符。</p>
+<p>格式化只调整空白与缩进，不改语义；尾逗号、缺引号这类语法错不会被偷偷补一个 NULL 修好。不同数据库的关键字清单不一样，本页按通用 SQL 处理，窗口函数或方言特有语法可能不换行。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

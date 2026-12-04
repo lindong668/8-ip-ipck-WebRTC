@@ -125,19 +125,7 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">卡路里与每日消耗计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">目标</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">每日数值</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>维持体重</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 2,124 kcal</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>每周减 0.5 kg</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 1,340 kcal</td></tr></tbody></table></div>
 </div>
 </section>
-<div class="zh-depth" style="margin-top:22px">
-<h3 style="font-size:1.05rem;margin:18px 0 6px">BMR 与 TDEE 是两步，不是同一个数</h3>
-<p style="margin:0 0 10px">先用 Mifflin-St Jeor 由性别、年龄、身高、体重算出基础代谢 BMR，再乘活动系数得到每日总消耗 TDEE。以 30 岁女性、165 cm、65 kg、轻度活动为例，BMR 约 1370 kcal，乘 1.375 后 TDEE 约 1884 kcal；把 BMR 直接当每日可摄入量会低估。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">公式里的性别项不是可忽略的小数</h3>
-<p style="margin:0 0 10px">Mifflin-St Jeor 的男性式在常数项上比女性式高 5，乘上体重、身高、年龄后，同体型男女的 BMR 会差出一百多千卡。切换性别后别沿用上一次的结果；年龄每增一岁，式中年龄项按 6.25 岁的系数往下走。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">减重缺口别直接照搬一个固定数字</h3>
-<p style="margin:0 0 10px">页面给的是估算值，不是处方。每日 500 kcal 缺口只是常见起点，实际会随体重下降、活动量变化和适应而变小；孕期、青少年、有代谢疾病的人不适用这套通用式。结果只用来做量级对照。</p>
-<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">卡路里与每日消耗计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">卡路里与每日消耗计算器 · 取值</th></tr></thead><tbody>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">女 30/165/65</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">BMR 约 1370 kcal</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">活动系数 1.375</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">轻度活动</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">久坐 1.2</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">系数最低一档</td></tr>
-</tbody></table></div></div>
+
 
 
 <!-- ZH_DEPTH_BEGIN -->
@@ -160,6 +148,22 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">久坐 1.2</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">系数最低一档</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- RESDEMO_BEGIN -->
+<section class="resdemo">
+<h2>结果示例</h2>
+<table><caption>女，30 岁，165 厘米，65 千克，Mifflin-St Jeor，×1.55</caption><tbody><tr><th scope="row">基础代谢 BMR</th><td>1370 千卡/日</td></tr><tr><th scope="row">总消耗 TDEE</th><td>2124 千卡/日</td></tr><tr><th scope="row">活动系数</th><td>1.55</td></tr></tbody></table>
+<p class="resdemo-note">下表数字由本页同一套公式算出，可直接用上方工具复现。</p>
+</section>
+<!-- RESDEMO_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>Mifflin-St Jeor 公式里女性常数是 −161、男性是 +5，选错性别会差 166 千卡；活动系数乘在 BMR 上得到 TDEE，减重缺口不能直接用 TDEE 当摄入量。</p>
+<p>女、30 岁、165 厘米、65 千克，BMR = 10×65 + 6.25×165 − 5×30 − 161 = 1370 千卡/日；乘 1.55 得 TDEE 约 2124 千卡/日。把体重改成 70 千克，BMR 增加 50 千卡。</p>
+</section>
+<!-- ZHEXTRA_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

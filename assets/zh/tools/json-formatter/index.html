@@ -133,6 +133,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">字符串内空格</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">原样保留</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>格式化不校验日期或数字精度，只保证语法合法；尾逗号在严格 JSON 里非法，工具会报错而不是补一个 null。</p>
+<p>输入压缩的 {"a":1,"b":[2,3]}，输出 5 行缩进结构；末尾加一个逗号，解析失败并指出位置，不会静默产出可用文本。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>语法校验与不可静默修补</h2>
+<table><caption>语法校验与不可静默修补 · 本页参数与边界</caption><thead><tr><th>输入</th><th>结果</th><th>说明</th></tr></thead><tbody><tr><th scope="row">{"a":1,"b":[2,3]}</th><td>5 行缩进结构</td><td>仅调空白</td></tr><tr><th scope="row">末尾加逗号</th><td>解析失败</td><td>指出行列号</td></tr><tr><th scope="row">数字 1e400</th><td>按解析器处理</td><td>不校验精度</td></tr><tr><th scope="row">重复键</th><td>保留最后值</td><td>不替你报错</td></tr></tbody></table>
+<p>输入压缩的 {"a":1,"b":[2,3]}，输出 5 行缩进结构；末尾加一个逗号，解析失败并指出位置，不会静默补一个 null 让文档「看起来能用」。</p>
+<p>格式化不校验日期、数字精度或业务语义，只保证语法合法；重复键在很多解析器里会保留最后一个值，本页不额外报错。需要校验字段类型请用 JSON Schema，格式化工具不替你做数据验证。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

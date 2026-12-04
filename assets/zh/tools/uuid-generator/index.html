@@ -133,6 +133,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">随机位</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">122 bit</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>v4 的版本位固定在第 13 位为 4，variant 位在 8/9/a/b 之一；批量生成时不保证去重，但碰撞概率约 1/2^122。</p>
+<p>一次生成 5 条，5 条第 13 位都是 4、第 17 位都落在 8/9/a/b；再生成一次，36 字符的串与上一条完全不同。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>v4 固定位与碰撞量级</h2>
+<table><caption>v4 固定位与碰撞量级 · 本页参数与边界</caption><thead><tr><th>检查项</th><th>本页取值</th><th>含义</th></tr></thead><tbody><tr><th scope="row">版本位</th><td>第 13 位 = 4</td><td>RFC 4122 v4</td></tr><tr><th scope="row">variant 位</th><td>第 17 位 ∈ 8/9/a/b</td><td>变体标识</td></tr><tr><th scope="row">总长度</th><td>36 字符</td><td>含 4 个连字符</td></tr><tr><th scope="row">批量 5 条</th><td>5 条各不相同</td><td>本地随机源</td></tr></tbody></table>
+<p>一次生成 5 条，5 条第 13 位都是 4、第 17 位都落在 8/9/a/b；再生成一次，36 字符的串与上一条完全不同。连字符位置固定为 8-4-4-4-12，去掉连字符后是 32 个十六进制字符。</p>
+<p>v4 的随机位是 122 bit，碰撞概率约 1/2^122，批量生成时工具不做去重表，因为实际碰撞概率极低但 nonzero。需要可排序、带时间信息的 ID 请用 v7，本页只出 v4，不会把时间戳编进去。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

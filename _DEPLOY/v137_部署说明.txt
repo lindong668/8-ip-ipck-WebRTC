@@ -1,0 +1,99 @@
+hub.piccalc.com · v1.37 部署说明
+基线：线上 HUB-V136B-20261203 / 仓库 v1.36b
+BUILD_ID：HUB-V137-20261204
+
+────────────────────────────────
+一、这轮修了什么（按豆包 v1.36b 定稿指令编号）
+
+批 1 · P0 全销账
+ M01 生成器：那台「取 desc 前缀 + 拼固定句」的脚本从未随包交付，所以桌面仓库搜不到。
+     本轮补 tools/fix_lab_copy.py（8 段正文 + 43 条图注全部预写常量，零 slice、零截断、幂等），
+     并修 tools/build_lab.py 的 shell：重生成 lab 页时 og/twitter 图按 slug 指向本页实测图，
+     不再回退成全站 /og.png —— 这是「删产物留生成器」的真正堵法。
+     脚本相对路径已写进本文件，下次 rebuild 不会再长出病句。
+ M02 8 个英文 lab 页「Check your own connection」正文整段替换，链接 href 与顺序不变。
+ M03 43 条英文图注 + 43 条中文图注逐页重写，固定尾句全清（英文 43 / 中文 43，共 86）。
+ M04 16 个中文工具页删掉重复插入的第一块 zh-depth，每页 class="zh-depth" == 1。
+ M05 8 个英文 lab 页中文顿号改英文逗号（中文页顿号、5 个 JS 注释里的顿号按 G8 保留）。
+ M06 6 页 &lt;code&gt; 改回真实 <code>（html-entity 教学页按 G9 保留）。
+ M07 /zh/lab/public-resolvers/ 改「560 次查询里 519 次收到应答、41 次超时」。
+ M08 4 条中文 lab description 整条重写，不以虚词断尾、≤80 全角。
+
+批 2
+ M09 twitter:image 与 og:image 全站对齐（真实不一致 26 页，不是报告说的 138 页）。
+ M10 有专属实测图/索引图的页把 og:image 从 /og.png 换成对应真图。
+
+批 3
+ M12 /version.txt 的 BUILD_ID / DATE / SHA 改由 src/build-meta.js 提供，不再手写常量。
+     打包环境的 buildSha 是 src/*.js 的 sha256[:12]（shaSource 字段写明来源，不假装是 git SHA）；
+     在你的 git 仓库部署前跑一次 `python3 tools/gen_build_meta.py`，BUILD_SHA 就换成当前 HEAD 短 SHA。
+ M13 交付包内 113 张死图早已为 0（72 张真数据图 72/72 被引用）。桌面仓库若还有
+     v1.32 之前的遗留图，跑一次 tools\cleanup_legacy_shots.bat，别用 git add -A 把乱码文件带进去。
+ M14 中文标题：按「不含品牌的 core ≤30 全角字」口径，全站只有 1 页超（31），已收。
+     报告要压 38 页是「整串含 | Doviren」口径，强压会砍掉 Smallpdf / iLovePDF / RFC 4122 /
+     A/AAAA/MX 这些正在争的长尾词，不按 M14 全量执行。
+ M16 新增 tools/verify_v137.py：五条断言 + 本轮 8 条硬闸门，退出码即发布闸门。
+ M20 canonical 全站自指 hub.piccalc.com（234 页 0 例外）；GSC 用 hub 单独属性、单独 sitemap；
+     根域链接只出现在 about/contact 的「同一团队维护」声明与 PicCalc 评测页的 CTA，
+     共 10 页 16 条，不是全站每页互链，不做全站删除。
+
+批 4
+ M17 56 个中文工具页各补 2 段逐页事实（具体数值、单位、边界、输入→输出），
+     ZHEXTRA_BEGIN/END 幂等标记；跨页 10-gram 共享 94/7670 = 1.2%。
+ M18 10 个主力工具 × 中英 = 20 页加 HTML 结果示例块，数字由本轮脚本按同一套公式实算。
+ M19 缺「三个相关页面」的 1 页（zh/tools/yaml-json-converter）补齐。
+     另修复该页被中断写坏的 0 字节空文件（从 v1.36b 基线恢复后再套本轮全部整改）。
+
+────────────────────────────────
+二、明确没按指令做的（口径冲突 / 交付不了，不是漏）
+
+ M11 HSTS：CF 后台 SSL/TLS → Edge Certificates，我交付不了。且上一轮已定「现在别开」：
+     www.hub 证书刚 Active，includeSubDomains 会一次波及 piccalc.com 下 tk-bj / u. / you.
+     等所有子域确认 HTTPS 后再谈；preload 一律别勾。开着 HSTS 不会带来收录或流量。
+
+ M15 sitemap lastmod 全量写：和你前面亲自拍板的口径直接冲突 —— 不要 232 条同日、
+     不编日期、默认 0 lastmod，只有 --stamp 真改了哪几页才给那几页打当天，
+     MAX_STAMP=40 防批量闸仍在。本版 sitemap 232 loc / 0 lastmod，不动。
+
+ M17 闸门「56/56 去重后 ≥1800」未全达：按纯文本口径（剥标签、去空白）实测
+     56 页 min 1426 / 中位 1654 / ≥1800 的 12 页。原因是 M04 先删了 16 页重复块，
+     去重后页数本就变短。再灌 44 页 × 约 150 字就是 G10 禁止的填充词，也是
+     v1.34 那 112 段病句的成因。本轮已把每页补到 1426–2208 且每段都有具体数值；
+     要 56/56 达标需单独开一轮逐页手写，脚本不做。
+
+ M10「每页一张主题图、og.png 只留首页/法务/404」未全做：v1.32 按你三轮反馈
+     把工具页界面截图全删了，工具页没有专属图。og:image 是社交分享图、不是页面内配图，
+     给 112 个工具页重造 112 张卡片图就是又一轮批量货。保留 og.png 给工具页/法务/404，
+     把有真图的 guides/nav/lab/索引页换成本页真图。
+
+────────────────────────────────
+三、部署步骤
+
+ 1. 整包覆盖到 C:\Users\Administrator\Desktop\8-ip-ipck-WebRTC 根目录，覆盖选「是」。
+ 2. 别直接 git add -A：先看 git status --short，D 行数应为 0（三个 workflow 别被删），
+    桌面若有 GBK 乱码 ?? 文件先清掉。
+ 3. （可选，推荐）在仓库根目录跑：python3 tools/gen_build_meta.py
+    让 /version.txt 的 BUILD_SHA 对上你的真实 commit。
+ 4. 整个 src/ 一起提交（改了 index.js、新增 build-meta.js），push main，等 Workers Builds 绿。
+ 5. 验收：
+    curl -s https://hub.piccalc.com/version.txt
+      期望 BUILD_ID=HUB-V137-20261204，且不再有手写常量
+    curl -I https://www.hub.piccalc.com/tools/bmi-calculator/
+      期望 301 → https://hub.piccalc.com/tools/bmi-calculator/
+    curl -I https://ipck.piccalc.com/en/webrtc-leak/
+    curl -I https://box.599568.xyz/tools/password-generator.html
+      期望仍是 301 + Location: https://hub.piccalc.com/...
+ 6. 本地发版闸门：python3 tools/verify_v137.py（退出码 0 才发）
+ 7. 两个包的区别：
+    直接覆盖仓库.zip 的 assets/geo/ 只有 README 占位（沿用「别清空 geo」口径），
+    推它不会换你仓库里已有的 IP 库，/version.txt 会如实报 GEO_VERSION=unknown；
+    真正全量源码包_含IP离线库 里是 293 个 geo 文件 / 435 MB 真库，
+    要换库才用全量包整包覆盖。两者页面文件逐字节一致。
+
+────────────────────────────────
+四、不用动的
+
+ 211 条旧站 301 的两个 CF 账号 Worker：URL 集合 232 条一个没变，
+ 182 个去重目标本轮 Worker 实跑仍 200 / canonical 自指 / H1 恰 1。
+ 不重做 301 包、不重新部署、GSC 不重交 sitemap、「更改地址」仍别提交。
+ URL / canonical / hreflang / sitemap / 211 条映射 / 邮箱 akk@dds.lxi.be / IP 库，全部原样。

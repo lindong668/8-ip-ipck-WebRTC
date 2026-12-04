@@ -37,7 +37,7 @@
 <section class="catsection" id="s1"><h2>不用中央协调为什么重要</h2><div class="module"><p>UUID 解决的是分布式里「谁发号」的问题：各节点自己生成即可，不需要先去中央服务登记，冲突概率低到工程上可忽略。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/nav/zh-uuid-generator.png" alt="UUID Generator 评测：RFC 4122 版本、批量上限与用途 — 本页评测要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图是本页 UUID Generator 评测 的要点整理，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · RFC 4122 各版本及变体位所在。来源：上文的评测对照。</figcaption>
 </figure>
 <p>工具产出符合 RFC 4122 的标准 UUID，通常给多个版本：v4 是随机生成，v1 带时间与节点信息。除非有明确理由，默认选 v4；带时间信息的版本会泄露生成时刻与机器特征。生成在浏览器本地完成。</p><p><a class="nav-cta" href="https://www.uuidgenerator.net/" target="_blank" rel="noopener nofollow">打开 UUID Generator 官网 →</a></p></div></section>
 <section class="catsection" id="s2"><h2>一次批量生成</h2><div class="module"><ol><li>打开 uuidgenerator.net。</li><li>选版本，没有特殊需求就用 v4 随机版。</li><li>设要生成的数量与格式：连字符、花括号、大小写。</li><li>点生成并复制结果。</li><li>贴进数据库种子、配置文件或测试夹具。</li></ol><div class="nav-tip"><b>别默认它替你判断</b> 要给人看的短 ID 别直接拿 UUID，36 个字符太长；它更适合机器之间传。</div></div></section>

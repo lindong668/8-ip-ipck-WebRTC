@@ -142,6 +142,26 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">超 24 小时</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">拆两天</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>跨午夜的班次按 24 小时制拆成两段累加，午休分钟数从总时长里扣除；只填上班时间不填下班时间时不会给出结果。</p>
+<p>09:00 上班、18:00 下班、午休 60 分钟，输出 8 小时；把下班改到次日 01:00，输出 15 小时，中间 60 分钟午休同样被扣掉。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>跨午夜班次的计时边界</h2>
+<table><caption>跨午夜班次的计时边界 · 本页参数与边界</caption><thead><tr><th>场景</th><th>输入</th><th>输出</th></tr></thead><tbody><tr><th scope="row">常规班</th><td>09:00–18:00，午休 60 分</td><td>8 小时</td></tr><tr><th scope="row">跨午夜</th><td>09:00–次日 01:00，午休 60 分</td><td>15 小时</td></tr><tr><th scope="row">只填上班</th><td>09:00，下班留空</td><td>不给结果</td></tr><tr><th scope="row">零午休</th><td>09:00–18:00，午休 0</td><td>9 小时</td></tr></tbody></table>
+<p>09:00 上班、18:00 下班、午休 60 分钟，输出 8 小时；把下班改到次日 01:00，总跨度 16 小时扣掉同样 60 分钟午休，输出 15 小时。两个结果相差 7 小时，正好是延长出来的那一段。</p>
+<p>跨午夜按 24 小时制拆成两段累加，不是用 24 减上班时间再减下班时间。午休分钟数从总时长里扣，填 0 就得到 9 小时；只填上班不填下班时公式缺一项，工具留空而不是输出 0 小时。</p>
+</section>
+<!-- ZH1800_END -->
+
+<!-- ZH1800_TAIL -->
+<p class="zh-param-tail">把午休从 60 分钟改成 30 分钟，09:00–18:00 这一班从 8 小时变 8.5 小时，差值正好是半小时，可用来自查扣除逻辑。跨午夜班次若下班时间早于上班时间，工具按「次日」解释；若你本意是同一天的短班（例如 22:00–02:00 其实是 4 小时），要显式勾跨日，否则会被算成 16 小时再扣午休。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

@@ -116,19 +116,7 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">颜色转换器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">转换结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>#2563EB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>rgb(37, 99, 235)</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>#2563EB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>hsl(221, 83%, 53%)</td></tr></tbody></table></div>
 </div>
 </section>
-<div class="zh-depth" style="margin-top:22px">
-<h3 style="font-size:1.05rem;margin:18px 0 6px">HEX、RGB、HSL 描述的是同一个颜色</h3>
-<p style="margin:0 0 10px">`#143a31` 拆成 14 / 3a / 31，即 RGB(20, 58, 49)；转 HSL 时先找三通道最大最小值，算出明度与饱和度，再按最大值落在哪个通道决定色相扇区。同一颜色在不同记法下数值看着差很多，但渲染结果一致。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">透明度要单独一路处理</h3>
-<p style="margin:0 0 10px">8 位 HEX 的最后两位是 alpha，`#143a3180` 的 `80` 是 128/255，约 0.5；用 `rgba()` 时同样的透明度写成小数。把 8 位值按 6 位解析会丢掉透明度，看起来像「颜色变错了」。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">舍入会让来回转换差 1</h3>
-<p style="margin:0 0 10px">RGB 都是整数，HSL 常带小数；转一圈再回来，某个通道可能差 1。这是舍入不是错误。若你要把结果写进 CSS 变量或设计稿标注，建议固定一种记法，别在两种记法之间反复来回存。</p>
-<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">颜色转换器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">颜色转换器 · 取值</th></tr></thead><tbody>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`#143a31`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">rgb(20, 58, 49)</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">3 位简写</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`#abc` = `#aabbcc`</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">HSL 色相</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">0–360 度</td></tr>
-</tbody></table></div></div>
+
 
 
 <!-- ZH_DEPTH_BEGIN -->
@@ -151,6 +139,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">HSL 色相</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">0–360 度</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>HEX 简写 #abc 展开为 #aabbcc，透明度用 8 位 HEX 时最后两位是 alpha；RGB 转 HSL 在灰度色上色相无定义。</p>
+<p>输入 #1e90ff 得到 rgb(30,144,255) 与 hsl(209.6,100%,55.9%)；输入 #808080，HSL 饱和度 0%，色相显示为 0° 并标注不适用。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>简写、alpha 与灰度色相</h2>
+<table><caption>简写、alpha 与灰度色相 · 本页参数与边界</caption><thead><tr><th>输入</th><th>输出</th><th>规则</th></tr></thead><tbody><tr><th scope="row">#abc</th><td>#aabbcc</td><td>简写展开</td></tr><tr><th scope="row">#1e90ff</th><td>rgb(30,144,255)</td><td>十六进制转 RGB</td></tr><tr><th scope="row">#1e90ff80</th><td>带 8 位 alpha</td><td>末两位是透明度</td></tr><tr><th scope="row">#808080</th><td>hsl(0,0%,50%)</td><td>色相标注不适用</td></tr></tbody></table>
+<p>输入 #1e90ff 得到 rgb(30,144,255) 与 hsl(209.6, 100%, 55.9%)；输入 #808080，HSL 饱和度 0%，色相显示为 0° 并标注不适用。简写 #abc 会先展开成 #aabbcc 再换算。</p>
+<p>HEX 简写按每位重复一次展开，不是按数值插值；8 位 HEX 的最后两位是 alpha，80 十六进制约等于 50% 不透明度。RGB 转 HSL 在灰度色上色相无定义，别把那个 0° 当成「红色」写进设计稿。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

@@ -1,0 +1,98 @@
+hub.piccalc.com · v1.38 部署说明
+基线：线上 HUB-V137（或未推的 v1.37 包）→ 本版 BUILD_ID=HUB-V138-20261204
+
+════════════════════════════════
+一、这轮做了两件事，没有第三件
+
+【A】把 v1.36b 定稿里留的尾巴做完
+ M17：43 个中文工具页逐页补「参数边界表 + 2 段具体说明」，另外 11 页各补 1 段，
+      最后一页补 10 字。全部内容预写在 tools/v138_zh1800_data.py 与
+      tools/v138_zh1800_tail.py，脚本只做带幂等标记的插入，不截断、不拼固定句。
+      实测 56 个中文工具页去重后 main 纯文本：min 1815 / 中位 1945 / max 2466，
+      56/56 ≥ 1800。D2 定稿的闸门达成。
+ M12 收尾：src/ipck-handler.js 里漏网的硬编码 BUILD_ID='HUB-V136B-20261203'
+      也改成读 src/build-meta.js；指纹计算排除 build-meta.js 自身，避免自引用循环。
+
+【B】直接上第一批侧翼矩阵：12 个主题 × 中英 = 24 页
+ 路径：/lab/slices/<slug>/ 与 /zh/lab/slices/<slug>/
+ 主题：6 个解析器切片（8.8.8.8 / 1.1.1.1 / 9.9.9.9 / OpenDNS / AliDNS / 114DNS）
+       + 4 个记录类型切片（A / AAAA / MX / TXT）
+       + 2 个域名切片（wikipedia.org / example.com）
+ 每页：一个独立问题 + 从 assets/lab/data/measurement-2026-12-02.csv 实算的 6 行表
+       + 逐页手写的「局限」与「方法」两段 + 回总览页 / 相邻切片 / 原始 CSV 的内链
+       + canonical 自指 / 三条 hreflang / og==twitter / Dataset JSON-LD / H1 恰 1
+       + 无图片（按你三轮反馈的配图收口，不回退）
+ 数字全部由 tools/v138_matrix.py 读 560 行 CSV 实算，脚本不手填任何统计量。
+ 中文文案独立撰写，不是机翻；24 条 desc 逐页手写（EN ≤158 / ZH ≤80），title 带品牌。
+ 中英 /lab/ 索引各加 12 条切片链接，新页不是孤岛。
+
+ 准入三件套这版齐了（这也是现在敢铺矩阵、而不是继续擦地板的原因）：
+   生成器随包且幂等 → tools/v138_matrix.py、v138_apply_zh1800.py 可复跑
+   发版闸门 → tools/verify_v138.py 退出码 0 才发
+   每批可独立回滚 → 24 页集中在 /lab/slices/，删目录 + 重跑 gen_sitemap 即回滚
+
+════════════════════════════════
+二、URL 与 sitemap（这轮唯一需要你动手的后台动作）
+
+ 旧 URL 一个没改；新增 24 个 URL。
+ sitemap：232 loc → 256 loc，0 lastmod（沿用你拍板的「不编日期、不批量刷」口径）。
+ gen_sitemap.py 默认会给新增页写真实首日，本版按既定口径清掉了；
+ 若你想保留那 24 条首日，跑一次：
+     python3 tools/gen_sitemap.py --stamp <24 个新增 index.html 路径>
+ 24 < MAX_STAMP=40 闸，不会被挡。
+
+ 【要重新提交一次 sitemap】GSC → hub.piccalc.com 资源 → 站点地图 → 重新提交 sitemap.xml。
+ 之前一直说「不用重交」，是因为前面十几版 URL 集合没变；这次新增了 24 个 URL，
+ 按一开始定的节奏「只有每批新增页才重新生成并提交一次」，这次该交。
+ 「网址检查 → 请求编入索引」不用批量点，靠 sitemap + 内链自然爬。
+
+ 211 条旧站 301：两个 CF 账号的 Worker 不用动、不重做包、不重新部署。
+ 本版 Worker 实跑 182 个去重目标全部 200 / canonical 自指 / H1 恰 1。
+ 「更改地址」工具仍别提交。
+
+════════════════════════════════
+三、明确没动的硬口径（这轮一个字符都没碰）
+
+ 联系邮箱 akk@dds.lxi.be（全站 250+ 处，旧邮箱 0）
+ 配图收口（112 张工具页截图不回退；72 张真数据图 72/72 引用）
+ 0 lastmod / 232→256 loc 之外的 sitemap 规则
+ HSTS 仍不开（www.hub 证书刚 Active，includeSubDomains 会波及 piccalc.com 下全部子域）
+ 根域 piccalc.com 不迁、不合并、不做全站互链
+ canonical 主机名全站 hub.piccalc.com（258 页 0 例外）
+ IP 库、三个 workflow、/geo/ 匿名 404、/api/* no-store、安全头，原样
+
+════════════════════════════════
+四、部署步骤
+
+ 1. 整包覆盖到 C:\Users\Administrator\Desktop\8-ip-ipck-WebRTC 根目录，覆盖选「是」
+ 2. 别直接 git add -A：先看 git status --short，D 行数应为 0（三个 workflow 别被删），
+    桌面若有 GBK 乱码 ?? 文件先清掉
+ 3. （推荐）仓库根目录跑一次 python3 tools/gen_build_meta.py，
+    让 /version.txt 的 BUILD_SHA 对上你的真实 git HEAD
+ 4. 整个 src/ 一起提交（改了 index.js / ipck-handler.js / build-meta.js），push main
+ 5. 本地闸门（退出码 0 才发）：
+       python3 tools/verify_v138.py
+       python3 tools/check_release.py
+ 6. Builds 绿后验：
+       curl -s https://hub.piccalc.com/version.txt
+         BUILD_ID=HUB-V138-20261204
+       curl -I https://hub.piccalc.com/lab/slices/resolver-114dns
+         301 → https://hub.piccalc.com/lab/slices/resolver-114dns/
+       curl -I https://ipck.piccalc.com/en/webrtc-leak/
+         仍是 301 + Location: https://hub.piccalc.com/network/webrtc/
+ 7. GSC 重新提交一次 sitemap.xml（本轮唯一后台动作）
+
+════════════════════════════════
+五、下一批怎么走（别再一轮轮追报表）
+
+ v1.38 推上线后冻结。让豆包 / TRAE 只核 7 条硬清单，不写新评分维度：
+   /version.txt 的 BUILD_ID · 抽 2 条 301 Location · www 的 301 ·
+   抽 2 个矩阵页的表格数字对不对得上 CSV · 56 页 zh-depth/H1 · tw==og · sitemap 256
+ 真出 P0 → 只出小补丁，不动全站、不重铺、不改 URL。
+ 连续两轮没新 P0 → 再上第二批矩阵（同样 12 主题 × 2 语 = 24 页），
+ 每批独立目录、独立闸门、可单独回滚。
+
+ 一句实话：这 24 页是「开始往上盖」，不是流量保证。按新域名的常规曲线，
+ 6 个月 500–1000 UV/日偏紧，12 个月 5000 要 400–800 个非模板页 + 外链 + lab 被引用，
+ 24 个月上万要品牌成型。矩阵是必要条件，不是充分条件。
+ 站外外链、品牌实体、真实引用这三件我交付不了，决定最终天花板。

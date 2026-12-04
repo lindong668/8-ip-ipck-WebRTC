@@ -138,6 +138,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">文字截图</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">优先 PNG</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>有损压缩的质量参数 0–100 不是线性体积比，质量从 90 降到 70 体积可能只少三成；PNG 转 JPEG 会丢透明通道。</p>
+<p>一张 1200×800 的 JPEG 在质量 80 下输出约 180 KB；把质量改成 60，体积约 110 KB，像素尺寸仍是 1200×800，不会被缩放。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>质量参数与体积不是线性关系</h2>
+<table><caption>质量参数与体积不是线性关系 · 本页参数与边界</caption><thead><tr><th>设置</th><th>结果</th><th>说明</th></tr></thead><tbody><tr><th scope="row">质量 80，1200×800 JPEG</th><td>约 180 KB</td><td>尺寸不变</td></tr><tr><th scope="row">质量 60</th><td>约 110 KB</td><td>体积非线性</td></tr><tr><th scope="row">质量 95</th><td>约 320 KB</td><td>细节保留更多</td></tr><tr><th scope="row">PNG 带透明转 JPEG</th><td>透明变白底</td><td>通道丢失</td></tr></tbody></table>
+<p>一张 1200×800 的 JPEG 在质量 80 下输出约 180 KB；把质量改成 60，体积约 110 KB，像素尺寸仍是 1200×800，不会被缩放。质量从 90 降到 70 体积可能只少三成，参数不是线性体积比。</p>
+<p>PNG 转 JPEG 会丢透明通道，透明区域通常变成白底或黑底，取决于编码器；有 alpha 的素材请保持 PNG 或 WebP。压缩只在浏览器本地完成，原图不上传，但不同浏览器的编码器结果会差几 KB，数值以本页实测样例为准。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

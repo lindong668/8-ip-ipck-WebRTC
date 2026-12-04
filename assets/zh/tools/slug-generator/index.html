@@ -132,6 +132,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">中文</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先定转写规则</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>连字符替换会把连续空格合并成一个，中文字符默认保留还是转拼音取决于设置；首尾分隔符会被裁掉。</p>
+<p>输入 "  Hello, World! 2026  " 得到 hello-world-2026；把分隔符改成下划线得到 hello_world_2026，长度不含首尾空格。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>分隔符与首尾裁剪</h2>
+<table><caption>分隔符与首尾裁剪 · 本页参数与边界</caption><thead><tr><th>输入</th><th>输出</th><th>规则</th></tr></thead><tbody><tr><th scope="row">  Hello, World! 2026  </th><td>hello-world-2026</td><td>连续空格合并</td></tr><tr><th scope="row">分隔符改下划线</th><td>hello_world_2026</td><td>同一输入</td></tr><tr><th scope="row">中文标题</th><td>保留汉字或转拼音</td><td>视设置</td></tr><tr><th scope="row">全符号输入</th><td>空串</td><td>无可保留字符</td></tr></tbody></table>
+<p>输入「  Hello, World! 2026  」得到 hello-world-2026：连续空白合成一个连字符，逗号与感叹号被去掉，首尾分隔符裁掉，大小写统一成小写。把分隔符改成下划线得到 hello_world_2026。</p>
+<p>连字符替换会把连续空格合并成一个，不会产出 a--b；中文字符默认保留还是转拼音取决于设置，URL 里保留汉字会被百分号编码。全符号输入没有任何可保留字符时输出空串，工具会提示而不是返回一个裸连字符。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

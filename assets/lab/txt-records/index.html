@@ -32,12 +32,12 @@
 <details class="lang"><summary>English ▾</summary><div class="langmenu"><a href="/lab/txt-records/" lang="en">English</a><a href="/zh/lab/txt-records/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
 <p class="lab-back"><a href="/lab/">← Measurement lab</a> · <a href="/">Home</a></p>
 <h1>What DNS TXT records really contain</h1>
-<div class="lab-answer">TXT is the zone's drawer for machine-readable text. In this run it held SPF policies such as &lt;code&gt;v=spf1 -all&lt;/code&gt;, a &lt;code&gt;google-site-verification=&lt;/code&gt; token, and short opaque verification strings. None of them are prose written for a person to read.</div>
+<div class="lab-answer">TXT is the zone's drawer for machine-readable text. In this run it held SPF policies such as <code>v=spf1 -all</code>, a <code>google-site-verification=</code> token, and short opaque verification strings. None of them are prose written for a person to read.</div>
 <h2>TXT values we received</h2>
 <p>One genuine TXT answer per domain from the 2026-12-02 measurement, truncated for display. The JSON keeps longer values in full.</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-txt-records.png" alt="txt-records — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>Article illustration</b> · Drawn from the What DNS TXT records reall measurements published on this page. Click to enlarge in place — no separate image URL.</figcaption>
+  <figcaption>Chart · TXT answer shapes across ten domains. Source: /lab/data/measurement-2026-12-02.csv.</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>Domain</th><th>Value (display-truncated)</th><th>TTL</th></tr></thead><tbody><tr><td>baidu.com</td><td>google-site-verification=GHb98-6msqyx_qqjGl5eRatD3QTHyVB6-xQ3gJB5UwM</td><td>7200</td></tr><tr><td>cloudflare.com</td><td>MS=ms70274184</td><td>300</td></tr><tr><td>example.com</td><td>_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9</td><td>300</td></tr><tr><td>github.com</td><td>MS=ms44452932</td><td>300</td></tr><tr><td>mozilla.org</td><td>MS=ms14343235</td><td>60</td></tr><tr><td>piccalc.com</td><td>v=spf1 -all</td><td>300</td></tr><tr><td>python.org</td><td>libera-1298aas</td><td>300</td></tr><tr><td>qq.com</td><td>v=spf1 include:spf.mail.qq.com ~all</td><td>424</td></tr></tbody></table></div>
 <h2>One string, several unrelated jobs</h2>
@@ -49,7 +49,7 @@
 <div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/aaaa-vs-a/">Why one name is many IPs →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">
-<h2>Check your own connection</h2><p>Real TXT answers from a ten-domain measurement: SPF policies, site-verification tokens and other. For the txt-records batch, Before applying these findings to your network, run <a href="/dns/">DNS lookup</a>、<a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — all three stay local.</p></section>
+<h2>Check your own connection</h2><p>Real TXT answers from a ten-domain measurement: SPF policies, site-verification tokens and other machine-readable strings. Before applying these findings, run <a href="/dns/">DNS lookup</a>, <a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — all three stay local.</p></section>
 
 <section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "What DNS TXT records really " are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;What DNS TXT records really &rdquo;, the specifications above cover the fields used; this page's own measurements and collection limits are stated in the body and do not replace those specs.</p></section>
 </main>

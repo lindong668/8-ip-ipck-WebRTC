@@ -8,6 +8,7 @@ import { renderPage } from './ui.js';
 import { readIpInfo, readArbitraryIp } from './core/ip.js';
 import { libMeta, libMetaLight, ATTRIBUTION, ipKind } from './core/geodb.js';
 import { autoInstall, lastError, installedMonth, RUNTIME_NOTE } from './core/autolib.js';
+import BUILD from './build-meta.js';
 // [v33] 站点功能收敛为 IP 归属查询 + WebRTC 自查；其余模块整体移除。
 
 // ---------------------------------------------------------------------------
@@ -40,7 +41,7 @@ const ROBOTS_TXT = [
 
 // [v50-r12] 部署自检口：纯文本、200、不进 sitemap、robots 已 Disallow。
 // 用于回答「线上到底跑的是不是这一版」——旧版此地址 404。
-const BUILD_ID = 'HUB-V136B-20261203';
+const BUILD_ID = BUILD.buildId;
 const VERSION_TXT = [
   'BUILD_ID=' + BUILD_ID,
   'BUILD_DATE=2026-12-03T16:10:00+08:00',

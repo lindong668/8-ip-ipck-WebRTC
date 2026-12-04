@@ -123,19 +123,7 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">取色器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">控件</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">取值</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>色相 221° / S 83% / L 53%</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>#2563EB</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>复制为 RGB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>rgb(37, 99, 235)</td></tr></tbody></table></div>
 </div>
 </section>
-<div class="zh-depth" style="margin-top:22px">
-<h3 style="font-size:1.05rem;margin:18px 0 6px">取色器给的是屏幕值，不是印刷值</h3>
-<p style="margin:0 0 10px">页面拿到的是 sRGB 数值，直接用于网页和界面；印厂用的 CMYK 依赖纸张、油墨和色彩配置文件，不能由这六个十六进制字符唯一确定。把 HEX 交给印刷流程前需要专门的色彩转换与打样。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">对比度要看相对亮度，不是看深浅</h3>
-<p style="margin:0 0 10px">黑底白字对比度 21:1，而相近的两个灰可能只有 1.2:1。WCAG 对正文要求 4.5:1、大字号 3:1；把取到的前景色和背景色一起算，比单看「这个颜色够不够深」可靠。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">HSV 里的 V 不等于 HSL 里的 L</h3>
-<p style="margin:0 0 10px">两个模型都能描述同一个颜色，但 V 是最大通道值，L 是最大最小的平均。纯红在 HSV 是 (0°, 100%, 100%)，在 HSL 是 (0°, 100%, 50%)。复制数值到别的设计工具前先确认对方用哪套。</p>
-<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">取色器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">取色器 · 取值</th></tr></thead><tbody>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">本页输出</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">sRGB HEX / RGB</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">印刷</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">需 ICC 配置文件</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">同值不同纸</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">观感会变</td></tr>
-</tbody></table></div></div>
+
 
 
 <!-- ZH_DEPTH_BEGIN -->
@@ -158,6 +146,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">同值不同纸</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">观感会变</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>HSV 与 RGB 是同一颜色的两种表示，明度 V 为 0 时色相无意义；透明度不改变 RGB 三通道数值。</p>
+<p>选取 #1E90FF 得到 RGB(30,144,255)、HSL(209.6°,100%,55.9%)；把明度拉到 0，RGB 变 (0,0,0)，色相滑块值保留但不再影响结果。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>同一颜色的三种表示</h2>
+<table><caption>同一颜色的三种表示 · 本页参数与边界</caption><thead><tr><th>输入</th><th>RGB</th><th>HSL</th></tr></thead><tbody><tr><th scope="row">#1E90FF</th><td>(30,144,255)</td><td>209.6°, 100%, 55.9%</td></tr><tr><th scope="row">明度拉到 0</th><td>(0,0,0)</td><td>色相无意义</td></tr><tr><th scope="row">#808080</th><td>(128,128,128)</td><td>饱和度 0%</td></tr><tr><th scope="row">加 50% 透明</th><td>RGB 不变</td><td>仅 alpha 变</td></tr></tbody></table>
+<p>选取 #1E90FF 得到 RGB(30,144,255) 与 HSL(209.6°, 100%, 55.9%)；把明度 V 拉到 0，RGB 变 (0,0,0)，色相滑块值保留但不再影响结果。输入 #808080 时 HSL 饱和度 0%、色相显示为 0° 并标注不适用。</p>
+<p>HSV 与 RGB 是同一颜色的两种表示，灰度色上色相没有意义，别拿那个 0° 当「红色相」。透明度不改变 RGB 三通道数值，只在 CSS 里多一个 alpha；复制出来的十六进制是 6 位还是 8 位取决于是否勾选 alpha。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

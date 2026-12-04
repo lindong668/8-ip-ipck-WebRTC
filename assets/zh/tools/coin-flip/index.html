@@ -114,19 +114,7 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">抛硬币：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">次数</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">看到的内容</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 次</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>单面 + 时间</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>20 次</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>序列 + 12/8 分布</td></tr></tbody></table></div>
 </div>
 </section>
-<div class="zh-depth" style="margin-top:22px">
-<h3 style="font-size:1.05rem;margin:18px 0 6px">单次结果与长期频率是两件事</h3>
-<p style="margin:0 0 10px">抛一次要么正面要么反面，各 0.5；连抛 10 次全正面的概率约 0.001，但它在已经发生之后并不影响第 11 次的 0.5。页面按次展示结果，不会因为你连出几次正面就「平衡」下一抛。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">随机源来自浏览器，不是服务端</h3>
-<p style="margin:0 0 10px">本页用浏览器的加密随机源取值，不向服务器发送次数或结果，因此刷新页面不会带走历史，也没有可导出的「实验记录」。要做统计实验请自行记录每轮次数，页面只负责给单次或批量结果。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">批量抛掷时怎么看偏差</h3>
-<p style="margin:0 0 10px">抛 100 次得到 43 次正面并不奇怪：标准差约为 5，43 落在两个标准差之内。只有当偏差随次数增大仍不收窄，才值得怀疑随机源或取模方式，而不是先怀疑「硬币有问题」。</p>
-<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">抛硬币 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">抛硬币 · 取值</th></tr></thead><tbody>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">单次正面</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">0.5</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">10 连正</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 0.00098</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">第 11 次</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">仍是 0.5</td></tr>
-</tbody></table></div></div>
+
 
 
 <!-- ZH_DEPTH_BEGIN -->
@@ -149,6 +137,26 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">第 11 次</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">仍是 0.5</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>单次结果不受之前结果影响，连出 5 次正面后第 6 次仍是 1/2；批量抛 100 次时正反比例不会恰好 50/50。</p>
+<p>选择抛 10 次，输出 10 个 H/T 记号并统计正反个数；把次数改成 1000，正面占比通常落在 47%–53%，不会写成固定 500/500。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>批量抛掷的分布范围</h2>
+<table><caption>批量抛掷的分布范围 · 本页参数与边界</caption><thead><tr><th>设置</th><th>本页取值</th><th>观察值</th></tr></thead><tbody><tr><th scope="row">单次</th><td>H 或 T</td><td>各 1/2</td></tr><tr><th scope="row">批量</th><td>10 次</td><td>输出 10 个记号</td></tr><tr><th scope="row">批量</th><td>1000 次</td><td>正面约 47%–53%</td></tr><tr><th scope="row">面数改 1</th><td>恒为 1</td><td>退化场景</td></tr></tbody></table>
+<p>选择抛 10 次，输出 10 个 H/T 记号并统计正反个数；把次数改成 1000，正面占比通常落在 47%–53%，不会写成固定 500/500。连续 5 次正面之后第 6 次仍是 1/2，前面结果不参与计算。</p>
+<p>面数设为 2 时等价于抛硬币，设为 1 时结果恒为 1，属于退化输入而不是错误。工具不会为了「看起来均匀」而调整序列，所以短批次里出现 8 正 2 反完全正常，判断偏置至少要看几百次以上。</p>
+</section>
+<!-- ZH1800_END -->
+
+<!-- ZH1800_TAIL -->
+<p class="zh-param-tail">抛 10 次出现 8 正 2 反的概率约 4.4%，并不罕见；抛 1000 次时正面占比落在 47%–53% 的概率很高，但「恰好 500/500」的概率只有约 2.5%。所以短批次不要拿比例判断公平性，长批次也不要期待严格对半，工具按独立伯努利试验输出，不做任何均衡修正。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

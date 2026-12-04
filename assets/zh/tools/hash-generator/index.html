@@ -128,6 +128,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">反向</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">不可解</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>SHA-256 输出固定 64 个十六进制字符，改一个字节整串都变；MD5 是 32 位且已不用于安全校验，页面会标注。</p>
+<p>输入 Hello, world 的 SHA-256 以 315f5bdb 开头、共 64 位；改成 Hello, world! 后首位即不同，两次输出长度都保持 64。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>不同算法的输出长度</h2>
+<table><caption>不同算法的输出长度 · 本页参数与边界</caption><thead><tr><th>输入</th><th>算法</th><th>输出</th></tr></thead><tbody><tr><th scope="row">Hello, world</th><td>SHA-256</td><td>64 位十六进制，315f5bdb…</td></tr><tr><th scope="row">Hello, world!</th><td>SHA-256</td><td>首位即不同</td></tr><tr><th scope="row">Hello, world</th><td>MD5</td><td>32 位十六进制</td></tr><tr><th scope="row">空串</th><td>SHA-256</td><td>固定 64 位</td></tr></tbody></table>
+<p>输入 Hello, world 的 SHA-256 以 315f5bdb 开头、共 64 个十六进制字符；改成 Hello, world! 后首位即不同，两次输出长度都保持 64。MD5 对同一输入是 32 位，长度差一半。</p>
+<p>SHA-256 输出固定 64 个字符，改一个字节整串都变，这是雪崩效应不是错误。MD5 与 SHA-1 已不用于安全校验，页面会标注「仅作校验和」。哈希是单向的，本页没有「解密」功能，别把结果当可逆编码用。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

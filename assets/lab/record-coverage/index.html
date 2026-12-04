@@ -37,7 +37,7 @@
 <p>A query counts as answered only when the answer section contains at least one record of the requested type. Timeouts are excluded from the denominator; the raw CSV keeps them as explicit rows.</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-record-coverage.png" alt="record-coverage — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>Article illustration</b> · Drawn from the Which DNS record types act measurements published on this page. Click to enlarge in place — no separate image URL.</figcaption>
+  <figcaption>Chart · answer rate by DNS record type across ten domains. Source: /lab/data/measurement-2026-12-02.csv.</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>Type</th><th>Answered</th><th>Successful queries</th><th>Rate</th></tr></thead><tbody><tr><td>A</td><td>79</td><td>79</td><td>100.0%</td></tr><tr><td>AAAA</td><td>52</td><td>75</td><td>69.3%</td></tr><tr><td>MX</td><td>53</td><td>77</td><td>68.8%</td></tr><tr><td>TXT</td><td>43</td><td>74</td><td>58.1%</td></tr><tr><td>NS</td><td>61</td><td>76</td><td>80.3%</td></tr><tr><td>SOA</td><td>57</td><td>70</td><td>81.4%</td></tr><tr><td>CNAME</td><td>0</td><td>68</td><td>0.0%</td></tr></tbody></table></div>
 <h2>Per-domain matrix</h2>
@@ -49,7 +49,7 @@
 <div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/type-mismatch/">The odd rows, published →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">
-<h2>Check your own connection</h2><p>Measured answer rates for A, AAAA, MX, TXT, NS, SOA and CNAME across ten domains and eight public. For the record-coverage batch, These rows come from plain UDP/53 queries. To check your own connection, use <a href="/dns/">DNS lookup</a>、<a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a>; none uploads what you query.</p></section>
+<h2>Check your own connection</h2><p>Measured answer rates for A, AAAA, MX, TXT, NS, SOA and CNAME across ten domains and eight public resolvers. These rows come from plain UDP/53 queries. To check your own connection, run <a href="/dns/">DNS lookup</a>, <a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — none of them uploads what you query.</p></section>
 
 <section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "Which DNS record types actua" are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;Which DNS record types actua&rdquo;, the specifications above cover the fields used; this page's own measurements and collection limits are stated in the body and do not replace those specs.</p></section>
 </main>

@@ -140,6 +140,23 @@ var UX_LOCALE='zh-CN';(function(){try{var k='doviren-theme';var s=localStorage.g
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">换算</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">×1000</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>Unix 时间戳按 UTC 秒计，毫秒值要先除以 1000；本地显示会带时区偏移，同一个戳在 UTC+8 与 UTC 差 8 小时。</p>
+<p>输入 1767225600 得到 2026-01-01 00:00:00 UTC，在 UTC+8 显示为 08:00；输入 1767225600000 识别为毫秒并给出同一时刻。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>秒、毫秒与时区显示</h2>
+<table><caption>秒、毫秒与时区显示 · 本页参数与边界</caption><thead><tr><th>输入</th><th>UTC 结果</th><th>UTC+8 显示</th></tr></thead><tbody><tr><th scope="row">1767225600</th><td>2026-01-01 00:00:00</td><td>08:00</td></tr><tr><th scope="row">1767225600000</th><td>同上（毫秒）</td><td>08:00</td></tr><tr><th scope="row">0</th><td>1970-01-01 00:00:00</td><td>08:00</td></tr><tr><th scope="row">−1</th><td>1969-12-31 23:59:59</td><td>07:59:59</td></tr></tbody></table>
+<p>输入 1767225600 得到 2026-01-01 00:00:00 UTC，在 UTC+8 显示为 08:00；输入 1767225600000 识别为毫秒并给出同一时刻。输入 0 是 Unix 纪元起点，−1 是它前一秒。</p>
+<p>Unix 时间戳按 UTC 秒计，毫秒值要先除以 1000；本地显示会带时区偏移，同一个戳在 UTC+8 与 UTC 差 8 小时。2038 年之后 32 位有符号整数会溢出，本页按 64 位处理，不受这个限制。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

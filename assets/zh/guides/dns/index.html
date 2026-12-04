@@ -38,7 +38,7 @@
 <p><strong>A</strong> 存 IPv4，<strong>AAAA</strong> 存 IPv6，同一个名字可以各有好几条，解析器会在它们之间轮换。<strong>MX</strong> 写的是收信主机和优先级数字，它跟浏览器访问的网站 IP 不是一回事。<strong>TXT</strong> 是自由文本，常见的是 SPF 策略、站点验证令牌和 DKIM 公钥；短到十几个字符也可能是完整策略，而验证记录往往挂在 <code>selector._domainkey</code> 这类子域名上，查主域名问不出来。<strong>CNAME</strong> 是指向另一个名字的别名，所以裸域查 CNAME 通常为空——裸域本来就有 SOA 和 NS。<strong>NS</strong> 看委派，<strong>SOA</strong> 看区域的时间参数。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/index/zh-guides-dns-index.png" alt="DNS 查询结果该怎么读 — 本页要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图是本页 DNS 查询结果该怎么读 的要点速览，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · 一次 DNS 查询会返回哪些记录类型、每个字段怎么读。来源：上文的查询示例。</figcaption>
 </figure>
 
 <h2>三家解析器为什么会给出不同答案</h2>

@@ -124,6 +124,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">一张 ico</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">可含多尺寸</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>一张源图会导出多个尺寸，16×16 与 32×32 的细节会明显减少；ICO 容器里可以打包多张不同尺寸的位图。</p>
+<p>上传 512×512 PNG，导出 16/32/48/64 四档与一份 .ico；把源图换成 64×64，64 档保持原样，16 档仍由缩小得到。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>一张源图导出多档尺寸</h2>
+<table><caption>一张源图导出多档尺寸 · 本页参数与边界</caption><thead><tr><th>源图</th><th>导出档位</th><th>说明</th></tr></thead><tbody><tr><th scope="row">512×512 PNG</th><td>16/32/48/64</td><td>缩小采样</td></tr><tr><th scope="row">64×64 PNG</th><td>64 档保持原样</td><td>不放大</td></tr><tr><th scope="row">同上</th><td>16 档仍由缩小得到</td><td>细节减少</td></tr><tr><th scope="row">多尺寸打包</th><td>单个 .ico</td><td>容器内多张位图</td></tr></tbody></table>
+<p>上传 512×512 PNG，导出 16/32/48/64 四档与一份 .ico；把源图换成 64×64，64 档保持原像素，16 档仍由缩小得到。ICO 容器里可以打包多张不同尺寸的位图，浏览器按场景挑一张。</p>
+<p>16×16 与 32×32 的细节会明显减少，细线条和小字在缩小后容易糊成一团，图标设计阶段就该先在小尺寸下看一遍。透明 PNG 转 ICO 时 alpha 保留，但某些旧版 Windows 组件只认 32 位 BMP 格式，需要额外导出一档。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

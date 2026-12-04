@@ -143,6 +143,26 @@ Barbara</textarea></div>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">池</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">逐次缩小</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>抽取用浏览器本地随机源，同一组名单连抽两次可能重复；关掉「不重复」开关前，先确认名单条数不少于要抽的人数。</p>
+<p>名单填入 12 个名字、抽 3 人时，输出 3 行且每行都来自这 12 个；把名单减到 2 人仍抽 3 人，工具会提示数量不够而不是编造第 3 个名字。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>抽取参数与可重复范围</h2>
+<table><caption>抽取参数与可重复范围 · 本页参数与边界</caption><thead><tr><th>设置</th><th>本页取值</th><th>边界</th></tr></thead><tbody><tr><th scope="row">名单条数</th><td>12 个名字</td><td>少于抽取人数时报错</td></tr><tr><th scope="row">抽取人数</th><td>3 人</td><td>上限等于名单条数</td></tr><tr><th scope="row">不重复</th><td>默认开</td><td>关掉后同一人可出现两次</td></tr><tr><th scope="row">随机源</th><td>浏览器本地</td><td>两次运行结果通常不同</td></tr></tbody></table>
+<p>名单 12 个名字、抽 3 人且开着「不重复」，输出恰好 3 行、每行都来自这 12 个且互不重复。把名单减到 2 人仍抽 3 人，工具提示数量不够而不是编造第 3 个名字。</p>
+<p>关掉「不重复」后同样抽 3 人，输出可能出现两次同一个名字，这不是 bug 而是放回抽样的正常结果。要 reproducible 的名单顺序，先把随机结果复制出来再用，刷新页面不会复现上一轮的序列。</p>
+</section>
+<!-- ZH1800_END -->
+
+<!-- ZH1800_TAIL -->
+<p class="zh-param-tail">同一组 12 个名字抽 3 人，连续跑 10 轮，某个特定名字一次都没被抽到的概率约 (9/12)^10 ≈ 5.6%，所以「抽了几轮都没中」不能当成工具偏心。要可复核的结果，把名单和抽出的 3 行一起复制到记录里；本页不保存历史，刷新后上一轮序列不可追溯。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

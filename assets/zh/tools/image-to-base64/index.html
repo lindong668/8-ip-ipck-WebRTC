@@ -135,6 +135,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">漏前缀</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">不渲染</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>Base64 会把 3 个字节编成 4 个字符，体积约增 33%；data URL 前缀里的 MIME 类型写错，浏览器就不会解码。</p>
+<p>一张 3 字节的文件得到 4 个 Base64 字符且无填充；换成 1 字节得到 2 个字符加 2 个 =，页面同时给出带 data:image/png;base64, 前缀的完整串。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>3 字节编成 4 字符</h2>
+<table><caption>3 字节编成 4 字符 · 本页参数与边界</caption><thead><tr><th>输入</th><th>Base64</th><th>填充</th></tr></thead><tbody><tr><th scope="row">3 字节文件</th><td>4 个字符</td><td>无 =</td></tr><tr><th scope="row">1 字节文件</th><td>2 个字符 + ==</td><td>补 2 个</td></tr><tr><th scope="row">2 字节文件</th><td>3 个字符 + =</td><td>补 1 个</td></tr><tr><th scope="row">加 data URL 前缀</th><td>完整可贴串</td><td>MIME 要写对</td></tr></tbody></table>
+<p>一张 3 字节的文件得到 4 个 Base64 字符且无填充；换成 1 字节得到 2 个字符加 2 个 =，2 字节得到 3 个字符加 1 个 =。Base64 会把体积放大约 33%，所以大图不适合内嵌进 HTML。</p>
+<p>data URL 前缀里的 MIME 类型写错，浏览器就不会解码，image/png 写成 image/jpeg 会直接显示破图。本页同时给出带 data:image/png;base64, 前缀的完整串；把几千行 Base64 粘进 CSS 会显著拖慢首屏，大文件请用外链。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

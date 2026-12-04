@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八个解析器给 wikipedia.org 返回的 A 地址一样吗？ | Doviren</title>
+<meta name="description" content="八个解析器都答回 wikipedia.org 的 A 查询，但首值各不相同，剩余 TTL 从 28 秒到 601 秒。同名，不同地址。">
+<link rel="canonical" href="https://hub.piccalc.com/zh/lab/slices/domain-wikipedia-org/">
+<link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/slices/domain-wikipedia-org/">
+<link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/slices/domain-wikipedia-org/">
+<link rel="alternate" hreflang="x-default" href="https://hub.piccalc.com/lab/slices/domain-wikipedia-org/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doviren">
+<meta property="og:title" content="八个解析器给 wikipedia.org 返回的 A 地址一样吗？ | Doviren">
+<meta property="og:description" content="八个解析器都答回 wikipedia.org 的 A 查询，但首值各不相同，剩余 TTL 从 28 秒到 601 秒。同名，不同地址。">
+<meta property="og:url" content="https://hub.piccalc.com/zh/lab/slices/domain-wikipedia-org/">
+<meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="八个解析器给 wikipedia.org 返回的 A 地址一样吗？ | Doviren">
+<meta name="twitter:description" content="八个解析器都答回 wikipedia.org 的 A 查询，但首值各不相同，剩余 TTL 从 28 秒到 601 秒。同名，不同地址。">
+<meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "八个解析器给 wikipedia.org 返回的 A 地址一样吗？ | Doviren", "description": "八个解析器都答回 wikipedia.org 的 A 查询，但首值各不相同，剩余 TTL 从 28 秒到 601 秒。同名，不同地址。", "url": "https://hub.piccalc.com/zh/lab/slices/domain-wikipedia-org/", "temporalCoverage": "2026-12-02", "inLanguage": "zh-CN", "creator": {"@type": "Organization", "name": "Doviren"}, "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hub.piccalc.com/lab/data/measurement-2026-12-02.json"}]}</script>
+</head>
+<body>
+<div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/slices/domain-wikipedia-org/" lang="en">English</a><a href="/zh/lab/slices/domain-wikipedia-org/" lang="zh-CN">中文</a></div></details></div>
+<main class="wrap lab-main">
+<p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a></p>
+<h1>八个解析器给 wikipedia.org 返回的 A 地址一样吗？</h1>
+<div class="lab-answer"><strong>结论</strong> 不一样。八个解析器都对这个 A 查询各带回 1 个地址，但值不同：199.16.158.182、31.13.94.10、199.16.158.8、199.59.148.96、31.13.106.4、31.13.94.36、31.13.112.9、199.16.158.8。剩余 TTL 从 28 秒到 601 秒不等。</div>
+<h2>这一页用到的数字</h2>
+<div class="lab-scroll"><table class="labtable"><caption>wikipedia.org · 同一出口下八个解析器的 A 应答</caption>
+<thead><tr><th>指标</th><th>本轮取值</th><th>口径</th></tr></thead>
+<tbody><tr><th scope="row">Queries / 查询次数</th><td>56</td><td>8 resolvers × 7 record types / 八解析器 × 七类型</td></tr><tr><th scope="row">Answers / 收到应答</th><td>54 of 56</td><td>2 timeouts / 超时</td></tr><tr><th scope="row">Median RTT / 时延中位数</th><td>9.2 ms</td><td>range 5.3–1058.4 ms</td></tr><tr><th scope="row">Answer records / 应答条数</th><td>41</td><td>sum of ancount / ancount 求和</td></tr><tr><th scope="row">Empty answer sections / 空应答</th><td>13</td><td>ancount=0, status=ok</td></tr><tr><th scope="row">Remaining TTL / 剩余 TTL</th><td>1–3600 s (median 145)</td><td>min_ttl over ok rows</td></tr></tbody></table></div>
+<h2>数据来源与采集方法</h2>
+<p>一个由多地址服务的站点，同名返回不同 A 值本来就正常，单凭这一点不能说被劫持。剩余 TTL 不同是因为各解析器缓存这条记录的时刻不同；这两个观察都没有第二个出口可作对照。</p>
+<p>这个域名的切片共 56 行，覆盖 8 个解析器 × 7 种记录类型。上面八个 A 值就是 A 行的 first_value 单元格，照原样列出，没有去重，也没有按快慢排名。</p>
+<h2>相邻切片</h2>
+<ul class="lablist"><li><a href="/zh/lab/slices/domain-example-com/">example.com 裸域查 CNAME 为什么是空应答？</a></li><li><a href="/zh/lab/slices/resolver-114dns/">这一批 41 次超时里，有 23 次来自哪里？</a></li></ul>
+<p class="labcta"><a href="https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv">下载逐行 CSV</a> · <a href="/zh/lab/aaaa-vs-a/">查看该主题的实测总览 →</a></p>
+</main>
+<footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
+<span><a href="/zh/about/">关于</a> · <a href="/zh/privacy/">隐私</a> · <a href="/zh/sources/">数据来源</a></span></footer>
+</body></html>

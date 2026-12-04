@@ -134,6 +134,31 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">权重</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">学分</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>4.0 制里 A 与 A+ 都记 4.0，学分不同的课权重不同；未填学分的课程不计入加权平均，而不是按 0 学分算。</p>
+<p>两门课各 3 学分、成绩分别 A 与 B（3.0），加权 GPA 为 3.50；把第一门学分改成 1，GPA 降到 3.25，权重变化可直接验算。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- RESDEMO_BEGIN -->
+<section class="resdemo">
+<h2>结果示例</h2>
+<table><caption>两门各 3 学分：A(4.0) 与 B(3.0)</caption><tbody><tr><th scope="row">加权 GPA</th><td>3.50</td></tr><tr><th scope="row">总学分</th><td>6</td></tr><tr><th scope="row">A 改 1 学分后</th><td>3.25</td></tr></tbody></table>
+<p class="resdemo-note">下表数字由本页同一套公式算出，可直接用上方工具复现。</p>
+</section>
+<!-- RESDEMO_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>学分权重对均分的影响</h2>
+<table><caption>学分权重对均分的影响 · 本页参数与边界</caption><thead><tr><th>课程</th><th>学分 × 绩点</th><th>加权结果</th></tr></thead><tbody><tr><th scope="row">A(4.0) + B(3.0)</th><td>各 3 学分</td><td>GPA 3.50</td></tr><tr><th scope="row">A 改 1 学分</th><td>1 × 4.0 + 3 × 3.0</td><td>GPA 3.25</td></tr><tr><th scope="row">两门都 A</th><td>6 × 4.0 / 6</td><td>GPA 4.00</td></tr><tr><th scope="row">某门学分留空</th><td>不计入</td><td>分母变小</td></tr></tbody></table>
+<p>两门课各 3 学分、成绩分别 A(4.0) 与 B(3.0)，加权 GPA 为 3.50；把第一门学分改成 1，分子变成 13、分母 4，GPA 降到 3.25，权重变化可直接回代验算。</p>
+<p>4.0 制里 A 与 A+ 都记 4.0，本页不区分；未填学分的课程不计入加权平均，而不是按 0 学分把分母拖大。不同学校的绩点映射表不一样，先把本校换算表对上再用这个结果，别拿它当官方成绩。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

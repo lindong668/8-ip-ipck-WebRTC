@@ -138,6 +138,26 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`12`₈</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">10₁₀</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>二进制到十六进制按 4 位一组分组，不足 4 位要在左侧补零；输入含 8 或 9 却声明为二进制时会被拒绝。</p>
+<p>十进制 255 转成二进制 11111111、十六进制 FF；反向输入 FF 得到 255，输入 100000000（9 位）得到 256，不会溢出成 0。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>进制位宽与非法输入</h2>
+<table><caption>进制位宽与非法输入 · 本页参数与边界</caption><thead><tr><th>输入</th><th>输出</th><th>规则</th></tr></thead><tbody><tr><th scope="row">255 十进制</th><td>11111111</td><td>8 位二进制</td></tr><tr><th scope="row">FF 十六进制</th><td>255</td><td>两位 = 一字节</td></tr><tr><th scope="row">100000000 二进制</th><td>256</td><td>9 位不溢出</td></tr><tr><th scope="row">102 声明二进制</th><td>拒绝</td><td>含数字 2</td></tr></tbody></table>
+<p>十进制 255 转成二进制 11111111、十六进制 FF；反向输入 FF 得到 255，输入 100000000（9 位）得到 256 而不是溢出成 0。二进制转十六进制按 4 位一组，不足 4 位在左侧补零。</p>
+<p>输入里含 8 或 9 却声明为二进制时会被拒绝，而不是按十进制猜一个结果；小数部分不在本页支持范围内。负数用补码还是加负号取决于目标场景，本页按无符号整数处理，填 −1 不会得到 11111111。</p>
+</section>
+<!-- ZH1800_END -->
+
+<!-- ZH1800_TAIL -->
+<p class="zh-param-tail">255 的十六进制是 FF，256 是 100，两个相邻整数在十六进制里一位变两位，说明进制转换不是等宽映射。二进制 11111111 按 4 位分组得到 1111 1111，对应 F F；不足 4 位时左侧补零，例如 5 的二进制 101 会补成 0101 再映射成十六进制 5，不补零直接分组会错位。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

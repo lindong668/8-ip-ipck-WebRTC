@@ -116,19 +116,7 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">折扣计算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">原价 / 折扣</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">应付</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>240 / 25%</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>180（省 60）</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>240 / 20% + 10%</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>172.80（共 28% off）</td></tr></tbody></table></div>
 </div>
 </section>
-<div class="zh-depth" style="margin-top:22px">
-<h3 style="font-size:1.05rem;margin:18px 0 6px">先打折还是先加税，结果不一样</h3>
-<p style="margin:0 0 10px">100 元打 8 折再按折后价加 5% 税是 84 元；先加税再打折也是 84 元，乘法可交换，所以这两者其实相同。真正会变的是「满减」这类固定额优惠：先减 20 再打 8 折是 64，先打 8 折再减 20 是 60。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">「省了多少」和「付了多少」别混</h3>
-<p style="margin:0 0 10px">原价 100、折后 75，节省 25 元，折扣率 25%，但折后价占原价 75%。页面把三者分列，填第二件商品时不要拿节省额当折后价继续累加。</p>
-<h3 style="font-size:1.05rem;margin:18px 0 6px">叠加优惠要按顺序逐次算</h3>
-<p style="margin:0 0 10px">多张券通常不是简单把百分比相加：两张 8 折叠起来是 0.8 × 0.8 = 0.64，即 6.4 折，而不是 6 折。页面按你输入的顺序逐次应用，改顺序会改结果。</p>
-<div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">折扣计算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">折扣计算器 · 取值</th></tr></thead><tbody>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">8 折 + 5% 税</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">100 → 84</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先减 20 再 8 折</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">64</td></tr>
-<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先 8 折再减 20</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">60</td></tr>
-</tbody></table></div></div>
+
 
 
 <!-- ZH_DEPTH_BEGIN -->
@@ -151,6 +139,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先 8 折再减 20</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">60</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>先打折再计税与先计税再打折结果不同；折上折不能把两个百分比直接相加，20% 后再 10% 等于总共 28%。</p>
+<p>原价 200、折扣 25%，实付 150、省 50；再叠加 10% 折上折，实付 135，总折扣 32.5%，不是 35%。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>折上折不是百分比相加</h2>
+<table><caption>折上折不是百分比相加 · 本页参数与边界</caption><thead><tr><th>场景</th><th>实付</th><th>总折扣</th></tr></thead><tbody><tr><th scope="row">原价 200，25% off</th><td>150</td><td>25%</td></tr><tr><th scope="row">再叠加 10% off</th><td>135</td><td>32.5%</td></tr><tr><th scope="row">直接 35% off</th><td>130</td><td>35%</td></tr><tr><th scope="row">先税后折</th><td>视税率而变</td><td>口径不同</td></tr></tbody></table>
+<p>原价 200、折扣 25%，实付 150、省 50；再叠加 10% 折上折，实付 135，总折扣 32.5%，不是 25% + 10% = 35%（那样应实付 130）。两个百分比直接相加会高估优惠。</p>
+<p>先打折再计税与先计税再打折结果不同，差额等于税率乘上被打掉的那部分金额。本页按「先折后税、折扣作用于标价」计算，页面写明口径；含税价显示的地区要把税率单独填，别把含税总额当原价。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

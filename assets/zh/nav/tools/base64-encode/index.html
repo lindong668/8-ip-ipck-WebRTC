@@ -37,7 +37,7 @@
 <section class="catsection" id="s1"><h2>它到底改了什么</h2><div class="module"><p>Base64 用 64 个可打印字符表示任意字节，编码后任何人都能立刻解回来。它解决的是「通道只收文字」这个物理限制，不是保密问题——把密码、令牌编成 Base64 当保护，是最常见也最危险的误解。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/nav/zh-base64-encode.png" alt="Base64 编码解码评测：额度、UTF-8 与解码踩坑 — 本页评测要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图是本页 Base64 编码解码评测 的要点整理，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · 编码与解码方向，以及补齐 = 的规则。来源：上文的评测对照。</figcaption>
 </figure>
 <p>最常见的落点是 data URI：把一张小图写进 HTML 的 img src 或 CSS 的 url()，省掉一次额外请求。工具同时接受文字和文件输入，编码、解码两个方向都能跑。</p><p><a class="nav-cta" href="https://www.base64encode.org/" target="_blank" rel="noopener nofollow">打开 Base64 编码解码 官网 →</a></p></div></section>
 <section class="catsection" id="s2"><h2>一次完整的编码流程</h2><div class="module"><ol><li>打开 base64encode.org，先选编码还是解码。</li><li>按输入类型选文字或文件，图片直接拖进去即可。</li><li>粘贴文本或选中图片文件，运行转换。</li><li>复制结果；做嵌图时把生成的 data URI 原样贴进 img src 或 CSS url()。</li><li>解码方向同理，注意别把前缀 data:image/png;base64, 一起当内容贴进去。</li></ol><div class="nav-tip"><b>操作提醒</b> 带前缀的整串是「地址」，逗号后面那段才是「内容」；解码时贴错位置会直接报非法字符。</div></div></section>

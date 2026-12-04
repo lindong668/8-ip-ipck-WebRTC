@@ -132,6 +132,23 @@ var UX_LOCALE='zh-CN';(function(){try{var k='doviren-theme';var s=localStorage.g
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">先确认</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">源时区</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>夏令时切换日某一小时可能不存在或重复两次，工具按 IANA 时区库给出该时区的实际偏移，不按固定 UTC+8 硬算。</p>
+<p>把 2026-12-02 15:00 UTC+8 换成 UTC，得到 07:00；换成纽约时间得到 02:00（EST，UTC−5），同一时刻在夏令时月份会显示 −4。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>同一时刻的时区偏移</h2>
+<table><caption>同一时刻的时区偏移 · 本页参数与边界</caption><thead><tr><th>时刻</th><th>目标时区</th><th>本地时间</th></tr></thead><tbody><tr><th scope="row">2026-12-02 15:00 +08</th><td>UTC</td><td>07:00</td></tr><tr><th scope="row">同上</th><td>America/New_York</td><td>02:00 EST</td></tr><tr><th scope="row">2026-07-02 15:00 +08</th><td>America/New_York</td><td>03:00 EDT</td></tr><tr><th scope="row">2026-12-02 15:00 +08</th><td>Asia/Tokyo</td><td>16:00</td></tr></tbody></table>
+<p>把 2026-12-02 15:00 UTC+8 换成 UTC 得到 07:00；换成纽约时间得到 02:00（EST，UTC−5），换成东京是 16:00（UTC+9）。同一个 7 月时刻在纽约会显示 03:00，因为 EDT 是 UTC−4。</p>
+<p>夏令时切换日某一小时可能不存在或重复两次，工具按 IANA 时区库给出该日实际偏移，不按固定 UTC+8 硬算。历史日期要用带年份的完整时间，只填「15:00」不给日期时无法判断当年是否处于夏令时。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

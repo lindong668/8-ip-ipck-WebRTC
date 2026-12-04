@@ -139,6 +139,14 @@ Some **bold** and *italic* text.
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">空行</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">决定块边界</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>转换只处理标准 Markdown 语法，原始 HTML 默认按字面转义还是透传取决于设置；表格与脚注不是所有解析器都支持。</p>
+<p>输入 **粗体** 与 [链接](https://example.com) 得到 &lt;strong&gt;粗体&lt;/strong&gt; 与带 href 的 &lt;a&gt;；输入 3 行列表得到 &lt;ul&gt; 包 3 个 &lt;li&gt;。把标题写成一个 #，输出 &lt;h1&gt; 而不是 &lt;h2&gt;，层级可核对。</p>
+</section>
+<!-- ZHEXTRA_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

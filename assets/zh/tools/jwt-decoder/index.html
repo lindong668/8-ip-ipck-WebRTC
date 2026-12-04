@@ -129,6 +129,23 @@
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">第 3 段</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">签名，本页不验</td></tr>
 </tbody></table></div></div>
 <!-- ZH_DEPTH_END -->
+
+<!-- ZHEXTRA_BEGIN -->
+<section class="zh-extra">
+<h2>使用边界与核对</h2>
+<p>解码只做 Base64URL，不验签；exp 是秒不是毫秒，过期的令牌仍能被解出内容，页面会单独标出过期。</p>
+<p>一个 payload 含 exp=1767225600 的令牌，解出 3 段并显示 exp 对应 2026-01-01 UTC；把 exp 改成过去时间，内容不变但标记「已过期」。</p>
+</section>
+<!-- ZHEXTRA_END -->
+
+<!-- ZH1800_BEGIN -->
+<section class="zh-param">
+<h2>解码不验签与 exp 单位</h2>
+<table><caption>解码不验签与 exp 单位 · 本页参数与边界</caption><thead><tr><th>检查项</th><th>本页行为</th><th>提醒</th></tr></thead><tbody><tr><th scope="row">三段结构</th><td>全部解出</td><td>Base64URL</td></tr><tr><th scope="row">签名</th><td>不校验</td><td>解码 ≠ 验证</td></tr><tr><th scope="row">exp</th><td>按秒读</td><td>不是毫秒</td></tr><tr><th scope="row">exp 已过期</th><td>内容照显 + 标记</td><td>不自动拒绝</td></tr></tbody></table>
+<p>一个 payload 含 exp=1767225600 的令牌，解出 3 段并显示 exp 对应 2026-01-01 UTC；把 exp 改成过去时间，内容不变但标记「已过期」。工具不会因为它过期就拒绝显示，也不会验签。</p>
+<p>解码只做 Base64URL，不验签，所以任何伪造的令牌都能在这里解出可读内容；真要校验必须拿密钥在服务端做。exp 是秒不是毫秒，填成 13 位毫秒值会被读成公元 5 万多年。Base64URL 把 + / 换成 − _ 并去掉末尾 =，和标准 Base64 不同。</p>
+</section>
+<!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script>

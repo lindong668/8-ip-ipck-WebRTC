@@ -37,7 +37,7 @@
 <section class="catsection" id="s1"><h2>量化为什么不容易掉画质</h2><div class="module"><p>做法叫量化：减少图片里实际用到的颜色数，而不是简单降质量参数，所以 PNG 的透明通道能保留，这一步是朴素转 JPEG 会直接毁掉的。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/nav/zh-tinypng.png" alt="TinyPNG 评测：量化压缩、色带与月度限额 — 本页评测要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图是本页 TinyPNG 评测 的要点整理，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · PNG 与 JPEG 样例的量化压缩结果。来源：上文的评测对照。</figcaption>
 </figure>
 <p>一张 1.8MB 的主视觉压完可能只剩 550KB 左右，对首屏加载影响很直接。网页版免注册，另有 API 可接进构建与 CI 流程。</p><p><a class="nav-cta" href="https://tinypng.com/" target="_blank" rel="noopener nofollow">打开 TinyPNG 官网 →</a></p></div></section>
 <section class="catsection" id="s2"><h2>一批图怎么过</h2><div class="module"><ol><li>打开 tinypng.com。</li><li>一次拖入免费档允许数量内的 PNG、JPG、WebP。</li><li>等每张处理完，通常几秒。</li><li>看每张报告的节省百分比，逐张下载。</li><li>上线前把结果和原图放到 100% 缩放比一下，尤其渐变和大片纯色。</li></ol><div class="nav-tip"><b>先做个小检查</b> 有细腻渐变或大面积天空的图最容易看出色带，压完务必放大对比再替换。</div></div></section>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>哪些 DNS 记录类型真会应答 — Doviren</title>
-<meta name="description" content="A、AAAA、MX、TXT、NS、SOA、CNAME 在 10 域名 × 8 解析器上的真实应答率，按类型和按域名两张表展开；裸域查 CNAME 得空应答是预。">
+<meta name="description" content="A、AAAA、MX、TXT、NS、SOA、CNAME 在 10 域名 × 8 解析器上的真实应答率，含裸域查 CNAME 得空应答的说明。">
 <link rel="canonical" href="https://hub.piccalc.com/zh/lab/record-coverage/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/record-coverage/">
 <link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/record-coverage/">
@@ -37,7 +37,7 @@
 <p>只有 answer 段里至少有一条与所查类型一致的记录，才算「应答」。超时的行不进分母，但在原始 CSV 里仍单独留着。</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-record-coverage.png" alt="record-coverage — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption><b>文章插图</b> · 图取自本页公布的 哪些 DNS 记录类型真会应答 实测数据，点图在当前页放大，不会跳到单独图片地址。</figcaption>
+  <figcaption>图 · 十域名下各 DNS 记录类型的应答率。数据：/lab/data/measurement-2026-12-02.csv。</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>类型</th><th>应答数</th><th>成功查询数</th><th>应答率</th></tr></thead><tbody><tr><td>A</td><td>79</td><td>79</td><td>100.0%</td></tr><tr><td>AAAA</td><td>52</td><td>75</td><td>69.3%</td></tr><tr><td>MX</td><td>53</td><td>77</td><td>68.8%</td></tr><tr><td>TXT</td><td>43</td><td>74</td><td>58.1%</td></tr><tr><td>NS</td><td>61</td><td>76</td><td>80.3%</td></tr><tr><td>SOA</td><td>57</td><td>70</td><td>81.4%</td></tr><tr><td>CNAME</td><td>0</td><td>68</td><td>0.0%</td></tr></tbody></table></div>
 <h2>按这张表选要查的记录类型</h2>
