@@ -45,7 +45,7 @@
 <h2>Why the hostname is not an IP</h2>
 <p>MX data is a hostname plus a preference number. A mail transfer agent resolves that hostname separately, then connects to port 25. None of that touches the address your browser uses on port 443. If you are checking whether a site is reachable, an MX lookup will not answer that; use an A or AAAA lookup instead.</p><p>Preferences only order multiple MX hosts for the same domain; a lower number is tried first. They are not priorities across different domains and they say nothing about speed.</p>
 <h2>Run the same query</h2>
-<p>The lookup tool on this site accepts MX as a record type and shows the raw answer, including TTL. <a href="/dns/">Open DNS lookup →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · related: <a href="/lab/record-coverage/">Which record types actually answer</a>, <a href="/lab/txt-records/">What TXT records really contain</a>.</p>
+<p>The lookup tool on this site accepts MX as a record type and shows the raw answer, including TTL. <a href="/dns/">Open DNS lookup →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a> · related: <a href="/lab/record-coverage/">Which record types actually answer</a>, <a href="/lab/txt-records/">What TXT records really contain</a>.</p>
 <div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/txt-records/">What TXT holds →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">

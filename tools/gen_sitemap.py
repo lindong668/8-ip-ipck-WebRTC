@@ -29,6 +29,11 @@ Usage (from repo root)
   python3 tools/gen_sitemap.py --stamp assets/lab/index.html assets/zh/lab/index.html
       Write today's date for exactly those changed pages.
 
+  python3 tools/gen_sitemap.py --stamp <files> --stamp-date 2026-12-04
+      Stamp those files with 2026-12-04 instead of today (C03 backfill:
+      pages actually changed on 2026-12-04 but never stamped). The date
+      must not be in the future; an existing newer lastmod is never moved back.
+
   python3 tools/gen_sitemap.py --stamp-from-git
       Stamp pages changed in the working tree / last commit (used by CI).
 """
@@ -114,9 +119,32 @@ def main():
         stamp_files = changed_from_git()
     elif '--stamp' in args:
         i = args.index('--stamp')
-        stamp_files = [a for a in args[i + 1:] if not a.startswith('--')]
+        stamp_files = []
+        j = i + 1
+        while j < len(args):
+            a = args[j]
+            if a == '--stamp-date':
+                j += 2  # 跳过 --stamp-date 及其日期值，不当作文件
+                continue
+            if a.startswith('--'):
+                break
+            stamp_files.append(a)
+            j += 1
 
     today = (datetime.now(timezone.utc) + timedelta(hours=8)).strftime('%Y-%m-%d')
+    stamp_date = None
+    if '--stamp-date' in args:
+        i = args.index('--stamp-date')
+        if i + 1 >= len(args) or args[i + 1].startswith('--'):
+            print('ERROR: --stamp-date 需要一个 YYYY-MM-DD 日期')
+            sys.exit(2)
+        stamp_date = args[i + 1]
+        if not re.match(r'^\d{4}-\d{2}-\d{2}$', stamp_date):
+            print('ERROR: --stamp-date 格式应为 YYYY-MM-DD，如 2026-12-04')
+            sys.exit(2)
+        if stamp_date > today:
+            print('ERROR: --stamp-date 不能是未来日期（今天 %s）' % today)
+            sys.exit(2)
     stamp_locs = {x for x in (loc_of_file(f) for f in stamp_files) if x}
     if len(stamp_locs) > MAX_STAMP:
         print('guard: %d files > MAX_STAMP=%d, no new lastmod written' % (len(stamp_locs), MAX_STAMP))
@@ -149,7 +177,7 @@ def main():
     n_new = 0
     for loc in locs:
         if loc in stamp_locs:
-            d = today
+            d = stamp_date or today
             if loc in prev and prev[loc] > d:
                 d = prev[loc]
             if loc not in prev or d != prev[loc]:
@@ -168,8 +196,8 @@ def main():
 
     total = len(locs)
     stamped = sum(1 for x in lines if '<lastmod>' in x)
-    print('sitemap: %d urls, %d with lastmod (%d newly stamped today %s)' %
-          (total, stamped, n_new, today))
+    print('sitemap: %d urls, %d with lastmod (%d newly stamped %s)' %
+          (total, stamped, n_new, stamp_date or today))
     if new_locs:
         print('new URLs: %d, first-publish-date written: %s' %
               (len(new_locs), 'yes' if stamp_new else 'no (first release or >%d at once)' % MAX_STAMP))

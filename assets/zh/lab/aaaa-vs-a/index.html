@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A、AAAA 以及一个域名为什么有很多地址 — Doviren</title>
-<meta name="description" content="实测 10 个域名、8 个解析器上的 A 与 AAAA 覆盖，并统计同一名字返回的不同地址数。">
+<meta name="description" content="10 个域名 × 8 个解析器实测 A 与 AAAA 应答：同一个域名到底对应多少个不同地址，不同解析器给出的首个地址是否一致，原始行逐条公开，不推断原因。">
 <link rel="canonical" href="https://hub.piccalc.com/zh/lab/aaaa-vs-a/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/aaaa-vs-a/">
 <link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/aaaa-vs-a/">
@@ -13,17 +13,17 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Doviren">
 <meta property="og:title" content="A、AAAA 以及一个域名为什么有很多地址 — Doviren">
-<meta property="og:description" content="实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同。">
+<meta property="og:description" content="10 个域名 × 8 个解析器实测 A 与 AAAA 应答：同一个域名到底对应多少个不同地址，不同解析器给出的首个地址是否一致，原始行逐条公开，不推断原因。">
 <meta property="og:url" content="https://hub.piccalc.com/zh/lab/aaaa-vs-a/">
 <meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-aaaa-vs-a.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/hub.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"A、AAAA 以及一个域名为什么有很多地址 — Doviren","description":"实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同问题。","url":"https://hub.piccalc.com/zh/lab/aaaa-vs-a/","mainEntityOfPage":"https://hub.piccalc.com/zh/lab/aaaa-vs-a/","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"},"image":"https://hub.piccalc.com/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"A、AAAA 以及一个域名为什么有很多地址 — Doviren","description":"10 个域名 × 8 个解析器实测 A 与 AAAA 应答：同一个域名到底对应多少个不同地址，不同解析器给出的首个地址是否一致，原始行逐条公开，不推断原因。","url":"https://hub.piccalc.com/zh/lab/aaaa-vs-a/","mainEntityOfPage":"https://hub.piccalc.com/zh/lab/aaaa-vs-a/","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"},"image":"https://hub.piccalc.com/og.png"}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="A、AAAA 以及一个域名为什么有很多地址 — Doviren">
-<meta name="twitter:description" content="实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同。">
+<meta name="twitter:description" content="10 个域名 × 8 个解析器实测 A 与 AAAA 应答：同一个域名到底对应多少个不同地址，不同解析器给出的首个地址是否一致，原始行逐条公开，不推断原因。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/lab/lab-aaaa-vs-a.png">
 </head>
 <body>
@@ -47,7 +47,7 @@
 <h2>双栈排障时怎么用</h2>
 <p>同一个名字同时有 A 和 AAAA，不等于两条链路都通。表里按域名列出的不同地址个数能帮你判断是不是 CDN 或轮询：地址多、且不同解析器看到的不完全一样，通常是 Anycast 或调度，不是配置错乱。若用户侧 IPv6 不通，先分别查 A 与 AAAA，再确认本地是否真的有 IPv6 出口。另外别拿 IP 归属页的结果当域名解析答案——前者描述一个已经拿到的地址，后者才回答「这个名字此刻指向哪些地址」。</p>
 <h2>两种都查一次</h2>
-<p>在查询工具里对同一个名字分别查 A 和 AAAA 再比。<a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/network/">IP 查询 →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · 相关：<a href="/zh/lab/public-resolvers/">八个公共解析器实测</a>、<a href="/zh/lab/record-coverage/">哪些记录类型真会应答</a>。</p>
+<p>在查询工具里对同一个名字分别查 A 和 AAAA 再比。<a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/network/">IP 查询 →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a> · 相关：<a href="/zh/lab/public-resolvers/">八个公共解析器实测</a>、<a href="/zh/lab/record-coverage/">哪些记录类型真会应答</a>。</p>
 <div class="labcta"><a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/lab/">回到实验室目录 →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">

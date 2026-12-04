@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>网络实测实验室 — Doviren</title>
-<meta name="description" content="向 8 个公共解析器发出 560 次明文 UDP/53 查询，应答率、时延、TTL 分歧与反常行逐行公开，附采集脚本与原始 CSV。">
+<meta name="description" content="向 8 个公共解析器发出 560 次明文 UDP/53 查询，应答率、时延、TTL 分歧与反常行逐行公开，附采集脚本与原始 CSV，结论都可复现。">
 <link rel="canonical" href="https://hub.piccalc.com/zh/lab/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/">
 <link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/">
@@ -13,17 +13,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Doviren">
 <meta property="og:title" content="网络实测实验室 — Doviren">
-<meta property="og:description" content="向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与。">
+<meta property="og:description" content="向 8 个公共解析器发出 560 次明文 UDP/53 查询，应答率、时延、TTL 分歧与反常行逐行公开，附采集脚本与原始 CSV，结论都可复现。">
 <meta property="og:url" content="https://hub.piccalc.com/zh/lab/">
 <meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-overview.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/hub.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"网络实测实验室 — Doviren","description":"向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与单一出口、单一时点的边界。","url":"https://hub.piccalc.com/zh/lab/","inLanguage":"zh-CN","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"网络实测实验室 — Doviren","description":"向 8 个公共解析器发出 560 次明文 UDP/53 查询，应答率、时延、TTL 分歧与反常行逐行公开，附采集脚本与原始 CSV，结论都可复现。","url":"https://hub.piccalc.com/zh/lab/","inLanguage":"zh-CN","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"网络实测实验室 — Doviren","description":"向 8 个公共解析器发出 560 次明文 UDP/53 查询，应答率、时延、TTL 分歧与反常行逐行公开，附采集脚本与原始 CSV。","url":"https://hub.piccalc.com/zh/lab/","temporalCoverage":"2026-12-02","inLanguage":"zh-CN","creator":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"license":"https://creativecommons.org/licenses/by/4.0/","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-02.json"}]}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="网络实测实验室 — Doviren">
-<meta name="twitter:description" content="向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与。">
+<meta name="twitter:description" content="向 8 个公共解析器发出 560 次明文 UDP/53 查询，应答率、时延、TTL 分歧与反常行逐行公开，附采集脚本与原始 CSV，结论都可复现。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/lab/lab-overview.png">
 </head>
 <body>
@@ -39,7 +39,7 @@
   <img class="article-zoom" src="/shots/lab/lab-overview.png" alt="index.html — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
   <figcaption>图 · 八个公共解析器 A 查询的时延中位数与应答率，单一出口，2026-12-02。数据：/lab/data/measurement-2026-12-02.csv。</figcaption>
 </figure>
-<div class="lab-scroll"><table class="labtable "><thead><tr><th>观测项</th><th>实测结果</th></tr></thead><tbody><tr><td>560 次查询</td><td>519 次有应答，41 次超时</td></tr><tr><td>8 个解析器</td><td>A 探测时延中位数 8.4–227.7 毫秒（同一出口）</td></tr><tr><td>7 种记录类型</td><td>A 每次都应答；对裸域查 CNAME 一次都没命中</td></tr><tr><td>45 / 53 组</td><td>同一条记录在不同解析器上剩余 TTL 不同</td></tr><tr><td>24 次异常</td><td>应答段里不含所查类型</td></tr></tbody></table></div>
+<div class="lab-scroll"><table class="labtable "><thead><tr><th>观测项</th><th>实测结果</th></tr></thead><tbody><tr><td>560 次查询</td><td>519 次有应答，41 次超时</td></tr><tr><td>8 个解析器</td><td>A 探测时延中位数 8.4–227.7 毫秒（同一出口）</td></tr><tr><td>7 种记录类型</td><td>A 每次都应答；CNAME 查了 5 次都返回 A 记录，没有一次返回真正的 CNAME 记录</td></tr><tr><td>45 / 53 个上报了 TTL 的组</td><td>同一条记录在不同解析器上剩余 TTL 不同</td></tr><tr><td>24 次异常</td><td>应答段里不含所查类型</td></tr></tbody></table></div>
 <h2>从哪一页开始看</h2>
 <p>如果只是想知道自己这条网络此刻能不能正常解析，先看解析器时延与成功率那张表，超时集中在哪里比「谁最快」更有用。如果要排查改动生效时间，直接翻 TTL 那篇；如果查出来的记录和预期类型对不上，再看反常行那篇。七篇用的是同一份 560 行原始数据的不同切面，不必按顺序读，按手上那个问题挑一篇就够。所有数字都能点开 CSV 对到具体某一行，这也是我们不放「结论摘要」卡片的原因。</p>
 <h2>七篇报告</h2>

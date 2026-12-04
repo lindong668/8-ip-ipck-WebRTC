@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>按一下生成之后，谁负责 | Doviren</title>
-<meta name="description" content="密码、UUID、二维码、占位文字、图标、转盘：十二个生成页面都不负责产出能不能直接用，这一篇顺着「生成之后交给谁」走一遍。">
+<meta name="description" content="密码、UUID、二维码、占位文字、图标与转盘：十二个生成页面都不负责产出能不能直接用，这一篇顺着「生成之后交给谁」走一遍，讲清边界。并给出替代做法。">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://hub.piccalc.com/zh/guides/generate/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/guides/generate/">
@@ -13,17 +13,17 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Doviren">
 <meta property="og:title" content="按一下生成之后，谁负责 | Doviren">
-<meta property="og:description" content="密码、UUID、二维码、占位文字、图标、转盘：十二个生成页面都不负责产出能不能直接用，这一篇顺着「生成之后交给谁」走一遍。">
+<meta property="og:description" content="密码、UUID、二维码、占位文字、图标与转盘：十二个生成页面都不负责产出能不能直接用，这一篇顺着「生成之后交给谁」走一遍，讲清边界。并给出替代做法。">
 <meta property="og:url" content="https://hub.piccalc.com/zh/guides/generate/">
 <meta property="og:image" content="https://hub.piccalc.com/shots/index/zh-tools-category-generate.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/hub.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"按一下生成之后，谁负责 | Doviren","description":"密码、UUID、二维码、占位文字、图标、转盘：十二个生成页面都不负责产出能不能直接用，这一篇顺着「生成之后交给谁」走一遍。","mainEntityOfPage":"https://hub.piccalc.com/zh/guides/generate/","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"},"image":["https://hub.piccalc.com/og.png"],"datePublished":"2026-12-01T00:00:00+08:00","dateModified":"2026-12-02T00:00:00+08:00"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"按一下生成之后，谁负责 | Doviren","description":"密码、UUID、二维码、占位文字、图标与转盘：十二个生成页面都不负责产出能不能直接用，这一篇顺着「生成之后交给谁」走一遍，讲清边界。并给出替代做法。","mainEntityOfPage":"https://hub.piccalc.com/zh/guides/generate/","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"},"image":["https://hub.piccalc.com/og.png"],"datePublished":"2026-12-01T00:00:00+08:00","dateModified":"2026-12-02T00:00:00+08:00"}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="按一下生成之后，谁负责 | Doviren">
-<meta name="twitter:description" content="密码、UUID、二维码、占位文字、图标、转盘：十二个生成页面都不负责产出能不能直接用，这一篇顺着「生成之后交给谁」走一遍。">
+<meta name="twitter:description" content="密码、UUID、二维码、占位文字、图标与转盘：十二个生成页面都不负责产出能不能直接用，这一篇顺着「生成之后交给谁」走一遍，讲清边界。并给出替代做法。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/index/zh-tools-category-generate.png">
 </head>
 <body>
@@ -63,7 +63,7 @@
 </section>
 
 <section class="essay">
-<h2>四、 randomness 不等于公平，压缩不等于看清</h2>
+<h2>四、随机不等于公平，压缩不等于看清</h2>
 <p><a href="/zh/tools/coin-flip/">抛硬币</a>默认 10 次，给出正反序列和统计，却不会把结果「均衡」成正反各半——每次抛掷独立，连出五次正面之后下一次仍然是各自一半。拿一次十抛讲概率分布，结论站不住；要讲得用足够大的次数。<a href="/zh/tools/dice-roller/">掷骰子</a>默认 2 颗、修正值 0，那个修正是加在总点数上的常数，不是额外多掷一颗，规则里写了要丢最高或最低那颗的得自己扣。</p>
 <p><a href="/zh/tools/image-compressor/">图片压缩器</a>默认最大宽度 1600，调质量、最大宽度和输出格式。只降质量不缩长边，文件还是那么大；带透明通道的 PNG 选了 JPEG 输出，透明底会被填成实色，页面不会拦。证件照这类对边角文字敏感的图片，压完放大看一眼再传，比盯体积数字可靠。</p>
 <figure class="shot"><details class="shotbox"><summary>

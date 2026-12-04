@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MX 记录不是网站地址 — Doviren</title>
-<meta name="description" content="10 个域名实测的真实 MX 应答、null MX 的含义，以及 MX 主机名为何与浏览器连接的 IP 无关。">
+<meta name="description" content="10 个域名实测的真实 MX 应答：null MX 是什么意思，MX 主机名为什么与浏览器实际连接的 IP 无关；逐条列出原始记录，不推断、不补全。">
 <link rel="canonical" href="https://hub.piccalc.com/zh/lab/mx-lookup/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/mx-lookup/">
 <link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/mx-lookup/">
@@ -13,17 +13,17 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Doviren">
 <meta property="og:title" content="MX 记录不是网站地址 — Doviren">
-<meta property="og:description" content="10 个域名实测拿到的真实 MX 应答、null MX 的含义，以及为什么 MX 主机名和浏览器连接的 IP 无关；每条带剩余 TTL 与提供它的解析器，配邮。">
+<meta property="og:description" content="10 个域名实测的真实 MX 应答：null MX 是什么意思，MX 主机名为什么与浏览器实际连接的 IP 无关；逐条列出原始记录，不推断、不补全。">
 <meta property="og:url" content="https://hub.piccalc.com/zh/lab/mx-lookup/">
 <meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-mx-lookup.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/hub.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"MX 记录不是网站地址 — Doviren","description":"10 个域名实测拿到的真实 MX 应答、null MX 的含义，以及为什么 MX 主机名和浏览器连接的 IP 无关；每条带剩余 TTL 与提供它的解析器，配邮件时可直接核对。","url":"https://hub.piccalc.com/zh/lab/mx-lookup/","mainEntityOfPage":"https://hub.piccalc.com/zh/lab/mx-lookup/","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"},"image":"https://hub.piccalc.com/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"MX 记录不是网站地址 — Doviren","description":"10 个域名实测的真实 MX 应答：null MX 是什么意思，MX 主机名为什么与浏览器实际连接的 IP 无关；逐条列出原始记录，不推断、不补全。","url":"https://hub.piccalc.com/zh/lab/mx-lookup/","mainEntityOfPage":"https://hub.piccalc.com/zh/lab/mx-lookup/","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"},"image":"https://hub.piccalc.com/og.png"}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MX 记录不是网站地址 — Doviren">
-<meta name="twitter:description" content="10 个域名实测拿到的真实 MX 应答、null MX 的含义，以及为什么 MX 主机名和浏览器连接的 IP 无关；每条带剩余 TTL 与提供它的解析器，配邮。">
+<meta name="twitter:description" content="10 个域名实测的真实 MX 应答：null MX 是什么意思，MX 主机名为什么与浏览器实际连接的 IP 无关；逐条列出原始记录，不推断、不补全。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/lab/lab-mx-lookup.png">
 </head>
 <body>
@@ -47,7 +47,7 @@
 <h2>配置邮件时怎么核对</h2>
 <p>拿到一条 MX 应答，先确认交换主机名是不是你预期那台，再看有没有出现 null MX（0 .）——它表示这个域名明确不收邮件，和「没查到 MX」不是一回事。表里附的剩余 TTL 只说明这份缓存还能用多久，改完 MX 后不同解析器短期不一致是正常的。最容易搞混的是把 MX 主机名当成网站服务器地址去 ping：邮件路由和浏览器访问的 A/AAAA 是两套独立记录，互不替代。</p>
 <h2>发一次同样的查询</h2>
-<p>本站查询工具支持 MX 类型，会显示包含 TTL 的原始应答。<a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · 相关：<a href="/zh/lab/record-coverage/">哪些记录类型真会应答</a>、<a href="/zh/lab/txt-records/">TXT 记录里到底装了什么</a>。</p>
+<p>本站查询工具支持 MX 类型，会显示包含 TTL 的原始应答。<a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a> · 相关：<a href="/zh/lab/record-coverage/">哪些记录类型真会应答</a>、<a href="/zh/lab/txt-records/">TXT 记录里到底装了什么</a>。</p>
 <div class="labcta"><a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/lab/txt-records/">TXT 里装了什么 →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">

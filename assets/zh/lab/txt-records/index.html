@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DNS TXT 记录里到底装了什么 — Doviren</title>
-<meta name="description" content="10 个域名实测返回的真实 TXT 应答：SPF 策略、站点验证令牌与机器可读字符串都逐条列出，未做补全或推断。">
+<meta name="description" content="10 个域名实测返回的真实 TXT 应答：SPF 策略、站点验证令牌与机器可读字符串逐条列出，未做补全或推断；原始行全部公开，可逐条核对。每条都可回溯。">
 <link rel="canonical" href="https://hub.piccalc.com/zh/lab/txt-records/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/lab/txt-records/">
 <link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/lab/txt-records/">
@@ -13,17 +13,17 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Doviren">
 <meta property="og:title" content="DNS TXT 记录里到底装了什么 — Doviren">
-<meta property="og:description" content="10 个域名实测返回的真实 TXT 应答：SPF 策略、站点验证令牌与机器可读字符串都逐条列出，未做补全或推断。">
+<meta property="og:description" content="10 个域名实测返回的真实 TXT 应答：SPF 策略、站点验证令牌与机器可读字符串逐条列出，未做补全或推断；原始行全部公开，可逐条核对。每条都可回溯。">
 <meta property="og:url" content="https://hub.piccalc.com/zh/lab/txt-records/">
 <meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-txt-records.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/hub.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"DNS TXT 记录里到底装了什么 — Doviren","description":"10 个域名实测返回的真实 TXT 应答：SPF 策略、站点验证令牌与机器可读字符串。短字符串也可以是完整策略，长字符串不是说明文；表里做了显示截断，完整值在 CSV。","url":"https://hub.piccalc.com/zh/lab/txt-records/","mainEntityOfPage":"https://hub.piccalc.com/zh/lab/txt-records/","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"},"image":"https://hub.piccalc.com/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"DNS TXT 记录里到底装了什么 — Doviren","description":"10 个域名实测返回的真实 TXT 应答：SPF 策略、站点验证令牌与机器可读字符串逐条列出，未做补全或推断；原始行全部公开，可逐条核对。每条都可回溯。","url":"https://hub.piccalc.com/zh/lab/txt-records/","mainEntityOfPage":"https://hub.piccalc.com/zh/lab/txt-records/","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"},"image":"https://hub.piccalc.com/og.png"}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DNS TXT 记录里到底装了什么 — Doviren">
-<meta name="twitter:description" content="10 个域名实测返回的真实 TXT 应答：SPF 策略、站点验证令牌与机器可读字符串都逐条列出，未做补全或推断。">
+<meta name="twitter:description" content="10 个域名实测返回的真实 TXT 应答：SPF 策略、站点验证令牌与机器可读字符串逐条列出，未做补全或推断；原始行全部公开，可逐条核对。每条都可回溯。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/lab/lab-txt-records.png">
 </head>
 <body>
@@ -47,7 +47,7 @@
 <h2>TXT 查出来是空的也很正常</h2>
 <p>本轮成功的 TXT 查询里，含匹配 TXT 应答的占 58.1%。一个域名如果没配 SPF、没做验证、也没上 DMARC，就确实没有可发布的 TXT；回 NOERROR 而没有 TXT 是正确结果。空应答是数据，不是报错。</p>
 <h2>查自己的域名</h2>
-<p>用查询工具选 TXT 类型，逐条读每个字符串：一个区域常常同时发布好几条 TXT。<a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · 相关：<a href="/zh/lab/mx-lookup/">MX 记录不是网站地址</a>、<a href="/zh/lab/record-coverage/">哪些记录类型真会应答</a>。</p>
+<p>用查询工具选 TXT 类型，逐条读每个字符串：一个区域常常同时发布好几条 TXT。<a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a> · 相关：<a href="/zh/lab/mx-lookup/">MX 记录不是网站地址</a>、<a href="/zh/lab/record-coverage/">哪些记录类型真会应答</a>。</p>
 <div class="labcta"><a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/lab/aaaa-vs-a/">一个域名为什么有多个 IP →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">

@@ -280,6 +280,20 @@ async function handleFetch(req, env, ctx) {
       } });
     }
 
+    // [v1.46] 通用非规范 host 301：除 hub.piccalc.com 外的任何主机（workers.dev
+    // 预览域、旧域、误绑域）上的页面请求一律 301 到规范主机。只收 GET/HEAD；
+    // /api/* 除外（便于预览调试）；开关语义沿用 ipck-handler 0c：PUBLIC_MODE=false
+    // 或 CANON_REDIRECT=false 时关闭（仅调试用，默认开启）。
+    if (u.hostname !== 'hub.piccalc.com' && (req.method === 'GET' || req.method === 'HEAD')
+        && !p.startsWith('/api/')
+        && String((env && env.PUBLIC_MODE) || '').toLowerCase() !== 'false'
+        && String((env && env.CANON_REDIRECT) || '').toLowerCase() !== 'false') {
+      return new Response('', { status: 301, headers: {
+        'Location': 'https://hub.piccalc.com' + p.replace(/^\/+/, '/') + u.search,
+        'Cache-Control': 'public, max-age=3600',
+      } });
+    }
+
     // [v1.36] 折叠重复斜杠路径：//tools/ → /tools/。CF 边缘对 // 路径默认回 307，
     // 归一到 301 后与其它无斜杠变体口径一致；放在最前，不影响 /api、/geo 等分支。
     if (/^\/{2,}/.test(p) && (req.method === 'GET' || req.method === 'HEAD')) {
@@ -494,6 +508,7 @@ async function handleFetch(req, env, ctx) {
       const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', u.origin)));
       if (nf.status === 200) {
         const h = new Headers(nf.headers); h.set('Cache-Control', 'no-store');
+        h.set('X-Robots-Tag', 'noindex, nofollow');
         return new Response(nf.body, { status: 404, headers: h });
       }
     }
