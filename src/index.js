@@ -570,6 +570,22 @@ async function handleFetch(req, env, ctx) {
     // ---- 8 号原有接口 ----
     if (p.startsWith('/api/')) return ipck.fetch(req, env, ctx);
 
+    // [v1.53 自查 SA-P0-1] GSC 所有权验证文件：与 /version.txt 同款事故——
+    // 该分支只在 ipck-handler 里定义过，但 index.js 只把 /network/* 与 /api/*
+    // 交给 ipck，根目录 .html 请求到不了，线上实测 404。这里在 ASSETS 分支前直出。
+    // 文件名/内容可用 GSC_VERIFY_FILE / GSC_VERIFY_CONTENT 覆盖，未配置时走历史默认值。
+    // 不 301、不加 noindex（Google 复核要直接取到 200 正文）。
+    {
+      const gscFile = String((env && env.GSC_VERIFY_FILE) || 'google6474e28bb6098302.html').replace(/^\/+/, '');
+      if (gscFile && p === '/' + gscFile) {
+        const gscBody = String((env && env.GSC_VERIFY_CONTENT) || ('google-site-verification: ' + gscFile));
+        return new Response(gscBody + '\n', { status: 200, headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'no-store',
+        } });
+      }
+    }
+
     // [v1.28] 部署自检口：原先只在子 handler 里定义、index.js 不路由，线上实测 404。
     // 这里直出，数字与当前仓库一致（248 个 URL / 274 个 HTML）。
     if (p === '/version.txt') {
