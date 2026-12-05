@@ -209,94 +209,7 @@ function json(body, status = 200, extra = {}){
   }});
 }
 
-/* ---------- 全站基础脚本：语言下拉 + 同意栏，每个页面都必须注入 ---------- */
-const BASE_JS = [
-"(function(){",
-"  try {",
-"    var lang=document.getElementById('langsel');",
-"    if(lang) lang.addEventListener('change',function(){ if(this.value) location.href=this.value; });",
-"  } catch(e){}",
-"  try {",
-"    var ck=document.getElementById('cookiebar'); if(!ck) return;",
-"    function closeBar(){ if(ck && ck.parentNode) ck.parentNode.removeChild(ck); }",
-"    function grant(v){",
-"      try{ localStorage.setItem('dns-consent',v); }catch(e){}",
-"",
-"      closeBar();",
-"    }",
-"    try{ if(localStorage.getItem('dns-consent')){ closeBar(); return; } }catch(e){}",
-"    var acc=document.getElementById('caccept'), dec=document.getElementById('cdecline');",
-"    if(acc) acc.addEventListener('click',function(e){ e.preventDefault(); grant('granted'); });",
-"    if(dec) dec.addEventListener('click',function(e){ e.preventDefault(); grant('denied'); });",
-"  } catch(e){}",
-"})();"
-].join('\n');
 
-/* ---------- 首页查询脚本（仅首页注入） ---------- */
-const CLIENT_JS = [
-"var I = window.I18N, busy = false, seq = 0;",
-"var $ = function(id){ return document.getElementById(id); };",
-"function flagImg(iso, src){ if(!src) return ''; return '<img class=\"flag\" alt=\"' + iso + '\" width=\"20\" height=\"15\" src=\"' + src + '\">'; }",
-"function countryName(iso){ try { return new Intl.DisplayNames([document.documentElement.lang || 'en'], {type:'region'}).of(iso) || iso; } catch(e){ return iso; } }",
-"function statusText(kind, n, t){ if(kind==='found') return I.statusFound.replace('{n}', n); if(kind==='nodata') return I.statusNodata.replace('{type}', t || curType()); return I.statusFail; }",
-"function curType(){ var s=$('type').value; if(s==='CUSTOM'){ var c=$('custom').value.trim(); return c || 'CUSTOM'; } return s; }",
-"function typeParam(){ var s=$('type').value; if(s==='CUSTOM'){ var c=$('custom').value.trim(); if(!c) return null; return c.toUpperCase(); } return s; }",
-"function setBusy(b){ busy=b; var btn=$('go'); btn.disabled=b; btn.textContent=b?I.btnBusy:I.btn; }",
-"function badge(kind, n, t){ var cls = kind==='found'?'ok':'muted'; return '<span class=\"badge '+cls+'\">'+esc(statusText(kind,n,t))+'</span>'; }",
-"function esc(s){ var d=document.createElement('div'); d.textContent=String(s==null?'':s); return d.innerHTML; }",
-"function renderBlock(title, data){",
-"  var h='<section class=\"rblock\"><h3>'+esc(title)+'</h3>';",
-"  if(data.upstreamFailed){ h += '<div class=\"state\">'+badge('fail',0,data.type)+'</div></section>'; return h; }",
-"  var rs=data.records||[];",
-"  h += '<div class=\"state\">'+badge(rs.length?'found':'nodata', rs.length, data.type)+'</div>';",
-"  if(!rs.length){ h += '<p class=\"hint\">'+esc(I.nodataHint)+'</p>'; }",
-"  else { h += '<div class=\"reclist\">';",
-"    for(var i=0;i<rs.length;i++){ var r=rs[i];",
-"      h += '<div class=\"rec\"><div class=\"recval\">'+esc(r.value)+'</div><div class=\"recmeta\">';",
-"      h += '<span class=\"tag\">'+esc(r.type)+'</span>';",
-"      if(r.ttl) h += '<span class=\"tag\">'+esc(I.ttl)+' '+esc(r.ttl)+'</span>';",
-"      if(r.geo){ h += '<span class=\"geo\">'+flagImg(r.geo.iso,r.geo.flag)+' '+esc(countryName(r.geo.iso));",
-"        if(r.geo.org) h += ' · '+esc(r.geo.org); if(r.geo.asn) h += ' · AS'+esc(r.geo.asn); h += '</span>'; }",
-"      h += '<button class=\"copy\" data-v=\"'+esc(r.value)+'\">'+esc(I.copy)+'</button>';",
-"      h += '</div></div>'; }",
-"    h += '</div>'; }",
-"  h += '</section>'; return h; }",
-"async function run(list, titles){",
-"  if(busy) return; var name=clean($('name').value); var tp=typeParam();",
-"  if(!name || !/^(?=.{1,253}$)(?!-)[a-zA-Z0-9_-]+(?:\\.(?!-)[a-zA-Z0-9_-]+)*\\.?$/.test(name)){ $('out').innerHTML='<div class=\"err\">'+esc(I.errInvalid)+'</div>'; return; }",
-"  if(!tp){ $('out').innerHTML='<div class=\"err\">'+esc(I.errType)+'</div>'; return; }",
-"  setBusy(true); var my=++seq; $('out').innerHTML='<div class=\"loading\"><span class=\"spin\"></span>'+esc(I.btnBusy)+'</div>';",
-"  try { var all=[];",
-"    for(var i=0;i<list.length;i++){ var q=list[i];",
-"      var url='/api/dns?name='+encodeURIComponent(q.name)+'&type='+encodeURIComponent(q.type);",
-"      var d=await fetch(url).then(function(r){return r.json();}).catch(function(){return {ok:true,upstreamFailed:true};});",
-"      all.push({title:titles[i], data:d}); }",
-"    if(my!==seq) return;",
-"    var h=''; for(var j=0;j<all.length;j++){ if(all[j].data.records && all[j].data.records.length) h+=renderBlock(all[j].title,all[j].data); }",
-"    for(var k=0;k<all.length;k++){ if(!all[k].data.records || !all[k].data.records.length) h+=renderBlock(all[k].title,all[k].data); }",
-"    $('out').innerHTML=h || '<div class=\"state\"><span class=\"badge muted\">'+esc(I.statusFail)+'</span></div>';",
-"    var cs=$('out').querySelectorAll('.copy'); for(var z=0;z<cs.length;z++){ cs[z].addEventListener('click',function(ev){",
-"      var b=ev.currentTarget, v=b.getAttribute('data-v');",
-"      navigator.clipboard.writeText(v).then(function(){ b.textContent=I.copied; setTimeout(function(){b.textContent=I.copy;},1600); },function(){}); }); }",
-"  } finally { if(my===seq) setBusy(false); }",
-"}",
-"function clean(s){ var v=String(s==null?'':s).trim().toLowerCase(); while(v.charAt(v.length-1)==='.') v=v.slice(0,-1); return v; }",
-"document.addEventListener('DOMContentLoaded',function(){",
-"  $('f').addEventListener('submit',function(e){ e.preventDefault(); run([{name:$('name').value,type:curType()}],[curType()]); });",
-"  $('common').addEventListener('click',function(){ var n=$('name').value, a=[],t=[];",
-"    for(var i=0;i<I.commonTypes.length;i++){ a.push({name:n,type:I.commonTypes[i]}); t.push(I.commonTypes[i]); } run(a,t); });",
-"  $('verify').addEventListener('click',function(){ var base=clean($('name').value); if(!base) return; var a=[],t=[];",
-"    for(var i=0;i<I.verifyNames.length;i++){ var nm=I.verifyNames[i]+'.'+base; a.push({name:nm,type:'TXT'}); t.push(nm+' · TXT'); } run(a,t); });",
-"  $('type').addEventListener('change',function(){ $('custom').hidden = this.value!=='CUSTOM'; });",
-"  var nm=$('name'), cl=$('clearName');",
-"  function syncClear(){ if(cl) cl.hidden = !nm.value; }",
-"  if(cl && nm){",
-"    cl.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); nm.value=''; syncClear(); nm.focus(); });",
-"    nm.addEventListener('input',syncClear); nm.addEventListener('change',syncClear);",
-"    syncClear();",
-"  }",
-"});"
-].join('\n');
 
 /* ---------- CSS ---------- */
 const CSS = `
@@ -445,7 +358,7 @@ function nav(L, code, page, origin){
 <a class="logo" href="${esc(origin + langPath(code, 'home'))}">
 <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="#2563eb" stroke-width="2"/><ellipse cx="16" cy="16" rx="6" ry="14" stroke="#0891b2" stroke-width="1.6"/><path d="M2 16h28M5 9h22M5 23h22" stroke="#2563eb" stroke-width="1.4"/></svg>
 <span>${esc(L.h1)}</span></a>
-<select class="langsel" id="langsel" aria-label="Language" onchange="if(this.value)location.href=this.value"><option value="/dns/"${code==='en'||code==='' ? ' selected' : ''}>English</option><option value="/zh/dns/"${code==='zh-CN' ? ' selected' : ''}>简体中文</option></select>
+<select class="langsel" id="langsel" aria-label="Language"><option value="/dns/"${code==='en'||code==='' ? ' selected' : ''}>English</option><option value="/zh/dns/"${code==='zh-CN' ? ' selected' : ''}>简体中文</option></select>
 </div>
 <nav class="links"><a href="${esc(origin + langPath(code, 'home'))}">${esc(L.navHome)}</a>${links}</nav>
 </div></header>`;
@@ -466,11 +379,6 @@ function foot(L, code, origin){
 <div>${esc(L.footer)}</div><div style="margin-top:6px">© 2026 DNS Lookup · flag-icons (MIT) · DB-IP Lite (CC BY 4.0)</div></div></footer>`;
 }
 function adBlock(slot, L){ return ''; }
-function consentBar(L){
-  return `<div class="cookiebar" id="cookiebar" role="region" aria-label="${esc(L.cookieTitle)}">
-<h4>${esc(L.cookieTitle)}</h4><p>${esc(L.cookieText)}</p>
-<div class="row"><button type="button" id="caccept">${esc(L.cookieAccept)}</button><button type="button" id="cdecline">${esc(L.cookieDecline)}</button></div></div>`;
-}
 function adsScript(){ return ''; }
 
 function pageHtml(req, code, page){
@@ -520,9 +428,9 @@ ${adBlock(CONFIG.adsSlotInline, L)}
   return head(L, code, page, origin, canonicalPath, pageTitle, pageDesc)
     + '<body>' + nav(L, code, page, origin) + main + foot(L, code, origin)
     + ''
-    + '<script>window.I18N=' + JSON.stringify(clientI18N).replace(/</g,'\\u003c') + ';</script>'
-    + '<script>' + BASE_JS + '</script>'
-    + (page === 'home' ? '<script>' + CLIENT_JS + '</script>' : '')
+    + '<script type="application/json" id="dns-i18n">' + JSON.stringify(clientI18N).replace(/</g,'\\u003c') + '</script>'
+    + '<script src="/assets/js/dns-base.js"></script>'
+    + (page === 'home' ? '<script src="/assets/js/dns-client.js"></script>' : '')
     + adsScript()
     + '</body></html>';
 }

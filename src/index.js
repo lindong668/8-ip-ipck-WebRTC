@@ -369,12 +369,10 @@ async function handleCspReport(req, env) {
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 }
 
-// [v1.63] CSP 强制试点页：8 页（首页、3 工具页、1 指南 × 中英）从 Report-Only
-// 转为强制头。策略与观察期相同，只在 img-src 补 blob:——图片压缩工具预览用
-// Image.src = blob:URL（线上观察期 3 条违规全是这一项），不补会拦断预览。
-// style-src 仍放宽 'unsafe-inline'（行内 style 不打算去掉）；script-src 保持严格。
-// 非试点页不加这个头；network 页自带的 nonce CSP 不动。
-const CSP_PILOT = new Set(['/', '/tools/bmi-calculator/', '/guides/best-free-background-removers/', '/tools/base64-tool/', '/tools/image-compressor/', '/zh/tools/bmi-calculator/', '/zh/tools/base64-tool/', '/zh/tools/image-compressor/']);
+// [v1.64] 全站 CSP 强制策略：script-src 严格 'self'（行内脚本已全部外链化）；
+// img-src 补 blob:——图片压缩工具预览用 Image.src = blob:URL；
+// style-src 仍放宽 'unsafe-inline'（行内 style 不打算去掉）。
+// network 页自带 nonce 策略，wrapper 里跳过不叠加。
 const CSP_POLICY = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
   + "img-src 'self' data: https: blob:; font-src 'self' data:; connect-src 'self' https:; "
   + "frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; "
@@ -390,6 +388,15 @@ export default {
     if (!h.has('X-Content-Type-Options')) h.set('X-Content-Type-Options', 'nosniff');
     if (!h.has('Referrer-Policy')) h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     if (!h.has('X-Frame-Options')) h.set('X-Frame-Options', 'SAMEORIGIN');
+    // [v1.64] 全站 CSP 转强制：200 / 404 的 HTML 响应统一加 CSP_POLICY。
+    // 跳过：/network/（自带 nonce 头，双头取交集会丢 stun:）、/api/、
+    // 已带 CSP 头的响应、非 200/404 状态、非 text/html 内容。
+    const wp = new URL(req.url).pathname;
+    if (!h.has('Content-Security-Policy') && (res.status === 200 || res.status === 404)
+        && ctNow.startsWith('text/html')
+        && !wp.startsWith('/network/') && !wp.startsWith('/api/')) {
+      h.set('Content-Security-Policy', CSP_POLICY);
+    }
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
   },
   async scheduled(event, env, ctx) {
@@ -511,8 +518,6 @@ async function handleFetch(req, env, ctx) {
         b = b.replace(re2, '$1="/' + k + '/"');
       }
       const dnsZh = p.startsWith('/zh/');
-      // 单独 Cookie 弹窗：整段同意栏脚本失效（真标签本来已 0，这里连运行时分支一起断）
-      b = b.replace(/getElementById\(['"]cookiebar['"]\)/g, "getElementById('__hub_disabled_cookiebar__')");
       b = cleanDns(b, dnsZh);
       // [v1.25] The DNS tool is the highest-traffic entry point; give the measurement
       // data a real internal link here instead of leaving /lab/ reachable only from home.
@@ -662,13 +667,6 @@ async function handleFetch(req, env, ctx) {
         h.set('X-Robots-Tag', 'noindex, nofollow');
         return new Response(nf.body, { status: 404, headers: h });
       }
-    }
-    // [v1.63] CSP 强制试点：只在 8 个试点页的 200 HTML 响应上加强制头。
-    if (assetRes.status === 200 && CSP_PILOT.has(p)
-        && (req.method === 'GET' || req.method === 'HEAD')) {
-      const ph = new Headers(assetRes.headers);
-      ph.set('Content-Security-Policy', CSP_POLICY);
-      return new Response(assetRes.body, { status: 200, headers: ph });
     }
     return assetRes;
 }
