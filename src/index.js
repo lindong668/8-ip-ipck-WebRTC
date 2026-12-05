@@ -214,7 +214,8 @@ function seoOverride(html, path, nonce) {
   // [F07 v1.56] 有 ogImage 的页用自己的分享图，其余动态页仍用默认 /og.png。
   const ogImg = H + (seo.ogImage || '/og.png');
   // [H03 v1.61] 分享图尺寸与替代文字：8 页的图片磁盘实测均为 1200×630 PNG
-  // （4 张专属图 network-{,ip-}{en,zh}.png + 默认 /og.png），alt 用各页 title
+  // （8 张专属图 network-{,ip-,webrtc-}{en,zh}.png + dns-{en,zh}.png；默认 /og.png
+  // 已无动态页使用），alt 用各页 title
   // （与 og:title / twitter:title 同一文本，已在上方由 escHtml 转义）。
   const ogW = '1200', ogH = '630';
   const ogSizeMeta = '<meta property="og:image:width" content="' + ogW + '">\n'
@@ -229,9 +230,10 @@ function seoOverride(html, path, nonce) {
       + '<meta name="twitter:image" content="' + ogImg + '">\n' + twSizeMeta + '\n</head>');
   } else if (html.indexOf('twitter:image') < 0) {
     // dns 两页：dns-handler 模板自带 og:image（无 twitter:image），
-    // 在 og:image 后补尺寸与 alt，再补 twitter:image 及其尺寸。
-    html = html.replace(/(<meta property="og:image" content="[^"]*">)/,
-                        '$1\n' + ogSizeMeta);
+    // 把模板硬编码的 /og.png 换成专属图，再在 og:image 后补尺寸与 alt，补 twitter:image 及其尺寸。
+    // [J04 v1.63] 原先这里只补尺寸不换图，seo.js 加了 ogImage 也换不掉 dns 页的 og:image。
+    html = html.replace(/(<meta property="og:image" content=")[^"]*(">)/,
+                        '$1' + ogImg + '$2\n' + ogSizeMeta);
     html = html.replace('</head>', '<meta name="twitter:image" content="' + ogImg + '">\n'
       + twSizeMeta + '\n</head>');
   }
@@ -367,14 +369,14 @@ async function handleCspReport(req, env) {
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 }
 
-// Report-Only 试点页：只开 3 个（首页、一个工具页、一篇指南），先看这三类页面
-// 在严格策略下会报多少违规。style-src 自 v1.48 起放宽 'unsafe-inline'
-// （行内 style 本来就不打算去掉，见上）；script-src 保持严格。
-// 因为是 Report-Only，浏览器只上报、不拦截，页面功能不受影响。
+// [v1.63] CSP 强制试点页：8 页（首页、3 工具页、1 指南 × 中英）从 Report-Only
+// 转为强制头。策略与观察期相同，只在 img-src 补 blob:——图片压缩工具预览用
+// Image.src = blob:URL（线上观察期 3 条违规全是这一项），不补会拦断预览。
+// style-src 仍放宽 'unsafe-inline'（行内 style 不打算去掉）；script-src 保持严格。
 // 非试点页不加这个头；network 页自带的 nonce CSP 不动。
-const CSP_RO_PILOT = new Set(['/', '/tools/bmi-calculator/', '/guides/best-free-background-removers/', '/tools/base64-tool/', '/tools/image-compressor/', '/zh/tools/bmi-calculator/', '/zh/tools/base64-tool/', '/zh/tools/image-compressor/']);
-const CSP_RO_POLICY = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
-  + "img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; "
+const CSP_PILOT = new Set(['/', '/tools/bmi-calculator/', '/guides/best-free-background-removers/', '/tools/base64-tool/', '/tools/image-compressor/', '/zh/tools/bmi-calculator/', '/zh/tools/base64-tool/', '/zh/tools/image-compressor/']);
+const CSP_POLICY = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+  + "img-src 'self' data: https: blob:; font-src 'self' data:; connect-src 'self' https:; "
   + "frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; "
   + "report-uri /api/csp-report";
 
@@ -661,11 +663,11 @@ async function handleFetch(req, env, ctx) {
         return new Response(nf.body, { status: 404, headers: h });
       }
     }
-    // [v1.47] CSP Report-Only 试点：只在 3 个试点页的 200 HTML 响应上加头。
-    if (assetRes.status === 200 && CSP_RO_PILOT.has(p)
+    // [v1.63] CSP 强制试点：只在 8 个试点页的 200 HTML 响应上加强制头。
+    if (assetRes.status === 200 && CSP_PILOT.has(p)
         && (req.method === 'GET' || req.method === 'HEAD')) {
       const ph = new Headers(assetRes.headers);
-      ph.set('Content-Security-Policy-Report-Only', CSP_RO_POLICY);
+      ph.set('Content-Security-Policy', CSP_POLICY);
       return new Response(assetRes.body, { status: 200, headers: ph });
     }
     return assetRes;

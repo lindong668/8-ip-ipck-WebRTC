@@ -86,7 +86,7 @@
 <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>任务</th><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>页面</th><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>边界</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>校验一段数据</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>JSON 格式化</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>只解析，不修类型</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>为 HTML 转义</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>HTML 实体</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>不是净化器</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>比较两版文稿</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>文本对比</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>仅按行</td></tr></tbody></table></div>
 <p style="margin:12px 0 0">对不可信输入，格式化是错的工具：它会把本该先转义的内容排得整整齐齐。想看清引擎到底做了什么，用测试类页面。</p>
 </section>
-<h2 id="how-to-choose">怎么在这一类里挑</h2>
+
 <p>文本工具切分的是编码，不是看上去的样子。同一串字在 UTF-8 与 UTF-16 下字节不同，&amp;amp; 这类实体也只有解码之后才算一个字符，看着一样不等于字节一样。</p><h2 id="limits">这类工具的共同边界</h2>
 <p>最容易出错的是转义：属性里的引号、被模板字符串吞掉的反斜杠、作用在错误片段上的正则标志，都会悄悄改掉输出。这些页都在本地跑，要进生产代码请用目标解析器再验一遍。</p><h2 id="where-next">接下来去哪</h2>
 <p>字符串在手边就直接开工具。文本指南讲的是编码与转义——大多数悄悄出错都从这里开始，完整清单在索引里。</p></main>

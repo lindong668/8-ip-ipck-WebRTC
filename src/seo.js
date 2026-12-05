@@ -5,13 +5,15 @@ export const DYNAMIC_SEO = {
     "title": "DNS Lookup: A, AAAA, MX, TXT and CNAME | Doviren",
     "desc": "Free DNS lookup for any domain. Check A, AAAA, MX, TXT, CNAME and NS records, see the answering IPs, TTL and country, and read the raw result.",
     "name": "DNS Lookup",
-    "lang": "en"
+    "lang": "en",
+    "ogImage": "/shots/og/dns-en.png"
   },
   "/zh/dns/": {
     "title": "DNS 记录查询 — A、AAAA、MX、TXT、CNAME | Doviren",
     "desc": "免费查询任意域名的 DNS 记录：A、AAAA、MX、TXT、CNAME、NS，列出应答 IP、TTL 与归属地，并给出原始结果，方便自己复核一次。",
     "name": "DNS 记录查询",
-    "lang": "zh-CN"
+    "lang": "zh-CN",
+    "ogImage": "/shots/og/dns-zh.png"
   },
   "/network/": {
     "title": "IP Lookup — Public IP, Attribution & WebRTC | Doviren",
@@ -31,7 +33,8 @@ export const DYNAMIC_SEO = {
     "title": "WebRTC Leak Test — Check IP Exposure | Doviren",
     "desc": "Run a WebRTC leak test to see which ICE candidate addresses your browser exposes. Explains host, srflx, relay and mDNS .local results; no data is stored.",
     "name": "WebRTC Leak Test",
-    "lang": "en"
+    "lang": "en",
+    "ogImage": "/shots/og/webrtc-en.png"
   },
   "/zh/network/": {
     "title": "IP 查询 — 公网 IP、归属与 WebRTC | Doviren",
@@ -51,7 +54,8 @@ export const DYNAMIC_SEO = {
     "title": "WebRTC 泄露检测 — 检查暴露的 IP | Doviren",
     "desc": "检测浏览器通过 WebRTC 暴露了哪些 ICE 候选地址，讲清 host、srflx、relay 与 mDNS .local 的区别，以及为什么有时无法判定；检测不留存数据。",
     "name": "WebRTC 泄露检测",
-    "lang": "zh-CN"
+    "lang": "zh-CN",
+    "ogImage": "/shots/og/webrtc-zh.png"
   }
 };
 

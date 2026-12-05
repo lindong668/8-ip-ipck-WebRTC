@@ -174,12 +174,18 @@
     d.setAttribute('role','dialog'); d.setAttribute('aria-label',T.al);
     d.innerHTML =
       '<div class="ck-in">' +
-      '<p class="ck-t">'+T.t+' <a href="'+dir+'/pages/privacy">'+T.p+'</a></p>' +
+      '<p class="ck-t">'+T.t+' <a href="'+dir+'/privacy/">'+T.p+'</a></p>' +
       '<div class="ck-b">' +
-      '<button class="btn ghost" onclick="utilixoConsent(\'denied\')">'+T.d+'</button>' +
-      '<button class="btn" onclick="utilixoConsent(\'granted\')">'+T.a+'</button>' +
+      '<button class="btn ghost" type="button" data-consent="denied">'+T.d+'</button>' +
+      '<button class="btn" type="button" data-consent="granted">'+T.a+'</button>' +
       '</div></div>';
     document.body.appendChild(d);
+    /* [v1.63] 同意按钮改 addEventListener：强制 CSP 下 script-src 'self'
+       会拦截运行时注入的 onclick="..." 行内属性，data-consent + 绑定才生效。 */
+    var ckBtns = d.querySelectorAll('[data-consent]');
+    for (var i = 0; i < ckBtns.length; i++) {
+      ckBtns[i].addEventListener('click', function(){ window.utilixoConsent(this.getAttribute('data-consent')); });
+    }
     /* 页脚加入「Cookie 设置」，便于随时撤回同意 */
     var fl=document.querySelector('.ftr-links');
     if(fl && !document.getElementById('ckOpen')){

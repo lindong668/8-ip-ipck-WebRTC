@@ -86,7 +86,7 @@
 <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>产出</th><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>页面</th><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>使用之前</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>一个口令</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>密码生成器</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>看熵值那一行</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>稳定标识</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>UUID 生成器</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>v4 无序</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>可扫描图片</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>二维码生成器</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>印出后不能改</td></tr></tbody></table></div>
 <p style="margin:12px 0 0">随机类工具适合低风险抽取与一次性标识；若以后要复现，立刻导出结果——页面不保留历史。</p>
 </section>
-<h2 id="how-to-choose">怎么在这一类里挑</h2>
+
 <p>生成类工具产出的是原本没有的值，关键看随机源：密码和 UUID 用浏览器加密接口，带种子的工具则故意让同一输入得到同一输出，这是设计而不是故障。</p><h2 id="limits">这类工具的共同边界</h2>
 <p>用之前先核对字符集、长度和条数上限。排除易混字符、悄悄截断长列表，都会改变你真正拿到的东西。生成结果留在浏览器里、不记日志，需要留痕就把参数一起复制走。</p><h2 id="where-next">接下来去哪</h2>
 <p>先想清楚要什么输出，再回头核对字符集和范围。生成工具指南讲随机源与可复现性，56 个工具都在索引里。</p></main>

@@ -277,7 +277,7 @@ export function renderPage(opts) {
   if (isLegal) {
     panels = legalHtml(lang, structure, opts);
   } else {
-    if (showIp) panels += '<section class="ipck-panel"><h2>' + esc(t(lang.code, 'ov.sectionIp')) + '</h2><div id="ipck-ip">' + blocks.ipHtml + '</div></section>';
+    if (showIp) panels += '<section class="ipck-panel"><h2>' + esc(t(lang.code, structure.key === 'overview' ? 'ov.sectionOverview' : 'ov.sectionIp')) + '</h2><div id="ipck-ip">' + blocks.ipHtml + '</div></section>';
     if (structure.key === 'overview') {
       panels += overviewCards(lang);
     } else if (structure.key === 'rtc') {
