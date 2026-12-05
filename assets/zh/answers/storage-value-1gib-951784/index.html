@@ -40,16 +40,22 @@ table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtabl
 <h1>GiB 转 GB（1GiB），结果是多少？</h1>
 <div class="lab-answer"><strong>1.0737 GB</strong>——1 GiB = 1073741824 字节。</div>
 <h2>答案</h2>
-<p>GiB 和 GB 不是同一个单位。1 GiB 是 2³⁰ 字节，1 GB（十进制）是 10⁹ 字节，两者相除得 1.0737，所以 1 GiB 等于 1.0737 GB。</p>
+<p>GiB 和 GB 不是同一个单位。1 GiB 是 2³⁰ 字节，1 GB（十进制）是 10⁹ 字节，两者相除得 1.0737，所以 1 GiB 等于 1.0737 GB。反过来，1 GB 等于 0.9313 GiB（1 ÷ 1.073741824 = 0.9313226），所以 500 GB 的文件在系统里大约是 465.66 GiB。这也是为什么标着 1 TB 的硬盘在电脑上只显示约 931 GiB。</p>
 <h2>怎么算出来的</h2>
-<p>1 GiB = 2³⁰ = 1073741824 字节。1 GB = 10⁹ = 1000000000 字节。1073741824 ÷ 1000000000 = 1.073741824，约等于 1.0737 GB。</p>
+<p>1 GiB = 2³⁰ = 1073741824 字节。1 GB = 10⁹ = 1000000000 字节。1073741824 ÷ 1000000000 = 1.073741824，约等于 1.0737 GB。验算一下：1.0737 × 1000000000 = 1073700000，和 1073741824 差 41824，这是四舍五入到 1.0737 丢掉的小数；用完整系数 1.073741824 算，分毫不差。</p>
 <h2>相近参数的计算结果 · 0.966 至 1.181</h2>
 <p>下表 3 行的范围是 0.966 至 1.181 GB（十进制）。</p>
 <div class="matrix-wrap"><table class="matrixtable"><caption>GiB 转 GB（1GiB）</caption>
 <thead><tr><th>输入</th><th>结果</th><th>单位</th></tr></thead>
 <tbody><tr><th scope="row">0.9 GiB</th><td data-label="结果">0.966</td><td data-label="单位">GB（十进制）</td></tr><tr><th scope="row">1 GiB</th><td data-label="结果">1.074</td><td data-label="单位">GB（十进制）</td></tr><tr><th scope="row">1.1 GiB</th><td data-label="结果">1.181</td><td data-label="单位">GB（十进制）</td></tr></tbody></table></div>
 <h2>这个结果什么时候成立、什么时候不成立</h2>
-<p>这是十进制换算，也就是硬盘盒子上印的那种口径。操作系统通常报二进制单位，所以同一块盘在系统里显示的 GiB 数字比 GB 小——这是单位不同，不是空间少了。换算系数是定义定死的：1 GiB 永远是 2³⁰ 字节，1 GB 永远是 10⁹ 字节，1.073741824 这个系数不会变。</p>
+<p>这是十进制换算，也就是硬盘盒子上印的那种口径。操作系统通常报二进制单位，所以同一块盘在系统里显示的 GiB 数字比 GB 小——这是单位不同，不是空间少了。换算系数是定义定死的：1 GiB 永远是 2³⁰ 字节，1 GB 永远是 10⁹ 字节，1.073741824 这个系数不会变。也别拿它去换算比特：1 吉比比特（Gibibit）是另一个单位，1 GiB 等于 8 Gibibit，比特和字节混用是最常见的换算错误。</p>
+<h2>常见硬盘标称容量在系统里显示多大</h2>
+<p>硬盘盒子上印的是十进制 GB，操作系统报的是二进制 GiB，所以同一块盘在系统里显示的数字总要小一圈：</p>
+<div class="matrix-wrap"><table class="matrixtable"><caption>标称容量换算成 GiB</caption>
+<thead><tr><th>标称容量</th><th>系统里显示</th></tr></thead>
+<tbody><tr><th scope="row">256 GB</th><td data-label="系统里显示">238.42 GiB</td></tr><tr><th scope="row">512 GB</th><td data-label="系统里显示">476.84 GiB</td></tr><tr><th scope="row">1 TB（1000 GB）</th><td data-label="系统里显示">931.32 GiB</td></tr><tr><th scope="row">2 TB（2000 GB）</th><td data-label="系统里显示">1862.65 GiB</td></tr></tbody></table></div>
+<p>1 TB 的盘“少了”约 68.68 GiB（1000 − 931.32），不是硬盘缩水，也不是坏道，只是单位换算。容量越大，这个差值越大：2 TB 的盘差约 137.35 GiB。买硬盘时按这个比例先算一下，256 GB 的固态硬盘实际可用约 238 GiB，装系统和软件之前先留出余量。</p>
 <h2>相关页面</h2>
 <p><a href="/zh/tools/data-storage-converter/">数据存储换算</a> · <a href="/zh/answers/unit-km-value-1km-5f34d3/">公里转英里（1公里）</a> · <a href="/zh/answers/temp-value-32-f-862ae9/">华氏转摄氏（32华氏度）</a></p>
 </main>

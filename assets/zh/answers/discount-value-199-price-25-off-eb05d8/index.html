@@ -40,9 +40,9 @@ table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtabl
 <h1>折扣价（199元原价、25%折扣），结果是多少？</h1>
 <div class="lab-answer"><strong>折后 149.25 元</strong>——省了 49.75 元。</div>
 <h2>答案</h2>
-<p>打 25% 折扣就是去掉原价的四分之一。原价 199 元，四分之一是 49.75 元，应付 199 − 49.75 = 149.25 元，也就是原价的 75%。</p>
+<p>打 25% 折扣就是去掉原价的四分之一。原价 199 元，四分之一是 49.75 元，应付 199 − 49.75 = 149.25 元，也就是原价的 75%。反过来算也一样：149.25 ÷ 199 = 0.75，正好是打完折剩下的 75%。省下的钱和应付的钱加起来正好是原价 199 元，算完可以拿这个验算一下。</p>
 <h2>怎么算出来的</h2>
-<p>折扣金额 = 199 × 25% = 199 × 0.25 = 49.75 元。应付 = 199 − 49.75 = 149.25 元。一步算：199 × (1 − 0.25) = 199 × 0.75 = 149.25 元。</p>
+<p>折扣金额 = 199 × 25% = 199 × 0.25 = 49.75 元。应付 = 199 − 49.75 = 149.25 元。一步算：199 × (1 − 0.25) = 199 × 0.75 = 149.25 元。也可以先算折后比例：1 − 0.25 = 0.75，再用 199 × 0.75 直接得 149.25 元，少算一步。</p>
 <h2>相近参数的计算结果 · 134.25 至 163.50</h2>
 <p>下表 5 行的范围是折后 134.25 至 163.50 元。</p>
 <div class="matrix-wrap"><table class="matrixtable"><caption>折扣价（199元原价、25%折扣）</caption>
@@ -50,6 +50,12 @@ table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtabl
 <tbody><tr><th scope="row">179元原价 · 25%折扣</th><td data-label="结果">134.25</td><td data-label="单位">元（折后）</td></tr><tr><th scope="row">199元原价 · 25%折扣</th><td data-label="结果">149.25</td><td data-label="单位">元（折后）</td></tr><tr><th scope="row">218元原价 · 25%折扣</th><td data-label="结果">163.50</td><td data-label="单位">元（折后）</td></tr><tr><th scope="row">199元原价 · 22%折扣</th><td data-label="结果">155.22</td><td data-label="单位">元（折后）</td></tr><tr><th scope="row">199元原价 · 27%折扣</th><td data-label="结果">145.27</td><td data-label="单位">元（折后）</td></tr></tbody></table></div>
 <h2>这个结果什么时候成立、什么时候不成立</h2>
 <p>这个结果只适用于一次性的固定折扣：一个标价、没有税费、没有叠加第二重折扣。如果折后还要加税，先打折再对 149.25 元计税——对原价 199 元计税会多收钱。标价先涨再打折也不是同样的优惠：只有 199 元是打折前的真实标价，省下的 49.75 元才是真的。</p>
+<h2>199 元在不同折扣下的折后价</h2>
+<p>折扣越大，省得越多。下面是同一件 199 元的商品在几个常见折扣下的价格：</p>
+<div class="matrix-wrap"><table class="matrixtable"><caption>199 元商品的折后价</caption>
+<thead><tr><th>折扣</th><th>折后价</th><th>省下</th></tr></thead>
+<tbody><tr><th scope="row">9 折（减 10%）</th><td data-label="折后价">179.10 元</td><td data-label="省下">19.90 元</td></tr><tr><th scope="row">8 折（减 20%）</th><td data-label="折后价">159.20 元</td><td data-label="省下">39.80 元</td></tr><tr><th scope="row">7 折（减 30%）</th><td data-label="折后价">139.30 元</td><td data-label="省下">59.70 元</td></tr><tr><th scope="row">5 折（减 50%）</th><td data-label="折后价">99.50 元</td><td data-label="省下">99.50 元</td></tr></tbody></table></div>
+<p>打 5 折时折后价和省下的钱正好一样，都是 99.50 元。折扣率每提高 10 个百分点，199 元的商品就多省 19.90 元（199 × 10% = 19.90）。如果一件 199 元的商品先打 8 折再打 9 折，不是打 7 折：199 × 0.8 × 0.9 = 143.28 元，相当于打了约 7.2 折。</p>
 <h2>相关页面</h2>
 <p><a href="/zh/tools/discount-calculator/">折扣计算器</a> · <a href="/zh/answers/loan-value-10000-principal-5-5-apr-36months-e42f74/">贷款月供（10000元本金、5.5%年利率、36个月）</a> · <a href="/zh/answers/tip-value-86-4-bill-18-3people-50f2fe/">小费分摊（86.4元账单、18%小费、3人）</a></p>
 </main>

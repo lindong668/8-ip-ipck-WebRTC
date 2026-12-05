@@ -49,7 +49,14 @@ table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtabl
 <thead><tr><th>输入</th><th>结果</th><th>单位</th></tr></thead>
 <tbody><tr><th scope="row">9000元本金 · 5.5%年利率 · 36个月</th><td data-label="结果">271.76</td><td data-label="单位">元/月</td></tr><tr><th scope="row">10000元本金 · 5.5%年利率 · 36个月</th><td data-label="结果">301.96</td><td data-label="单位">元/月</td></tr><tr><th scope="row">11000元本金 · 5.5%年利率 · 36个月</th><td data-label="结果">332.15</td><td data-label="单位">元/月</td></tr><tr><th scope="row">10000元本金 · 4.95%年利率 · 36个月</th><td data-label="结果">299.48</td><td data-label="单位">元/月</td></tr><tr><th scope="row">10000元本金 · 6.05%年利率 · 36个月</th><td data-label="结果">304.45</td><td data-label="单位">元/月</td></tr></tbody></table></div>
 <h2>这个结果什么时候成立、什么时候不成立</h2>
-<p>这个结果默认年利率 5.5% 不变、36 期等额还款、没有手续费、没有逾期，利息按剩余本金按月计收。利率会变、贷款里加了手续费、或者有过逾期，月供和总额都会变。提前还款通常能省总利息，因为利息是按还剩下的本金算的。比较两家贷款时，先确认报的年利率里包不包含手续费。</p>
+<p>这个结果默认年利率 5.5% 不变、36 期等额还款、没有手续费、没有逾期，利息按剩余本金按月计收。利率会变、贷款里加了手续费、或者有过逾期，月供和总额都会变。提前还款通常能省总利息，因为利息是按还剩下的本金算的。期限越短，月供越高、总利息越少，这是二选一的权衡。比较两家贷款时，先确认报的年利率里包不包含手续费。</p>
+<h2>换个期限，月供和总利息怎么变</h2>
+<p>还是借 10000 元、年利率 5.5% 不变，只改还款期限：</p>
+<div class="matrix-wrap"><table class="matrixtable"><caption>10000 元、5.5% 年利率、不同期限</caption>
+<thead><tr><th>期限</th><th>月供</th><th>总还款</th><th>总利息</th></tr></thead>
+<tbody><tr><th scope="row">24 个月</th><td data-label="月供">440.96 元</td><td data-label="总还款">10582.96 元</td><td data-label="总利息">582.96 元</td></tr><tr><th scope="row">36 个月</th><td data-label="月供">301.96 元</td><td data-label="总还款">10870.52 元</td><td data-label="总利息">870.52 元</td></tr><tr><th scope="row">48 个月</th><td data-label="月供">232.56 元</td><td data-label="总还款">11163.11 元</td><td data-label="总利息">1163.11 元</td></tr></tbody></table></div>
+<p>期限从 36 个月缩到 24 个月，月供多了 139.00 元（440.96 − 301.96），总利息少了 287.56 元（870.52 − 582.96）。拉长到 48 个月，月供少了 69.40 元，总利息多了 292.59 元。月供越低，总利息越高，这就是期限的代价。</p>
+<p>第一个月的 301.96 元里，利息是 45.83 元（10000 × 5.5% ÷ 12），本金是 256.13 元，还完第一个月还剩 9743.87 元本金。往后每个月利息按剩下的本金算，越来越少，本金部分越来越多——这就是等额本息每期还的钱一样、结构却一直在变的原因。</p>
 <h2>相关页面</h2>
 <p><a href="/zh/tools/loan-calculator/">贷款计算器</a> · <a href="/zh/answers/discount-value-199-price-25-off-eb05d8/">折扣价（199元原价、25%折扣）</a> · <a href="/zh/answers/tip-value-86-4-bill-18-3people-50f2fe/">小费分摊（86.4元账单、18%小费、3人）</a></p>
 </main>

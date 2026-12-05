@@ -40,7 +40,7 @@ table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtabl
 <h1>小费分摊（86.4元账单、18%小费、3人），结果是多少？</h1>
 <div class="lab-answer"><strong>每人 33.98 元</strong>——总共 101.95 元，其中小费 15.55 元（每人小费 5.18 元）。</div>
 <h2>答案</h2>
-<p>86.4 元账单加 18% 小费，小费 15.55 元，总共 101.95 元。3 人平摊，每人付 33.98 元：5.18 元是小费，28.80 元是账单分摊，别混淆。</p>
+<p>86.4 元账单加 18% 小费，小费 15.55 元，总共 101.95 元。3 人平摊，每人付 33.98 元：5.18 元是小费，28.80 元是账单分摊，别混淆。反过来验算：33.98 × 3 = 101.94 元，比总额 101.95 元少 0.01 元——这是每人取整到分造成的，不是算错。</p>
 <h2>怎么算出来的</h2>
 <p>小费 = 86.4 × 18% = 86.4 × 0.18 = 15.552，约等于 15.55 元。总共 = 86.4 + 15.55 = 101.95 元。每人应付 = 101.95 ÷ 3 = 33.9833，约等于 33.98 元。每人小费 = 15.55 ÷ 3 = 5.1833，约等于 5.18 元。</p>
 <h2>相近参数的计算结果 · 4.61 至 5.70</h2>
@@ -50,6 +50,12 @@ table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtabl
 <tbody><tr><th scope="row">77.76元账单 · 18%小费 · 3人</th><td data-label="结果">4.67</td><td data-label="单位">元/人</td></tr><tr><th scope="row">86.4元账单 · 18%小费 · 3人</th><td data-label="结果">5.18</td><td data-label="单位">元/人</td></tr><tr><th scope="row">95.04元账单 · 18%小费 · 3人</th><td data-label="结果">5.70</td><td data-label="单位">元/人</td></tr><tr><th scope="row">86.4元账单 · 16%小费 · 3人</th><td data-label="结果">4.61</td><td data-label="单位">元/人</td></tr><tr><th scope="row">86.4元账单 · 19%小费 · 3人</th><td data-label="结果">5.47</td><td data-label="单位">元/人</td></tr></tbody></table></div>
 <h2>这个结果什么时候成立、什么时候不成立</h2>
 <p>这个结果默认小费按税前账单的 18% 一次性计算、3 人平摊，每人付得一样多。如果小费按税后账单算，或者有人点的东西明显比别人多，就该按各人点的东西分。分位取整也要注意：每人的钱都取整到分，3 份取整后的数加起来可能比取整后的总额多或少 1 分钱——这是四舍五入造成的，不是算错了。</p>
+<h2>86.4 元账单在不同小费比例下每人付多少</h2>
+<p>小费比例不同，每人付的钱也跟着变。还是 86.4 元账单、3 个人：</p>
+<div class="matrix-wrap"><table class="matrixtable"><caption>86.4 元账单、3 人、不同小费比例</caption>
+<thead><tr><th>小费比例</th><th>小费合计</th><th>每人小费</th><th>每人应付</th></tr></thead>
+<tbody><tr><th scope="row">10%</th><td data-label="小费合计">8.64 元</td><td data-label="每人小费">2.88 元</td><td data-label="每人应付">31.68 元</td></tr><tr><th scope="row">15%</th><td data-label="小费合计">12.96 元</td><td data-label="每人小费">4.32 元</td><td data-label="每人应付">33.12 元</td></tr><tr><th scope="row">18%</th><td data-label="小费合计">15.55 元</td><td data-label="每人小费">5.18 元</td><td data-label="每人应付">33.98 元</td></tr><tr><th scope="row">20%</th><td data-label="小费合计">17.28 元</td><td data-label="每人小费">5.76 元</td><td data-label="每人应付">34.56 元</td></tr></tbody></table></div>
+<p>小费比例从 10% 提到 20%，每人应付从 31.68 元涨到 34.56 元，只差 2.88 元；但小费本身翻了一倍（2.88 元到 5.76 元）。比例每提高 1 个百分点，小费合计多 0.86 元（86.4 × 1% = 0.864），每人多付约 0.29 元。</p>
 <h2>相关页面</h2>
 <p><a href="/zh/tools/tip-calculator/">小费计算器</a> · <a href="/zh/answers/loan-value-10000-principal-5-5-apr-36months-e42f74/">贷款月供（10000元本金、5.5%年利率、36个月）</a> · <a href="/zh/answers/discount-value-199-price-25-off-eb05d8/">折扣价（199元原价、25%折扣）</a></p>
 </main>
