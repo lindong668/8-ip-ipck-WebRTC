@@ -29,6 +29,9 @@
 <meta content="XML indentation is a debugging tool: nesting that is invisible in one long line becomes obvious the moment attributes and child elements line up." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/text-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="XML formatter — indent and validate | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"XML Formatter","url":"https://hub.piccalc.com/tools/xml-formatter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"XML indentation is a debugging tool: nesting that is invisible in one long line becomes obvious the moment attributes and child elements line up.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"XML Formatter","item":"https://hub.piccalc.com/tools/xml-formatter/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="XML formatter — indent and validate | Doviren">
 <meta name="twitter:description" content="XML indentation is a debugging tool: nesting that is invisible in one long line becomes obvious the moment attributes and child elements line up.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/text-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -69,7 +74,7 @@
 
 <p>Pretty-print XML markup and check whether it is well-formed. Paste markup and press Format to check whether it is well-formed.</p></div>
 <div class="panel"><div class="fld"><label for="xIn">XML</label><textarea id="xIn" style="min-height:150px">&lt;root&gt;&lt;item id="1"&gt;First&lt;/item&gt;&lt;item id="2"&gt;Second&lt;/item&gt;&lt;/root&gt;</textarea></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="xRun()">Format</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('xOut').value,this)">Copy</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="0">Format</button><button class="btn-o ux-copy" data-h01="1" data-target="xOut">Copy</button></div>
 <div id="xMsg"></div>
 <div class="fld" style="margin-top:12px"><label>Formatted</label><textarea id="xOut" readonly="" style="min-height:150px"></textarea></div>
 </div>
@@ -110,41 +115,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function xRun(){
-  var v=document.getElementById('xIn').value.trim();
-  var msg=document.getElementById('xMsg');
-  if(!v){msg.innerHTML='<div class="err-t">Paste some XML first.</div>';return;}
-  try{
-    if(typeof DOMParser==='undefined')throw new Error('DOMParser unavailable');
-    var doc=new DOMParser().parseFromString(v,'application/xml');
-    var err=doc.getElementsByTagName('parsererror');
-    if(err.length){throw new Error(err[0].textContent.split('\n')[0]);}
-    var lines=v.replace(/>\s*</g,'>\n<').split('\n');
-    var out=[],depth=0;
-    lines.forEach(function(raw){
-      var l=raw.trim();if(!l)return;
-      var selfClosing=/^<\?|^<\/|^<[^>]+\/>/.test(l);
-      var closing=/^<\//.test(l);
-      if(closing)depth=Math.max(0,depth-1);
-      out.push('  '.repeat(depth)+l);
-      if(!selfClosing&&!closing&&!/^<\?/.test(l))depth++;
-    });
-    document.getElementById('xOut').value=out.join('\n');
-    msg.innerHTML='<div class="ok-t">Well-formed XML — formatted.</div>';
-  }catch(e){
-    msg.innerHTML='<div class="err-t">Not well-formed: '+e.message+'</div>';
-  }
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('xRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('xRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    /* 首屏不预跑：空输入只会显示报错/假结果，等用户输入后由按钮触发 */
-  }catch(e){console.warn(e);}
-});
-</script>
+<script src="/assets/js/tools/xml-formatter.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

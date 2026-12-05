@@ -29,6 +29,9 @@
 <meta content="睡眠周期建议默认 90 分钟一轮，这是个好用的排期近似，却不是对真实睡眠的准确描述。每轮按 90 分钟计，先从目标起床时间扣除入睡所需分钟，再往前铺若干轮。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/health-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="睡眠周期计算器 — 按 90 分钟周期 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"睡眠周期计算器","url":"https://hub.piccalc.com/zh/tools/sleep-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"睡眠周期建议默认 90 分钟一轮，这是个好用的排期近似，却不是对真实睡眠的准确描述。每轮按 90 分钟计，先从目标起床时间扣除入睡所需分钟，再往前铺若干轮。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"健康与生活","item":"https://hub.piccalc.com/zh/tools/category/health/"},{"@type":"ListItem","position":3,"name":"睡眠周期计算器","item":"https://hub.piccalc.com/zh/tools/sleep-calculator/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="睡眠周期计算器 — 按 90 分钟周期 | Doviren">
 <meta name="twitter:description" content="睡眠周期建议默认 90 分钟一轮，这是个好用的排期近似，却不是对真实睡眠的准确描述。每轮按 90 分钟计，先从目标起床时间扣除入睡所需分钟，再往前铺若干轮。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/health-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -70,12 +75,12 @@
 <p class="notice">这页只做算术，不构成医疗或健康建议；结果旁边的适用边界请一并读。 <a href="/zh/disclaimer/">免责声明</a>。</p>
 
 <p>按 90 分钟周期推算最佳入睡与起床时间。填好字段后点页面按钮即可看到结果。</p></div>
-<div class="panel"><div class="fld"><label>模式</label><select id="slM" onchange="slM()">
+<div class="panel"><div class="fld"><label>模式</label><select id="slM" data-h01="0">
 <option value="w">我想在…起床</option><option value="b">我想在…入睡</option></select></div>
 <div class="fld"><label for="slT" id="slL">起床时间</label><input id="slT" type="time" value="07:00"/></div>
 <div class="row"><div class="fld"><label for="slFall">入睡所需分钟</label><input id="slFall" type="number" value="15"/></div>
 <div class="fld"><label for="slCyc">睡眠周期数（×90 分钟）</label><input id="slCyc" type="number" value="5"/></div></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="slRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('slMain').textContent,this)">复制</button></div><div class="out" style="margin-top:12px"><div class="out-val" id="slMain">—</div><div class="out-sub" id="slSub"></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">计算</button><button class="btn ux-copy" data-h01="2" data-target="slMain">复制</button></div><div class="out" style="margin-top:12px"><div class="out-val" id="slMain">—</div><div class="out-sub" id="slSub"></div></div>
 <div class="panel" style="margin-top:12px"><div class="panel-t">选项</div><div id="slList"></div></div>
 <p class="note">一个睡眠周期平均约 90 分钟。在周期结束时醒来，通常比在周期中途醒来更轻松。</p></div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
@@ -156,62 +161,7 @@
 <p class="zh-param-tail">5 个周期是 7.5 小时，6 个周期是 9 小时，两者相差正好 90 分钟；把起床时间从 07:00 改到 07:30，所有推荐入睡点同步后移 30 分钟，周期数不变。入睡准备时间本页按 0 分钟处理，若你实际需要 15 分钟才能睡着，应把推荐时间再往前挪 15 分钟，工具不会替你加这段缓冲。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function slM(){
-  var w=document.getElementById('slM').value==='w';
-  document.getElementById('slL').textContent=w?'起床时间':'就寝时间';
-  slRun();
-}
-function slFmt(d){
-  var h=d.getHours(),m=d.getMinutes();
-  var ap=h>=12?'PM':'AM';
-  var h12=h%12;if(h12===0)h12=12;
-  return h12+':'+(m<10?'0':'')+m+' '+ap;
-}
-function slRun(){
-  var v=document.getElementById('slT').value;
-  if(!v){document.getElementById('slMain').textContent='—';return;}
-  var p=v.split(':');
-  var base=new Date();base.setHours(parseInt(p[0],10),parseInt(p[1],10),0,0);
-  var fall=parseFloat(document.getElementById('slFall').value)||0;
-  var cyc=parseFloat(document.getElementById('slCyc').value)||5;
-  var w=document.getElementById('slM').value==='w';
-  var list=[];
-  if(w){
-    /* Work bedtime back from wake time: wake - cycles*90min - fall-asleep */
-    var bed=new Date(base.getTime()-(cyc*90+fall)*60000);
-    document.getElementById('slMain').textContent='建议在 '+slFmt(bed);
-    document.getElementById('slSub').textContent=cyc+' 个周期 = '+(cyc*1.5).toFixed(1)+' 小时睡眠，另加 '+fall+' 分钟入睡时间。';
-    for(var c=3;c<=6;c++){
-      var b2=new Date(base.getTime()-(c*90+fall)*60000);
-      list.push({t:slFmt(b2),h:(c*1.5).toFixed(1)});
-    }
-  }else{
-    var wake=new Date(base.getTime()+(cyc*90+fall)*60000);
-    document.getElementById('slMain').textContent='起床时间 '+slFmt(wake);
-    document.getElementById('slSub').textContent=cyc+' 个周期 = '+(cyc*1.5).toFixed(1)+' 小时睡眠，另加 '+fall+' 分钟入睡时间。';
-    for(var c2=3;c2<=6;c2++){
-      var w2=new Date(base.getTime()+(c2*90+fall)*60000);
-      list.push({t:slFmt(w2),h:(c2*1.5).toFixed(1)});
-    }
-  }
-  var h='';
-  list.forEach(function(x){
-    h+='<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border-soft);font-size:13.5px"><b>'+x.t+'</b><span style="color:var(--muted)">'+x.h+' 小时睡眠</span></div>';
-  });
-  document.getElementById('slList').innerHTML=h;
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('slM'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('slM'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('slM'&&typeof window['slM']==='function'){window['slM']();}
-  }catch(e){console.warn(e);}
-});
-
-try{slRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/sleep-calculator.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

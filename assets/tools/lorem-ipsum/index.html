@@ -29,6 +29,9 @@
 <meta content="Generate placeholder text by paragraph, sentence or word — classic Latin or plain English. Search engines and accessibility tools both treat it as filler." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/generate-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Lorem ipsum — paragraphs, sentences, words | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lorem Ipsum Generator","url":"https://hub.piccalc.com/tools/lorem-ipsum/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Placeholder text is only useful if it behaves like real copy: varied word lengths, punctuation and paragraph breaks. Words are drawn from the classical Lorem ","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://hub.piccalc.com/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"Lorem Ipsum Generator","item":"https://hub.piccalc.com/tools/lorem-ipsum/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="Lorem ipsum — paragraphs, sentences, words | Doviren">
 <meta name="twitter:description" content="Generate placeholder text by paragraph, sentence or word — classic Latin or plain English. Search engines and accessibility tools both treat it as filler.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/generate-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -70,11 +75,11 @@
 <p>Generate placeholder text by paragraph, sentence or word — classic Latin or plain English. Choose paragraphs, sentences or words, then generate placeholder text.</p></div>
 <div class="panel"><div class="row">
 <div class="fld"><label for="loN">Amount</label><input id="loN" max="100" min="1" type="number" value="4"/></div>
-<div class="fld"><label for="loU">Unit</label><select id="loU" onchange="loRun()"><option value="p">Paragraphs</option><option value="s">Sentences</option><option value="w">Words</option></select></div>
-<div class="fld"><label for="loT">Style</label><select id="loT" onchange="loRun()"><option value="l">Classic Latin</option><option value="e">Plain English</option></select></div>
+<div class="fld"><label for="loU">Unit</label><select id="loU" data-h01="0"><option value="p">Paragraphs</option><option value="s">Sentences</option><option value="w">Words</option></select></div>
+<div class="fld"><label for="loT">Style</label><select id="loT" data-h01="1"><option value="l">Classic Latin</option><option value="e">Plain English</option></select></div>
 </div>
-<div class="fld"><label><input id="loStart" onchange="loRun()" type="checkbox"/> Start with "Lorem ipsum dolor sit amet"</label></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="loRun()">Generate</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('loOut').value,this)">Copy</button></div>
+<div class="fld"><label><input id="loStart" data-h01="2" type="checkbox"/> Start with "Lorem ipsum dolor sit amet"</label></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="3">Generate</button><button class="btn-o ux-copy" data-h01="4" data-target="loOut">Copy</button></div>
 <div class="fld" style="margin-top:12px"><label>Output</label><textarea id="loOut" readonly="" style="min-height:180px"></textarea></div>
 </div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
@@ -114,59 +119,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-var LO_L='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');
-var LO_E='the quick overview shows how layout holds together when real copy is still being written designers use filler text to judge spacing rhythm and hierarchy before final words arrive this sample keeps a natural sentence length so line breaks look realistic'.split(' ');
-function loPick(a){return a[Math.floor(Math.random()*a.length)];}
-function loRun(){
-  var n=Math.min(100,Math.max(1,parseInt(document.getElementById('loN').value,10)||1));
-  var u=document.getElementById('loU').value;
-  var t=document.getElementById('loT').value;
-  var w=t==='l'?LO_L:LO_E;
-  var out='';
-  function sentence(cnt){
-    var s=[];
-    for(var i=0;i<cnt;i++)s.push(loPick(w));
-    var str=s.join(' ');
-    return str.charAt(0).toUpperCase()+str.slice(1)+'.';
-  }
-  if(u==='w'){
-    var ws=[];
-    for(var i=0;i<n;i++)ws.push(loPick(w));
-    out=ws.join(' ');
-    out=out.charAt(0).toUpperCase()+out.slice(1)+'.';
-    if(document.getElementById('loStart').checked)out='Lorem ipsum dolor sit amet, '+out.charAt(0).toLowerCase()+out.slice(1);
-  }else if(u==='s'){
-    var ss=[];
-    for(var i2=0;i2<n;i2++)ss.push(sentence(8+Math.floor(Math.random()*10)));
-    out=ss.join(' ');
-    if(document.getElementById('loStart').checked)out='Lorem ipsum dolor sit amet, consectetur adipiscing elit. '+out;
-  }else{
-    var ps=[];
-    for(var i3=0;i3<n;i3++){
-      var cnt=3+Math.floor(Math.random()*3);
-      var ss2=[];
-      for(var j=0;j<cnt;j++)ss2.push(sentence(9+Math.floor(Math.random()*12)));
-      ps.push(ss2.join(' '));
-    }
-    out=ps.join('\n\n');
-    if(document.getElementById('loStart').checked){
-      out='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\n'+out;
-    }
-  }
-  document.getElementById('loOut').value=out;
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('loRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('loRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('loRun'&&typeof window['loRun']==='function'){window['loRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{loRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/lorem-ipsum.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

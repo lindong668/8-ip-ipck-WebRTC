@@ -16,6 +16,9 @@
 <meta property="og:description" content="Passwords, UUIDs, QR codes, placeholder copy, icons and spinners: twelve generators all leave the question of whether the output is usable to someone else.">
 <meta property="og:url" content="https://hub.piccalc.com/guides/generate/">
 <meta property="og:image" content="https://hub.piccalc.com/shots/index/en-tools-category-generate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="What happens after you click Generate | Doviren">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -25,6 +28,8 @@
 <meta name="twitter:title" content="What happens after you click Generate | Doviren">
 <meta name="twitter:description" content="Passwords, UUIDs, QR codes, placeholder copy, icons and spinners: twelve generators all leave the question of whether the output is usable to someone else.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/index/en-tools-category-generate.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="675">
 </head>
 <body>
 <div class="hubbar"><a class="brand" href="/">Doviren</a>
@@ -41,14 +46,18 @@
 <section class="essay">
 <h2>One: things for machines, and things for people</h2>
 <p><a href="/tools/password-generator/">Password Generator</a> starts at twenty characters and one string; strength comes from length and the enabled character sets, not from how tangled the result looks. No history is kept, so refresh or close the tab and it is gone — save it to a manager before copying, because there is no second chance to retrieve it. If the target site rejects symbols, exclude that class and generate again; the page cannot know another site's form rules.</p>
+<h3>UUID Generator starts at five identifiers</h3>
 <p><a href="/tools/uuid-generator/">UUID Generator</a> starts at five identifiers and suits log correlation IDs and database rows. The precise claim is that collisions are improbable, not impossible, and a UUID carries neither ordering nor business meaning — a creation-ordered, human-readable order number should not be replaced by one. Decide how a person will read it during reconciliation before choosing it for anything customer-facing.</p>
+<h3>Random Name Picker sits at the other end</h3>
 <p><a href="/tools/random-name-picker/">Random Name Picker</a> sits at the other end. Paste one name per line, spin for the default four seconds, and the winner stays in the list: draw without replacement means deleting that line yourself. Whether a blank line counts as a candidate depends only on what you pasted, and no record of previous rounds is kept. That memory is deliberately left outside the page.</p>
 </section>
 
 <section class="essay">
 <h2>Two: what was encoded, and what was printed</h2>
 <p><a href="/tools/qr-code-generator/">QR Code Generator</a> puts a link or short text into modules; raise the error-correction level and they get denser, and a sharp screen image says nothing about a small or blurry print. Proof it at the real printed size before it goes on a poster. The page validates no link and shortens no URL, so a changed campaign landing page means generating a new code — an existing one cannot be redirected.</p>
+<h3>Favicon Generator exports the sizes a tab needs in one pass</h3>
 <p><a href="/tools/favicon-generator/">Favicon Generator</a> exports the sizes a tab needs in one pass, yet a "blurry favicon" is almost always a detailed original shrunk until small lettering collapses. Simplify the artwork to a silhouette first. Confirm the Apple touch icon separately rather than trusting a cached old image in Safari.</p>
+<h3>Meta Tag Generator assembles title, description, canonical, image URL, site name and Twitter handle</h3>
 <p><a href="/tools/meta-tag-generator/">Meta Tag Generator</a> assembles title, description, canonical, image URL, site name and Twitter handle, and the usual failure is pointing canonical at a URL that does not exist yet. It emits text only: open the canonical and the social image URL yourself to confirm 200 and dimensions before pasting into head. Multilingual pages need one set per language; a single image reused across all of them is a common shortcut with a cost.</p>
 <figure class="shot"><details class="shotbox"><summary>
 <span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
@@ -58,13 +67,16 @@
 <section class="essay">
 <h2>Three: fake copy for layout, real code for browsers</h2>
 <p><a href="/tools/lorem-ipsum/">Lorem Ipsum Generator</a> starts at four units and is good for line count, leading and wrapping only. Testing Chinese line-breaking or long-word overflow with it misleads; swapping real copy back in before sign-off is the step most often skipped. It models neither real headline lengths nor numerals, so keep a separate real string with a long URL alongside it when checking responsive breakpoints.</p>
+<h3>CSS Box-Shadow Generator tunes offset, blur, spread, colour and opacity</h3>
 <p><a href="/tools/box-shadow-generator/">CSS Box-Shadow Generator</a> tunes offset, blur, spread, colour and opacity and copies the declaration. With layered shadows the first one sits on top, so reversing the order changes the card's depth, and the copied property applies to the element box rather than its text or images. Check the same values on a light and a dark background: a shadow tuned on white can nearly vanish on a dark theme.</p>
+<h3>Color Picker reads back HEX, RGB and HSL with contrast against black and white</h3>
 <p><a href="/tools/color-picker/">Color Picker</a> reads back HEX, RGB and HSL with contrast against black and white. It is a first filter, not a WCAG verdict, and it produces no full palette or colour-blindness simulation. Compare a candidate secondary colour paired with the text colour rather than admiring a swatch on its own.</p>
 </section>
 
 <section class="essay">
 <h2>Four: random is not fair, smaller is not sharper</h2>
 <p><a href="/tools/coin-flip/">Coin Flip</a> starts at ten tosses and reports the sequence and counts without balancing it to fifty-fifty; tosses are independent, so five heads do not make tails due. Teaching probability from one run of ten will not hold — use a much larger count and talk about the distribution. <a href="/tools/dice-roller/">Dice Roller</a> starts at two dice and a +0 modifier, which is a constant on the total rather than an extra die, and no highest or lowest result is dropped automatically.</p>
+<h3>Image Compressor starts at a 1600 px max width</h3>
 <p><a href="/tools/image-compressor/">Image Compressor</a> starts at a 1600 px max width with quality and output format alongside it. Lowering quality alone leaves the long edge unchanged, and a transparent PNG exported as JPEG gets a solid background without warning. For ID photos and other text-sensitive images, zoom into the corners after compressing rather than watching the byte count fall.</p>
 <figure class="shot"><details class="shotbox"><summary>
 <span class="shotzoom" aria-hidden="true"></span></summary></details></figure>

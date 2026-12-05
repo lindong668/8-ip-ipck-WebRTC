@@ -16,6 +16,9 @@
 <meta property="og:description" content="Seventeen text and code utilities: what each one changes, where a successful conversion can still be wrong, and which checks this site does not do.">
 <meta property="og:url" content="https://hub.piccalc.com/guides/text/">
 <meta property="og:image" content="https://hub.piccalc.com/shots/index/en-tools-category-text.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Text &amp; Code Tools: Formatting Is Not Validation">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -25,6 +28,8 @@
 <meta name="twitter:title" content="Text & Code Tools: Formatting Is Not Validation">
 <meta name="twitter:description" content="Seventeen text and code utilities: what each one changes, where a successful conversion can still be wrong, and which checks this site does not do.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/index/en-tools-category-text.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="675">
 </head>
 <body>
 <div class="hubbar"><a class="brand" href="/">Doviren</a>
@@ -41,14 +46,18 @@
 <section class="essay">
 <h2>One: do not trust the blob the API returned</h2>
 <p><a href="/tools/json-formatter/">JSON Formatter</a> takes a raw response, applies an indent and returns pretty text plus a syntax verdict. Valid syntax is not a valid schema, and the reported error line frequently sits one line above the trailing comma, single quote or missing bracket that caused it. Integers beyond 2^53 are rounded in JavaScript, so order IDs and snowflake IDs belong in the payload as strings.</p>
+<h3>Generating a type from that sample extends the same assumption</h3>
 <p>Generating a type from that sample extends the same assumption. <a href="/tools/json-to-typescript/">JSON to TypeScript</a> starts with a root name of Root and sees only the response you pasted: absent fields never appear, empty arrays become never[] or any[], and unions are not inferred. Check the result against a second response, especially optional fields and later-added enums; committing it unchanged freezes one response's accidental shape into a type.</p>
+<h3>JWT Decoder opens a three-part token into header and payload claims</h3>
 <p><a href="/tools/jwt-decoder/">JWT Decoder</a> opens a three-part token into header and payload claims. Debugging permissions means reading iss, aud, scope and exp together rather than just expiry — but decoding reverses Base64URL only. An unexpired exp does not make the token trustworthy; signature verification belongs on the server with the key, and the payload is plaintext, so it was never a place for secrets.</p>
 </section>
 
 <section class="essay">
 <h2>Two: notation and meaning are one careless step apart</h2>
 <p><a href="/tools/base64-tool/">Base64 Encode / Decode</a> turns text into another string and back. It is not encryption; anyone can reverse it, so passwords and tokens should not enter public config just because they look different. The result is not URL-safe either, and UTF-8 text and raw bytes are different inputs. <a href="/tools/url-encoder/">URL Encoder</a> asks for the opposite discipline: encode a whole link and ? and & become %3F and %26 and the result will not open; encode individual values, leave the separators literal, and never truncate a multi-byte Chinese sequence by hand.</p>
+<h3>Hash Generator returns MD5, SHA-1, SHA-256 and SHA-512 together</h3>
 <p><a href="/tools/html-entity/">HTML Entity Escaper</a> substitutes <, > and & and is right for embedding a snippet in an article, but it neither strips onclick-style attributes nor blocks script tags — injection defence needs a dedicated sanitizer, and quotes inside attributes need their own context-specific check. <a href="/tools/hash-generator/">Hash Generator</a> returns MD5, SHA-1, SHA-256 and SHA-512 together, fine for matching a download against a published checksum; MD5 and SHA-1 are no longer suitable for security, and equal bytes prove equality, not provenance, which is what a signature answers.</p>
+<h3>Number to Words starts at 1234 and follows English numeral conventions for amounts</h3>
 <p><a href="/tools/number-to-words/">Number to Words</a> starts at 1234 and follows English numeral conventions for amounts, not the Chinese financial uppercase set. Decimals, currency units and separators vary by institution, so the recipient's required format governs contracts and cheques, with this as a cross-check.</p>
 <figure class="shot"><details class="shotbox"><summary>
 <span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
@@ -58,14 +67,18 @@
 <section class="essay">
 <h2>Three: tidy is not correct</h2>
 <p><a href="/tools/sql-formatter/">SQL Formatter</a> lays a cramped statement into keywords, indentation and breaks, which does make JOIN order and WHERE clauses easier to read; a missing comma, wrong table name or unmatched parenthesis is still wrong afterwards, because nothing is executed or validated. <a href="/tools/xml-formatter/">XML Formatter</a> behaves the same: a misspelled tag or undeclared namespace prefix still breaks parsing however neat the tree looks. Run an explain plan on the target database, and parse the payload with the target system.</p>
+<h3>Markdown to HTML depends on dialect even more visibly</h3>
 <p><a href="/tools/markdown-to-html/">Markdown to HTML</a> depends on dialect even more visibly — task lists, footnotes and tables vary between CommonMark, GFM and framework renderers, so this HTML is not guaranteed to match production. Email clients are stricter still, often accepting only inline styles and a limited tag set; send a real test message before a campaign.</p>
+<h3>Text Case Converter moves between upper, title, camel and snake</h3>
 <p><a href="/tools/text-case-converter/">Text Case Converter</a> moves between upper, title, camel and snake without understanding word boundaries: existing camelCase identifiers, names with initials and mixed Chinese/English titles often come out wrong, and a result used as a variable name needs its leading character and stray spaces checked by hand. <a href="/tools/slug-generator/">Slug Generator</a> starts from a headline and usually romanises non-Latin text, so two different titles can collapse into one slug; check for collisions before publishing over a linked old address, and keep an old-to-new map during a migration.</p>
 </section>
 
 <section class="essay">
 <h2>Four: harder than "what differs" is "what counts as the same"</h2>
 <p><a href="/tools/word-counter/">Word Counter</a> ships a mixed Chinese/English sample and returns words, characters, sentences and reading time. Splitting on spaces versus counting Han characters can differ several-fold on the same passage, so ask which measure was requested; for an abstract with a character cap, use the character figure rather than an English word limit.</p>
+<h3>Text Diff reports by line</h3>
 <p><a href="/tools/text-diff/">Text Diff</a> reports by line, so reindenting or reordering lights up as a large change and semantics are not compared; normalise line endings and trailing whitespace before comparing configs, or layout noise buries the one real logic edit. <a href="/tools/duplicate-line-remover/">Duplicate Line Remover</a> compares whole lines literally: a trailing space, a full-width character or a case difference keeps two "identical" lines apart, and there is no fuzzy or near-duplicate URL grouping.</p>
+<h3>Regex Tester runs the browser flavour, starting from a word-boundary pattern</h3>
 <p><a href="/tools/regex-tester/">Regex Tester</a> runs the browser flavour, starting from a word-boundary pattern. Lookbehind, \b and the u flag are not supported identically in Python or other backends, so a match here does not guarantee one in production; greedy matching also swallows more than intended. Probe boundaries with a small sample, then run the same pattern in the target language.</p>
 </section>
 

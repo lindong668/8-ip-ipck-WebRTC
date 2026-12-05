@@ -29,6 +29,9 @@
 <meta content="进制转换最容易把「数值」和「写法」混为一谈。输入按选定源进制解析，再在 2～36 进制下重新表示，超过 9 的位用字母接着排；负数保留符号。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/convert-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="进制转换器 — 二、八、十六进制 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"进制转换器","url":"https://hub.piccalc.com/zh/tools/number-base-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"进制转换最容易把「数值」和「写法」混为一谈。输入按选定源进制解析，再在 2～36 进制下重新表示，超过 9 的位用字母接着排；负数保留符号。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"单位换算","item":"https://hub.piccalc.com/zh/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"进制转换器","item":"https://hub.piccalc.com/zh/tools/number-base-converter/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="进制转换器 — 二、八、十六进制 | Doviren">
 <meta name="twitter:description" content="进制转换最容易把「数值」和「写法」混为一谈。输入按选定源进制解析，再在 2～36 进制下重新表示，超过 9 的位用字母接着排；负数保留符号。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/convert-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -70,7 +75,7 @@
 <p>二进制、八进制、十进制与十六进制一站换算。填好字段后点页面按钮即可看到结果。</p></div>
 <div class="panel"><div class="row">
 <div class="fld"><label for="nbIn">数值</label><input id="nbIn" value="255"/></div>
-<div class="fld"><label for="nbFrom">源进制</label><select id="nbFrom" onchange="nbRun()">
+<div class="fld"><label for="nbFrom">源进制</label><select id="nbFrom" data-h01="0">
 <option selected="" value="10">十进制（10）</option><option value="2">二进制（2）</option>
 <option value="8">八进制（8）</option><option value="16">十六进制（16）</option></select></div>
 </div>
@@ -82,7 +87,7 @@
 <div class="res-cell"><div class="k">有符号 32 位</div><div class="v" id="nbs" style="font-family:var(--mono)">—</div></div>
 </div>
 <div id="nbMsg"></div></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="nbRun()">转换</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('nb2')||{}).innerText||'' , this)">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">转换</button><button class="btn ux-copy" data-h01="2" data-target="nb2">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">关于进制转换器</h2>
 <p style="margin:0 0 12px">进制转换最容易把「数值」和「写法」混为一谈。十六这个量写成 16、0x10、10000 都一样，而只处理整数的转换器会把小数点后面的部分悄悄丢掉。</p>
 
@@ -160,44 +165,7 @@
 <p class="zh-param-tail">255 的十六进制是 FF，256 是 100，两个相邻整数在十六进制里一位变两位，说明进制转换不是等宽映射。二进制 11111111 按 4 位分组得到 1111 1111，对应 F F；不足 4 位时左侧补零，例如 5 的二进制 101 会补成 0101 再映射成十六进制 5，不补零直接分组会错位。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function nbRun(){
-  var v=document.getElementById('nbIn').value.trim();
-  var from=parseInt(document.getElementById('nbFrom').value,10);
-  var msg=document.getElementById('nbMsg');
-  if(!v){['nb2','nb8','nb10','nb16','nbs'].forEach(function(i){document.getElementById(i).textContent='—';});msg.innerHTML='';return;}
-  var n;
-  try{
-    if(from===10){n=BigInt(v);}
-    else{
-      var ok=from===16?/^[0-9a-fA-F]+$/.test(v):(from===2?/^[01]+$/.test(v):/^[0-7]+$/.test(v));
-      if(!ok)throw new Error('该进制下数字无效：'+from);
-      n=BigInt(0);
-      var base=BigInt(from);
-      for(var i=0;i<v.length;i++){
-        n=n*base+BigInt(parseInt(v[i],from===16?16:10));
-      }
-    }
-    document.getElementById('nb2').textContent=n.toString(2);
-    document.getElementById('nb8').textContent=n.toString(8);
-    document.getElementById('nb10').textContent=n.toString(10);
-    document.getElementById('nb16').textContent=n.toString(16).toUpperCase();
-    var s32=BigInt.asIntN(32,n);
-    document.getElementById('nbs').textContent=s32.toString(10);
-    msg.innerHTML='';
-  }catch(e){msg.innerHTML='<div class="err-t">'+"请检查输入内容后重试。"+'</div>';}
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('nbRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('nbRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('nbRun'&&typeof window['nbRun']==='function'){window['nbRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{nbRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/number-base-converter.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

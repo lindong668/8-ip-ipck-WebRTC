@@ -29,6 +29,9 @@
 <meta content="复利问题里最容易被藏起来的是时间假设：每月追加的钱是期初还是期末到账，年利率到底按什么频次生效；按任意计息频率推算储蓄增长，步骤可见。免费在线计算。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/finance-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="复利计算器 — 按日到按年 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"复利计算器","url":"https://hub.piccalc.com/zh/tools/compound-interest/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"复利问题里最容易被藏起来的是时间假设：每月追加的钱是期初还是期末到账，年利率到底按什么频次生效；按任意计息频率推算储蓄增长，步骤可见。免费在线计算。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"财务计算","item":"https://hub.piccalc.com/zh/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"复利计算器","item":"https://hub.piccalc.com/zh/tools/compound-interest/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="复利计算器 — 按日到按年 | Doviren">
 <meta name="twitter:description" content="复利问题里最容易被藏起来的是时间假设：每月追加的钱是期初还是期末到账，年利率到底按什么频次生效；按任意计息频率推算储蓄增长，步骤可见。免费在线计算。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/finance-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -76,12 +81,12 @@
 <div class="fld"><label for="ciY">年数</label><input id="ciY" type="number" value="20"/></div>
 </div>
 <div class="row">
-<div class="fld"><label for="ciN">每年计息次数</label><select id="ciN" onchange="ciRun()">
+<div class="fld"><label for="ciN">每年计息次数</label><select id="ciN" data-h01="0">
 <option value="1">按年</option><option value="2">按半年</option><option value="4">按季</option>
 <option selected="" value="12">按月</option><option value="365">按日</option></select></div>
 <div class="fld"><label for="ciC">每月追加投入</label><input id="ciC" type="number" value="250"/></div>
 </div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="ciRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('ciF')||{}).innerText||'' , this)">复制</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">计算</button><button class="btn ux-copy" data-h01="2" data-target="ciF">复制</button></div>
 <div class="res-grid" style="margin-top:14px">
 <div class="res-cell"><div class="k">最终余额</div><div class="v" id="ciF">—</div></div>
 <div class="res-cell"><div class="k">累计投入</div><div class="v" id="ciC2">—</div></div>
@@ -164,44 +169,7 @@
 <!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function ciRun(){
-  var P=parseFloat(document.getElementById('ciP').value)||0;
-  var r=parseFloat(document.getElementById('ciR').value)/100||0;
-  var y=parseFloat(document.getElementById('ciY').value)||0;
-  var n=parseInt(document.getElementById('ciN').value,10)||12;
-  var c=parseFloat(document.getElementById('ciC').value)||0;
-  if(y<=0){document.getElementById('ciF').textContent='—';return;}
-  var bal=P, contributed=P, rows=[];
-  for(var yr=1;yr<=Math.round(y);yr++){
-    for(var k=0;k<n;k++){
-      bal=bal*(1+r/n);
-      bal+=c*(12/n);
-      contributed+=c*(12/n);
-    }
-    if(yr%Math.ceil(y/10)===0||yr===Math.round(y))rows.push({y:yr,bal:bal});
-  }
-  var interest=bal-contributed;
-  document.getElementById('ciF').textContent=fMoney(bal);
-  document.getElementById('ciC2').textContent=fMoney(contributed);
-  document.getElementById('ciI').textContent=fMoney(interest);
-  var h='<div class="panel"><div class="panel-t">逐年明细</div><table class="tbl"><thead><tr><th>年份</th><th>余额</th></tr></thead><tbody>';
-  rows.forEach(function(x){h+='<tr><td>'+x.y+'</td><td>'+fMoney(x.bal)+'</td></tr>';});
-  h+='</tbody></table><p class="note">每月追加投入按与余额相同的计息频率复利计算。</p></div>';
-  document.getElementById('ciTbl').innerHTML=h;
-}
-function fMoney(x){return '¥'+x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('ciRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('ciRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('ciRun'&&typeof window['ciRun']==='function'){window['ciRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{ciRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/compound-interest.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

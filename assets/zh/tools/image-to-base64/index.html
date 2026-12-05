@@ -29,6 +29,9 @@
 <meta content="把图片转成可内联进 CSS 的 Base64 数据。 图片不会离开你的浏览器。 Base64 编码后体积约比原文件大 33%，小图标没问题，照片就太浪费了。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/convert-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="图片转 Base64 — 数据 URL | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"图片转 Base64","url":"https://hub.piccalc.com/zh/tools/image-to-base64/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"把图片内联成 data URI 能少一次 HTTP 请求，邮件模板里的小图标、单文件演示很吃这一套。文件按原 MIME 类型读成 data URL，base64 载荷跟在前缀后面","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"单位换算","item":"https://hub.piccalc.com/zh/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"图片转 Base64","item":"https://hub.piccalc.com/zh/tools/image-to-base64/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="图片转 Base64 — 数据 URL | Doviren">
 <meta name="twitter:description" content="把图片转成可内联进 CSS 的 Base64 数据。 图片不会离开你的浏览器。 Base64 编码后体积约比原文件大 33%，小图标没问题，照片就太浪费了。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/convert-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -68,7 +73,7 @@
 <h1 style="margin:0">图片转 Base64</h1></div>
 
 <p>把图片转成可内联进 CSS 的 Base64 数据。填好字段后点页面按钮即可看到结果。</p></div>
-<div class="panel"><div class="fld"><label for="ibF">选择图片</label><input accept="image/*" id="ibF" onchange="ibRun()" type="file"/></div>
+<div class="panel"><div class="fld"><label for="ibF">选择图片</label><input accept="image/*" id="ibF" data-h01="0" type="file"/></div>
 <div id="ibPrev" style="margin:12px 0"></div>
 <div class="res-grid">
 <div class="res-cell"><div class="k">原始大小</div><div class="v" id="ibS1">—</div></div>
@@ -76,7 +81,7 @@
 <div class="res-cell"><div class="k">类型</div><div class="v" id="ibT">—</div></div>
 </div>
 <div class="fld" style="margin-top:12px"><label>Data URI</label><textarea id="ibOut" readonly="" style="min-height:110px"></textarea></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="ibRun()">转换为 Base64</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('ibOut').value,this)">复制 Data URI</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">转换为 Base64</button><button class="btn-o ux-copy" data-h01="2" data-target="ibOut">复制 Data URI</button></div>
 <p class="note">Base64 编码后体积约比原文件大 33%，小图标没问题，照片就太浪费了。图片不会离开你的浏览器。</p></div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">关于图片转 Base64</h2>
@@ -154,31 +159,7 @@
 <!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function ibSize(n){return n<1024?n+' B':(n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB');}
-function ibRun(){
-  var f=document.getElementById('ibF').files[0];
-  if(!f){if(typeof toast==='function')toast("请先选择图片");return;}
-  var r=new FileReader();
-  r.onload=function(e){
-    var uri=e.target.result;
-    document.getElementById('ibOut').value=uri;
-    document.getElementById('ibS1').textContent=ibSize(f.size);
-    document.getElementById('ibS2').textContent=ibSize(uri.length);
-    document.getElementById('ibT').textContent=f.type||'unknown';
-    document.getElementById('ibPrev').innerHTML='<img src="'+uri+'" alt="" style="max-width:200px;max-height:160px;border-radius:var(--r-sm);border:1px solid var(--border)">';
-  };
-  r.readAsDataURL(f);
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if(''==='grInit'){grAdd();grAdd();grAdd();}
-    else if(''==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if(''&&typeof window['']==='function'){window['']();}
-  }catch(e){console.warn(e);}
-});
-</script>
+<script src="/assets/js/tools/zh/image-to-base64.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

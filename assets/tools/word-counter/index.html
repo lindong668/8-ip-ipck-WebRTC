@@ -29,6 +29,9 @@
 <meta content="Word Counter is free online: count words, characters, sentences and reading time as you type, with splitting rules stated up front, with no sign-up." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/text-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Word Counter — words &amp; characters | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Word &amp; Character Counter","url":"https://hub.piccalc.com/tools/word-counter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A word count is a contract with whoever set the limit, and every platform counts differently. Words are split on whitespace, so 'state-of-the-art' counts as o","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"Word &amp; Character Counter","item":"https://hub.piccalc.com/tools/word-counter/"}]}</script>
@@ -56,6 +59,8 @@
 <meta name="twitter:title" content="Word Counter — words & characters | Doviren">
 <meta name="twitter:description" content="Word Counter is free online: count words, characters, sentences and reading time as you type, with splitting rules stated up front, with no sign-up.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/text-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -79,7 +84,7 @@
 <div class="res-cell"><div class="k">Read time</div><div class="v" id="wR">0 min</div></div>
 </div>
 <p class="note">Reading time assumes 200 words per minute. Counting runs as you type.</p></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="wCount()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('wW')||{}).innerText||'' , this)">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="0">Calculate</button><button class="btn ux-copy" data-h01="1" data-target="wW">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">About Word &amp; Character Counter</h2>
 <p style="margin:0 0 12px">A word count is a contract with whoever set the limit, and every platform counts differently. A 500-word brief can turn into 480 or 520 depending on how hyphens, numbers and CJK text are treated.</p>
 
@@ -116,35 +121,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function wCount(){
-  var t=document.getElementById('wIn').value;
-  var words=t.trim()?t.trim().split(/\s+/).length:0;
-  var chars=t.length;
-  var nos=t.replace(/\s/g,'').length;
-  var sents=(t.match(/[.!?]+(?:\s|$)/g)||[]).length;
-  if(t.trim()&&sents===0)sents=1;
-  var paras=(t.split(/\n\s*\n/).filter(function(x){return x.trim();}).length)||(t.trim()?1:0);
-  var mins=words/200;
-  var rt=mins<1?'<1 min':Math.round(mins)+' min';
-  document.getElementById('wW').textContent=words;
-  document.getElementById('wC').textContent=chars;
-  document.getElementById('wNs').textContent=nos;
-  document.getElementById('wS').textContent=sents;
-  document.getElementById('wP').textContent=paras;
-  document.getElementById('wR').textContent=rt;
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('wCount'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('wCount'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('wCount'&&typeof window['wCount']==='function'){window['wCount']();}
-  }catch(e){console.warn(e);}
-});
-
-try{wCount();}catch(e){}
-</script>
+<script src="/assets/js/tools/word-counter.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

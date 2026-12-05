@@ -29,6 +29,9 @@
 <meta content="抽个名字不难，难的是让抽法说得清；按行切分名字、忽略空行，用浏览器加密随机源抽一个下标，转动转盘公平抽选并带真实动画，可接着抽。中奖者可移出名单。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/generate-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="随机点名转盘 — 洗牌与抽取 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"随机点名转盘","url":"https://hub.piccalc.com/zh/tools/random-name-picker/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"抽个名字不难，难的是让抽法说得清；按行切分名字、忽略空行，用浏览器加密随机源抽一个下标，转动转盘公平抽选并带真实动画，可接着抽。中奖者可移出名单。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"生成与实用工具","item":"https://hub.piccalc.com/zh/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"随机点名转盘","item":"https://hub.piccalc.com/zh/tools/random-name-picker/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="随机点名转盘 — 洗牌与抽取 | Doviren">
 <meta name="twitter:description" content="抽个名字不难，难的是让抽法说得清；按行切分名字、忽略空行，用浏览器加密随机源抽一个下标，转动转盘公平抽选并带真实动画，可接着抽。中奖者可移出名单。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/generate-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -75,13 +80,13 @@ Katherine
 Linus
 Barbara</textarea></div>
 <div class="row">
-<div class="fld"><label><input id="rnRm" onchange="rnDraw()" type="checkbox"/> 转出后移除中奖者</label></div>
+<div class="fld"><label><input id="rnRm" data-h01="0" type="checkbox"/> 转出后移除中奖者</label></div>
 <div class="fld"><label for="rnSp">旋转时长（秒）</label><input id="rnSp" max="10" min="1" step="0.5" type="number" value="4"/></div>
 </div>
 <div style="display:flex;gap:9px;flex-wrap:wrap">
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="rnSpin()">转动转盘</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('rnRes').textContent,this)">复制</button></div>
-<button class="btn-o" onclick="rnApply()">更新名单</button>
-<button class="btn-o" onclick="rnReset()">重置列表</button></div><p class="note" id="rnHint" style="margin-top:9px"></p>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">转动转盘</button><button class="btn ux-copy" data-h01="2" data-target="rnRes">复制</button></div>
+<button class="btn-o" data-h01="3">更新名单</button>
+<button class="btn-o" data-h01="4">重置列表</button></div><p class="note" id="rnHint" style="margin-top:9px"></p>
 <div class="wheel-box" style="margin-top:20px">
 <div class="wheel"><div class="wheel-pin"></div><div id="rnSvg"></div><div class="wheel-hub">开始</div></div>
 <div class="out" style="min-width:220px;text-align:center"><div class="k" style="font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase">结果</div><div class="out-val" id="rnRes" style="font-size:22px">—</div></div>
@@ -165,115 +170,7 @@ Barbara</textarea></div>
 <p class="zh-param-tail">同一组 12 个名字抽 3 人，连续跑 10 轮，某个特定名字一次都没被抽到的概率约 (9/12)^10 ≈ 5.6%，所以「抽了几轮都没中」不能当成工具偏心。要可复核的结果，把名单和抽出的 3 行一起复制到记录里；本页不保存历史，刷新后上一轮序列不可追溯。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-var rnNames=[],rnAngle=0,rnSpinning=false;
-var RN_PAL=['#6366F1','#A855F7','#EC4899','#F43F5E','#F59E0B','#10B981','#06B6D4','#3B82F6','#8B5CF6','#14B8A6','#F97316','#84CC16'];
-function rnList(){
-  return document.getElementById('rnIn').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
-}
-function rnDraw(){
-  rnNames=rnList();
-  var n=rnNames.length;
-  var box=document.getElementById('rnSvg');
-  if(!n){box.innerHTML='';document.getElementById('rnRes').textContent='—';return;}
-  var R=140,cx=140,cy=140;
-  var s='<svg viewBox="0 0 280 280" style="display:block">';
-  var step=360/n;
-  for(var i=0;i<n;i++){
-    var a0=i*step*Math.PI/180,a1=(i+1)*step*Math.PI/180;
-    var x0=cx+R*Math.sin(a0),y0=cy-R*Math.cos(a0);
-    var x1=cx+R*Math.sin(a1),y1=cy-R*Math.cos(a1);
-    var large=step>180?1:0;
-    var col=RN_PAL[i%RN_PAL.length];
-    if(n===1){
-      s+='<circle cx="140" cy="140" r="140" fill="'+col+'"/>';
-    }else{
-      s+='<path d="M'+cx+' '+cy+' L'+x0.toFixed(2)+' '+y0.toFixed(2)+' A'+R+' '+R+' 0 '+large+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+' Z" fill="'+col+'" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>';
-    }
-    var mid=(i+0.5)*step*Math.PI/180;
-    var tx=cx+(R*0.62)*Math.sin(mid),ty=cy-(R*0.62)*Math.cos(mid);
-    var label=rnNames[i].length>12?rnNames[i].slice(0,11)+'…':rnNames[i];
-    var rot=(i+0.5)*step;
-    s+='<text x="140" y="34" transform="rotate('+rot.toFixed(2)+' 140 140)" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">'+esc3(label)+'</text>';
-  }
-  s+='</svg>';
-  box.innerHTML=s;
-  box.firstChild.style.transform='rotate('+rnAngle+'deg)';
-}
-function esc3(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function rnSpin(){
-  if(rnSpinning)return;
-  rnNames=rnList();
-  var n=rnNames.length;
-  if(!n){document.getElementById('rnRes').textContent='请至少添加一个名字。';return;}
-  rnSpinning=true;
-  /* Pick the result first, then compute the angle */
-  var rnd=new Uint32Array(1);crypto.getRandomValues(rnd);
-  var idx=rnd[0]%n;
-  var step=360/n;
-  var targetAngle=360*5+(360-(idx+0.5)*step); /* Pointer sits at the top */
-  var cur=rnAngle%360;
-  var delta=(targetAngle-rnAngle)%360;
-  if(delta<0)delta+=360;
-  rnAngle=rnAngle+360*5+delta;
-  var dur=Math.min(10,Math.max(1,parseFloat(document.getElementById('rnSp').value)||4));
-  var svg=document.querySelector('#rnSvg svg');
-  if(svg){
-    svg.style.transition='transform '+dur+'s cubic-bezier(.15,.85,.25,1)';
-    svg.style.transform='rotate('+rnAngle+'deg)';
-  }
-  document.getElementById('rnRes').textContent='…';
-  setTimeout(function(){
-    rnSpinning=false;
-    var winner=rnNames[idx];
-    document.getElementById('rnRes').textContent=winner;
-    if(document.getElementById('rnRm').checked){
-      var lines=document.getElementById('rnIn').value.split('\n');
-      var out=[],done=false;
-      lines.forEach(function(l){
-        if(!done&&l.trim()===winner){done=true;return;}
-        out.push(l);
-      });
-      document.getElementById('rnIn').value=out.join('\n');
-      rnAngle=0;
-      setTimeout(rnDraw,50);
-    }
-  },dur*1000+80);
-}
-
-function rnApply(){
-  rnDraw();
-  var n=rnList().length;
-  var T=window.utilixoTxt||function(k){return k==='empty'?'请至少输入一个名字':'名单已更新';};
-  if(window.utilixoToast){
-    if(!n)window.utilixoToast(T('empty'));
-    else window.utilixoToast(T('updated')+' \u00b7 '+n);
-  }
-}
-
-function rnReset(){
-  document.getElementById('rnIn').value='Ada\nGrace\nAlan\nKatherine\nLinus\nBarbara';
-  rnAngle=0;rnDraw();
-  document.getElementById('rnRes').textContent='—';
-}
-document.addEventListener('DOMContentLoaded',rnDraw);
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('rnDraw'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('rnDraw'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('rnDraw'&&typeof window['rnDraw']==='function'){window['rnDraw']();}
-  }catch(e){console.warn(e);}
-});
-
-
-document.addEventListener('DOMContentLoaded',function(){
-  var h=document.getElementById('rnHint');
-  if(h&&window.utilixoTxt)h.textContent=window.utilixoTxt('needUpdate');
-});
-
-try{rnDraw();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/random-name-picker.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

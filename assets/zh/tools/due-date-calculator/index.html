@@ -29,6 +29,9 @@
 <meta content="末次月经法按 Naegele 规则计算：末次月经加 280 天。 只有约二十分之一的宝宝会在预产期当天出生，请把它当作一个范围，而不是准确日期。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/health-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="预产期计算器 — 末次月经或 B 超 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,8 +40,7 @@
 
 
 
-<script>
-var UX_LOCALE='zh-CN';(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"预产期计算器","url":"https://hub.piccalc.com/zh/tools/due-date-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"预产期是按 280 天妊娠期给出的估算，不是对发动时间的预测。默认走 Naegele 法则：末次月经第一天加 280 天（40 周）；按受孕日输入则加 266 天；超声选项用检查","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"健康与生活","item":"https://hub.piccalc.com/zh/tools/category/health/"},{"@type":"ListItem","position":3,"name":"预产期计算器","item":"https://hub.piccalc.com/zh/tools/due-date-calculator/"}]}</script>
@@ -56,6 +58,8 @@ var UX_LOCALE='zh-CN';(function(){try{var k='doviren-theme';var s=localStorage.g
 <meta name="twitter:title" content="预产期计算器 — 末次月经或 B 超 | Doviren">
 <meta name="twitter:description" content="末次月经法按 Naegele 规则计算：末次月经加 280 天。 只有约二十分之一的宝宝会在预产期当天出生，请把它当作一个范围，而不是准确日期。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/health-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -71,7 +75,7 @@ var UX_LOCALE='zh-CN';(function(){try{var k='doviren-theme';var s=localStorage.g
 <p class="notice">这页只做算术，不构成医疗或健康建议；结果旁边的适用边界请一并读。 <a href="/zh/disclaimer/">免责声明</a>。</p>
 
 <p>推算预产期与当前孕周。填好字段后点页面按钮即可看到结果。</p></div>
-<div class="panel"><div class="fld"><label for="duM">计算方式</label><select id="duM" onchange="duM()">
+<div class="panel"><div class="fld"><label for="duM">计算方式</label><select id="duM" data-h01="0">
 <option value="lmp">末次月经（LMP）</option>
 <option value="con">受孕日期</option>
 <option value="us">B 超（已知孕周）</option></select></div>
@@ -81,7 +85,7 @@ var UX_LOCALE='zh-CN';(function(){try{var k='doviren-theme';var s=localStorage.g
 <div class="row"><div class="fld"><label for="duD3">B 超检查日期</label><input id="duD3" type="text" inputmode="numeric" autocomplete="off" placeholder="YYYY-MM-DD" data-uxdp-kind="date" lang="zh-CN"/></div>
 <div class="fld"><label for="duW">检查时孕周</label><input id="duW" type="number" value="8"/></div>
 <div class="fld"><label for="duD4">检查时天数</label><input id="duD4" type="number" value="0"/></div></div></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="duRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('duEDD').textContent,this)">复制</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">计算</button><button class="btn ux-copy" data-h01="2" data-target="duEDD">复制</button></div>
 <div class="out" style="margin-top:14px"><div class="k" style="font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase">预产期</div><div class="out-val" id="duEDD">—</div></div>
 <div class="res-grid">
 <div class="res-cell"><div class="k">孕周</div><div class="v" id="duGA">—</div></div>
@@ -165,275 +169,8 @@ var UX_LOCALE='zh-CN';(function(){try{var k='doviren-theme';var s=localStorage.g
 <!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function duM(){
-  var m=document.getElementById('duM').value;
-  document.getElementById('duA').style.display=m==='lmp'?'':'none';
-  document.getElementById('duB').style.display=m==='con'?'':'none';
-  document.getElementById('duC').style.display=m==='us'?'':'none';
-  duRun();
-}
-function duAdd(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
-function duRun(){
-  var m=document.getElementById('duM').value,edd,start;
-  var today=new Date();today.setHours(0,0,0,0);
-  if(m==='lmp'){
-    var v=document.getElementById('duD').value;if(!v)return;
-    start=new Date(v+'T00:00:00');edd=duAdd(start,280);
-  }else if(m==='con'){
-    var v2=document.getElementById('duD2').value;if(!v2)return;
-    start=new Date(v2+'T00:00:00');edd=duAdd(start,266);
-  }else{
-    var v3=document.getElementById('duD3').value;if(!v3)return;
-    var w=parseFloat(document.getElementById('duW').value)||0;
-    var d4=parseFloat(document.getElementById('duD4').value)||0;
-    start=new Date(v3+'T00:00:00');
-    edd=duAdd(start,280-(w*7+d4));
-  }
-  document.getElementById('duEDD').textContent=new Intl.DateTimeFormat(UX_LOCALE,{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(edd);
-  var ga=Math.floor((today-start)/86400000);
-  if(m==='con')ga+=14;
-  var gw=Math.floor(ga/7),gd=ga%7;
-  document.getElementById('duGA').textContent=(ga>=0&&ga<=320)?(gw+'w '+gd+'d'):'—';
-  var tri=ga<0?'—':(ga<98?'1st':(ga<196?'2nd':'3rd'));
-  document.getElementById('duTri').textContent=tri;
-  var left=Math.round((edd-today)/86400000);
-  document.getElementById('duLeft').textContent=left>=0?left+' 天':'—';
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('duM'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('duM'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('duM'&&typeof window['duM']==='function'){window['duM']();}
-  }catch(e){console.warn(e);}
-});
-
-try{duRun();}catch(e){}
-</script>
-<script>
-/* Doviren 本地化日期选择器 v2 —— 原生 input[type=date] 的日历只跟随系统语言，
-   中文系统的手机访问英文/日文页会弹出全中文日历。本版把输入改为 type=text，
-   点击输入框或日历按钮只打开本站渲染的本地化日历；Tab 聚焦后仍可键盘输入 ISO 日期。 */
-(function(){
-  if (window.__uxdpLoaded) return;
-  window.__uxdpLoaded = true;
-
-  var htmlLang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
-  var KEY = htmlLang.indexOf('zh') === 0 ? 'zh' : htmlLang.slice(0, 2);
-  if (!/^(en|zh|ja|de|es|fr|pt)$/.test(KEY)) KEY = 'en';
-  var LOCALE = ({en:'en-US',zh:'zh-CN',ja:'ja-JP',de:'de-DE',es:'es-ES',fr:'fr-FR',pt:'pt-BR'})[KEY];
-  var MON_FIRST = {de:1,es:1,fr:1,pt:1,en:0,zh:0,ja:0}[KEY];
-  var T = {
-    en:{today:'Today',clear:'Clear',close:'Close',pick:'Choose date',prev:'Previous month',next:'Next month'},
-    zh:{today:'今天',clear:'清除',close:'关闭',pick:'选择日期',prev:'上个月',next:'下个月'},
-    ja:{today:'今日',clear:'クリア',close:'閉じる',pick:'日付を選択',prev:'前の月',next:'次の月'},
-    de:{today:'Heute',clear:'Löschen',close:'Schließen',pick:'Datum wählen',prev:'Vorheriger Monat',next:'Nächster Monat'},
-    es:{today:'Hoy',clear:'Borrar',close:'Cerrar',pick:'Elegir fecha',prev:'Mes anterior',next:'Mes siguiente'},
-    fr:{today:'Aujourd\'hui',clear:'Effacer',close:'Fermer',pick:'Choisir une date',prev:'Mois précédent',next:'Mois suivant'},
-    pt:{today:'Hoje',clear:'Limpar',close:'Fechar',pick:'Escolher data',prev:'Mês anterior',next:'Próximo mês'}
-  }[KEY];
-
-  var css = [
-    'input[data-uxdp-kind]{font-variant-numeric:tabular-nums;min-width:0}',
-    '.uxdp-btn{display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;',
-      'width:34px;height:34px;margin:0 0 0 6px!important;padding:0!important;vertical-align:middle;',
-      'border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155;cursor:pointer;',
-      'font-size:16px;line-height:1;flex:none;-webkit-appearance:none;appearance:none}',
-    '.uxdp-btn:hover{background:#f1f5f9;border-color:#94a3b8}',
-    '.uxdp-panel{position:fixed!important;z-index:2147483000!important;width:308px;max-width:calc(100vw - 16px);',
-      'box-sizing:border-box;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;',
-      'box-shadow:0 18px 48px rgba(15,23,42,.28);padding:12px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;',
-      'display:none;text-align:left}',
-    '.uxdp-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}',
-    '.uxdp-hd b{font-size:15px;font-weight:700;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-    '.uxdp-nav{border:0;background:#f1f5f9;color:#0f172a;width:30px;height:30px;border-radius:8px;',
-      'cursor:pointer;font-size:18px;line-height:1;flex:none}',
-    '.uxdp-nav:hover{background:#e2e8f0}',
-    '.uxdp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}',
-    '.uxdp-w{text-align:center;font-size:12px;font-weight:700;color:#64748b;padding:5px 0}',
-    '.uxdp-d{border:0;background:transparent;color:#0f172a;height:34px;border-radius:8px;cursor:pointer;',
-      'font:inherit;font-size:13px;padding:0;width:100%}',
-    '.uxdp-d:hover{background:#e0f2fe}',
-    '.uxdp-d.out{color:#cbd5e1}',
-    '.uxdp-d.today{outline:2px solid #38bdf8;outline-offset:-2px}',
-    '.uxdp-d.sel{background:#0f172a;color:#fff;font-weight:700}',
-    '.uxdp-ft{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0}',
-    '.uxdp-ft button{flex:1;border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;',
-      'padding:7px 4px;cursor:pointer;font:inherit;font-size:12px}',
-    '.uxdp-ft button:hover{background:#f1f5f9}'
-  ].join('');
-  var st = document.createElement('style');
-  st.setAttribute('data-uxdp','2'); st.textContent = css;
-  document.head.appendChild(st);
-
-  var W = [];
-  try {
-    for (var i = 0; i < 7; i++) {
-      var d = new Date(2023, 0, 1 + ((i + MON_FIRST) % 7));
-      W.push(new Intl.DateTimeFormat(LOCALE, {weekday:'short'}).format(d).replace(/\.$/, ''));
-    }
-  } catch (e) { W = ['S','M','T','W','T','F','S']; }
-
-  var panel = document.createElement('div');
-  panel.className = 'uxdp-panel';
-  panel.setAttribute('role','dialog');
-  panel.setAttribute('aria-label',T.pick);
-  document.body.appendChild(panel);
-
-  var cur = null, vy = 0, vm = 0;
-
-  function two(n){ return (n < 10 ? '0' : '') + n; }
-  function iso(d){ return d.getFullYear() + '-' + two(d.getMonth()+1) + '-' + two(d.getDate()); }
-  function parse(v){
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || '');
-    if (!m) return null;
-    var d = new Date(+m[1], +m[2]-1, +m[3]);
-    return isNaN(d.getTime()) ? null : d;
-  }
-  function title(y,m){
-    try { return new Intl.DateTimeFormat(LOCALE,{year:'numeric',month:'long'}).format(new Date(y,m,1)); }
-    catch(e){ return (m+1) + '/' + y; }
-  }
-  function hide(){ panel.style.display='none'; cur=null; }
-
-  function render(){
-    if (!cur) return;
-    var first = new Date(vy, vm, 1);
-    var lead = (first.getDay() - MON_FIRST + 7) % 7;
-    var start = new Date(vy, vm, 1 - lead);
-    var today = new Date(); today.setHours(0,0,0,0);
-    var sel = parse(cur.value);
-    var h = '<div class="uxdp-hd">'
-      + '<button type="button" class="uxdp-nav" data-a="prev" aria-label="'+T.prev+'">‹</button>'
-      + '<b>' + title(vy,vm) + '</b>'
-      + '<button type="button" class="uxdp-nav" data-a="next" aria-label="'+T.next+'">›</button>'
-      + '</div><div class="uxdp-grid">';
-    for (var i=0;i<7;i++) h += '<div class="uxdp-w">'+W[i]+'</div>';
-    for (var k=0;k<42;k++){
-      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate()+k);
-      var cls = 'uxdp-d' + (d.getMonth()!==vm ? ' out':'') +
-                (d.getTime()===today.getTime() ? ' today':'') +
-                (sel && d.getTime()===sel.getTime() ? ' sel':'');
-      h += '<button type="button" class="'+cls+'" data-d="'+iso(d)+'">'+d.getDate()+'</button>';
-    }
-    h += '</div><div class="uxdp-ft">'
-      + '<button type="button" data-a="today">'+T.today+'</button>'
-      + '<button type="button" data-a="clear">'+T.clear+'</button>'
-      + '<button type="button" data-a="close">'+T.close+'</button>'
-      + '</div>';
-    panel.innerHTML = h;
-  }
-
-  function place(el){
-    var r = el.getBoundingClientRect(), pw = 308, ph = 340;
-    var left = Math.min(Math.max(8, r.left), Math.max(8, window.innerWidth - pw - 8));
-    var top = r.bottom + 6;
-    if (top + ph > window.innerHeight - 8) top = Math.max(8, r.top - ph - 6);
-    panel.style.left = left + 'px';
-    panel.style.top = top + 'px';
-  }
-
-  function show(input, el){
-    cur = input;
-    var d = parse(input.value) || new Date();
-    vy = d.getFullYear(); vm = d.getMonth();
-    render(); place(el || input); panel.style.display = 'block';
-  }
-  function toggle(input, el){
-    if (cur === input && panel.style.display === 'block') { hide(); return; }
-    show(input, el || input);
-  }
-
-  function setValue(v){
-    var input = cur; if (!input) return;
-    var kind = input.getAttribute('data-uxdp-kind');
-    if (v === '') {
-      input.value = '';
-    } else if (kind === 'datetime-local') {
-      var old = input.value || '', t = old.indexOf('T') >= 0 ? old.split('T')[1].slice(0,5) : '00:00';
-      input.value = v + 'T' + t;
-    } else {
-      input.value = v;
-    }
-    try {
-      input.dispatchEvent(new Event('input',{bubbles:true}));
-      input.dispatchEvent(new Event('change',{bubbles:true}));
-    } catch(e){}
-    hide();
-    try {
-      var go = document.querySelector('button.ux-go');
-      if (go && v !== '') go.click();
-    } catch(e){}
-  }
-
-  panel.addEventListener('click', function(e){
-    var b = e.target;
-    if (!b || b.tagName !== 'BUTTON') return;
-    var day = b.getAttribute('data-d');
-    if (day) { setValue(day); return; }
-    var a = b.getAttribute('data-a');
-    if (a === 'prev'){ vm--; if(vm<0){vm=11;vy--;} render(); }
-    else if (a === 'next'){ vm++; if(vm>11){vm=0;vy++;} render(); }
-    else if (a === 'today'){ setValue(iso(new Date())); }
-    else if (a === 'clear'){ setValue(''); }
-    else if (a === 'close'){ hide(); }
-  });
-
-  var EV = window.PointerEvent ? 'pointerdown' : 'mousedown';
-  document.addEventListener(EV, function(e){
-    if (!cur) return;
-    var t = e.target;
-    if (panel.contains(t)) return;
-    if (t && t.classList && t.classList.contains('uxdp-btn')) return;
-    if (t && t.getAttribute && t.getAttribute('data-uxdp-kind')) return;
-    hide();
-  });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') hide(); });
-  /* 故意不监听 scroll / resize：移动端点击后的轻微滚动、软键盘收放都会触发，
-     曾把刚打开的日历闪关。面板是 position:fixed，留在原位即可；
-     点外部、Esc、选日期、关闭按钮都能正常收起。 */
-
-  function mount(){
-    var ins = document.querySelectorAll('input[data-uxdp-kind]');
-    for (var i=0;i<ins.length;i++){
-      (function(input){
-        if (input.getAttribute('data-uxdp-mounted')) return;
-        input.setAttribute('data-uxdp-mounted','1');
-        input.setAttribute('lang', htmlLang);
-        /* 指针按下即拦截聚焦：不弹系统键盘、更不会弹跟随系统语言的原生日历 */
-        input.addEventListener(EV, function(e){
-          if (e.cancelable) e.preventDefault();
-          toggle(input, input);
-        });
-        /* 键盘可达：Tab 聚焦后按 Enter / 空格打开；其他按键照常输入 ISO 日期 */
-        input.addEventListener('keydown', function(e){
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(input, input); }
-        });
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'uxdp-btn';
-        btn.setAttribute('aria-label', T.pick);
-        btn.title = T.pick;
-        btn.textContent = '\uD83D\uDCC5';
-        btn.addEventListener('click', function(e){
-          e.preventDefault(); e.stopPropagation();
-          toggle(input, btn);
-        });
-        if (input.parentNode) input.parentNode.insertBefore(btn, input.nextSibling);
-      })(ins[i]);
-    }
-    var ts = document.querySelectorAll('input[type="time"], input[type="month"]');
-    for (var j=0;j<ts.length;j++) ts[j].setAttribute('lang', htmlLang);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mount);
-  } else {
-    mount();
-  }
-})();
-</script>
+<script src="/assets/js/tools/zh/due-date-calculator.js?v=20261205"></script>
+<script src="/assets/js/date-picker.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

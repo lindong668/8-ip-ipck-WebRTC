@@ -29,6 +29,9 @@
 <meta content="工时卡最容易错在缝隙里：无薪午休、跨午夜的班次、按日阈值而不是周阈值起算的加班。每段先扣休息分钟再汇总，工时乘时薪，超出日加班阈值的时间按设定倍率计。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/finance-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="工时计算器 — 工时与加班 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"工时计算器","url":"https://hub.piccalc.com/zh/tools/time-card-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"工时卡最容易错在缝隙里：无薪午休、跨午夜的班次、按日阈值而不是周阈值起算的加班。每段先扣休息分钟再汇总，工时乘时薪，超出日加班阈值的时间按设定倍率计。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"财务计算","item":"https://hub.piccalc.com/zh/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"工时计算器","item":"https://hub.piccalc.com/zh/tools/time-card-calculator/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="工时计算器 — 工时与加班 | Doviren">
 <meta name="twitter:description" content="工时卡最容易错在缝隙里：无薪午休、跨午夜的班次、按日阈值而不是周阈值起算的加班。每段先扣休息分钟再汇总，工时乘时薪，超出日加班阈值的时间按设定倍率计。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/finance-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -86,7 +91,7 @@
 <div class="res-cell"><div class="k">加班工时</div><div class="v" id="tcO">—</div></div>
 <div class="res-cell"><div class="k">税前工资</div><div class="v" id="tcG">—</div></div>
 </div></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="tcRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('tcR')||{}).innerText||'' , this)">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="0">计算</button><button class="btn ux-copy" data-h01="1" data-target="tcR">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">关于工时计算器</h2>
 <p style="margin:0 0 12px">工时卡最容易错在缝隙里：无薪午休、跨午夜的班次、按日阈值而不是周阈值起算的加班。把上下班时间一加，得到一个看着很精确、却会算错工资的数。</p>
 
@@ -164,36 +169,7 @@
 <p class="zh-param-tail">把午休从 60 分钟改成 30 分钟，09:00–18:00 这一班从 8 小时变 8.5 小时，差值正好是半小时，可用来自查扣除逻辑。跨午夜班次若下班时间早于上班时间，工具按「次日」解释；若你本意是同一天的短班（例如 22:00–02:00 其实是 4 小时），要显式勾跨日，否则会被算成 16 小时再扣午休。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function tcMin(t){var p=(t||'').split(':');return (parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0);}
-function tcRun(){
-  var a=tcMin(document.getElementById('tcIn').value);
-  var b=tcMin(document.getElementById('tcOut').value);
-  var brk=parseFloat(document.getElementById('tcBrk').value)||0;
-  var days=parseFloat(document.getElementById('tcDays').value)||1;
-  var rate=parseFloat(document.getElementById('tcRate').value)||0;
-  var otThr=parseFloat(document.getElementById('tcOT').value)||8;
-  var mul=parseFloat(document.getElementById('tcMul').value)||1.5;
-  var perDay=b-a; if(perDay<0)perDay+=1440; /* Crosses midnight */
-  perDay=Math.max(0,perDay-brk)/60;
-  var reg=Math.min(perDay,otThr), ot=Math.max(0,perDay-otThr);
-  var tReg=reg*days, tOt=ot*days;
-  var gross=tReg*rate+tOt*rate*mul;
-  document.getElementById('tcR').textContent=tReg.toFixed(2);
-  document.getElementById('tcO').textContent=tOt.toFixed(2);
-  document.getElementById('tcG').textContent='¥'+gross.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('tcRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('tcRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('tcRun'&&typeof window['tcRun']==='function'){window['tcRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{tcRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/time-card-calculator.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

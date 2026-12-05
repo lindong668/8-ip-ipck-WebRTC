@@ -24,7 +24,12 @@
 <meta name="twitter:title" content="Privacy | Doviren">
 <meta name="twitter:description" content="How Doviren handles data, including advertising, cookies, consent and EEA/UK/CH rights at the highest standard. All 56 utilities run inside your browser.">
 <meta name="twitter:image" content="https://hub.piccalc.com/og.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 <meta property="og:image" content="https://hub.piccalc.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Privacy | Doviren">
 </head>
 <body>
 <div class="hubbar"><a class="brand" href="/">Doviren</a>
@@ -36,14 +41,19 @@
 <h2>1. Who we are</h2><p>The controller for this site is Doviren (hub.piccalc.com). Contact and data-request address: <a href="mailto:akk@dds.lxi.be">akk@dds.lxi.be</a>. Enquiries about EU/UK representation or data protection go to the same address. We do not publish a fabricated company, registration number or named DPO.</p>
 <h2>2. What we process</h2>
 <p><strong>Browser tools.</strong> All 56 utilities run inside your browser. Input is not uploaded; results are computed locally and never stored on our servers.</p>
+<h3>IP lookup</h3>
 <p><strong>IP lookup.</strong> Lookups read the offline database shipped with this site (447 shards). No runtime KV, no D1, no external geolocation service. API responses carry <code>no-store</code>; the worker writes no access log.</p>
+<h3>WebRTC self-check</h3>
 <p><strong>WebRTC self-check.</strong> Collection starts only after you explicitly consent and press the button. Four public STUN endpoints, 8-second timeout. When no candidate is returned, the result reads “undetermined”, never “safe”.</p>
 <p><strong>Local comparison value.</strong> The last observed public address stays in your browser's <code>localStorage</code> for a later comparison. It is not uploaded; clearing site data removes it.</p>
+<h3>DNS lookup</h3>
 <p><strong>DNS lookup.</strong> Relayed to Cloudflare, Google and Alibaba public DNS-over-HTTPS endpoints. The worker keeps no query log.</p>
 <p><strong>Hosting layer.</strong> The edge platform may retain standard access logs (IP, user agent, path, time). We do not export, enrich, merge or profile them. The site has no forms and no contact list.</p>
 <h2>3. Advertising and cookies</h2>
 <p><strong>This site is advertising-supported.</strong> As of this release no advertising script is loaded yet; advertising is planned and will be enabled only after the steps below are completed. When enabled, a third-party advertising service (such as Google AdSense and its partners) may set cookies or use similar identifiers, and may process IP address, user agent, page URL and device information to deliver, cap, measure and — where permitted — personalise advertising.</p>
+<h3>For visitors in the EEA, the UK and Switzerland</h3>
 <p>For visitors in the EEA, the UK and Switzerland, <strong>non-essential cookies and personalised advertising will not run without your prior consent</strong>. Before advertising is enabled we will deploy a consent management platform (CMP) that lets you accept, refuse, and later withdraw or change your choices at any time, with the same ease as giving them. You will also be able to opt out of personalised advertising while still seeing non-personalised ads where applicable. Refusing consent does not block access to the site.</p>
+<h3>Advertising partners act as independent or joint controllers for their own processing</h3>
 <p>Advertising partners act as independent or joint controllers for their own processing. We do not sell personal data for money. We do not invent publisher IDs, partner lists or certification claims: the specific provider, its privacy policy, and the <code>ads.txt</code> publisher ID will be named on this page and in <a href="/sources/">Sources</a> before any ad script goes live.</p>
 <h2>4. Legal bases (GDPR / UK GDPR / Swiss FADP)</h2><p>Consent (Art. 6(1)(a)) for non-essential cookies, personalised advertising and the WebRTC check; legitimate interests (Art. 6(1)(f)) for security, abuse prevention and essential access logs; legal obligation (Art. 6(1)(c)) where applicable. Where consent is the basis, it is freely given, specific, informed and unambiguous, and can be withdrawn at any time without affecting the lawfulness of processing before withdrawal. UK GDPR and the Swiss FADP are applied to the same standard.</p>
 <h2>5. Your rights</h2><p>You may request access, rectification, erasure, restriction, portability, and object to processing; you may withdraw consent at any time; you have the right not to be subject to a decision based solely on automated processing with legal or similarly significant effects; and you may lodge a complaint with your local supervisory authority (EEA), the ICO (UK), or the FDPIC (Switzerland). Send requests to <a href="mailto:akk@dds.lxi.be">akk@dds.lxi.be</a>. We respond without undue delay and, where the law sets a deadline, within one month. This site makes no automated decisions about visitors and builds no profiles of its own.</p>

@@ -29,6 +29,9 @@
 <meta content="Return on investment and break-even are two views of the same numbers; mixing them is how a project looks profitable while still needing thousands of dollars." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/finance-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="ROI &amp; break-even calculator — percent, units | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ROI &amp; Break-even Calculator","url":"https://hub.piccalc.com/tools/roi-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Return on investment and break-even are two views of the same numbers; mixing them is how a project looks profitable while still needing thousands of dollars.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://hub.piccalc.com/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"ROI &amp; Break-even Calculator","item":"https://hub.piccalc.com/tools/roi-calculator/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="ROI &amp; break-even calculator — percent, units | Doviren">
 <meta name="twitter:description" content="Return on investment and break-even are two views of the same numbers; mixing them is how a project looks profitable while still needing thousands of dollars.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/finance-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -70,7 +75,7 @@
 <p class="notice">This page computes only from your inputs; it is not financial or tax advice. <a href="/disclaimer/">Disclaimer</a>.</p>
 
 <p>Return on investment as a percentage, plus the unit count needed to cover fixed costs. Enter investment, return and fixed costs to see the percentage and break-even count.</p></div>
-<div class="panel"><div class="fld"><label>Mode</label><select id="roiM" onchange="roiM()"><option value="roi">Return on investment</option><option value="be">Break-even units</option></select></div>
+<div class="panel"><div class="fld"><label>Mode</label><select id="roiM" data-h01="0"><option value="roi">Return on investment</option><option value="be">Break-even units</option></select></div>
 <div id="roiA">
 <div class="row">
 <div class="fld"><label for="rInv">Amount invested</label><input id="rInv" type="number" value="50000"/></div>
@@ -82,7 +87,7 @@
 <div class="fld"><label for="rPrice">Unit price</label><input id="rPrice" type="number" value="40"/></div>
 <div class="fld"><label for="rVar">Variable cost / unit</label><input id="rVar" type="number" value="15"/></div>
 </div></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="roiRun()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('roiOut').textContent,this)">Copy</button></div><div class="out" style="margin-top:12px"><div class="out-val" id="roiOut">—</div><div class="out-sub" id="roiSub"></div></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">Calculate</button><button class="btn ux-copy" data-h01="2" data-target="roiOut">Copy</button></div><div class="out" style="margin-top:12px"><div class="out-val" id="roiOut">—</div><div class="out-sub" id="roiSub"></div></div></div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">About ROI &amp; Break-even Calculator</h2>
 <p style="margin:0 0 12px">Return on investment and break-even are two views of the same numbers, and mixing them is how a project looks profitable while still needing thousands of units to recover its cost. The time to recover cash is a separate question from the percentage return.</p>
@@ -119,46 +124,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function roiM(){
-  var m=document.getElementById('roiM').value;
-  document.getElementById('roiA').style.display=m==='roi'?'':'none';
-  document.getElementById('roiB').style.display=m==='be'?'':'none';
-  roiRun();
-}
-function roiRun(){
-  var m=document.getElementById('roiM').value;
-  var o=document.getElementById('roiOut'),s=document.getElementById('roiSub');
-  if(m==='roi'){
-    var inv=parseFloat(document.getElementById('rInv').value)||0;
-    var ret=parseFloat(document.getElementById('rRet').value)||0;
-    if(inv===0){o.textContent='—';s.textContent='Investment cannot be zero.';return;}
-    var roi=(ret-inv)/inv*100;
-    o.textContent=(roi>=0?'+':'')+roi.toFixed(2)+'%';
-    s.textContent=(ret>=inv?'Gain ':'Loss ')+fMoney(Math.abs(ret-inv));
-  }else{
-    var fix=parseFloat(document.getElementById('rFix').value)||0;
-    var pr=parseFloat(document.getElementById('rPrice').value)||0;
-    var vc=parseFloat(document.getElementById('rVar').value)||0;
-    var cm=pr-vc;
-    if(cm<=0){o.textContent='—';s.textContent='Unit price must exceed variable cost, otherwise every sale loses money.';return;}
-    var u=fix/cm;
-    o.textContent=Math.ceil(u)+' units';
-    s.textContent='Contribution margin '+fMoney(cm)+' per unit · break-even revenue '+fMoney(Math.ceil(u)*pr);
-  }
-}
-function fMoney(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('roiM'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('roiM'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('roiM'&&typeof window['roiM']==='function'){window['roiM']();}
-  }catch(e){console.warn(e);}
-});
-
-try{roiRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/roi-calculator.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

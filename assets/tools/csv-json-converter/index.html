@@ -29,6 +29,9 @@
 <meta content="CSV looks like a spreadsheet and JSON looks like an API payload, but the boundary between them is where data quietly breaks: a comma inside a quoted field." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/convert-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="CSV ↔ JSON converter — headers, delimiters | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV ↔ JSON Converter","url":"https://hub.piccalc.com/tools/csv-json-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"CSV looks like a spreadsheet and JSON looks like an API payload, but the boundary between them is where data quietly breaks: a comma inside a quoted field.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://hub.piccalc.com/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"CSV ↔ JSON Converter","item":"https://hub.piccalc.com/tools/csv-json-converter/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="CSV ↔ JSON converter — headers, delimiters | Doviren">
 <meta name="twitter:description" content="CSV looks like a spreadsheet and JSON looks like an API payload, but the boundary between them is where data quietly breaks: a comma inside a quoted field.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/convert-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -68,8 +73,8 @@
 <h1 style="margin:0">CSV ↔ JSON converter — headers, delimiters</h1></div>
 
 <p>Convert CSV to JSON and JSON back to CSV, with a delimiter choice. Paste CSV or JSON, pick a delimiter, then convert in either direction.</p></div>
-<div class="panel"><div class="fld"><label>Mode</label><select id="cjM" onchange="cjM()"><option value="c2j">CSV → JSON</option><option value="j2c">JSON → CSV</option></select></div>
-<div class="row"><div class="fld"><label for="cjDel">Delimiter</label><select id="cjDel" onchange="cjRun()"><option value=",">Comma</option><option value=";">Semicolon</option><option value="\t">Tab</option></select></div></div>
+<div class="panel"><div class="fld"><label>Mode</label><select id="cjM" data-h01="0"><option value="c2j">CSV → JSON</option><option value="j2c">JSON → CSV</option></select></div>
+<div class="row"><div class="fld"><label for="cjDel">Delimiter</label><select id="cjDel" data-h01="1"><option value=",">Comma</option><option value=";">Semicolon</option><option value="\t">Tab</option></select></div></div>
 <div class="row">
 <div class="fld"><label id="cjL1">Input</label><textarea id="cjIn" style="min-height:150px">name,role,age
 Ada,engineer,36
@@ -78,7 +83,7 @@ Grace,admiral,45</textarea></div>
 </div>
 <div id="cjMsg"></div>
 </div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="cjRun()">Convert</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('cjOut').value,this)">Copy output</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="2">Convert</button><button class="btn-o ux-copy" data-h01="3" data-target="cjOut">Copy output</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">About CSV ↔ JSON Converter</h2>
 <p style="margin:0 0 12px">CSV looks like a spreadsheet and JSON looks like an API payload, but the boundary between them is where data quietly breaks: a comma inside a quoted field, an empty cell, or a header row that repeats a name. This converter is for checking that boundary before you paste anything into production.</p>
 
@@ -116,75 +121,7 @@ Ada,36` with the header option on gives `[{&quot;name&quot;:&quot;Ada&quot;,&quo
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function cjM(){
-  var m=document.getElementById('cjM').value;
-  document.getElementById('cjL1').textContent=m==='c2j'?'CSV':'JSON';
-  document.getElementById('cjL2').textContent=m==='c2j'?'JSON':'CSV';
-  var i=document.getElementById('cjIn'),o=document.getElementById('cjOut');
-  var t=i.value;i.value=o.value;o.value=t;
-  cjRun();
-}
-function cjSplit(line,d){
-  var out=[],cur='',q=false;
-  for(var i=0;i<line.length;i++){
-    var c=line[i];
-    if(c==='"'){
-      if(q&&line[i+1]==='"'){cur+='"';i++;}
-      else q=!q;
-    }else if(c===d&&!q){out.push(cur);cur='';}
-    else cur+=c;
-  }
-  out.push(cur);
-  return out;
-}
-function cjRun(){
-  var m=document.getElementById('cjM').value;
-  var d=document.getElementById('cjDel').value;
-  if(d==='\\t')d='\t';
-  var raw=document.getElementById('cjIn').value;
-  var o=document.getElementById('cjOut'),msg=document.getElementById('cjMsg');
-  try{
-    if(m==='c2j'){
-      var lines=raw.replace(/\r/g,'').split('\n').filter(function(l){return l.trim();});
-      if(!lines.length){o.value='';msg.innerHTML='';return;}
-      var head=cjSplit(lines[0],d);
-      var arr=[];
-      for(var i=1;i<lines.length;i++){
-        var cells=cjSplit(lines[i],d),obj={};
-        head.forEach(function(h,k){obj[h]=cells[k]!==undefined?cells[k]:'';});
-        arr.push(obj);
-      }
-      o.value=JSON.stringify(arr,null,2);
-      msg.innerHTML='<div class="ok-t">'+arr.length+' row(s) parsed.</div>';
-    }else{
-      var data=JSON.parse(raw);
-      if(!Array.isArray(data))throw new Error('JSON must be an array of objects');
-      if(!data.length){o.value='';msg.innerHTML='';return;}
-      var keys=Object.keys(data[0]);
-      var rows=[keys.join(d)];
-      data.forEach(function(r){
-        rows.push(keys.map(function(k){
-          var v=r[k]===undefined||r[k]===null?'':String(r[k]);
-          return /["\n]/.test(v)||v.indexOf(d)>=0?'"'+v.replace(/"/g,'""')+'"':v;
-        }).join(d));
-      });
-      o.value=rows.join('\n');
-      msg.innerHTML='<div class="ok-t">'+data.length+' row(s) written.</div>';
-    }
-  }catch(e){msg.innerHTML='<div class="err-t">'+e.message+'</div>';}
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('cjRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('cjRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('cjRun'&&typeof window['cjRun']==='function'){window['cjRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{cjRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/csv-json-converter.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

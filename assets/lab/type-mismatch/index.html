@@ -16,6 +16,9 @@
 <meta property="og:description" content="24 measured responses whose answer section contained no record of the requested type, published with raw rows and no inferred cause.">
 <meta property="og:url" content="https://hub.piccalc.com/lab/type-mismatch/">
 <meta property="og:image" content="https://hub.piccalc.com/shots/lab/lab-type-mismatch.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="When a DNS answer is not the type you asked for — Doviren">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -25,6 +28,8 @@
 <meta name="twitter:title" content="When a DNS answer is not the type you asked for — Doviren">
 <meta name="twitter:description" content="24 measured responses whose answer section contained no record of the requested type, published with raw rows and no inferred cause.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/lab/lab-type-mismatch.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="675">
 </head>
 <body>
 <div class="hubbar"><a class="brand" href="/">Doviren</a>
@@ -34,6 +39,7 @@
 <h1>When a DNS answer is not the type you asked for</h1>
 <div class="lab-answer">In 24 of 519 responses the answer section held no record of the type requested. Every one of them came from a single domain in this sample, across 5 record types and 5 resolvers. We publish the rows and do not infer a cause.</div>
 <h2>The rows</h2>
+<h3>These are the first 14 of 24</h3>
 <p>These are the first 14 of 24. The full set is in the CSV; the JSON keeps every answer record, not just the first.</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-type-mismatch.png" alt="type-mismatch — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
@@ -41,22 +47,27 @@
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>Domain</th><th>Asked</th><th>Resolver</th><th>Answers</th><th>Got type</th><th>Value</th></tr></thead><tbody><tr><td>wikipedia.org</td><td>MX</td><td>8.8.8.8</td><td>1</td><td>A</td><td>31.13.88.26</td></tr><tr><td>wikipedia.org</td><td>TXT</td><td>8.8.8.8</td><td>1</td><td>A</td><td>31.13.68.169</td></tr><tr><td>wikipedia.org</td><td>NS</td><td>8.8.8.8</td><td>1</td><td>A</td><td>31.13.94.41</td></tr><tr><td>wikipedia.org</td><td>SOA</td><td>8.8.8.8</td><td>1</td><td>A</td><td>31.13.73.169</td></tr><tr><td>wikipedia.org</td><td>CNAME</td><td>8.8.8.8</td><td>1</td><td>A</td><td>31.13.73.9</td></tr><tr><td>wikipedia.org</td><td>MX</td><td>1.1.1.1</td><td>1</td><td>A</td><td>31.13.73.169</td></tr><tr><td>wikipedia.org</td><td>TXT</td><td>1.1.1.1</td><td>1</td><td>A</td><td>199.16.158.182</td></tr><tr><td>wikipedia.org</td><td>NS</td><td>1.1.1.1</td><td>1</td><td>A</td><td>31.13.106.4</td></tr><tr><td>wikipedia.org</td><td>CNAME</td><td>1.1.1.1</td><td>1</td><td>A</td><td>31.13.73.9</td></tr><tr><td>wikipedia.org</td><td>SOA</td><td>1.1.1.1</td><td>1</td><td>A</td><td>199.59.148.229</td></tr><tr><td>wikipedia.org</td><td>MX</td><td>1.0.0.1</td><td>1</td><td>A</td><td>199.16.158.9</td></tr><tr><td>wikipedia.org</td><td>TXT</td><td>1.0.0.1</td><td>1</td><td>A</td><td>31.13.73.169</td></tr><tr><td>wikipedia.org</td><td>NS</td><td>1.0.0.1</td><td>1</td><td>A</td><td>31.13.73.9</td></tr><tr><td>wikipedia.org</td><td>SOA</td><td>1.0.0.1</td><td>1</td><td>A</td><td>199.59.148.20</td></tr></tbody></table></div>
 <h2>Shape of the anomaly</h2>
+<h3>All 24 rows are queries for wikipedia.org</h3>
 <p>All 24 rows are queries for <code>wikipedia.org</code>. The requested types were MX (5), TXT (5), NS (5), CNAME (5), SOA (4). The returned values fell in these address ranges/values: 157.240.17.35, 199.16.158.182, 199.16.158.9, 199.59.148.20, 199.59.148.229, 199.59.148.96 …. At the same moment, an A query for the same domain returned addresses such as 199.16.158.182.</p><p>That is the whole observation. We are not labelling it hijacking, poisoning, misconfiguration or filtering; from one vantage point those cannot be separated, and a label would be a claim the data does not support.</p>
 
 <section class="v126-tcp" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 10px">Same-egress transport control: UDP/53 vs TCP/53</h2>
 <p style="margin:0 0 10px">We re-ran the same 40 queries (8 public resolvers × 5 non-A record types on wikipedia.org) over both transports, in one process, at one time, from the same egress. Of 40 UDP/53 replies, 38 arrived: 25 carried only an A record, 13 had an empty answer section, and 2 timed out. None of the 38 replies contained the record type that was asked for.</p>
 <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>Transport</th><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>Queries</th><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>Usable replies</th><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>Requested type present</th><th style='text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)'>Outcome</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>UDP/53</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>40</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>38</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>25 A-only, 13 empty, 2 timeout</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>TCP/53</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>40</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>—</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>35 connection resets, 5 other errors</td></tr></tbody></table></div>
+<h3>TCP/53 produced no comparison answers at all</h3>
 <p style="margin:12px 0 10px">TCP/53 produced no comparison answers at all: 35 of 40 connections were reset and 5 failed otherwise, so there is not a single TCP response to put beside the UDP rows. A DNS-over-HTTPS channel was also tried from this egress and returned HTTP 403. We publish those failures as rows instead of filling the gap with an inferred answer.</p>
+<h3>This control therefore does not establish a cause</h3>
 <p style="margin:0 0 10px">This control therefore does not establish a cause. It shows that the UDP/53 path and the TCP/53 path behave differently on this egress, and that no second vantage point was available. An overseas egress comparison is still not done; we do not label these rows as hijacking, resolver policy or a zone change.</p>
 <p style="margin:0"><code>python3 tools/collect_dns_tcp.py</code> · <a href="/lab/data/tcp-control-2026-12-03.csv">control CSV</a> · <a href="/lab/data/tcp-control-2026-12-03.json">control JSON</a></p>
 </section>
 <h2>Why we keep it instead of dropping it</h2>
+<h3>A measurement that quietly removes inconvenient rows is not reproducible</h3>
 <p>A measurement that quietly removes inconvenient rows is not reproducible. The 41 timeouts stay in the CSV as timeouts for the same reason. If you re-run the probe and the rows disappear, that is itself a result worth recording.</p>
 <h2>Check it yourself</h2>
 <pre class="labcode"><code>python3 tools/collect_dns.py
 grep -v &quot;,ok,&quot; assets/lab/data/measurement-2026-12-02.csv</code></pre><p><a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a>. Related: <a href="/lab/record-coverage/">Which record types actually answer</a>, <a href="/lab/public-resolvers/">Eight public resolvers, measured</a>.</p>
 <h2>Re-run from another egress</h2>
+<h3>One vantage point cannot separate an unexpected answer from an on-path modification</h3>
 <p>One vantage point cannot separate an unexpected answer from an on-path modification, a resolver policy or a zone change. To check it yourself, run the same probe from a different network, or repeat the query over TCP/53 where the transport differs: <code>dig +tcp wikipedia.org A</code>. If the rows disappear, change, or appear only over UDP, that difference is itself a result worth publishing. We keep the original rows as they are and do not relabel them.</p>
 <div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/mx-lookup/">Back to ordinary records →</a></div>
 

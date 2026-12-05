@@ -29,6 +29,9 @@
 <meta content="等额本息每月金额一样，里面的构成却一直在变：前期几乎全是利息，后期几乎全是本金。 只看月供就看不见这个形状，所以缩短期限看着没贵多少，却能省下一大截利息。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/finance-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="贷款与月供计算器 — 月供与总利息 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"贷款与月供计算器","url":"https://hub.piccalc.com/zh/tools/loan-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"等额本息每月金额一样，里面的构成却一直在变：前期几乎全是利息，后期几乎全是本金。月供按标准摊还公式 P × r / (1 − (1+r)^−n) 计算，r 是月利率、n 是月数；","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"财务计算","item":"https://hub.piccalc.com/zh/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"贷款与月供计算器","item":"https://hub.piccalc.com/zh/tools/loan-calculator/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="贷款与月供计算器 — 月供与总利息 | Doviren">
 <meta name="twitter:description" content="等额本息每月金额一样，里面的构成却一直在变：前期几乎全是利息，后期几乎全是本金。 只看月供就看不见这个形状，所以缩短期限看着没贵多少，却能省下一大截利息。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/finance-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -75,7 +80,7 @@
 <div class="fld"><label for="lRate">年利率（APR %）</label><input id="lRate" step="0.01" type="number" value="6.9"/></div>
 <div class="fld"><label for="lYrs">期限（年）</label><input id="lYrs" type="number" value="5"/></div>
 </div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="lRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('lPmt')||{}).innerText||'' , this)">复制</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="0">计算</button><button class="btn ux-copy" data-h01="1" data-target="lPmt">复制</button></div>
 <div class="res-grid" style="margin-top:14px">
 <div class="res-cell"><div class="k">月供</div><div class="v" id="lPmt">—</div></div>
 <div class="res-cell"><div class="k">总利息</div><div class="v" id="lInt">—</div></div>
@@ -166,62 +171,7 @@
 <!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-/* Standard amortization: M = P*i*(1+i)^n / ((1+i)^n - 1), i = monthly rate */
-function fPmt(P,annualPct,years){
-  var n=Math.round(years*12), i=annualPct/100/12;
-  if(n<=0)return 0;
-  if(i===0)return P/n;
-  var f=Math.pow(1+i,n);
-  return P*i*f/(f-1);
-}
-function fMoney(x,cur){
-  cur=cur||'¥';
-  return (x<0?'-':'')+cur+Math.abs(x).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
-}
-function fAmort(P,annualPct,years){
-  var n=Math.round(years*12), i=annualPct/100/12;
-  var m=fPmt(P,annualPct,years), bal=P, rows=[], ti=0;
-  for(var k=1;k<=n&&k<=600;k++){
-    var int_=bal*i, prin=m-int_;
-    if(prin>bal)prin=bal;
-    ti+=int_; bal-=prin;
-    rows.push({k:k,pmt:m,int_:int_,prin:prin,bal:Math.max(0,bal)});
-    if(bal<=0.005)break;
-  }
-  return {rows:rows,totalInterest:ti,monthly:m};
-}
-function lRun(){
-  var P=parseFloat(document.getElementById('lAmt').value);
-  var r=parseFloat(document.getElementById('lRate').value);
-  var y=parseFloat(document.getElementById('lYrs').value);
-  if(!(P>0)||isNaN(r)||!(y>0)){document.getElementById('lPmt').textContent='—';return;}
-  var a=fAmort(P,r,y);
-  document.getElementById('lPmt').textContent=fMoney(a.monthly);
-  document.getElementById('lInt').textContent=fMoney(a.totalInterest);
-  document.getElementById('lTot').textContent=fMoney(P+a.totalInterest);
-  var rows=a.rows;
-  var h='<div class="panel"><div class="panel-t">还款计划（前 24 个月）</div><div style="max-height:360px;overflow:auto"><table class="tbl"><thead><tr><th>期数</th><th>月供</th><th>利息</th><th>本金</th><th>余额</th></tr></thead><tbody>';
-  for(var i=0;i<Math.min(24,rows.length);i++){
-    var x=rows[i];
-    h+='<tr><td>'+x.k+'</td><td>'+fMoney(x.pmt)+'</td><td>'+fMoney(x.int_)+'</td><td>'+fMoney(x.prin)+'</td><td>'+fMoney(x.bal)+'</td></tr>';
-  }
-  h+='</tbody></table></div>';
-  if(rows.length>24)h+='<p class="note">显示前 24 项，共 '+rows.length+' 个月。</p>';
-  h+='</div>';
-  document.getElementById('lTbl').innerHTML=h;
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('lRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('lRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('lRun'&&typeof window['lRun']==='function'){window['lRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{lRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/loan-calculator.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

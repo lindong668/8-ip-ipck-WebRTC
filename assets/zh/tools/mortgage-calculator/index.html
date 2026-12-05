@@ -29,6 +29,9 @@
 <meta content="房贷月供很少只含本金和利息；本息按首付后的贷款额走标准摊还公式，年度税费和保险各除以十二叠加上去，并给出月供、总利息与摊还表。免费在线计算，不用注册。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/finance-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="房贷计算器 — 月供计算 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"房贷计算器","url":"https://hub.piccalc.com/zh/tools/mortgage-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"房贷月供很少只含本金和利息；本息按首付后的贷款额走标准摊还公式，年度税费和保险各除以十二叠加上去，并给出月供、总利息与摊还表。免费在线计算，不用注册。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"财务计算","item":"https://hub.piccalc.com/zh/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"房贷计算器","item":"https://hub.piccalc.com/zh/tools/mortgage-calculator/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="房贷计算器 — 月供计算 | Doviren">
 <meta name="twitter:description" content="房贷月供很少只含本金和利息；本息按首付后的贷款额走标准摊还公式，年度税费和保险各除以十二叠加上去，并给出月供、总利息与摊还表。免费在线计算，不用注册。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/finance-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -84,7 +89,7 @@
 <div class="fld"><label for="mHoa">物业费 / 月</label><input id="mHoa" type="number" value="0"/></div>
 <div class="fld"><label for="mPmi">房贷险（占贷款额 % / 年）</label><input id="mPmi" step="0.01" type="number" value="0.5"/></div>
 </div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="mRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('mAll').textContent,this)">复制</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="0">计算</button><button class="btn ux-copy" data-h01="1" data-target="mAll">复制</button></div>
 <div class="out" style="margin-top:14px"><div class="k" style="font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase">月供总额</div><div class="out-val" id="mAll">—</div></div>
 <div class="res-grid">
 <div class="res-cell"><div class="k">本息</div><div class="v" id="mPI">—</div></div>
@@ -178,72 +183,7 @@
 <!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-/* Standard amortization: M = P*i*(1+i)^n / ((1+i)^n - 1), i = monthly rate */
-function fPmt(P,annualPct,years){
-  var n=Math.round(years*12), i=annualPct/100/12;
-  if(n<=0)return 0;
-  if(i===0)return P/n;
-  var f=Math.pow(1+i,n);
-  return P*i*f/(f-1);
-}
-function fMoney(x,cur){
-  cur=cur||'¥';
-  return (x<0?'-':'')+cur+Math.abs(x).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
-}
-function fAmort(P,annualPct,years){
-  var n=Math.round(years*12), i=annualPct/100/12;
-  var m=fPmt(P,annualPct,years), bal=P, rows=[], ti=0;
-  for(var k=1;k<=n&&k<=600;k++){
-    var int_=bal*i, prin=m-int_;
-    if(prin>bal)prin=bal;
-    ti+=int_; bal-=prin;
-    rows.push({k:k,pmt:m,int_:int_,prin:prin,bal:Math.max(0,bal)});
-    if(bal<=0.005)break;
-  }
-  return {rows:rows,totalInterest:ti,monthly:m};
-}
-function mRun(){
-  var price=parseFloat(document.getElementById('mPrice').value)||0;
-  var down=parseFloat(document.getElementById('mDown').value)||0;
-  var rate=parseFloat(document.getElementById('mRate').value)||0;
-  var yrs=parseFloat(document.getElementById('mYrs').value)||30;
-  var tax=(parseFloat(document.getElementById('mTax').value)||0)/12;
-  var ins=(parseFloat(document.getElementById('mIns').value)||0)/12;
-  var hoa=parseFloat(document.getElementById('mHoa').value)||0;
-  var pmiPct=parseFloat(document.getElementById('mPmi').value)||0;
-  var loan=Math.max(0,price-down);
-  var pi=fPmt(loan,rate,yrs);
-  var ltv=price>0?(loan/price*100):0;
-  /* PMI normally ends when LTV falls below 78% (common US practice) */
-  var pmi=(ltv>80)?(loan*pmiPct/100/12):0;
-  var all=pi+tax+ins+pmi+hoa;
-  document.getElementById('mPI').textContent=fMoney(pi);
-  document.getElementById('mT').textContent=fMoney(tax);
-  document.getElementById('mI').textContent=fMoney(ins);
-  document.getElementById('mP').textContent=fMoney(pmi);
-  document.getElementById('mH').textContent=fMoney(hoa);
-  document.getElementById('mL').textContent=fMoney(loan).replace('$','$');
-  document.getElementById('mAll').textContent=fMoney(all);
-  var msg='';
-  if(ltv>0){
-    msg='贷款价值比 '+ltv.toFixed(1)+'%. ';
-    if(ltv>80)msg+='首付低于 20% —— 需缴纳贷款保险(PMI)，直至贷款余额降至房价的 78%。';
-    else msg+='首付达到或超过 20% —— 常规贷款无需贷款保险(PMI)。';
-  }
-  document.getElementById('mMsg').innerHTML='<p class="note">'+msg+'</p>';
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('mRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('mRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('mRun'&&typeof window['mRun']==='function'){window['mRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{mRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/mortgage-calculator.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

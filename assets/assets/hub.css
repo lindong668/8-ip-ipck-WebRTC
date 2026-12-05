@@ -491,3 +491,6 @@ main.wrap.lab-main pre.labcode code{background:transparent;color:inherit;
 .lab-sources p{margin:0 0 8px;color:#4a5b62}
 .lab-sources ul{margin:0;padding-left:20px}
 .lab-sources li{margin:3px 0}
+
+/* [v1.61 H05] Repayment tables: keep amounts on one line; the existing overflow:auto wrapper scrolls instead of wrapping mid-number. */
+.tbl th,.tbl td{white-space:nowrap}

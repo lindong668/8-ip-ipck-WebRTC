@@ -29,6 +29,9 @@
 <meta content="A diff is only as useful as its notion of a line. The comparison works line by line, reporting additions, removals and unchanged blocks in order." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/text-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Text diff checker — side-by-side compare | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Text Diff Checker","url":"https://hub.piccalc.com/tools/text-diff/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A diff is only as useful as its notion of a line. The comparison works line by line, reporting additions, removals and unchanged blocks in order.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"Text Diff Checker","item":"https://hub.piccalc.com/tools/text-diff/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="Text diff checker — side-by-side compare | Doviren">
 <meta name="twitter:description" content="A diff is only as useful as its notion of a line. The comparison works line by line, reporting additions, removals and unchanged blocks in order.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/text-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -72,7 +77,7 @@
 <div class="fld"><label for="dA">Original</label><textarea id="dA" placeholder="First version"></textarea></div>
 <div class="fld"><label for="dB">Changed</label><textarea id="dB" placeholder="Second version"></textarea></div>
 </div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="dRun()">Compare</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('dOut')||{}).innerText||'' , this)">Copy</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="0">Compare</button><button class="btn ux-copy" data-h01="1" data-target="dOut">Copy</button></div>
 <div id="dOut" style="margin-top:14px"></div></div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">About Text Diff Checker</h2>
@@ -115,69 +120,7 @@ c` marks line 2 as changed and shows a single −/+ pair, while added or removed
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function dRun(){
-  var a=document.getElementById('dA').value, b=document.getElementById('dB').value;
-  var U={"orig": "Original text", "changed": "Changed text", "title": "Character-level diff", "add": "Added", "dele": "Removed", "same": "Unchanged", "unit": "characters", "hint": "Red = removed from the original, green = added in the changed version."};
-  var A=Array.from(a), B=Array.from(b);
-  var n=A.length,m=B.length;
-  /* O(n*m) LCS; cap length to avoid freezing */
-  var LIM=4000;
-  var ops=[];
-  if(n*m>LIM*LIM){
-    ops=[{t:'del',v:a},{t:'add',v:b}];
-  }else{
-    var dp=new Array(n+1);
-    for(var i=0;i<=n;i++){dp[i]=new Uint16Array(m+1);}
-    for(var i=n-1;i>=0;i--){
-      for(var j=m-1;j>=0;j--){
-        dp[i][j]=A[i]===B[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
-      }
-    }
-    var i=0,j=0,cur=null;
-    function push(t,ch){
-      if(cur&&cur.t===t)cur.v+=ch; else {cur={t:t,v:ch};ops.push(cur);}
-    }
-    while(i<n&&j<m){
-      if(A[i]===B[j]){push('same',A[i]);i++;j++;}
-      else if(dp[i+1][j]>=dp[i][j+1]){push('del',A[i]);i++;}
-      else{push('add',B[j]);j++;}
-    }
-    while(i<n){push('del',A[i]);i++;}
-    while(j<m){push('add',B[j]);j++;}
-  }
-  var add=0,del=0,same=0;
-  ops.forEach(function(o){if(o.t==='add')add+=Array.from(o.v).length;
-    else if(o.t==='del')del+=Array.from(o.v).length; else same+=Array.from(o.v).length;});
-  function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  function block(title,titleCls,ops,keep,mark){
-    var h='<div style="margin-bottom:14px"><div class="panel-t" style="'+titleCls+'">'+title+'</div>';
-    h+='<div style="font-family:var(--mono);font-size:13px;line-height:1.9;white-space:pre-wrap;word-break:break-word;padding:10px 12px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:9px">';
-    ops.forEach(function(o){
-      var v=esc(o.v);
-      if(o.t==='same')h+=v;
-      else if(o.t===keep)h+=mark(v);
-    });
-    h+='</div></div>';
-    return h;
-  }
-  var red=function(v){return '<del style="background:rgba(239,68,68,.28);color:inherit;text-decoration:line-through;border-radius:3px;padding:0 2px">'+v+'</del>';};
-  var green=function(v){return '<ins style="background:rgba(16,185,129,.30);color:inherit;text-decoration:none;border-radius:3px;padding:0 2px;font-weight:700">'+v+'</ins>';};
-  var h='<div class="panel"><div class="panel-t">'+U.title+'</div>';
-  h+=block(U.orig,'',ops,'del',red);
-  h+=block(U.changed,'',ops,'add',green);
-  h+='<div class="res-grid" style="margin-top:14px">'
-   +'<div class="res-cell"><div class="k">'+U.add+'</div><div class="v" style="color:var(--ok)">'+add+' '+U.unit+'</div></div>'
-   +'<div class="res-cell"><div class="k">'+U.dele+'</div><div class="v" style="color:var(--err)">'+del+' '+U.unit+'</div></div>'
-   +'<div class="res-cell"><div class="k">'+U.same+'</div><div class="v">'+same+' '+U.unit+'</div></div></div>';
-  h+='<p class="note">'+U.hint+'</p></div>';
-  document.getElementById('dOut').innerHTML=h;
-}
-function esc2(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-document.addEventListener('DOMContentLoaded',function(){try{dRun();}catch(e){}});
-
-</script>
+<script src="/assets/js/tools/text-diff.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

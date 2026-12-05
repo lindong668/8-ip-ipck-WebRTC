@@ -29,6 +29,9 @@
 <meta content="Deduplicating a pasted list is usually a cleanup step before an import, and the trap is that &#x27;duplicate&#x27; depends on rules nobody wrote down." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/text-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Remove duplicate lines, with or without sorting | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Duplicate Line Remover","url":"https://hub.piccalc.com/tools/duplicate-line-remover/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Deduplicating a pasted list is usually a cleanup step before an import, and the trap is that 'duplicate' depends on rules nobody wrote down.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"Duplicate Line Remover","item":"https://hub.piccalc.com/tools/duplicate-line-remover/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="Remove duplicate lines, with or without sorting | Doviren">
 <meta name="twitter:description" content="Deduplicating a pasted list is usually a cleanup step before an import, and the trap is that &#x27;duplicate&#x27; depends on rules nobody wrote down.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/text-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -80,7 +85,7 @@ date</textarea></div>
 <div class="fld"><label><input id="dlSort" type="checkbox"/> Sort A→Z</label></div>
 <div class="fld"><label><input id="dlCase" type="checkbox"/> Case-sensitive compare</label></div>
 </div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="dlRun()">Process</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('dlRes').value,this)">Copy</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="0">Process</button><button class="btn-o ux-copy" data-h01="1" data-target="dlRes">Copy</button></div>
 <div class="res-grid" style="margin-top:13px">
 <div class="res-cell"><div class="k">Lines in</div><div class="v" id="dlIn2">0</div></div>
 <div class="res-cell"><div class="k">Lines out</div><div class="v" id="dlOut2">0</div></div>
@@ -130,36 +135,7 @@ c` with three unique lines and one removed; the original order of first occurren
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function dlRun(){
-  var raw=document.getElementById('dlIn').value.split('\n');
-  var trim=document.getElementById('dlTrim').checked;
-  var drop=document.getElementById('dlBlank').checked;
-  var sort=document.getElementById('dlSort').checked;
-  var cs=document.getElementById('dlCase').checked;
-  var seen={},out=[];
-  for(var i=0;i<raw.length;i++){
-    var l=trim?raw[i].trim():raw[i];
-    if(drop&&!l)continue;
-    var k=cs?l:l.toLowerCase();
-    if(seen[k])continue;
-    seen[k]=1;out.push(l);
-  }
-  if(sort)out.sort();
-  document.getElementById('dlIn2').textContent=raw.length;
-  document.getElementById('dlOut2').textContent=out.length;
-  document.getElementById('dlRm').textContent=raw.length-out.length;
-  document.getElementById('dlRes').value=out.join('\n');
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('dlRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('dlRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('dlRun'&&typeof window['dlRun']==='function'){window['dlRun']();}
-  }catch(e){console.warn(e);}
-});
-</script>
+<script src="/assets/js/tools/duplicate-line-remover.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

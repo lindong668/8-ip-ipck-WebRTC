@@ -29,6 +29,9 @@
 <meta content="BMI Calculator is free online: BMI divides weight by the square of height, so a 10 percent change in weight moves the number twice as fast as height." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/health-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="BMI calculator — kg or lbs, WHO weight bands | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BMI Calculator","url":"https://hub.piccalc.com/tools/bmi-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"BMI Calculator is free online: BMI divides weight by the square of height, so a 10 percent change in weight moves the number twice as fast as height.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Health & Everyday","item":"https://hub.piccalc.com/tools/category/health/"},{"@type":"ListItem","position":3,"name":"BMI Calculator","item":"https://hub.piccalc.com/tools/bmi-calculator/"}]}</script>
@@ -56,6 +59,8 @@
 <meta name="twitter:title" content="BMI calculator — kg or lbs, WHO weight bands | Doviren">
 <meta name="twitter:description" content="BMI Calculator is free online: BMI divides weight by the square of height, so a 10 percent change in weight moves the number twice as fast as height.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/health-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -72,7 +77,7 @@
 
 <p>Body mass index in metric or imperial, with the WHO category and a healthy weight range. Switch units, enter weight and height, then press Calculate BMI.</p></div>
 <div class="panel"><div class="row">
-<div class="fld"><label for="bmU">Units</label><select id="bmU" onchange="bmU()"><option value="m">Metric (kg / cm)</option><option value="i">Imperial (lb / ft+in)</option></select></div>
+<div class="fld"><label for="bmU">Units</label><select id="bmU" data-h01="0"><option value="m">Metric (kg / cm)</option><option value="i">Imperial (lb / ft+in)</option></select></div>
 </div>
 <div class="row" id="bmMetric">
 <div class="fld"><label for="bmKg">Weight (kg)</label><input id="bmKg" type="number" value="72"/></div>
@@ -83,7 +88,7 @@
 <div class="fld"><label for="bmFt">Height (ft)</label><input id="bmFt" type="number" value="5"/></div>
 <div class="fld"><label for="bmIn">Height (in)</label><input id="bmIn" type="number" value="9"/></div>
 </div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="bmRun()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('bmV').textContent,this)">Copy</button></div><div class="out" style="margin-top:12px"><div class="out-val" id="bmV">—</div><div class="out-sub" id="bmC"></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">Calculate</button><button class="btn ux-copy" data-h01="2" data-target="bmV">Copy</button></div><div class="out" style="margin-top:12px"><div class="out-val" id="bmV">—</div><div class="out-sub" id="bmC"></div></div>
 <div id="bmR" style="margin-top:12px"></div>
 <p class="note">BMI is a screening tool, not a diagnosis. It does not distinguish muscle from fat.</p></div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
@@ -131,52 +136,7 @@
 <!-- RESDEMO_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function bmU(){
-  var i=document.getElementById('bmU').value==='i';
-  document.getElementById('bmMetric').style.display=i?'none':'flex';
-  document.getElementById('bmImp').style.display=i?'flex':'none';
-  bmRun();
-}
-function bmRun(){
-  var u=document.getElementById('bmU').value;
-  var kg,inch;
-  if(u==='m'){
-    kg=parseFloat(document.getElementById('bmKg').value)||0;
-    var cm=parseFloat(document.getElementById('bmCm').value)||0;
-    inch=cm/2.54;
-  }else{
-    var lb=parseFloat(document.getElementById('bmLb').value)||0;
-    var ft=parseFloat(document.getElementById('bmFt').value)||0;
-    var inch2=parseFloat(document.getElementById('bmIn').value)||0;
-    kg=lb*0.45359237; inch=ft*12+inch2;
-  }
-  if(!(kg>0)||!(inch>0)){document.getElementById('bmV').textContent='—';return;}
-  var bmi=kg/Math.pow(inch*0.0254,2);
-  document.getElementById('bmV').textContent=bmi.toFixed(1);
-  var c,col;
-  if(bmi<18.5){c='Underweight';col='var(--primary)';}
-  else if(bmi<25){c='Normal range';col='var(--ok)';}
-  else if(bmi<30){c='Overweight';col='var(--warn)';}
-  else {c='Obese';col='var(--err)';}
-  document.getElementById('bmC').innerHTML='<b style="color:'+col+'">'+c+'</b>';
-  var hm=inch*0.0254;
-  var lo=18.5*hm*hm, hi=24.9*hm*hm;
-  var s=u==='m'?' kg':' lb';
-  if(u!=='m'){lo=lo/0.45359237;hi=hi/0.45359237;}
-  document.getElementById('bmR').innerHTML='<p class="note">Healthy range for this height: '+lo.toFixed(1)+' – '+hi.toFixed(1)+s+'.</p>';
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('bmRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('bmRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('bmRun'&&typeof window['bmRun']==='function'){window['bmRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{bmRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/bmi-calculator.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

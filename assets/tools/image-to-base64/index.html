@@ -29,6 +29,9 @@
 <meta content="Inlining an image as a data URI removes an HTTP request, which is useful for a tiny icon in an email template or a single-file demo." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/convert-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Image to Base64 — data URL for CSS and HTML | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Image to Base64","url":"https://hub.piccalc.com/tools/image-to-base64/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Inlining an image as a data URI removes an HTTP request, which is useful for a tiny icon in an email template or a single-file demo.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://hub.piccalc.com/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"Image to Base64","item":"https://hub.piccalc.com/tools/image-to-base64/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="Image to Base64 — data URL for CSS and HTML | Doviren">
 <meta name="twitter:description" content="Inlining an image as a data URI removes an HTTP request, which is useful for a tiny icon in an email template or a single-file demo.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/convert-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -68,7 +73,7 @@
 <h1 style="margin:0">Image to Base64 — data URL for CSS and HTML</h1></div>
 
 <p>Turn an image into a Base64 data URI you can paste straight into CSS or HTML. Load an image to get a data URI ready to paste into CSS or HTML.</p></div>
-<div class="panel"><div class="fld"><label for="ibF">Choose an image</label><input accept="image/*" id="ibF" onchange="ibRun()" type="file"/></div>
+<div class="panel"><div class="fld"><label for="ibF">Choose an image</label><input accept="image/*" id="ibF" data-h01="0" type="file"/></div>
 <div id="ibPrev" style="margin:12px 0"></div>
 <div class="res-grid">
 <div class="res-cell"><div class="k">Original size</div><div class="v" id="ibS1">—</div></div>
@@ -76,7 +81,7 @@
 <div class="res-cell"><div class="k">Type</div><div class="v" id="ibT">—</div></div>
 </div>
 <div class="fld" style="margin-top:12px"><label>Data URI</label><textarea id="ibOut" readonly="" style="min-height:110px"></textarea></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="ibRun()">Convert image</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('ibOut').value,this)">Copy data URI</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">Convert image</button><button class="btn-o ux-copy" data-h01="2" data-target="ibOut">Copy data URI</button></div>
 <p class="note">Base64 is about 33% larger than the raw file — fine for small icons, wasteful for photos. The image never leaves your browser.</p></div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">About Image to Base64</h2>
@@ -115,31 +120,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function ibSize(n){return n<1024?n+' B':(n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB');}
-function ibRun(){
-  var f=document.getElementById('ibF').files[0];
-  if(!f){if(typeof toast==='function')toast("Choose an image first");return;}
-  var r=new FileReader();
-  r.onload=function(e){
-    var uri=e.target.result;
-    document.getElementById('ibOut').value=uri;
-    document.getElementById('ibS1').textContent=ibSize(f.size);
-    document.getElementById('ibS2').textContent=ibSize(uri.length);
-    document.getElementById('ibT').textContent=f.type||'unknown';
-    document.getElementById('ibPrev').innerHTML='<img src="'+uri+'" alt="" style="max-width:200px;max-height:160px;border-radius:var(--r-sm);border:1px solid var(--border)">';
-  };
-  r.readAsDataURL(f);
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if(''==='grInit'){grAdd();grAdd();grAdd();}
-    else if(''==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if(''&&typeof window['']==='function'){window['']();}
-  }catch(e){console.warn(e);}
-});
-</script>
+<script src="/assets/js/tools/image-to-base64.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

@@ -29,6 +29,9 @@
 <meta content="Shrink JPEG, PNG or WebP by quality and max width, entirely in your browser. Choose an image, set quality and max width, then compare the output size." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/generate-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Image compressor — shrink PNG, JPG and WebP | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Image Compressor","url":"https://hub.piccalc.com/tools/image-compressor/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compression is a trade between three knobs that pull against each other: quality, maximum width and output format. The image is drawn to a canvas at the reque","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://hub.piccalc.com/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"Image Compressor","item":"https://hub.piccalc.com/tools/image-compressor/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="Image compressor — shrink PNG, JPG and WebP | Doviren">
 <meta name="twitter:description" content="Shrink JPEG, PNG or WebP by quality and max width, entirely in your browser. Choose an image, set quality and max width, then compare the output size.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/generate-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -68,11 +73,11 @@
 <h1 style="margin:0">Image compressor — shrink PNG, JPG and WebP</h1></div>
 
 <p>Shrink JPEG, PNG or WebP by quality and max width, entirely in your browser. Choose an image, set quality and max width, then compare the output size.</p></div>
-<div class="panel"><div class="fld"><label for="icF">Choose an image</label><input accept="image/*" id="icF" onchange="icLoad()" type="file"/></div>
+<div class="panel"><div class="fld"><label for="icF">Choose an image</label><input accept="image/*" id="icF" data-h01="0" type="file"/></div>
 <div class="row">
-<div class="fld"><label for="icQ">Quality</label><input oninput="document.getElementById('icQv').textContent=this.value+'%'" id="icQ" max="95" min="10" type="range" value="75"/> <span id="icQv">75%</span></div>
+<div class="fld"><label for="icQ">Quality</label><input data-h01="1" id="icQ" max="95" min="10" type="range" value="75"/> <span id="icQv">75%</span></div>
 <div class="fld"><label for="icW">Max width (px)</label><input id="icW" type="number" value="1600"/></div>
-<div class="fld"><label for="icT">Output format</label><select id="icT" onchange="icRun()"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+<div class="fld"><label for="icT">Output format</label><select id="icT" data-h01="2"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
 </div>
 <div id="icMsg"></div>
 <div class="res-grid">
@@ -81,7 +86,7 @@
 <div class="res-cell"><div class="k">Saved</div><div class="v" id="icS3" style="color:var(--ok)">—</div></div>
 </div>
 <div id="icDl" style="margin-top:12px"></div></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="icRun()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('icMsg')||{}).innerText||'' , this)">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="3">Calculate</button><button class="btn ux-copy" data-h01="4" data-target="icMsg">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">About Image Compressor</h2>
 <p style="margin:0 0 12px">Compression is a trade between three knobs that pull against each other: quality, maximum width and output format. A photo destined for a article header needs a different setting from a screenshot with small text, and one slider cannot serve both.</p>
 
@@ -118,64 +123,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-var icImg=null;
-function icSize(n){return n<1024?n+' B':(n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB');}
-function icLoad(){
-  var f=document.getElementById('icF').files[0];
-  if(!f)return;
-  var url=URL.createObjectURL(f);
-  icImg=new Image();
-  icImg.onload=function(){
-    document.getElementById('icS1').textContent=icSize(f.size);
-    document.getElementById('icW').value=icImg.naturalWidth;
-    icRun();
-  };
-  icImg.src=url;
-}
-function icRun(){
-  if(!icImg)return;
-  var q=parseInt(document.getElementById('icQ').value,10)/100;
-  var mw=parseInt(document.getElementById('icW').value,10)||icImg.naturalWidth;
-  var type=document.getElementById('icT').value;
-  var w=icImg.naturalWidth,h=icImg.naturalHeight;
-  if(mw<w){h=Math.round(h*mw/w);w=mw;}
-  var c=document.createElement('canvas');
-  c.width=w;c.height=h;
-  var ctx=c.getContext('2d');
-  if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);}
-  ctx.drawImage(icImg,0,0,w,h);
-  c.toBlob(function(blob){
-    if(!blob){document.getElementById('icMsg').innerHTML='<div class="err-t">This browser cannot export that format.</div>';return;}
-    var orig=parseInt(document.getElementById('icS1').dataset.b||0,10);
-    document.getElementById('icS2').textContent=icSize(blob.size);
-    var o=icOrigSize();
-    if(o){
-      var saved=100-blob.size/o*100;
-      document.getElementById('icS3').textContent=saved>0?saved.toFixed(0)+'% smaller':((blob.size/o-1)*100).toFixed(0)+'% larger';
-    }
-    var ext=type.split('/')[1];
-    var url=URL.createObjectURL(blob);
-    document.getElementById('icDl').innerHTML='<a class="btn" href="'+url+'" download="compressed.'+(ext==='jpeg'?'jpg':ext)+'">Download compressed image</a>'
-      +'<p class="note">'+w+'×'+h+' px · '+icSize(blob.size)+'</p>';
-    document.getElementById('icMsg').innerHTML='<div class="ok-t">Done.</div>';
-  },type,q);
-}
-function icOrigSize(){
-  var f=document.getElementById('icF').files[0];
-  return f?f.size:0;
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if(''==='grInit'){grAdd();grAdd();grAdd();}
-    else if(''==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if(''&&typeof window['']==='function'){window['']();}
-  }catch(e){console.warn(e);}
-});
-
-try{icRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/image-compressor.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

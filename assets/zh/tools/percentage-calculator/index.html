@@ -29,6 +29,9 @@
 <meta content="百分比题翻车，多半翻在「的」字上；模式开关决定未知量是哪一个：基数的占比、两值之间的变化率，还是一个值相对另一个值的份额，每步都展示。免费使用。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/finance-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="百分比计算器 — 占比、百分率、变化 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"百分比计算器","url":"https://hub.piccalc.com/zh/tools/percentage-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"百分比题翻车，多半翻在「的」字上；模式开关决定未知量是哪一个：基数的占比、两值之间的变化率，还是一个值相对另一个值的份额，每步都展示。免费使用。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"财务计算","item":"https://hub.piccalc.com/zh/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"百分比计算器","item":"https://hub.piccalc.com/zh/tools/percentage-calculator/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="百分比计算器 — 占比、百分率、变化 | Doviren">
 <meta name="twitter:description" content="百分比题翻车，多半翻在「的」字上；模式开关决定未知量是哪一个：基数的占比、两值之间的变化率，还是一个值相对另一个值的份额，每步都展示。免费使用。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/finance-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -71,7 +76,7 @@
 
 <p>求百分比、百分比变化，以及 X 占 Y 的百分比。填好字段后点页面按钮即可看到结果。</p></div>
 <div class="panel"><div class="row">
-<div class="fld"><label>模式</label><select id="pMode" onchange="pMode()">
+<div class="fld"><label>模式</label><select id="pMode" data-h01="0">
 <option value="1">X 占 Y 的百分之多少？</option><option value="2">X 是 Y 的百分之几？</option>
 <option value="3">从 A 到 B 的变化百分比</option></select></div>
 </div>
@@ -79,7 +84,7 @@
 <div class="fld"><label for="pA" id="pL1">X（%）</label><input id="pA" type="number" value="15"/></div>
 <div class="fld"><label for="pB" id="pL2">Y</label><input id="pB" type="number" value="200"/></div>
 </div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="pRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('pOut').textContent,this)">复制</button></div><div class="out"><div class="out-val" id="pOut">—</div><div class="out-sub" id="pSub"></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">计算</button><button class="btn ux-copy" data-h01="2" data-target="pOut">复制</button></div><div class="out"><div class="out-val" id="pOut">—</div><div class="out-sub" id="pSub"></div></div>
 <p class="note">百分点是两个百分数之间的绝对差，百分比变化则是相对的。从 4% 到 6%，是 2 个百分点，但增幅是 50%。</p></div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">关于百分比计算器</h2>
@@ -164,43 +169,7 @@
 <!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function pMode(){
-  var m=document.getElementById('pMode').value;
-  var l1=document.getElementById('pL1'),l2=document.getElementById('pL2');
-  if(m==='1'){l1.textContent='X (%)';l2.textContent='Y';}
-  else if(m==='2'){l1.textContent='X';l2.textContent='Y';}
-  else {l1.textContent='起始值 (A)';l2.textContent='To (B)';}
-  pRun();
-}
-function pRun(){
-  var m=document.getElementById('pMode').value;
-  var a=parseFloat(document.getElementById('pA').value);
-  var b=parseFloat(document.getElementById('pB').value);
-  var o=document.getElementById('pOut'),s=document.getElementById('pSub');
-  if(isNaN(a)||isNaN(b)){o.textContent='—';s.textContent='';return;}
-  if(m==='1'){var r=a/100*b;o.textContent=r;s.textContent=a+'% of '+b+' = '+r;}
-  else if(m==='2'){
-    if(b===0){o.textContent='—';s.textContent='Y 不能为零。';return;}
-    var p=a/b*100;o.textContent=p.toFixed(4).replace(/\.?0+$/,'')+'%';s.textContent=a+' 占 '+b;
-  } else {
-    if(a===0){o.textContent='—';s.textContent='起始值不能为零。';return;}
-    var c=(b-a)/a*100;
-    o.textContent=(c>=0?'+':'')+c.toFixed(2)+'%';
-    s.textContent=c>=0?'增加':'减少';
-  }
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('pMode'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('pMode'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('pMode'&&typeof window['pMode']==='function'){window['pMode']();}
-  }catch(e){console.warn(e);}
-});
-
-try{pRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/percentage-calculator.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

@@ -29,6 +29,9 @@
 <meta content="Convert length, weight, temperature, area and volume with standard factors. Choose a category, enter a value, and read every other unit at once." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/convert-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Unit converter — length, weight and temperature | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Unit Converter","url":"https://hub.piccalc.com/tools/unit-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Unit names hide competing definitions. Each category converts through a fixed base unit with explicit factors — metres for length, kilograms for mass, litres ","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://hub.piccalc.com/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"Unit Converter","item":"https://hub.piccalc.com/tools/unit-converter/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="Unit converter — length, weight and temperature | Doviren">
 <meta name="twitter:description" content="Convert length, weight, temperature, area and volume with standard factors. Choose a category, enter a value, and read every other unit at once.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/convert-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -68,15 +73,15 @@
 <h1 style="margin:0">Unit converter — length, weight and temperature</h1></div>
 
 <p>Convert length, weight, temperature, area and volume with standard factors. Choose a category, enter a value, and read every other unit at once.</p></div>
-<div class="panel"><div class="fld"><label for="ucCat">Category</label><select id="ucCat" onchange="ucCat()">
+<div class="panel"><div class="fld"><label for="ucCat">Category</label><select id="ucCat" data-h01="0">
 <option value="len">Length</option><option value="wt">Weight</option><option value="tmp">Temperature</option>
 <option value="area">Area</option><option value="vol">Volume</option></select></div>
 <div class="row">
 <div class="fld"><label for="ucV">Value</label><input id="ucV" type="number" value="1"/></div>
-<div class="fld"><label for="ucF">From</label><select id="ucF" onchange="ucRun()"></select></div>
-<div class="fld"><label for="ucT">To</label><select id="ucT" onchange="ucRun()"></select></div>
+<div class="fld"><label for="ucF">From</label><select id="ucF" data-h01="1"></select></div>
+<div class="fld"><label for="ucT">To</label><select id="ucT" data-h01="2"></select></div>
 </div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="ucRun()">Convert</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('ucOut').textContent,this)">Copy</button></div><div class="out" style="margin-top:12px"><div class="out-val" id="ucOut">—</div><div class="out-sub" id="ucSub"></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="3">Convert</button><button class="btn ux-copy" data-h01="4" data-target="ucOut">Copy</button></div><div class="out" style="margin-top:12px"><div class="out-val" id="ucOut">—</div><div class="out-sub" id="ucSub"></div></div>
 <div class="panel" style="margin-top:12px"><div class="panel-t">All units</div><div id="ucAll"></div></div></div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">About Unit Converter</h2>
@@ -124,67 +129,7 @@
 <!-- RESDEMO_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-var UC={
- len:{base:'m',u:{m:1,km:1000,cm:0.01,mm:0.001,um:1e-6,nm:1e-9,inch:0.0254,ft:0.3048,yd:0.9144,mi:1609.344,nmi:1852}},
- wt:{base:'kg',u:{kg:1,g:0.001,mg:1e-6,t:1000,lb:0.45359237,oz:0.028349523125,st:6.35029318}},
- tmp:{base:'C',u:{C:'c',F:'f',K:'k'}},
- area:{base:'m2',u:{m2:1,km2:1e6,cm2:1e-4,ha:10000,acre:4046.8564224,ft2:0.09290304,in2:0.00064516,yd2:0.83612736,mi2:2589988.110336}},
- vol:{base:'l',u:{l:1,ml:0.001,m3:1000,cm3:0.001,gal_us:3.785411784,gal_uk:4.54609,qt_us:0.946352946,pt_us:0.473176473,cup_us:0.2365882365,floz_us:0.0295735295625,floz_uk:0.0284130625,tbsp:0.01478676478125,tsp:0.00492892159375}}
-};
-function ucCat(){
-  var c=document.getElementById('ucCat').value;
-  var us=Object.keys(UC[c].u);
-  var f=document.getElementById('ucF'),t=document.getElementById('ucT');
-  f.innerHTML=us.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join('');
-  t.innerHTML=us.map(function(x){return '<option value="'+x+'"'+(x===us[1]?' selected':'')+'>'+x+'</option>';}).join('');
-  if(c==='tmp'){f.value='C';t.value='F';}
-  ucRun();
-}
-function ucToBase(c,from,v){
-  if(c==='tmp'){
-    if(from==='C')return v;
-    if(from==='F')return (v-32)*5/9;
-    if(from==='K')return v-273.15;
-  }
-  return v*UC[c].u[from];
-}
-function ucFromBase(c,to,v){
-  if(c==='tmp'){
-    if(to==='C')return v;
-    if(to==='F')return v*9/5+32;
-    if(to==='K')return v+273.15;
-  }
-  return v/UC[c].u[to];
-}
-function ucRun(){
-  var c=document.getElementById('ucCat').value;
-  var v=parseFloat(document.getElementById('ucV').value);
-  var f=document.getElementById('ucF').value,t=document.getElementById('ucT').value;
-  if(isNaN(v)){document.getElementById('ucOut').textContent='—';return;}
-  var b=ucToBase(c,f,v),r=ucFromBase(c,t,b);
-  var o=document.getElementById('ucOut');
-  o.textContent=(Math.abs(r)<1e-4||Math.abs(r)>=1e6)?r.toExponential(4):parseFloat(r.toPrecision(10)).toString();
-  document.getElementById('ucSub').textContent=v+' '+f+' = '+o.textContent+' '+t;
-  var h='';
-  Object.keys(UC[c].u).forEach(function(x){
-    var vv=ucFromBase(c,x,b);
-    var s=(Math.abs(vv)<1e-4||Math.abs(vv)>=1e6)?vv.toExponential(4):parseFloat(vv.toPrecision(8)).toString();
-    h+='<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border-soft);font-size:13.5px"><span style="color:var(--muted)">'+x+'</span><b>'+s+'</b></div>';
-  });
-  document.getElementById('ucAll').innerHTML=h;
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('ucCat'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('ucCat'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('ucCat'&&typeof window['ucCat']==='function'){window['ucCat']();}
-  }catch(e){console.warn(e);}
-});
-
-try{ucRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/unit-converter.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

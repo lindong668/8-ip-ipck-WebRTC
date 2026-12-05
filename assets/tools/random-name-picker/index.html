@@ -29,6 +29,9 @@
 <meta content="Spin a wheel to pick a name fairly. Enter any list, watch it spin, remove winners and keep going. A public draw needs witnesses or a recorded procedure." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/generate-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Random name picker wheel — shuffle and draw | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Random Name Picker Wheel","url":"https://hub.piccalc.com/tools/random-name-picker/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Drawing a name is easy; making the draw defensible is not. Names are split into lines, blank entries are ignored, and one index is drawn from the browser's cr","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://hub.piccalc.com/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"Random Name Picker Wheel","item":"https://hub.piccalc.com/tools/random-name-picker/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="Random name picker wheel — shuffle and draw | Doviren">
 <meta name="twitter:description" content="Spin a wheel to pick a name fairly. Enter any list, watch it spin, remove winners and keep going. A public draw needs witnesses or a recorded procedure.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/generate-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -75,13 +80,13 @@ Katherine
 Linus
 Barbara</textarea></div>
 <div class="row">
-<div class="fld"><label><input id="rnRm" onchange="rnDraw()" type="checkbox"/> Remove winner after spin</label></div>
+<div class="fld"><label><input id="rnRm" data-h01="0" type="checkbox"/> Remove winner after spin</label></div>
 <div class="fld"><label for="rnSp">Spin duration (s)</label><input id="rnSp" max="10" min="1" step="0.5" type="number" value="4"/></div>
 </div>
 <div style="display:flex;gap:9px;flex-wrap:wrap">
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="rnSpin()">Spin the wheel</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('rnRes').textContent,this)">Copy</button></div>
-<button class="btn-o" onclick="rnApply()">Update list</button>
-<button class="btn-o" onclick="rnReset()">Reset list</button></div><p class="note" id="rnHint" style="margin-top:9px"></p>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">Spin the wheel</button><button class="btn ux-copy" data-h01="2" data-target="rnRes">Copy</button></div>
+<button class="btn-o" data-h01="3">Update list</button>
+<button class="btn-o" data-h01="4">Reset list</button></div><p class="note" id="rnHint" style="margin-top:9px"></p>
 <div class="wheel-box" style="margin-top:20px">
 <div class="wheel"><div class="wheel-pin"></div><div id="rnSvg"></div><div class="wheel-hub">GO</div></div>
 <div class="out" style="min-width:220px;text-align:center"><div class="k" style="font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase">Result</div><div class="out-val" id="rnRes" style="font-size:22px">—</div></div>
@@ -123,115 +128,7 @@ Barbara</textarea></div>
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-var rnNames=[],rnAngle=0,rnSpinning=false;
-var RN_PAL=['#6366F1','#A855F7','#EC4899','#F43F5E','#F59E0B','#10B981','#06B6D4','#3B82F6','#8B5CF6','#14B8A6','#F97316','#84CC16'];
-function rnList(){
-  return document.getElementById('rnIn').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
-}
-function rnDraw(){
-  rnNames=rnList();
-  var n=rnNames.length;
-  var box=document.getElementById('rnSvg');
-  if(!n){box.innerHTML='';document.getElementById('rnRes').textContent='—';return;}
-  var R=140,cx=140,cy=140;
-  var s='<svg viewBox="0 0 280 280" style="display:block">';
-  var step=360/n;
-  for(var i=0;i<n;i++){
-    var a0=i*step*Math.PI/180,a1=(i+1)*step*Math.PI/180;
-    var x0=cx+R*Math.sin(a0),y0=cy-R*Math.cos(a0);
-    var x1=cx+R*Math.sin(a1),y1=cy-R*Math.cos(a1);
-    var large=step>180?1:0;
-    var col=RN_PAL[i%RN_PAL.length];
-    if(n===1){
-      s+='<circle cx="140" cy="140" r="140" fill="'+col+'"/>';
-    }else{
-      s+='<path d="M'+cx+' '+cy+' L'+x0.toFixed(2)+' '+y0.toFixed(2)+' A'+R+' '+R+' 0 '+large+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+' Z" fill="'+col+'" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>';
-    }
-    var mid=(i+0.5)*step*Math.PI/180;
-    var tx=cx+(R*0.62)*Math.sin(mid),ty=cy-(R*0.62)*Math.cos(mid);
-    var label=rnNames[i].length>12?rnNames[i].slice(0,11)+'…':rnNames[i];
-    var rot=(i+0.5)*step;
-    s+='<text x="140" y="34" transform="rotate('+rot.toFixed(2)+' 140 140)" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">'+esc3(label)+'</text>';
-  }
-  s+='</svg>';
-  box.innerHTML=s;
-  box.firstChild.style.transform='rotate('+rnAngle+'deg)';
-}
-function esc3(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function rnSpin(){
-  if(rnSpinning)return;
-  rnNames=rnList();
-  var n=rnNames.length;
-  if(!n){document.getElementById('rnRes').textContent='Add at least one name.';return;}
-  rnSpinning=true;
-  /* Pick the result first, then compute the angle */
-  var rnd=new Uint32Array(1);crypto.getRandomValues(rnd);
-  var idx=rnd[0]%n;
-  var step=360/n;
-  var targetAngle=360*5+(360-(idx+0.5)*step); /* Pointer sits at the top */
-  var cur=rnAngle%360;
-  var delta=(targetAngle-rnAngle)%360;
-  if(delta<0)delta+=360;
-  rnAngle=rnAngle+360*5+delta;
-  var dur=Math.min(10,Math.max(1,parseFloat(document.getElementById('rnSp').value)||4));
-  var svg=document.querySelector('#rnSvg svg');
-  if(svg){
-    svg.style.transition='transform '+dur+'s cubic-bezier(.15,.85,.25,1)';
-    svg.style.transform='rotate('+rnAngle+'deg)';
-  }
-  document.getElementById('rnRes').textContent='…';
-  setTimeout(function(){
-    rnSpinning=false;
-    var winner=rnNames[idx];
-    document.getElementById('rnRes').textContent=winner;
-    if(document.getElementById('rnRm').checked){
-      var lines=document.getElementById('rnIn').value.split('\n');
-      var out=[],done=false;
-      lines.forEach(function(l){
-        if(!done&&l.trim()===winner){done=true;return;}
-        out.push(l);
-      });
-      document.getElementById('rnIn').value=out.join('\n');
-      rnAngle=0;
-      setTimeout(rnDraw,50);
-    }
-  },dur*1000+80);
-}
-
-function rnApply(){
-  rnDraw();
-  var n=rnList().length;
-  var T=window.utilixoTxt||function(k){return k==='empty'?'Please enter at least one name':'List updated';};
-  if(window.utilixoToast){
-    if(!n)window.utilixoToast(T('empty'));
-    else window.utilixoToast(T('updated')+' \u00b7 '+n);
-  }
-}
-
-function rnReset(){
-  document.getElementById('rnIn').value='Ada\nGrace\nAlan\nKatherine\nLinus\nBarbara';
-  rnAngle=0;rnDraw();
-  document.getElementById('rnRes').textContent='—';
-}
-document.addEventListener('DOMContentLoaded',rnDraw);
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('rnDraw'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('rnDraw'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('rnDraw'&&typeof window['rnDraw']==='function'){window['rnDraw']();}
-  }catch(e){console.warn(e);}
-});
-
-
-document.addEventListener('DOMContentLoaded',function(){
-  var h=document.getElementById('rnHint');
-  if(h&&window.utilixoTxt)h.textContent=window.utilixoTxt('needUpdate');
-});
-
-try{rnDraw();}catch(e){}
-</script>
+<script src="/assets/js/tools/random-name-picker.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

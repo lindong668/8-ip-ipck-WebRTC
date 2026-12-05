@@ -29,6 +29,9 @@
 <meta content="统计字数、字符数、句数和预计阅读时长。 字数是对「谁定的上限」的一份承诺，而各平台数法不一。 阅读时间按每分钟 200 字估算，边输入边统计。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/text-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="字数与字符统计工具 — 词数与字符数 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"字数与字符统计工具","url":"https://hub.piccalc.com/zh/tools/word-counter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"字数是对「谁定的上限」的一份承诺，而各平台数法不一。按空白切词，所以 state-of-the-art 算一个词，没有空格的中文段落也算一个；字符数默认含空格，另有不含空格的数值","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"文本与代码","item":"https://hub.piccalc.com/zh/tools/category/text/"},{"@type":"ListItem","position":3,"name":"字数与字符统计工具","item":"https://hub.piccalc.com/zh/tools/word-counter/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="字数与字符统计工具 — 词数与字符数 | Doviren">
 <meta name="twitter:description" content="统计字数、字符数、句数和预计阅读时长。 字数是对「谁定的上限」的一份承诺，而各平台数法不一。 阅读时间按每分钟 200 字估算，边输入边统计。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/text-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -78,7 +83,7 @@
 <div class="res-cell"><div class="k">阅读时间</div><div class="v" id="wR">0 min</div></div>
 </div>
 <p class="note">阅读时间按每分钟 200 字估算，边输入边统计。</p></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="wCount()">计算</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('wW')||{}).innerText||'' , this)">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="0">计算</button><button class="btn ux-copy" data-h01="1" data-target="wW">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">关于字数与字符统计工具</h2>
 <p style="margin:0 0 12px">字数是对「谁定的上限」的一份承诺，而各平台数法不一。同一篇 500 词的稿子，按连字符、数字、中日韩文字的处理不同，可能报 480 也可能报 520。</p>
 
@@ -157,35 +162,7 @@
 <p class="zh-param-tail">同一段文字在「含空格」与「不含空格」两种字符数口径下会差一个空格数，中文段落里差得少、英文段落里差得多，因为英文词间必有空格。全角标点占 1 个字符但不切词，半角连字符连接的 well-known 在按空白切分时算 1 个词，这两个细节是词数与字符数对不上的常见原因。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function wCount(){
-  var t=document.getElementById('wIn').value;
-  var words=t.trim()?t.trim().split(/\s+/).length:0;
-  var chars=t.length;
-  var nos=t.replace(/\s/g,'').length;
-  var sents=(t.match(/[.!?]+(?:\s|$)/g)||[]).length;
-  if(t.trim()&&sents===0)sents=1;
-  var paras=(t.split(/\n\s*\n/).filter(function(x){return x.trim();}).length)||(t.trim()?1:0);
-  var mins=words/200;
-  var rt=mins<1?'不足 1 分钟':Math.round(mins)+' 分钟';
-  document.getElementById('wW').textContent=words;
-  document.getElementById('wC').textContent=chars;
-  document.getElementById('wNs').textContent=nos;
-  document.getElementById('wS').textContent=sents;
-  document.getElementById('wP').textContent=paras;
-  document.getElementById('wR').textContent=rt;
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('wCount'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('wCount'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('wCount'&&typeof window['wCount']==='function'){window['wCount']();}
-  }catch(e){console.warn(e);}
-});
-
-try{wCount();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/word-counter.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

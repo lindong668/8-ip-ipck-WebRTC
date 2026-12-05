@@ -29,6 +29,9 @@
 <meta content="占位文字得表现得像真文案才有意义：词长不一、有标点、有段落断开。词从经典 Lorem ipsum 词库里取，拼成长短不一的句子和段落，借此压一压换行。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/generate-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="占位文本生成器 — 段落、句子、单词 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"占位文本生成器","url":"https://hub.piccalc.com/zh/tools/lorem-ipsum/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"占位文字得表现得像真文案才有意义：词长不一、有标点、有段落断开。词从经典 Lorem ipsum 词库里取，拼成长短不一的句子和段落，借此压一压换行。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"生成与实用工具","item":"https://hub.piccalc.com/zh/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"占位文本生成器","item":"https://hub.piccalc.com/zh/tools/lorem-ipsum/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="占位文本生成器 — 段落、句子、单词 | Doviren">
 <meta name="twitter:description" content="占位文字得表现得像真文案才有意义：词长不一、有标点、有段落断开。词从经典 Lorem ipsum 词库里取，拼成长短不一的句子和段落，借此压一压换行。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/generate-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -70,11 +75,11 @@
 <p>按段落、句子或字数生成占位文字。填好字段后点页面按钮即可看到结果。</p></div>
 <div class="panel"><div class="row">
 <div class="fld"><label for="loN">数量</label><input id="loN" max="100" min="1" type="number" value="4"/></div>
-<div class="fld"><label for="loU">单位</label><select id="loU" onchange="loRun()"><option value="p">段落</option><option value="s">句子</option><option value="w">词语</option></select></div>
-<div class="fld"><label for="loT">文体</label><select id="loT" onchange="loRun()"><option value="l">经典拉丁文</option><option value="e">平实英文</option></select></div>
+<div class="fld"><label for="loU">单位</label><select id="loU" data-h01="0"><option value="p">段落</option><option value="s">句子</option><option value="w">词语</option></select></div>
+<div class="fld"><label for="loT">文体</label><select id="loT" data-h01="1"><option value="l">经典拉丁文</option><option value="e">平实英文</option></select></div>
 </div>
-<div class="fld"><label><input id="loStart" onchange="loRun()" type="checkbox"/> 以「Lorem ipsum dolor sit amet」开头</label></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="loRun()">生成</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('loOut').value,this)">复制</button></div>
+<div class="fld"><label><input id="loStart" data-h01="2" type="checkbox"/> 以「Lorem ipsum dolor sit amet」开头</label></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="3">生成</button><button class="btn-o ux-copy" data-h01="4" data-target="loOut">复制</button></div>
 <div class="fld" style="margin-top:12px"><label>输出</label><textarea id="loOut" readonly="" style="min-height:180px"></textarea></div>
 </div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
@@ -156,59 +161,7 @@
 <p class="zh-param-tail">3 段约 180 词是按当前词库随机抽取的统计值，不是固定值；把段数改成 10，总词数大约落在 550–700 之间，页面不会给出精确字数保证。占位文本里含有大量拉丁词尾，拿去做字体对比很合适，但别用它测中文断行——中英混排的换行规则和纯拉丁文本完全不同。</p>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-var LO_L='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');
-var LO_E='the quick overview shows how layout holds together when real copy is still being written designers use filler text to judge spacing rhythm and hierarchy before final words arrive this sample keeps a natural sentence length so line breaks look realistic'.split(' ');
-function loPick(a){return a[Math.floor(Math.random()*a.length)];}
-function loRun(){
-  var n=Math.min(100,Math.max(1,parseInt(document.getElementById('loN').value,10)||1));
-  var u=document.getElementById('loU').value;
-  var t=document.getElementById('loT').value;
-  var w=t==='l'?LO_L:LO_E;
-  var out='';
-  function sentence(cnt){
-    var s=[];
-    for(var i=0;i<cnt;i++)s.push(loPick(w));
-    var str=s.join(' ');
-    return str.charAt(0).toUpperCase()+str.slice(1)+'.';
-  }
-  if(u==='w'){
-    var ws=[];
-    for(var i=0;i<n;i++)ws.push(loPick(w));
-    out=ws.join(' ');
-    out=out.charAt(0).toUpperCase()+out.slice(1)+'.';
-    if(document.getElementById('loStart').checked)out='Lorem ipsum dolor sit amet, '+out.charAt(0).toLowerCase()+out.slice(1);
-  }else if(u==='s'){
-    var ss=[];
-    for(var i2=0;i2<n;i2++)ss.push(sentence(8+Math.floor(Math.random()*10)));
-    out=ss.join(' ');
-    if(document.getElementById('loStart').checked)out='Lorem ipsum dolor sit amet, consectetur adipiscing elit. '+out;
-  }else{
-    var ps=[];
-    for(var i3=0;i3<n;i3++){
-      var cnt=3+Math.floor(Math.random()*3);
-      var ss2=[];
-      for(var j=0;j<cnt;j++)ss2.push(sentence(9+Math.floor(Math.random()*12)));
-      ps.push(ss2.join(' '));
-    }
-    out=ps.join('\n\n');
-    if(document.getElementById('loStart').checked){
-      out='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\n'+out;
-    }
-  }
-  document.getElementById('loOut').value=out;
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('loRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('loRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('loRun'&&typeof window['loRun']==='function'){window['loRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{loRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/lorem-ipsum.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

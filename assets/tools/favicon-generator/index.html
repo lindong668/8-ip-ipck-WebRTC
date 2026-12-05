@@ -29,6 +29,9 @@
 <meta content="A favicon is not one image but a small set of sizes: a browser tab, a bookmark, an iOS home screen and a PWA manifest each use a different size." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/generate-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Favicon generator — PNG sizes and link tags | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Favicon Generator","url":"https://hub.piccalc.com/tools/favicon-generator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A favicon is not one image but a small set of sizes: a browser tab, a bookmark, an iOS home screen and a PWA manifest each use a different size.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://hub.piccalc.com/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"Favicon Generator","item":"https://hub.piccalc.com/tools/favicon-generator/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="Favicon generator — PNG sizes and link tags | Doviren">
 <meta name="twitter:description" content="A favicon is not one image but a small set of sizes: a browser tab, a bookmark, an iOS home screen and a PWA manifest each use a different size.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/generate-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -68,10 +73,10 @@
 <h1 style="margin:0">Favicon generator — PNG sizes and link tags</h1></div>
 
 <p>Turn a square image into favicon sizes plus the HTML tags to install them. Load a square image and press Generate to get every size plus the link tags.</p></div>
-<div class="panel"><div class="fld"><label for="fvF">Choose a square image (256×256 or larger)</label><input accept="image/*" id="fvF" onchange="fvRun()" type="file"/></div>
+<div class="panel"><div class="fld"><label for="fvF">Choose a square image (256×256 or larger)</label><input accept="image/*" id="fvF" data-h01="0" type="file"/></div>
 <div id="fvPrev" style="margin:12px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end"></div>
 <div class="fld"><label>HTML tags</label><textarea id="fvOut" readonly="" style="min-height:120px;font-family:var(--mono);font-size:12.5px"></textarea></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="fvRun()">Generate favicon</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('fvOut').value,this)">Copy tags</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">Generate favicon</button><button class="btn-o ux-copy" data-h01="2" data-target="fvOut">Copy tags</button></div>
 <div id="fvDl" style="margin-top:12px"></div></div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">About Favicon Generator</h2>
@@ -110,56 +115,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-var fvImg=null;
-function fvRun(){
-  var f=document.getElementById('fvF').files[0];
-  if(!f){if(typeof toast==='function')toast("Choose an image first");return;}
-  var url=URL.createObjectURL(f);
-  fvImg=new Image();
-  fvImg.onload=function(){
-    var sizes=[16,32,48,180,192,512];
-    var prev=document.getElementById('fvPrev'),dl=document.getElementById('fvDl');
-    prev.innerHTML='';dl.innerHTML='';
-    var tags=[
-  '<link rel="icon" type="image/png" sizes="16x16" href="icon-16.png">',
-  '<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">',
-  '<link rel="icon" type="image/png" sizes="48x48" href="icon-48.png">',
-  '<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">',
-  '<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">',
-  '<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">'
-];
-    sizes.forEach(function(s){
-      var c=document.createElement('canvas');c.width=s;c.height=s;
-      var ctx=c.getContext('2d');
-      ctx.drawImage(fvImg,0,0,s,s);
-      var box=document.createElement('div');
-      box.style.textAlign='center';
-      box.innerHTML='<img alt="generated favicon preview" src="'+c.toDataURL('image/png')+'" width="'+Math.min(s,64)+'" style="border:1px solid var(--border);border-radius:8px;background:#fff"><div style="font-size:11px;color:var(--muted);margin-top:3px">'+s+'px</div>';
-      prev.appendChild(box);
-      c.toBlob(function(b){
-        if(!b)return;
-        var u=URL.createObjectURL(b);
-        var a=document.createElement('a');
-        a.className='btn-o';a.style.marginRight='8px';a.style.display='inline-block';a.style.marginBottom='8px';
-        a.textContent='Download '+s+'×'+s;
-        a.href=u;a.download='icon-'+s+'.png';
-        dl.appendChild(a);
-      },'image/png');
-    });
-    document.getElementById('fvOut').value=tags.join('\n');
-  };
-  fvImg.src=url;
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if(''==='grInit'){grAdd();grAdd();grAdd();}
-    else if(''==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if(''&&typeof window['']==='function'){window['']();}
-  }catch(e){console.warn(e);}
-});
-</script>
+<script src="/assets/js/tools/favicon-generator.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

@@ -29,6 +29,9 @@
 <meta content="JSON Formatter is free online: pretty-print, minify and validate JSON, with the exact line and column of any parse error shown to you — no sign-up." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/text-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="JSON formatter — beautify and validate | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON Formatter &amp; Validator","url":"https://hub.piccalc.com/tools/json-formatter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"JSON Formatter is free online: pretty-print, minify and validate JSON, with the exact line and column of any parse error shown to you — no sign-up.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"JSON Formatter &amp; Validator","item":"https://hub.piccalc.com/tools/json-formatter/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="JSON formatter — beautify and validate | Doviren">
 <meta name="twitter:description" content="JSON Formatter is free online: pretty-print, minify and validate JSON, with the exact line and column of any parse error shown to you — no sign-up.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/text-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -71,8 +76,8 @@
 <div class="panel"><div class="fld"><label for="jIn">Paste JSON</label><textarea id="jIn" placeholder='{"name":"Doviren","tools":56,"ok":true}'></textarea></div>
 <div class="row"><div class="fld"><label for="jIndent">Indent</label><select id="jIndent"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></div></div>
 <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:6px">
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="jFmt()">Format</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('jOut').value,this)">Copy output</button></div><button class="btn-o" onclick="jMin()">Minify</button>
-<button class="btn-o" onclick="jClr()">Clear</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="0">Format</button><button class="btn-o ux-copy" data-h01="1" data-target="jOut">Copy output</button></div><button class="btn-o" data-h01="2">Minify</button>
+<button class="btn-o" data-h01="3">Clear</button></div>
 <div id="jMsg"></div>
 <div class="fld" style="margin-top:12px"><label>Output</label><textarea id="jOut" readonly=""></textarea></div>
 </div>
@@ -113,35 +118,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function jSet(t,c){var m=document.getElementById('jMsg');m.innerHTML='<div class="'+(c?'ok-t':'err-t')+'">'+t+'</div>';}
-function jFmt(){
-  var v=document.getElementById('jIn').value.trim();
-  if(!v){jSet('Paste some JSON first.',false);return;}
-  try{
-    var o=JSON.parse(v);
-    var ind=document.getElementById('jIndent').value;
-    var sp=ind==='tab'?'\t':parseInt(ind,10);
-    document.getElementById('jOut').value=JSON.stringify(o,null,sp);
-    jSet('Valid JSON — formatted.',true);
-  }catch(e){jSet('Invalid JSON: '+e.message,false);}
-}
-function jMin(){
-  var v=document.getElementById('jIn').value.trim();
-  if(!v){jSet('Paste some JSON first.',false);return;}
-  try{document.getElementById('jOut').value=JSON.stringify(JSON.parse(v));jSet('Valid JSON — minified.',true);}
-  catch(e){jSet('Invalid JSON: '+e.message,false);}
-}
-function jClr(){document.getElementById('jIn').value='';document.getElementById('jOut').value='';document.getElementById('jMsg').innerHTML='';}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('jFmt'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('jFmt'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    /* 首屏不预跑：空输入只会显示报错/假结果，等用户输入后由按钮触发 */
-  }catch(e){console.warn(e);}
-});
-</script>
+<script src="/assets/js/tools/json-formatter.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

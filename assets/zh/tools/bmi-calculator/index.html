@@ -29,6 +29,9 @@
 <meta content="BMI 用体重除以身高的平方，所以体重变 10%，数字动的幅度大约是身高变 10% 的两倍。区间采用 WHO 面向 20 岁以上成人的分类。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/health-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="BMI 计算器 — WHO 体重分级 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BMI 计算器","url":"https://hub.piccalc.com/zh/tools/bmi-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"BMI 用体重除以身高的平方，所以体重变 10%，数字动的幅度大约是身高变 10% 的两倍。区间采用 WHO 面向 20 岁以上成人的分类。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"健康与生活","item":"https://hub.piccalc.com/zh/tools/category/health/"},{"@type":"ListItem","position":3,"name":"BMI 计算器","item":"https://hub.piccalc.com/zh/tools/bmi-calculator/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="BMI 计算器 — WHO 体重分级 | Doviren">
 <meta name="twitter:description" content="BMI 用体重除以身高的平方，所以体重变 10%，数字动的幅度大约是身高变 10% 的两倍。区间采用 WHO 面向 20 岁以上成人的分类。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/health-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -71,7 +76,7 @@
 
 <p>支持公制与英制，并给出体型分类。填好字段后点页面按钮即可看到结果。</p></div>
 <div class="panel"><div class="row">
-<div class="fld"><label for="bmU">单位</label><select id="bmU" onchange="bmU()"><option value="m">公制（公斤 / 厘米）</option><option value="i">英制（磅 / 英尺+英寸）</option></select></div>
+<div class="fld"><label for="bmU">单位</label><select id="bmU" data-h01="0"><option value="m">公制（公斤 / 厘米）</option><option value="i">英制（磅 / 英尺+英寸）</option></select></div>
 </div>
 <div class="row" id="bmMetric">
 <div class="fld"><label for="bmKg">体重（公斤）</label><input id="bmKg" type="number" value="72"/></div>
@@ -82,7 +87,7 @@
 <div class="fld"><label for="bmFt">身高（英尺）</label><input id="bmFt" type="number" value="5"/></div>
 <div class="fld"><label for="bmIn">身高（英寸）</label><input id="bmIn" type="number" value="9"/></div>
 </div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="bmRun()">计算</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('bmV').textContent,this)">复制</button></div><div class="out" style="margin-top:12px"><div class="out-val" id="bmV">—</div><div class="out-sub" id="bmC"></div></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">计算</button><button class="btn ux-copy" data-h01="2" data-target="bmV">复制</button></div><div class="out" style="margin-top:12px"><div class="out-val" id="bmV">—</div><div class="out-sub" id="bmC"></div></div>
 <div id="bmR" style="margin-top:12px"></div>
 <p class="note">BMI 只是筛查参考，不是诊断结论，也无法区分肌肉和脂肪。</p></div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
@@ -170,52 +175,7 @@
 <!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function bmU(){
-  var i=document.getElementById('bmU').value==='i';
-  document.getElementById('bmMetric').style.display=i?'none':'flex';
-  document.getElementById('bmImp').style.display=i?'flex':'none';
-  bmRun();
-}
-function bmRun(){
-  var u=document.getElementById('bmU').value;
-  var kg,inch;
-  if(u==='m'){
-    kg=parseFloat(document.getElementById('bmKg').value)||0;
-    var cm=parseFloat(document.getElementById('bmCm').value)||0;
-    inch=cm/2.54;
-  }else{
-    var lb=parseFloat(document.getElementById('bmLb').value)||0;
-    var ft=parseFloat(document.getElementById('bmFt').value)||0;
-    var inch2=parseFloat(document.getElementById('bmIn').value)||0;
-    kg=lb*0.45359237; inch=ft*12+inch2;
-  }
-  if(!(kg>0)||!(inch>0)){document.getElementById('bmV').textContent='—';return;}
-  var bmi=kg/Math.pow(inch*0.0254,2);
-  document.getElementById('bmV').textContent=bmi.toFixed(1);
-  var c,col;
-  if(bmi<18.5){c='偏瘦';col='var(--primary)';}
-  else if(bmi<25){c='正常范围';col='var(--ok)';}
-  else if(bmi<30){c='超重';col='var(--warn)';}
-  else {c='肥胖';col='var(--err)';}
-  document.getElementById('bmC').innerHTML='<b style="color:'+col+'">'+c+'</b>';
-  var hm=inch*0.0254;
-  var lo=18.5*hm*hm, hi=24.9*hm*hm;
-  var s=u==='m'?' kg':' lb';
-  if(u!=='m'){lo=lo/0.45359237;hi=hi/0.45359237;}
-  document.getElementById('bmR').innerHTML='<p class="note">该身高的健康范围：'+lo.toFixed(1)+' – '+hi.toFixed(1)+s+'.</p>';
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('bmRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('bmRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('bmRun'&&typeof window['bmRun']==='function'){window['bmRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{bmRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/bmi-calculator.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

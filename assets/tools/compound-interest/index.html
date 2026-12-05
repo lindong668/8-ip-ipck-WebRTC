@@ -29,6 +29,9 @@
 <meta content="Compound interest hides a timing assumption: does the monthly contribution land at the start or the end of each period, and how often is interest applied?" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/finance-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Compound interest calculator — daily to yearly | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compound Interest Calculator","url":"https://hub.piccalc.com/tools/compound-interest/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compound interest hides a timing assumption: does the monthly contribution land at the start or the end of each period, and how often is interest applied?","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://hub.piccalc.com/tools/category/finance/"},{"@type":"ListItem","position":3,"name":"Compound Interest Calculator","item":"https://hub.piccalc.com/tools/compound-interest/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="Compound interest calculator — daily to yearly | Doviren">
 <meta name="twitter:description" content="Compound interest hides a timing assumption: does the monthly contribution land at the start or the end of each period, and how often is interest applied?">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/finance-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -76,12 +81,12 @@
 <div class="fld"><label for="ciY">Years</label><input id="ciY" type="number" value="20"/></div>
 </div>
 <div class="row">
-<div class="fld"><label for="ciN">Compounds per year</label><select id="ciN" onchange="ciRun()">
+<div class="fld"><label for="ciN">Compounds per year</label><select id="ciN" data-h01="0">
 <option value="1">Annually</option><option value="2">Semiannually</option><option value="4">Quarterly</option>
 <option selected="" value="12">Monthly</option><option value="365">Daily</option></select></div>
 <div class="fld"><label for="ciC">Contribution / month</label><input id="ciC" type="number" value="250"/></div>
 </div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="ciRun()">Calculate</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('ciF')||{}).innerText||'' , this)">Copy</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">Calculate</button><button class="btn ux-copy" data-h01="2" data-target="ciF">Copy</button></div>
 <div class="res-grid" style="margin-top:14px">
 <div class="res-cell"><div class="k">Final balance</div><div class="v" id="ciF">—</div></div>
 <div class="res-cell"><div class="k">Total contributed</div><div class="v" id="ciC2">—</div></div>
@@ -124,44 +129,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function ciRun(){
-  var P=parseFloat(document.getElementById('ciP').value)||0;
-  var r=parseFloat(document.getElementById('ciR').value)/100||0;
-  var y=parseFloat(document.getElementById('ciY').value)||0;
-  var n=parseInt(document.getElementById('ciN').value,10)||12;
-  var c=parseFloat(document.getElementById('ciC').value)||0;
-  if(y<=0){document.getElementById('ciF').textContent='—';return;}
-  var bal=P, contributed=P, rows=[];
-  for(var yr=1;yr<=Math.round(y);yr++){
-    for(var k=0;k<n;k++){
-      bal=bal*(1+r/n);
-      bal+=c*(12/n);
-      contributed+=c*(12/n);
-    }
-    if(yr%Math.ceil(y/10)===0||yr===Math.round(y))rows.push({y:yr,bal:bal});
-  }
-  var interest=bal-contributed;
-  document.getElementById('ciF').textContent=fMoney(bal);
-  document.getElementById('ciC2').textContent=fMoney(contributed);
-  document.getElementById('ciI').textContent=fMoney(interest);
-  var h='<div class="panel"><div class="panel-t">Year by year</div><table class="tbl"><thead><tr><th>Year</th><th>Balance</th></tr></thead><tbody>';
-  rows.forEach(function(x){h+='<tr><td>'+x.y+'</td><td>'+fMoney(x.bal)+'</td></tr>';});
-  h+='</tbody></table><p class="note">Monthly contributions are compounded at the same frequency as the balance.</p></div>';
-  document.getElementById('ciTbl').innerHTML=h;
-}
-function fMoney(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('ciRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('ciRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('ciRun'&&typeof window['ciRun']==='function'){window['ciRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{ciRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/compound-interest.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

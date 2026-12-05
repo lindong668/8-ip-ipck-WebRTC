@@ -213,11 +213,27 @@ function seoOverride(html, path, nonce) {
   html = html.replace(/(<meta name="twitter:description" content=")[^"]*(")/, '$1' + d + '$2');
   // [F07 v1.56] 有 ogImage 的页用自己的分享图，其余动态页仍用默认 /og.png。
   const ogImg = H + (seo.ogImage || '/og.png');
+  // [H03 v1.61] 分享图尺寸与替代文字：8 页的图片磁盘实测均为 1200×630 PNG
+  // （4 张专属图 network-{,ip-}{en,zh}.png + 默认 /og.png），alt 用各页 title
+  // （与 og:title / twitter:title 同一文本，已在上方由 escHtml 转义）。
+  const ogW = '1200', ogH = '630';
+  const ogSizeMeta = '<meta property="og:image:width" content="' + ogW + '">\n'
+    + '<meta property="og:image:height" content="' + ogH + '">\n'
+    + '<meta property="og:image:alt" content="' + t + '">';
+  const twSizeMeta = '<meta name="twitter:image:width" content="' + ogW + '">\n'
+    + '<meta name="twitter:image:height" content="' + ogH + '">';
   if (html.indexOf('og:image') < 0) {
+    // network 三页×中英：模板里没有 og:image / twitter:image，一并补上。
     html = html.replace('</head>', '<meta property="og:image" content="' + ogImg + '">\n'
-      + '<meta name="twitter:image" content="' + ogImg + '">\n</head>');
+      + ogSizeMeta + '\n'
+      + '<meta name="twitter:image" content="' + ogImg + '">\n' + twSizeMeta + '\n</head>');
   } else if (html.indexOf('twitter:image') < 0) {
-    html = html.replace('</head>', '<meta name="twitter:image" content="' + ogImg + '">\n</head>');
+    // dns 两页：dns-handler 模板自带 og:image（无 twitter:image），
+    // 在 og:image 后补尺寸与 alt，再补 twitter:image 及其尺寸。
+    html = html.replace(/(<meta property="og:image" content="[^"]*">)/,
+                        '$1\n' + ogSizeMeta);
+    html = html.replace('</head>', '<meta name="twitter:image" content="' + ogImg + '">\n'
+      + twSizeMeta + '\n</head>');
   }
   // 整段替换：原站 LD 的 @id / url / isPartOf / 面包屑在 rewriteIpck 后全部塌成
   // 同一个 /network/ URL，且带 FAQPage。这里给出与页面一致的 WebApplication +
@@ -356,7 +372,7 @@ async function handleCspReport(req, env) {
 // （行内 style 本来就不打算去掉，见上）；script-src 保持严格。
 // 因为是 Report-Only，浏览器只上报、不拦截，页面功能不受影响。
 // 非试点页不加这个头；network 页自带的 nonce CSP 不动。
-const CSP_RO_PILOT = new Set(['/', '/tools/bmi-calculator/', '/guides/best-free-background-removers/']);
+const CSP_RO_PILOT = new Set(['/', '/tools/bmi-calculator/', '/guides/best-free-background-removers/', '/tools/base64-tool/', '/tools/image-compressor/', '/zh/tools/bmi-calculator/', '/zh/tools/base64-tool/', '/zh/tools/image-compressor/']);
 const CSP_RO_POLICY = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
   + "img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; "
   + "frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; "

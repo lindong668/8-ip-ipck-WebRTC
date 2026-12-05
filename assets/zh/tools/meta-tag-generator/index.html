@@ -21,6 +21,9 @@
 
 <meta content="Meta 标签生成器 — 社交卡片 | Doviren" property="og:title"/>
 <meta content="https://hub.piccalc.com/shots/og/generate-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Meta 标签生成器 — 社交卡片 | Doviren" property="og:image:alt"/>
 
 
 
@@ -29,7 +32,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Meta 标签生成器","url":"https://hub.piccalc.com/zh/tools/meta-tag-generator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"一组 meta 标签是跟三类对象打的招呼：搜索引擎、社交分享卡片、浏览器外观。值先做 HTML 转义再放进属性，标题里带引号也不会把生成的标记撑坏；可选字段留空就不输出，不会吐一","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"生成与实用工具","item":"https://hub.piccalc.com/zh/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"Meta 标签生成器","item":"https://hub.piccalc.com/zh/tools/meta-tag-generator/"}]}</script>
@@ -54,6 +57,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Meta 标签生成器 — 社交卡片 | Doviren">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/generate-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -83,7 +88,7 @@
 <div id="mtMsg" style="margin-bottom:10px"></div>
 <div class="fld"><label>生成的 HTML</label><textarea id="mtOut" readonly="" style="min-height:200px;font-family:var(--mono);font-size:12.5px"></textarea></div>
 </div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="mtRun()">生成</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('mtOut').value,this)">复制 HTML</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="0">生成</button><button class="btn-o ux-copy" data-h01="1" data-target="mtOut">复制 HTML</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">关于 Meta 标签生成器</h2>
 <p style="margin:0 0 12px">一组 meta 标签是跟三类对象打的招呼：搜索引擎、社交分享卡片、浏览器外观。常见毛病不是标签写错，而是漏了——标题再好，没 og:image，分享出去仍是一条光秃秃的链接。</p>
 
@@ -158,52 +163,7 @@
 <!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function mtEsc(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function mtRun(){
-  var t=document.getElementById('mtT').value,d=document.getElementById('mtD').value;
-  var u=document.getElementById('mtU').value,i=document.getElementById('mtI').value;
-  var s=document.getElementById('mtS').value,tw=document.getElementById('mtTw').value;
-  var th=document.getElementById('mtTh').value;
-  var l=[];
-  l.push('<title>'+mtEsc(t)+'</title>');
-  l.push('');
-  if(u)l.push('<link '+'rel="canonical" href="'+mtEsc(u)+'">');
-  l.push('<meta name="theme-color" content="'+th+'">');
-  l.push('');
-  l.push('<!-- Open Graph -->');
-  l.push('<meta property="og:type" content="website">');
-  l.push('');
-  l.push('<meta property="og:title" content="Meta 标签生成器 — 免费在线工具 | Doviren">');
-  l.push('');
-  if(s)l.push('<meta property="og:site_name" content="'+mtEsc(s)+'">');
-  if(u)l.push('<meta '+'property="og:url" content="'+mtEsc(u)+'">');
-  if(i){l.push('');l.push('<meta property="og:image:width" content="1200">');l.push('<meta property="og:image:height" content="630">');}
-  l.push('');
-  l.push('<!-- Twitter -->');
-  l.push('<meta name="twitter:card" content="summary_large_image">');
-  l.push('<meta '+'name="twitter:title" content="Meta 标签生成器 — 免费在线工具 | Doviren">');
-  l.push('');
-  if(i)l.push('');
-  if(tw)l.push('<meta name="twitter:site" content="'+mtEsc(tw)+'">');
-  var out=l.join('\n');
-  document.getElementById('mtOut').value=out;
-  var warn=[];
-  if(t.length>60)warn.push('标题长度 '+t.length+' 个字符 —— 搜索结果通常在 60 字左右截断。');
-  if(d.length>160)warn.push('描述长度 '+d.length+' 个字符 —— 建议不超过 155。');
-  document.getElementById('mtMsg').innerHTML=warn.length?'<div class="err-t">'+warn.join(' ')+'</div>':'<div class="ok-t">长度合适。</div>';
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('mtRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('mtRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('mtRun'&&typeof window['mtRun']==='function'){window['mtRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{mtRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/meta-tag-generator.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

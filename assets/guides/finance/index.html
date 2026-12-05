@@ -16,6 +16,9 @@
 <meta property="og:description" content="From a sale price to a monthly payment, an annual salary to an hourly rate: eleven finance pages, told as one story about conventions that change the number.">
 <meta property="og:url" content="https://hub.piccalc.com/guides/finance/">
 <meta property="og:image" content="https://hub.piccalc.com/shots/index/en-tools-category-finance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Finance Calculators: Reading The Number Behind It">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -25,6 +28,8 @@
 <meta name="twitter:title" content="Finance Calculators: Reading The Number Behind It">
 <meta name="twitter:description" content="From a sale price to a monthly payment, an annual salary to an hourly rate: eleven finance pages, told as one story about conventions that change the number.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/index/en-tools-category-finance.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="675">
 </head>
 <body>
 <div class="hubbar"><a class="brand" href="/">Doviren</a>
@@ -41,8 +46,11 @@
 <section class="essay">
 <h2>One: finish the sentence before opening a calculator</h2>
 <p>"Up by 25%" and "up to 25%" differ by one word and an entire base. Reading a promotion, a pay review or a price index, the first move is not arithmetic but completing the sentence: percent of what, as of which day, tax included or not. Leave it incomplete and a precise answer is still an answer to an undefined question.</p>
+<h3>The plainest step is where this most often goes wrong</h3>
 <p>The plainest step is where this most often goes wrong. <a href="/tools/percentage-calculator/">Percentage Calculator</a> offers just two boxes, X (%) and Y, starting at 15 and 200 to give 30. There is deliberately no third box: "120 is what percent of 300" is the same two quantities in the other positions, not another formula. Treat it as a single-period tool. Three consecutive years of 7% must not be added together — that belongs to compounding below.</p>
+<h3>A second discount stacks another base on top</h3>
 <p>A second discount stacks another base on top. Twenty percent off then ten percent off compounds; it is not thirty percent off, and the order plus whether tax applies before or after both move the final figure. <a href="/tools/discount-calculator/">Discount Calculator</a> separates first discount, optional second discount and sales tax so you can see where you placed the rule. It encodes no local tax law and no threshold coupons or shipping, so the words "final price" remain the page author's responsibility.</p>
+<h3>A shared bill is the same problem wearing another face</h3>
 <p>A shared bill is the same problem wearing another face. <a href="/tools/tip-calculator/">Tip Calculator</a> multiplies the whole bill and divides by headcount, starting from 85. Someone ordered the expensive dish, some countries compute on the pre-tax amount, some bills already include service — none of that is inferred. Match the local convention to the receipt before checking the till; it settles more than an argument about the right percentage.</p>
 <figure class="shot"><details class="shotbox"><summary>
 <span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
@@ -53,7 +61,9 @@
 <h2>Two: add time and the number forks</h2>
 <p>Everything above stops at "right now". Introduce years, periods or compounding frequency and a single stated 7% splits into several answers. This is where general readers get lost, not because the formula is hard but because nobody said annual or monthly.</p>
 <p><a href="/tools/compound-interest/">Compound Interest Calculator</a> separates rate, years, compounding frequency and optional monthly contributions, starting at 10000, 7 and 20. Frequency is its own field precisely because 7% rolled annually and 7% rolled monthly are different futures, and the gap between a lump sum and "invest monthly for twenty years" comes almost entirely from the contribution box. The result is a mathematical future value with no inflation, tax, fees or redemption timing. Copying the nominal rate into a note as an "annualised return" is the most common misuse of it.</p>
+<h3>Borrowing is the same machinery in reverse</h3>
 <p>Borrowing is the same machinery in reverse. <a href="/tools/loan-calculator/">Loan Calculator</a> starts at 25000 and 6% and returns a level-payment instalment. Stretch three years to five and the monthly figure drops while total interest rises; both are true at once, and only the first is shown, so the second has to be remembered. Fees, insurance, prepayment penalties and a disbursement date away from the first of the month are all outside it. The lender's amortisation schedule is the contract; this page compares two offers.</p>
+<h3>Mortgages thicken the layer again</h3>
 <p>Mortgages thicken the layer again. <a href="/tools/mortgage-calculator/">Mortgage Calculator</a> keeps price, down payment, rate and term plus an optional annual property-tax field, starting at 400000 and 80000. A monthly payment is not what leaves the account each month: tax, insurance and service charges never enter the principal yet are paid every month. Fixed and variable rates produce the same number here, so compare the two products separately and then layer in a reset year. Early-repayment savings are not modelled either.</p>
 <figure class="shot"><details class="shotbox"><summary>
 <span class="shotzoom" aria-hidden="true"></span></summary></details></figure>
@@ -71,7 +81,9 @@
 <h2>Four: break "a year" back into real weeks and hours</h2>
 <p>An offer quotes a salary, a timesheet records hours, and a payslip shows a third number. When they disagree it is usually because "a year" silently became 52 weeks times 40 hours.</p>
 <p><a href="/tools/salary-calculator/">Salary Calculator</a> starts at 28, 40 and 52, converting between hourly rate, weekly hours, weeks per year and an annual figure. Fifty-two is a convenient default, not a fact: paid leave, unpaid leave and overtime multipliers are absent, and the output is gross, before tax and social contributions, not take-home pay. Replace the default weeks with your actual ones before reading an offer; in countries with long statutory leave the gap is not small.</p>
+<h3>Time Card Calculator works from the other end</h3>
 <p><a href="/tools/time-card-calculator/">Time Card Calculator</a> works from the other end, starting at 09:00 to 18:00 with break minutes, days in the period and an hourly rate. Breaks are subtracted, but overtime multipliers, holiday rates and whether lunch is paid are not inferred, nor is an overnight shift the default case. Tax, social contributions and quarter-hour rounding are outside it too: use the figure to sanity-check a payslip, not as payroll.</p>
+<h3>The same weighted logic turns up in grades, with marks in place of money</h3>
 <p>The same weighted logic turns up in grades, with marks in place of money. <a href="/tools/grade-calculator/">Grade Calculator</a> starts at 82 and 90 to ask what the final must score, assuming the exam is all that remains; unfinished homework, quizzes or attendance make the threshold too low. <a href="/tools/gpa-calculator/">GPA Calculator</a> folds new courses into a prior average weighted by credits, but grade bands, plus/minus scales and retake rules belong to each institution, and no 4.0 table is embedded here. Both share the salary pages' flaw: confirm the weights sum to 100 and know whose scale governs before trusting the number.</p>
 </section>
 

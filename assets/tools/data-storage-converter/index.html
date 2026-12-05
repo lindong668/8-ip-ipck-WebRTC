@@ -29,6 +29,9 @@
 <meta content="Storage numbers disagree because kilo has two definitions: 1000 and 1024. A 1 TB drive shows as about 931 GB — pick a base to see every unit at once." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/convert-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Data storage converter — KB, MB, GiB and TiB | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Data Storage Converter","url":"https://hub.piccalc.com/tools/data-storage-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Storage numbers disagree because two definitions of 'kilo' are still in circulation. The binary side uses 1024-based steps (KiB, MiB, GiB) and the decimal sid","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://hub.piccalc.com/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"Data Storage Converter","item":"https://hub.piccalc.com/tools/data-storage-converter/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="Data storage converter — KB, MB, GiB and TiB | Doviren">
 <meta name="twitter:description" content="Storage numbers disagree because kilo has two definitions: 1000 and 1024. A 1 TB drive shows as about 931 GB — pick a base to see every unit at once.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/convert-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -70,12 +75,12 @@
 <p>Convert bits and bytes with either decimal (1000) or binary (1024) bases. Enter a value and choose decimal or binary base to see every unit at once.</p></div>
 <div class="panel"><div class="row">
 <div class="fld"><label for="dsV">Value</label><input id="dsV" type="number" value="1"/></div>
-<div class="fld"><label for="dsF">From</label><select id="dsF" onchange="dsRun()"></select></div>
-<div class="fld"><label for="dsB">Base</label><select id="dsB" onchange="dsRun()"><option value="1024">1024 (binary, KiB)</option><option value="1000">1000 (decimal, kB)</option></select></div>
+<div class="fld"><label for="dsF">From</label><select id="dsF" data-h01="0"></select></div>
+<div class="fld"><label for="dsB">Base</label><select id="dsB" data-h01="1"><option value="1024">1024 (binary, KiB)</option><option value="1000">1000 (decimal, kB)</option></select></div>
 </div>
 <div class="panel" style="margin-top:12px"><div class="panel-t">All units</div><div id="dsAll"></div></div>
 <p class="note">Drives are sold in decimal GB; Windows reports binary GiB. A "1 TB" drive shows as about 931 GB for that reason.</p></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="dsRun()">Convert</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('dsAll')||{}).innerText||'' , this)">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="2">Convert</button><button class="btn ux-copy" data-h01="3" data-target="dsAll">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">About Data Storage Converter</h2>
 <p style="margin:0 0 12px">Storage numbers disagree because two definitions of &#x27;kilo&#x27; are still in circulation. A drive sold as 1 TB shows up as about 931 GiB in an operating system that counts by powers of two, and that gap is a units problem, not missing space.</p>
 
@@ -112,47 +117,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-(function(){
-  var f=document.getElementById('dsF');
-  f.innerHTML=['bit','Byte','KB','MB','GB','TB','PB'].map(function(x,i){return '<option value="'+x+'"'+(x==='GB'?' selected':'')+'>'+x+'</option>';}).join('');
-  dsRun();
-})();
-function dsRun(){
-  var v=parseFloat(document.getElementById('dsV').value);
-  var f=document.getElementById('dsF').value;
-  var base=parseFloat(document.getElementById('dsB').value);
-  if(isNaN(v)){document.getElementById('dsAll').innerHTML='';return;}
-  var bit;
-  if(f==='bit')bit=v;
-  else if(f==='Byte')bit=v*8;
-  else{
-    var idx=['KB','MB','GB','TB','PB'].indexOf(f);
-    bit=v*8*Math.pow(base,idx+1);
-  }
-  var h='';
-  function row(name,val){
-    var s=(Math.abs(val)<1e-4||Math.abs(val)>=1e9)?val.toExponential(4):parseFloat(val.toPrecision(8)).toString();
-    h+='<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border-soft);font-size:13.5px"><span style="color:var(--muted)">'+name+'</span><b>'+s+'</b></div>';
-  }
-  row('bit',bit);
-  row('Byte',bit/8);
-  ['KB','MB','GB','TB','PB'].forEach(function(u,i){
-    row(u,bit/8/Math.pow(base,i+1));
-  });
-  document.getElementById('dsAll').innerHTML=h;
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('dsRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('dsRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('dsRun'&&typeof window['dsRun']==='function'){window['dsRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{dsRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/data-storage-converter.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

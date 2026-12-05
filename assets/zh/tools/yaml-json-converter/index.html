@@ -29,6 +29,9 @@
 <meta content="YAML 和 JSON 看着能互换，直到某个值悄悄换了类型：YAML 1.1 里没加引号的 no 是布尔值，007 可能变成 7，像日期的字符串可能被解析成日。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/convert-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="YAML JSON 互转 — 扁平嵌套 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"YAML JSON 互转","url":"https://hub.piccalc.com/zh/tools/yaml-json-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"YAML 和 JSON 看着能互换，直到某个值悄悄换了类型：YAML 1.1 里没加引号的 no 是布尔值，007 可能变成 7，像日期的字符串可能被解析成日期对象——JSON。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"单位换算","item":"https://hub.piccalc.com/zh/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"YAML JSON 互转","item":"https://hub.piccalc.com/zh/tools/yaml-json-converter/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="YAML JSON 互转 — 扁平嵌套 | Doviren">
 <meta name="twitter:description" content="YAML 和 JSON 看着能互换，直到某个值悄悄换了类型：YAML 1.1 里没加引号的 no 是布尔值，007 可能变成 7，像日期的字符串可能被解析成日。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/convert-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -68,7 +73,7 @@
 <h1 style="margin:0">YAML JSON 互转</h1></div>
 
 <p>YAML 转 JSON，JSON 转 YAML。填好字段后点页面按钮即可看到结果。</p></div>
-<div class="panel"><div class="fld"><label>模式</label><select id="yjM" onchange="yjM()"><option value="y2j">YAML → JSON</option><option value="j2y">JSON → YAML</option></select></div>
+<div class="panel"><div class="fld"><label>模式</label><select id="yjM" data-h01="0"><option value="y2j">YAML → JSON</option><option value="j2y">JSON → YAML</option></select></div>
 <div class="row">
 <div class="fld"><label id="yjL1">YAML</label><textarea id="yjIn" style="min-height:170px">name: Doviren
 version: 1
@@ -83,7 +88,7 @@ owner:
 <div id="yjMsg"></div>
 
 <p class="note">支持常用语法：映射、序列、标量、布尔值、数字和 null。锚点、别名和多文档流暂不支持。</p></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="yjRun()">转换</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('yjOut').value,this)">复制输出</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">转换</button><button class="btn-o ux-copy" data-h01="2" data-target="yjOut">复制输出</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">关于 YAML 与 JSON 互转工具</h2>
 <p style="margin:0 0 12px">YAML 和 JSON 看着能互换，直到某个值悄悄换了类型：YAML 1.1 里没加引号的 no 是布尔值，007 可能变成 7，像日期的字符串可能被解析成日期对象——JSON 里这些都不存在。</p>
 
@@ -166,118 +171,7 @@ owner:
 <!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function yjM(){
-  var m=document.getElementById('yjM').value;
-  document.getElementById('yjL1').textContent=m==='y2j'?'YAML':'JSON';
-  document.getElementById('yjL2').textContent=m==='y2j'?'JSON':'YAML';
-  var i=document.getElementById('yjIn'),o=document.getElementById('yjOut');
-  var t=i.value;i.value=o.value;o.value=t;
-  yjRun();
-}
-function yjScalar(s){
-  s=s.trim();
-  if(/^".*"$/.test(s)||/^'.*'$/.test(s))return s.slice(1,-1);
-  if(s===''||s==='null'||s==='~')return null;
-  if(s==='true')return true;
-  if(s==='false')return false;
-  if(/^-?\d+$/.test(s))return parseInt(s,10);
-  if(/^-?\d*\.\d+$/.test(s))return parseFloat(s);
-  return s;
-}
-function yjIsList(lines,i,indent){
-  if(i>=lines.length)return false;
-  var n=lines[i];
-  var m=n.match(/^(\s*)-\s?(.*)$/);
-  return !!m&&m[1].length===indent;
-}
-function yjParse(lines,i,indent){
-  var isList=yjIsList(lines,i,indent);
-  if(isList){
-    var arr=[];
-    while(i<lines.length){
-      var m=lines[i].match(/^(\s*)-\s?(.*)$/);
-      if(!m||+m[1].length!==indent)break;
-      var rest=m[2];
-      if(rest===''){
-        var sub=yjParse(lines,i+1,indent+2);
-        arr.push(sub.v);i=sub.i;
-      }else if(/^[^\s:]+:\s*$/.test(rest)){
-        var sub2=yjParse(lines,i+1,indent+2);
-        var o={};o[rest.replace(/:$/,'')]=sub2.v;
-        arr.push(o);i=sub2.i;
-      }else{arr.push(yjScalar(rest));i++;}
-    }
-    return {v:arr,i:i};
-  }
-  var obj={};
-  while(i<lines.length){
-    var l=lines[i];
-    if(!l.trim()||/^\s*#/.test(l)){i++;continue;}
-    var m2=l.match(/^(\s*)([^:]+):\s*(.*)$/);
-    if(!m2)break;
-    var ind=m2[1].length;
-    if(ind<indent)break;
-    if(ind>indent)break;
-    var key=m2[2].trim(),val=m2[3];
-    if(val===''){
-      var sub3=yjParse(lines,i+1,indent+2);
-      obj[key]=sub3.v;i=sub3.i;
-    }else{obj[key]=yjScalar(val);i++;}
-  }
-  return {v:obj,i:i};
-}
-function yjToText(v,indent){
-  indent=indent||0;
-  var pad=' '.repeat(indent);
-  if(Array.isArray(v)){
-    return v.map(function(x){
-      if(x&&typeof x==='object'){
-        var inner=yjToText(x,indent+2);
-        return pad+'- '+inner.replace(new RegExp('^\\s{'+ (indent+2) +'}'),'').trim();
-      }
-      return pad+'- '+String(x===null?'null':x);
-    }).join('\n');
-  }
-  if(v&&typeof v==='object'){
-    return Object.keys(v).map(function(k){
-      var x=v[k];
-      if(x&&typeof x==='object'&&(Array.isArray(x)?x.length:Object.keys(x).length)){
-        return pad+k+':\n'+yjToText(x,indent+2);
-      }
-      return pad+k+': '+(x===null?'null':String(x));
-    }).join('\n');
-  }
-  return pad+String(v);
-}
-function yjRun(){
-  var m=document.getElementById('yjM').value;
-  var raw=document.getElementById('yjIn').value;
-  var o=document.getElementById('yjOut'),msg=document.getElementById('yjMsg');
-  try{
-    if(m==='y2j'){
-      var lines=raw.replace(/\r/g,'').split('\n');
-      var r=yjParse(lines,0,0);
-      o.value=JSON.stringify(r.v,null,2);
-      msg.innerHTML='<div class="ok-t">已解析为 JSON。</div>';
-    }else{
-      var d=JSON.parse(raw);
-      o.value=yjToText(d,0);
-      msg.innerHTML='<div class="ok-t">已输出为 YAML。</div>';
-    }
-  }catch(e){msg.innerHTML='<div class="err-t">'+"请检查输入内容后重试。"+'</div>';}
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('yjRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('yjRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('yjRun'&&typeof window['yjRun']==='function'){window['yjRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{yjRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/yaml-json-converter.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

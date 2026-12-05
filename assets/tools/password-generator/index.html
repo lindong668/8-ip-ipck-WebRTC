@@ -29,6 +29,9 @@
 <meta content="Password Generator is free online: generate strong passwords locally with crypto-grade randomness, no ambiguous characters, and no sign-up needed." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/generate-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Password generator — length, symbols and batches | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Password Generator","url":"https://hub.piccalc.com/tools/password-generator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Password strength is mostly length, and the fastest way to lose it is a character policy that shrinks the alphabet. Characters are drawn from the character se","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://hub.piccalc.com/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"Password Generator","item":"https://hub.piccalc.com/tools/password-generator/"}]}</script>
@@ -56,6 +59,8 @@
 <meta name="twitter:title" content="Password generator — length, symbols and batches | Doviren">
 <meta name="twitter:description" content="Password Generator is free online: generate strong passwords locally with crypto-grade randomness, no ambiguous characters, and no sign-up needed.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/generate-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -74,13 +79,13 @@
 <div class="fld"><label for="pwN">How many</label><input id="pwN" max="50" min="1" type="number" value="1"/></div>
 </div>
 <div class="row">
-<div class="fld"><label><input checked="" id="pwU" onchange="pwRun()" type="checkbox"/> A–Z</label></div>
-<div class="fld"><label><input checked="" id="pwL" onchange="pwRun()" type="checkbox"/> a–z</label></div>
-<div class="fld"><label><input checked="" id="pwD" onchange="pwRun()" type="checkbox"/> 0–9</label></div>
-<div class="fld"><label><input checked="" id="pwS" onchange="pwRun()" type="checkbox"/> Symbols</label></div>
+<div class="fld"><label><input checked="" id="pwU" data-h01="0" type="checkbox"/> A–Z</label></div>
+<div class="fld"><label><input checked="" id="pwL" data-h01="1" type="checkbox"/> a–z</label></div>
+<div class="fld"><label><input checked="" id="pwD" data-h01="2" type="checkbox"/> 0–9</label></div>
+<div class="fld"><label><input checked="" id="pwS" data-h01="3" type="checkbox"/> Symbols</label></div>
 </div>
-<div class="fld"><label><input id="pwA" onchange="pwRun()" type="checkbox"/> Avoid look-alikes (0 O l I 1)</label></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="pwRun()">Generate</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('pwOut').value,this)">Copy</button></div>
+<div class="fld"><label><input id="pwA" data-h01="4" type="checkbox"/> Avoid look-alikes (0 O l I 1)</label></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="5">Generate</button><button class="btn-o ux-copy" data-h01="6" data-target="pwOut">Copy</button></div>
 <div class="fld" style="margin-top:12px"><label>Result</label><textarea id="pwOut" readonly="" style="min-height:110px;font-family:var(--mono);font-size:13px"></textarea></div>
 <div class="res-grid">
 <div class="res-cell"><div class="k">Entropy</div><div class="v" id="pwE">—</div></div>
@@ -125,58 +130,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function pwRun(){
-  var len=Math.min(128,Math.max(4,parseInt(document.getElementById('pwLen').value,10)||20));
-  var n=Math.min(50,Math.max(1,parseInt(document.getElementById('pwN').value,10)||1));
-  var U='ABCDEFGHIJKLMNOPQRSTUVWXYZ',L='abcdefghijklmnopqrstuvwxyz',D='0123456789',S='!@#$%^&*()-_=+[]{};:,.<>?';
-  var cs='';
-  if(document.getElementById('pwU').checked)cs+=U;
-  if(document.getElementById('pwL').checked)cs+=L;
-  if(document.getElementById('pwD').checked)cs+=D;
-  if(document.getElementById('pwS').checked)cs+=S;
-  if(!cs){document.getElementById('pwOut').value='Select at least one character set.';return;}
-  if(document.getElementById('pwA').checked)cs=cs.replace(/[0OIl1]/g,'');
-  if(!cs){document.getElementById('pwOut').value='Nothing left after removing look-alikes.';return;}
-  var req=[];
-  if(document.getElementById('pwU').checked)req.push(U);
-  if(document.getElementById('pwL').checked)req.push(L);
-  if(document.getElementById('pwD').checked)req.push(D);
-  if(document.getElementById('pwS').checked)req.push(S);
-  if(document.getElementById('pwA').checked)req=req.map(function(x){return x.replace(/[0OIl1]/g,'');}).filter(function(x){return x.length;});
-  var arr=new Uint32Array(len);
-  var out=[];
-  for(var k=0;k<n;k++){
-    crypto.getRandomValues(arr);
-    var s='';
-    for(var i=0;i<len;i++)s+=cs[arr[i]%cs.length];
-    /* guarantee at least one char from every ticked set (U-01) */
-    for(var q=0;q<req.length;q++){
-      var set=req[q],ok=false;
-      for(var z=0;z<s.length;z++)if(set.indexOf(s.charAt(z))>=0){ok=true;break;}
-      if(!ok&&set.length){
-        var pos=arr[(k+1)%len]%len;
-        s=s.substring(0,pos)+set.charAt(arr[(q+3)%len]%set.length)+s.substring(pos+1);
-      }
-    }
-    out.push(s);
-  }
-  document.getElementById('pwOut').value=out.join('\n');
-  var bits=len*Math.log2(cs.length);
-  document.getElementById('pwE').textContent=Math.round(bits)+' bits';
-  document.getElementById('pwC').textContent=cs.length+' chars';
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('pwRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('pwRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('pwRun'&&typeof window['pwRun']==='function'){window['pwRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{pwRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/password-generator.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

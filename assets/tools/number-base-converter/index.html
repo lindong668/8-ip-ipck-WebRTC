@@ -29,6 +29,9 @@
 <meta content="Convert between binary, octal, decimal and hexadecimal, with signed 32-bit support. Base conversion is where a value and its notation get confused." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/convert-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Number base converter — binary, octal and hex | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Number Base Converter","url":"https://hub.piccalc.com/tools/number-base-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Base conversion is where a value and its notation get confused. The input is parsed in the selected source base and re-rendered in bases 2 through 36, using d","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://hub.piccalc.com/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"Number Base Converter","item":"https://hub.piccalc.com/tools/number-base-converter/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="Number base converter — binary, octal and hex | Doviren">
 <meta name="twitter:description" content="Convert between binary, octal, decimal and hexadecimal, with signed 32-bit support. Base conversion is where a value and its notation get confused.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/convert-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -70,7 +75,7 @@
 <p>Convert between binary, octal, decimal and hexadecimal, with signed 32-bit support. Type a value in any base to read binary, octal, decimal and hex together.</p></div>
 <div class="panel"><div class="row">
 <div class="fld"><label for="nbIn">Value</label><input id="nbIn" value="255"/></div>
-<div class="fld"><label for="nbFrom">From base</label><select id="nbFrom" onchange="nbRun()">
+<div class="fld"><label for="nbFrom">From base</label><select id="nbFrom" data-h01="0">
 <option selected="" value="10">Decimal (10)</option><option value="2">Binary (2)</option>
 <option value="8">Octal (8)</option><option value="16">Hexadecimal (16)</option></select></div>
 </div>
@@ -82,7 +87,7 @@
 <div class="res-cell"><div class="k">Signed 32-bit</div><div class="v" id="nbs" style="font-family:var(--mono)">—</div></div>
 </div>
 <div id="nbMsg"></div></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="nbRun()">Convert</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('nb2')||{}).innerText||'' , this)">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">Convert</button><button class="btn ux-copy" data-h01="2" data-target="nb2">Copy</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">About Number Base Converter</h2>
 <p style="margin:0 0 12px">Base conversion is where a value and its notation get confused. The number sixteen is the same quantity whether written as 16, 0x10 or 10000, and a converter that only handles whole numbers will quietly drop anything after a radix point.</p>
 
@@ -118,44 +123,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function nbRun(){
-  var v=document.getElementById('nbIn').value.trim();
-  var from=parseInt(document.getElementById('nbFrom').value,10);
-  var msg=document.getElementById('nbMsg');
-  if(!v){['nb2','nb8','nb10','nb16','nbs'].forEach(function(i){document.getElementById(i).textContent='—';});msg.innerHTML='';return;}
-  var n;
-  try{
-    if(from===10){n=BigInt(v);}
-    else{
-      var ok=from===16?/^[0-9a-fA-F]+$/.test(v):(from===2?/^[01]+$/.test(v):/^[0-7]+$/.test(v));
-      if(!ok)throw new Error('Invalid digits for base '+from);
-      n=BigInt(0);
-      var base=BigInt(from);
-      for(var i=0;i<v.length;i++){
-        n=n*base+BigInt(parseInt(v[i],from===16?16:10));
-      }
-    }
-    document.getElementById('nb2').textContent=n.toString(2);
-    document.getElementById('nb8').textContent=n.toString(8);
-    document.getElementById('nb10').textContent=n.toString(10);
-    document.getElementById('nb16').textContent=n.toString(16).toUpperCase();
-    var s32=BigInt.asIntN(32,n);
-    document.getElementById('nbs').textContent=s32.toString(10);
-    msg.innerHTML='';
-  }catch(e){msg.innerHTML='<div class="err-t">'+e.message+'</div>';}
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('nbRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('nbRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('nbRun'&&typeof window['nbRun']==='function'){window['nbRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{nbRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/number-base-converter.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

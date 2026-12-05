@@ -29,6 +29,9 @@
 <meta content="比特、字节、KB、MB、GB、TB，支持 1000 与 1024 两种进制；存储数字对不上，是因为「千」还并行着两套定义，选定进制一次看清。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/convert-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="数据存储换算器 — KB、MB、GiB | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"数据存储换算器","url":"https://hub.piccalc.com/zh/tools/data-storage-converter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"比特、字节、KB、MB、GB、TB，支持 1000 与 1024 两种进制；存储数字对不上，是因为「千」还并行着两套定义，选定进制一次看清。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"单位换算","item":"https://hub.piccalc.com/zh/tools/category/convert/"},{"@type":"ListItem","position":3,"name":"数据存储换算器","item":"https://hub.piccalc.com/zh/tools/data-storage-converter/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="数据存储换算器 — KB、MB、GiB | Doviren">
 <meta name="twitter:description" content="比特、字节、KB、MB、GB、TB，支持 1000 与 1024 两种进制；存储数字对不上，是因为「千」还并行着两套定义，选定进制一次看清。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/convert-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -70,12 +75,12 @@
 <p>比特、字节、KB、MB、GB、TB，支持 1000 与 1024 进制。填好字段后点页面按钮即可看到结果。</p></div>
 <div class="panel"><div class="row">
 <div class="fld"><label for="dsV">数值</label><input id="dsV" type="number" value="1"/></div>
-<div class="fld"><label for="dsF">从</label><select id="dsF" onchange="dsRun()"></select></div>
-<div class="fld"><label for="dsB">进制基准</label><select id="dsB" onchange="dsRun()"><option value="1024">1024（二进制，KiB）</option><option value="1000">1000（十进制，kB）</option></select></div>
+<div class="fld"><label for="dsF">从</label><select id="dsF" data-h01="0"></select></div>
+<div class="fld"><label for="dsB">进制基准</label><select id="dsB" data-h01="1"><option value="1024">1024（二进制，KiB）</option><option value="1000">1000（十进制，kB）</option></select></div>
 </div>
 <div class="panel" style="margin-top:12px"><div class="panel-t">全部单位</div><div id="dsAll"></div></div>
 <p class="note">硬盘按十进制 GB 销售，Windows 按二进制 GiB 显示，所以标称 1 TB 的硬盘实际只显示约 931 GB。</p></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="dsRun()">转换</button><button class="btn ux-copy" onclick="utilixoCopy((document.getElementById('dsAll')||{}).innerText||'' , this)">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="2">转换</button><button class="btn ux-copy" data-h01="3" data-target="dsAll">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">关于数据存储单位换算器</h2>
 <p style="margin:0 0 12px">存储数字对不上，是因为「千」还并行着两套定义。标 1 TB 的硬盘在按 2 的幂计数的系统里显示约 931 GiB，这属于单位问题，不是空间丢了。</p>
 
@@ -152,47 +157,7 @@
 <!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-(function(){
-  var f=document.getElementById('dsF');
-  f.innerHTML=['bit','Byte','KB','MB','GB','TB','PB'].map(function(x,i){return '<option value="'+x+'"'+(x==='GB'?' selected':'')+'>'+x+'</option>';}).join('');
-  dsRun();
-})();
-function dsRun(){
-  var v=parseFloat(document.getElementById('dsV').value);
-  var f=document.getElementById('dsF').value;
-  var base=parseFloat(document.getElementById('dsB').value);
-  if(isNaN(v)){document.getElementById('dsAll').innerHTML='';return;}
-  var bit;
-  if(f==='bit')bit=v;
-  else if(f==='Byte')bit=v*8;
-  else{
-    var idx=['KB','MB','GB','TB','PB'].indexOf(f);
-    bit=v*8*Math.pow(base,idx+1);
-  }
-  var h='';
-  function row(name,val){
-    var s=(Math.abs(val)<1e-4||Math.abs(val)>=1e9)?val.toExponential(4):parseFloat(val.toPrecision(8)).toString();
-    h+='<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border-soft);font-size:13.5px"><span style="color:var(--muted)">'+name+'</span><b>'+s+'</b></div>';
-  }
-  row('bit',bit);
-  row('Byte',bit/8);
-  ['KB','MB','GB','TB','PB'].forEach(function(u,i){
-    row(u,bit/8/Math.pow(base,i+1));
-  });
-  document.getElementById('dsAll').innerHTML=h;
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('dsRun'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('dsRun'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('dsRun'&&typeof window['dsRun']==='function'){window['dsRun']();}
-  }catch(e){console.warn(e);}
-});
-
-try{dsRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/data-storage-converter.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

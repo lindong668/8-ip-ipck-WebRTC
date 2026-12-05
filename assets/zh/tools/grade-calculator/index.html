@@ -29,6 +29,9 @@
 <meta content="计算加权成绩，以及期末需要考多少分；这页其实装了两个问题：期末要考多少才能到目标分，再加一次作业后当前均分变成多少，步骤全部列出。不用注册。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/health-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="成绩计算器 — 加权分与目标分 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"成绩计算器","url":"https://hub.piccalc.com/zh/tools/grade-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"计算加权成绩，以及期末需要考多少分；这页其实装了两个问题：期末要考多少才能到目标分，再加一次作业后当前均分变成多少，步骤全部列出。不用注册。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"健康与生活","item":"https://hub.piccalc.com/zh/tools/category/health/"},{"@type":"ListItem","position":3,"name":"成绩计算器","item":"https://hub.piccalc.com/zh/tools/grade-calculator/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="成绩计算器 — 加权分与目标分 | Doviren">
 <meta name="twitter:description" content="计算加权成绩，以及期末需要考多少分；这页其实装了两个问题：期末要考多少才能到目标分，再加一次作业后当前均分变成多少，步骤全部列出。不用注册。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/health-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -70,11 +75,11 @@
 <p class="notice">这页只按输入参数算数，不含费率、税费或机构口径，不构成理财或税务建议。 <a href="/zh/disclaimer/">免责声明</a>。</p>
 
 <p>计算加权成绩，以及期末需要考多少分。填好字段后点页面按钮即可看到结果。</p></div>
-<div class="panel"><div class="fld"><label>模式</label><select id="grM" onchange="grM()">
+<div class="panel"><div class="fld"><label>模式</label><select id="grM" data-h01="0">
 <option value="w">加权平均</option><option value="f">期末需要考多少分？</option></select></div>
 <div id="grW">
 <div id="grRows"></div>
-<button class="btn-o" onclick="grAdd()" style="margin-top:8px">+ 添加一行</button>
+<button class="btn-o" data-h01="1" style="margin-top:8px">+ 添加一行</button>
 </div>
 <div id="grF" style="display:none">
 <div class="row">
@@ -82,7 +87,7 @@
 <div class="fld"><label for="grTarget">目标成绩（%）</label><input id="grTarget" type="number" value="90"/></div>
 <div class="fld"><label for="grWt">期末权重（%）</label><input id="grWt" type="number" value="30"/></div>
 </div></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="grRun()" style="margin-top:12px">计算</button><button class="btn ux-copy" onclick="utilixoCopy(document.getElementById('grOut').textContent,this)">复制</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="2" style="margin-top:12px">计算</button><button class="btn ux-copy" data-h01="3" data-target="grOut">复制</button></div>
 <div class="out" style="margin-top:12px"><div class="out-val" id="grOut">—</div><div class="out-sub" id="grSub"></div></div></div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">关于成绩计算器</h2>
@@ -159,63 +164,7 @@
 <!-- ZH1800_END -->
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-var grN=0;
-function grAdd(){
-  var box=document.getElementById('grRows');
-  var id='grr'+(grN++);
-  var d=document.createElement('div');
-  d.className='row';
-  d.innerHTML='<div class="fld"><label>分数（%）</label><input type="number" value="85"></div>'
-    +'<div class="fld"><label>权重（%）</label><input type="number" value="25"></div>'
-    +'<div class="fld" style="flex:0 0 auto;min-width:auto"><label>&nbsp;</label><button class="btn-o" onclick="this.closest(\'.row\').remove();grRun()">✕</button></div>';
-  box.appendChild(d);
-  grRun();
-}
-function grM(){
-  var m=document.getElementById('grM').value;
-  document.getElementById('grW').style.display=m==='w'?'':'none';
-  document.getElementById('grF').style.display=m==='f'?'':'none';
-  grRun();
-}
-function grRun(){
-  var m=document.getElementById('grM').value;
-  var o=document.getElementById('grOut'),s=document.getElementById('grSub');
-  if(m==='w'){
-    var rows=document.querySelectorAll('#grRows .row');
-    var num=0,den=0;
-    rows.forEach(function(r){
-      var i=r.querySelectorAll('input');
-      var sc=parseFloat(i[0].value)||0,wt=parseFloat(i[1].value)||0;
-      num+=sc*wt;den+=wt;
-    });
-    if(!den){o.textContent='—';s.textContent='请至少添加一行。';return;}
-    var g=num/den;
-    o.textContent=g.toFixed(2)+'%';
-    s.textContent=den===100?'权重合计 100%。':'权重合计 '+den+'% —— 结果已按 100% 归一化。';
-  }else{
-    var cur=parseFloat(document.getElementById('grCur').value)||0;
-    var tg=parseFloat(document.getElementById('grTarget').value)||0;
-    var wt=parseFloat(document.getElementById('grWt').value)||0;
-    if(wt<=0||wt>100){o.textContent='—';s.textContent='期末权重必须在 1 到 100 之间。';return;}
-    var need=(tg-cur*(1-wt/100))/(wt/100);
-    o.textContent=need.toFixed(2)+'%';
-    if(need>100)s.textContent='需要超过 100% —— 目标无法达到。';
-    else if(need<0)s.textContent='即使期末考零分，目标也已经达标。';
-    else s.textContent='期末考试需要达到的分数。';
-  }
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('grInit'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('grInit'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('grInit'&&typeof window['grInit']==='function'){window['grInit']();}
-  }catch(e){console.warn(e);}
-});
-
-try{grRun();}catch(e){}
-</script>
+<script src="/assets/js/tools/zh/grade-calculator.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

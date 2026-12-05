@@ -29,6 +29,9 @@
 <meta content="二维码既是图，也是一份容量预算：每多一个字符，网格就更密；长网址印得太小就扫不出来。载荷按选定尺寸编成模块矩阵，纠错等级会预留校验模块。免费使用。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/generate-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="二维码生成器 — 生成并下载 | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"二维码生成器","url":"https://hub.piccalc.com/zh/tools/qr-code-generator/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"二维码既是图，也是一份容量预算：每多一个字符，网格就更密；长网址印得太小就扫不出来。载荷按选定尺寸编成模块矩阵，纠错等级会预留校验模块。免费使用。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"生成与实用工具","item":"https://hub.piccalc.com/zh/tools/category/generate/"},{"@type":"ListItem","position":3,"name":"二维码生成器","item":"https://hub.piccalc.com/zh/tools/qr-code-generator/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="二维码生成器 — 生成并下载 | Doviren">
 <meta name="twitter:description" content="二维码既是图，也是一份容量预算：每多一个字符，网格就更密；长网址印得太小就扫不出来。载荷按选定尺寸编成模块矩阵，纠错等级会预留校验模块。免费使用。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/generate-zh.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
 <nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
@@ -70,12 +75,12 @@
 <p>把文字或链接生成可下载的二维码。填好字段后点页面按钮即可看到结果。</p></div>
 <div class="panel"><div class="fld"><label for="qrT">文本或链接</label><textarea id="qrT" style="min-height:80px">https://example.com</textarea></div>
 <div class="row">
-<div class="fld"><label for="qrS">尺寸</label><select id="qrS" onchange="qrGo()"><option value="4">小</option><option selected="" value="6">中</option><option value="9">大</option></select></div>
-<div class="fld"><label for="qrE">纠错等级</label><select id="qrE" onchange="qrGo()"><option selected="" value="M">M（15%）</option><option value="L">L（7%）</option></select></div>
+<div class="fld"><label for="qrS">尺寸</label><select id="qrS" data-h01="0"><option value="4">小</option><option selected="" value="6">中</option><option value="9">大</option></select></div>
+<div class="fld"><label for="qrE">纠错等级</label><select id="qrE" data-h01="1"><option selected="" value="M">M（15%）</option><option value="L">L（7%）</option></select></div>
 </div>
 <div id="qrMsg"></div>
 <div id="qrBox" style="margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:12px"></div></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="qrGo()">生成</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="2">生成</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 12px">关于二维码生成器</h2>
 <p style="margin:0 0 12px">二维码既是图，也是一份容量预算：每多一个字符，网格就更密；长网址印得太小就扫不出来。纠错等级靠花掉一部分预算，换来对抗污损的余量。</p>
 
@@ -156,6 +161,7 @@
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/qrcode-lib.js?v=20261113"></script>
 <script src="/assets/js/qr-tool.js?v=20261113"></script>
+<script src="/assets/js/tools/zh/qr-code-generator.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

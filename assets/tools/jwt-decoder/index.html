@@ -29,6 +29,9 @@
 <meta content="Decode a JSON Web Token and read its header and payload. Decoding only — the signature is not verified. It only means the two segments were parseable." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/text-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="JWT decoder — inspect header and payload offline | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JWT Decoder","url":"https://hub.piccalc.com/tools/jwt-decoder/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A JWT is three base64url pieces separated by dots, and the first two are readable by anyone holding the token. The header and payload are base64url-decoded an","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"JWT Decoder","item":"https://hub.piccalc.com/tools/jwt-decoder/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="JWT decoder — inspect header and payload offline | Doviren">
 <meta name="twitter:description" content="Decode a JSON Web Token and read its header and payload. Decoding only — the signature is not verified. It only means the two segments were parseable.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/text-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -69,7 +74,7 @@
 
 <p>Decode a JSON Web Token and read its header and payload. Decoding only — the signature is not verified. Paste a token to read its header and payload — the signature is not checked.</p></div>
 <div class="panel"><div class="fld"><label for="jwIn">Paste your JWT</label><textarea id="jwIn" placeholder="eyJhbGciOi…" style="min-height:90px"></textarea></div>
-<div class="ux-actions ux-row"><button class="btn ux-go" onclick="jwRun()">Decode</button><button class="btn ux-copy" onclick="var e=document.getElementById('jwOut');utilixoCopy((e&amp;&amp;(e.innerText||e.value))||'',this)">Copy</button></div>
+<div class="ux-actions ux-row"><button class="btn ux-go" data-h01="0">Decode</button><button class="btn ux-copy" data-h01="1" data-target="jwOut">Copy</button></div>
 <div id="jwOut" style="margin-top:14px"></div>
 <p class="note">This tool only decodes. It never verifies the signature and never sends your token anywhere — but a JWT is still a credential, so avoid pasting production tokens into any website you do not control.</p></div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
@@ -109,45 +114,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function jwB64(s){
-  s=s.replace(/-/g,'+').replace(/_/g,'/');
-  while(s.length%4)s+='=';
-  return decodeURIComponent(escape(atob(s)));
-}
-function jwPretty(o){
-  try{return JSON.stringify(JSON.parse(o),null,2);}catch(e){return o;}
-}
-function jwRun(){
-  var v=document.getElementById('jwIn').value.trim();
-  var box=document.getElementById('jwOut');
-  var p=v.split('.');
-  if(p.length<2){box.innerHTML='<div class="err-t">That does not look like a JWT — expected three parts separated by dots.</div>';return;}
-  var h='';
-  function blk(title,raw){
-    var s='<div style="margin-bottom:16px"><div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:5px">'+title+'</div>';
-    try{
-      s+='<pre style="font-family:var(--mono);font-size:12.5px;background:var(--card-2);padding:11px;border-radius:var(--r-sm);border:1px solid var(--border-soft);overflow:auto;white-space:pre-wrap;word-break:break-all">'
-        +jwPretty(jwB64(raw)).replace(/</g,'&lt;')+'</pre>';
-    }catch(e){
-      s+='<div class="err-t">Could not decode this part: '+e.message+'</div>';
-    }
-    return s+'</div>';
-  }
-  h+=blk('Header',p[0]);
-  h+=blk('Payload',p[1]);
-  if(p[2])h+='<div><div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:5px">Signature</div><div style="font-family:var(--mono);font-size:12px;background:var(--card-2);padding:11px;border-radius:var(--r-sm);border:1px solid var(--border-soft);word-break:break-all">'+p[2]+'</div><p class="note">Not verified — decoding reads the signature, it does not check it.</p></div>';
-  box.innerHTML='<div class="panel">'+h+'</div>';
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if(''==='grInit'){grAdd();grAdd();grAdd();}
-    else if(''==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if(''&&typeof window['']==='function'){window['']();}
-  }catch(e){console.warn(e);}
-});
-</script>
+<script src="/assets/js/tools/jwt-decoder.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·

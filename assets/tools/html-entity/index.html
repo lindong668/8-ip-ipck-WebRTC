@@ -29,6 +29,9 @@
 <meta content="Escape and unescape HTML entities so markup shows up as text instead of rendering. Paste markup or entity text, then escape or unescape it in one click." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/text-en.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="HTML entity converter — encode and decode | Doviren" property="og:image:alt"/>
 
 
 
@@ -37,7 +40,7 @@
 
 
 
-<script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HTML Entity Converter","url":"https://hub.piccalc.com/tools/html-entity/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Escaping and unescaping are different jobs that look alike in a textarea. Encoding replaces &, <, >, \" and ' with named references; decoding resolves named an","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"HTML Entity Converter","item":"https://hub.piccalc.com/tools/html-entity/"}]}</script>
@@ -55,6 +58,8 @@
 <meta name="twitter:title" content="HTML entity converter — encode and decode | Doviren">
 <meta name="twitter:description" content="Escape and unescape HTML entities so markup shows up as text instead of rendering. Paste markup or entity text, then escape or unescape it in one click.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/text-en.png">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
 </head>
 <body><div class="hubbar"><a class="brand" href="/">Doviren</a>
 <nav class="hubnav"><a href="/tools/">Tools</a><a href="/nav/">Directory</a><a href="/network/">IP Lookup</a><a href="/dns/">DNS</a><a href="/lab/">Lab</a></nav>
@@ -69,7 +74,7 @@
 
 <p>Escape and unescape HTML entities so markup shows up as text instead of rendering. Paste markup or entity text, then escape or unescape it in one click.</p></div>
 <div class="panel"><div class="fld"><label for="eIn">Text</label><textarea id="eIn" placeholder='&lt;div class="box"&gt;A &amp; B&lt;/div&gt;'></textarea></div>
-<div style="display:flex;gap:9px;flex-wrap:wrap"><div class="ux-actions ux-row"><button class="btn ux-go" onclick="eEnc()">Escape →</button><button class="btn-o ux-copy" onclick="utilixoCopy(document.getElementById('eOut').value,this)">Copy</button></div><button class="btn-o" onclick="eDec()">← Unescape</button></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap"><div class="ux-actions ux-row"><button class="btn ux-go" data-h01="0">Escape →</button><button class="btn-o ux-copy" data-h01="1" data-target="eOut">Copy</button></div><button class="btn-o" data-h01="2">← Unescape</button></div>
 <div class="fld" style="margin-top:12px"><label>Result</label><textarea id="eOut" readonly="" style="min-height:90px"></textarea></div>
 </div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
@@ -109,25 +114,7 @@
 </section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
-<script>
-
-function eEnc(){
-  document.getElementById('eOut').value=document.getElementById('eIn').value
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-}
-function eDec(){
-  var ta=document.createElement('textarea');
-  ta.innerHTML=document.getElementById('eIn').value;
-  document.getElementById('eOut').value=ta.value;
-}
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    if('eEnc'==='grInit'){grAdd();grAdd();grAdd();}
-    else if('eEnc'==='gpInit'){gpAdd();gpAdd();gpAdd();}
-    else if('eEnc'&&typeof window['eEnc']==='function'){window['eEnc']();}
-  }catch(e){console.warn(e);}
-});
-</script>
+<script src="/assets/js/tools/html-entity.js?v=20261205"></script>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/">Home</a></span>
 <span><a href="/about/">About</a> ·
 <a href="/privacy/">Privacy</a> ·
