@@ -211,11 +211,13 @@ function seoOverride(html, path, nonce) {
   html = html.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + d + '$2');
   html = html.replace(/(<meta name="twitter:title" content=")[^"]*(")/, '$1' + t + '$2');
   html = html.replace(/(<meta name="twitter:description" content=")[^"]*(")/, '$1' + d + '$2');
+  // [F07 v1.56] 有 ogImage 的页用自己的分享图，其余动态页仍用默认 /og.png。
+  const ogImg = H + (seo.ogImage || '/og.png');
   if (html.indexOf('og:image') < 0) {
-    html = html.replace('</head>', '<meta property="og:image" content="' + H + '/og.png">\n'
-      + '<meta name="twitter:image" content="' + H + '/og.png">\n</head>');
+    html = html.replace('</head>', '<meta property="og:image" content="' + ogImg + '">\n'
+      + '<meta name="twitter:image" content="' + ogImg + '">\n</head>');
   } else if (html.indexOf('twitter:image') < 0) {
-    html = html.replace('</head>', '<meta name="twitter:image" content="' + H + '/og.png">\n</head>');
+    html = html.replace('</head>', '<meta name="twitter:image" content="' + ogImg + '">\n</head>');
   }
   // 整段替换：原站 LD 的 @id / url / isPartOf / 面包屑在 rewriteIpck 后全部塌成
   // 同一个 /network/ URL，且带 FAQPage。这里给出与页面一致的 WebApplication +

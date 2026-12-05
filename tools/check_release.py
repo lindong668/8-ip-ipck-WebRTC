@@ -17,7 +17,7 @@ _bm=re.search(r'"buildId":\s*"([^"]+)"',bm)
 bid=_bm.group(1) if _bm else ''
 OLD_IDS=('HUB-V128','HUB-V131','HUB-V132','HUB-V133','HUB-V134','HUB-V135','HUB-V136','HUB-V137','HUB-V138')
 ck('A1 BUILD_ID 由构建元数据提供且源码无旧值',
-   'build-meta.js' in idx and bid.startswith('HUB-V139')
+   'build-meta.js' in idx and re.fullmatch(r'HUB-V\d+-\d{8}', bid or '') is not None
    and all(x not in idx+hdl for x in OLD_IDS), bid)
 ck('A2 /version.txt no-store', "p === '/version.txt'" in idx and "'Cache-Control': 'no-store'" in idx)
 ck('A3 /version.txt 动态读 geo meta', '/geo/meta.json' in idx and 'GEO_ROWS=' in idx)
@@ -65,6 +65,13 @@ for pat in ('src/**/*.js','assets/**/*.js','assets/**/*.html','_DEPLOY/**/*','_V
 ck('D2 联系邮箱统一 akk@dds.lxi.be', len(akk)==0 and ('support'+'@piccalc.com') not in alltext and ('yokok8'+'@outlook.com') not in alltext and alltext.count('akk@dds.lxi.be')>=100, akk[:5])
 ck('D2b contact 两语 mailto 正确', all(('mailto:akk@dds.lxi.be') in (A/x/'index.html').read_text(encoding='utf-8') for x in ('contact','zh/contact')))
 ck('D3 三个 workflow 在', len(list((S/'.github'/'workflows').glob('*.yml')))==3)
+
+# E. assets/ 下不允许出现开发脚本（v1.56 F01：assets/zhlab.mjs 无引用却线上可访问，
+#    且暴露本机路径 C:/Users/Administrator/Desktop/...，已删除；发版前卡住同类文件）
+FORBIDDEN_EXTS={'.mjs','.py','.ps1','.bat','.sh'}
+_forbidden=sorted(str(f.relative_to(A)) for f in A.rglob('*')
+                   if f.is_file() and f.suffix.lower() in FORBIDDEN_EXTS)
+ck('E1 assets/ 无禁入脚本文件 (.mjs/.py/.ps1/.bat/.sh)', len(_forbidden)==0, _forbidden[:10])
 
 print('\nRESULT:', 'PASS' if not errs else 'FAIL '+str(len(errs))+' 项')
 sys.exit(1 if errs else 0)

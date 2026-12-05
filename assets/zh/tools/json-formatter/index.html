@@ -39,8 +39,8 @@
 
 <script>(function(){try{var k='doviren-theme';var s=localStorage.getItem(k);document.documentElement.setAttribute('data-theme',s==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON 格式化与校验工具","url":"https://hub.piccalc.com/zh/tools/json-formatter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"接口返回压缩成一行的 JSON 没法读，而读不清的地方最容易藏着多一个逗号或错一层嵌套。输入先过 JSON.parse，再按选定缩进重新序列化。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"文本与代码","item":"https://hub.piccalc.com/zh/tools/category/text/"},{"@type":"ListItem","position":3,"name":"JSON 格式化与校验工具","item":"https://hub.piccalc.com/zh/tools/json-formatter/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON 格式化工具","url":"https://hub.piccalc.com/zh/tools/json-formatter/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"接口返回压缩成一行的 JSON 没法读，而读不清的地方最容易藏着多一个逗号或错一层嵌套。输入先过 JSON.parse，再按选定缩进重新序列化。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"文本与代码","item":"https://hub.piccalc.com/zh/tools/category/text/"},{"@type":"ListItem","position":3,"name":"JSON 格式化工具","item":"https://hub.piccalc.com/zh/tools/json-formatter/"}]}</script>
 <link rel="canonical" href="https://hub.piccalc.com/zh/tools/json-formatter/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/json-formatter/">
 <link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/tools/json-formatter/">
@@ -57,7 +57,7 @@
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/text-zh.png">
 </head>
 <body><div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
-<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">网络自查</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/tools/json-formatter/" lang="en">English</a><a href="/zh/tools/json-formatter/" lang="zh-CN">中文</a></div></details></div>
 
 <main class="wrap tool-wrap">
@@ -65,7 +65,7 @@
 <div class="tool-hd">
 <div class="tool-hd-row">
 <span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M8 4H7a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h1"></path><path d="M16 4h1a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-1"></path><path d="M12 8v8"></path></svg></span>
-<h1 style="margin:0">JSON 格式化与校验工具</h1></div>
+<h1 style="margin:0">JSON 格式化工具</h1></div>
 
 <p>一键美化、压缩并校验 JSON 数据。填好字段后点页面按钮即可看到结果。</p></div>
 <div class="panel"><div class="fld"><label for="jIn">粘贴 JSON</label><textarea id="jIn" placeholder='{"name":"Doviren","tools":56,"ok":true}'></textarea></div>

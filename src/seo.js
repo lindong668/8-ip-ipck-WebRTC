@@ -23,7 +23,8 @@ export const DYNAMIC_SEO = {
     "title": "What Is My IP? IP Lookup and Geolocation | Doviren",
     "desc": "What is my IP? Look up any IPv4 or IPv6 address for country, region, ASN and operator from a bundled offline database. No logs and no sign-up.",
     "name": "IP Lookup",
-    "lang": "en"
+    "lang": "en",
+    "ogImage": "/shots/og/network-ip-en.png"
   },
   "/network/webrtc/": {
     "title": "WebRTC Leak Test — Check IP Exposure | Doviren",
@@ -41,7 +42,8 @@ export const DYNAMIC_SEO = {
     "title": "我的 IP 地址查询 — IP 归属与地理位置 | Doviren",
     "desc": "我的 IP 是什么？输入任意 IPv4 / IPv6 地址，查随站离线库登记的国家、地区、ASN 与运营商，并说明字段为什么会空、精度边界在哪里。",
     "name": "我的 IP 地址查询",
-    "lang": "zh-CN"
+    "lang": "zh-CN",
+    "ogImage": "/shots/og/network-ip-zh.png"
   },
   "/zh/network/webrtc/": {
     "title": "WebRTC 泄露检测 — 检查暴露的 IP | Doviren",
