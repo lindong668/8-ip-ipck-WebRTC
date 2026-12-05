@@ -140,12 +140,12 @@ body>footer:not(.hubfoot) .wrap{max-width:980px;margin:0 auto;padding:0}
 /* DNS 原站给 summary/按钮加了白底方块，强制回深绿顶栏的下拉样式 */
 .lang>summary{background:transparent!important;border:1px solid #3d5b58!important;
   border-radius:7px!important;color:#eaf5f2!important;padding:5px 12px!important;
-  font-size:14px!important;box-shadow:none!important;appearance:none!important}
+  font-size:14px!important;box-shadow:none!important;appearance:none!important;font-weight:400!important}
 
 /* v1.20：DNS 原站给所有 <details> 加了白底/边框/内边距，把语言下拉撑成白色方块。
    顶栏里的 details.lang 必须退回透明，菜单文字也压回深色（原站把 div 设成了白字）。 */
 .hubbar>details.lang{background:transparent!important;border:0!important;padding:0!important;
-  border-radius:0!important;box-shadow:none!important;color:#fff!important;margin-left:auto}
+  border-radius:0!important;box-shadow:none!important;color:#fff!important;margin-left:auto;margin-bottom:0!important}
 .hubbar>details.lang:not([open])>.langmenu{display:none!important}
 .hubbar>details.lang>.langmenu{display:block;color:#16202c!important}
 .hubbar>details.lang .langmenu a{color:#16202c!important}

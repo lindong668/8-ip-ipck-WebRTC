@@ -74,8 +74,8 @@ function cspNonce(res) {
 function hubBar(zh, mod, path) {
   const home = zh ? '/zh/' : '/';
   const items = zh
-    ? [['在线工具','/zh/tools/'],['导航目录','/zh/nav/'],['网络自查','/zh/network/'],['DNS 查询','/zh/dns/'],['实测实验室','/zh/lab/']]
-    : [['Tools','/tools/'],['Directory','/nav/'],['Network','/network/'],['DNS','/dns/'],['Lab','/lab/']];
+    ? [['在线工具','/zh/tools/'],['导航目录','/zh/nav/'],['IP 查询','/zh/network/'],['DNS 查询','/zh/dns/'],['实测实验室','/zh/lab/']]
+    : [['Tools','/tools/'],['Directory','/nav/'],['IP Lookup','/network/'],['DNS','/dns/'],['Lab','/lab/']];
   let enUrl, zhUrl;
   if (mod === 'network') {
     const rest = path.replace(/^\/zh\/network/, '').replace(/^\/network/, '');
@@ -162,7 +162,7 @@ function unify(html, zh, mod, path, nonce) {
   if (mod === 'network') {
     html = html.replace(/\s*·\s*Doviren/g, '');
     html = html.replace(/(property="og:site_name" content=")Doviren(")/g,
-                        '$1' + (zh ? '网络自查' : 'Network Tools') + '$2');
+                        '$1' + (zh ? 'IP 查询' : 'IP Lookup') + '$2');
     // 原站自带的两处旧合规入口彻底删掉：页脚 legalbar（关于本站/隐私政策…）和
     // 「本页相关」里混进去的合规链接。工具入口已移到模块头，整站合规页统一走 hubfoot。
     html = html.replace(/<footer class="ipck-legalbar">[\s\S]*?<\/footer>/gi, '');

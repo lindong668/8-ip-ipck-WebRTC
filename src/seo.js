@@ -17,7 +17,8 @@ export const DYNAMIC_SEO = {
     "title": "Network Status and My IP Lookup — Free Check | Doviren",
     "desc": "See your public IP, its offline attribution and the WebRTC candidates your browser exposes. Three separate readings, no guessed values, no stored visit data.",
     "name": "Network Status",
-    "lang": "en"
+    "lang": "en",
+    "ogImage": "/shots/og/network-en.png"
   },
   "/network/ip/": {
     "title": "What Is My IP? IP Lookup and Geolocation | Doviren",
@@ -36,7 +37,8 @@ export const DYNAMIC_SEO = {
     "title": "网络状态自查 — 查我的 IP 与 WebRTC | Doviren",
     "desc": "一次看清公网 IP、该地址段的离线归属字段，以及浏览器通过 WebRTC 给出的候选地址。三项读数来源不同、分开呈现，缺值不补猜，也不留存访问记录。",
     "name": "网络状态自查",
-    "lang": "zh-CN"
+    "lang": "zh-CN",
+    "ogImage": "/shots/og/network-zh.png"
   },
   "/zh/network/ip/": {
     "title": "我的 IP 地址查询 — IP 归属与地理位置 | Doviren",

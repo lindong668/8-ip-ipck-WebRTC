@@ -20,7 +20,15 @@
 
 每次推送都在这里记一条，最新在最上面。数字以推送时的实测为准。
 
-### v1.56 — 2026-12-05（本次推送）— 350 个文件
+### v1.57 — 2026-12-05（本次推送）— 17 个文件
+
+- lastmod 收尾（F02 闭合）：正向 4 条打 2026-12-05（guides/finance、zh/guides/dns、zh/guides/finance、zh/guides/health）+ v1.56 内容页 2 条（zh/tools/category/finance、health），实际新打标 6 条（计划 33 条是按“全部未打”估的，21 个现值已是 12-05）；反向 4 条不用改回——v1.56 导航改名已顺带把那 4 个文件改成 12-05，改回反而造错；sitemap 仍 248/248，分布 38×12-04 + 210×12-05。
+- 中文长文章 H3（前 3 篇）：best-free-background-removers、finance、text 各加 6 个，共 18 个；去掉 H3 后与改前逐字节一致，正文一个字未动。
+- /network/ 分享图：2 张 1200×630（network-en 33,931 字节、network-zh 42,082 字节），经 seo.js 接线；/network/ip/ 两张沿用 v1.56 的。
+- 导航全盘排查与修复（用户反馈：动态页导航仍显示“网络自查”、各页顶栏高矮字体不一）：根因是动态页导航由 Worker 代码 `src/index.js` 的 hubBar() 生成，v1.56 只改了静态文件；已改 hubBar 中英文标签为“IP 查询”/“IP Lookup”、og:site_name 同步；静态页 hub.css 顶栏样式与动态页 hub-unify.css 对齐（字体、行高、不换行、680px 紧凑断点），实测静态页顶栏由 60px 变为 57px，与动态页一致；修好 DNS 页顶栏多出的 9px（原站 `details{margin-bottom:9px}` 漏进语言下拉）与语言下拉在 DNS 页被加粗的问题；中文正文“网络自查”14 处改名“IP 查询”（首页、关于、条款、网络页），英文首页模块卡片改为“IP Lookup”，指南相关链接“Network Overview”改为“IP Lookup”。旧 ipck 壳文案（Dashboard / Network Info / Network Overview）仍在 i18n 包里，但对应组件已被全站隐藏，页面上不可见，改它们要重编包、零可见收益，本次不动。
+- 本地浏览器 3 篇 H3 页 × 2 视口 6 次 + 导航 8 页 × 2 视口 16 次全过；发版前检查 17 项全过；线上核查见 LIVE_CHECK_v157.md。
+
+### v1.56 — 2026-12-05 14:06（`0b15d3f`）— 350 个文件
 
 - 导航改名：中文导航“网络自查”→“IP 查询”（130 个文件）、英文导航“Network”→“IP Lookup”（129 个文件），只改锚点文字、不改链接与标题；另有 1 处中文相关链接锚点一并换了。
 - F01：删 `assets/zhlab.mjs`（无引用却线上可访问，还暴露本机路径），`tools/check_release.py` 加 E1 卡点（assets/ 下禁入脚本文件则发版失败）；顺带修好该脚本已过期的 A1 检查（硬编码 HUB-V139 改为格式判定），发版前检查 17 项全过。

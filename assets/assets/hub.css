@@ -2,19 +2,19 @@
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#f6f8fb;color:#16202c;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif}
 a{color:#0b6b63;text-decoration:none}a:hover{text-decoration:underline}
-.hubbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 20px;background:#0e2b2a;color:#fff}
-.hubbar .brand{font-weight:700;font-size:19px;color:#7fe3c4;letter-spacing:.4px}
+.hubbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 20px;background:#0e2b2a;color:#fff;font:14px/1.5 system-ui,-apple-system,"Segoe UI","WenQuanYi Micro Hei","Noto Sans CJK SC",sans-serif}
+.hubbar .brand{font-weight:700;font-size:19px;color:#7fe3c4;letter-spacing:.4px;text-decoration:none;white-space:nowrap}
 .hubnav{display:flex;gap:16px;flex-wrap:wrap;flex:1}
-.hubnav a{color:#dceae7;font-size:14px}
+.hubnav a{color:#dceae7;font-size:14px;text-decoration:none;white-space:nowrap}
 .hubcrumb{background:#f2f7f5;border-bottom:1px solid #dbe7e3;padding:7px 20px;font-size:13px}
 .hubcrumb a{color:#1c6b63;font-weight:600}
 .modstat{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
 .modstat span{background:#eef6f3;border:1px solid #d9e8e3;border-radius:20px;padding:4px 11px;font-size:12px;color:#2c4b47}
 .modhelp{font-size:14px;color:#3c5551;line-height:1.75;margin:10px 0 0}
 .lang{position:relative;margin-left:auto}
-.lang summary{cursor:pointer;list-style:none;padding:5px 12px;border:1px solid #3d5b58;border-radius:7px;font-size:14px;color:#eaf5f2}
+.lang summary{cursor:pointer;list-style:none;padding:5px 12px;border:1px solid #3d5b58;border-radius:7px;font-size:14px;color:#eaf5f2;white-space:nowrap}
 .lang summary::-webkit-details-marker{display:none}
-.langmenu{position:absolute;right:0;top:38px;background:#fff;border:1px solid #d8e2e0;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14);min-width:130px;z-index:999!important}
+.langmenu{position:absolute;right:0;top:38px;background:#fff;border:1px solid #d8e2e0;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14);min-width:130px;z-index:9999!important}
 /* v1.8：7 号原包 .hdr 是 sticky + z-index:60，原 .langmenu z-index:20 会被页头挡住，
    展开后的「中文 / English」根本点不到。提到 999 并加 !important 压过原包内联样式。 */
 .langmenu a{display:block;padding:9px 14px;color:#16202c;font-size:14px}
@@ -97,9 +97,12 @@ img{max-width:100%}
 @media(max-width:520px){
   .wrap{padding:18px 14px 40px}.hero h1{font-size:23px}
   .note{padding:14px 16px;font-size:13.5px}.note h2{font-size:15px}
+  .hubfoot a{display:inline-block;margin-right:0}
+}
+/* 导航紧凑断点与动态页 hub-unify.css 一致（680px）：521–680px 之间静态页与动态页顶栏同高同字号 */
+@media(max-width:680px){
   .hubbar{gap:10px;padding:10px 14px}.hubnav{gap:10px}.hubnav a{font-size:13px}
   .lang{margin-left:0}
-  .hubfoot a{display:inline-block;margin-right:0}
 }
 
 
