@@ -301,7 +301,7 @@ const CLIENT_JS = [
 /* ---------- CSS ---------- */
 const CSS = `
 :root{--bg:#f6f8fc;--card:#fff;--ink:#142033;--muted:#5b6b82;--line:#e2e9f2;--brand:#2563eb;--brand2:#0891b2;--ok:#0f9d58;--bad:#dc2626;--shadow:0 10px 30px rgba(20,32,51,.07)}
-@media (prefers-color-scheme:dark){:root{--bg:#0c1220;--card:#151f30;--ink:#eaf1fb;--muted:#9fb0c8;--line:#26334a;--brand:#60a5fa;--brand2:#22d3ee;--shadow:0 10px 30px rgba(0,0,0,.3)}}
+/* [v1.62] 已删系统深色模式：hub-unify.css 强制 html,body 浅底 !important，旧 DNS 站的深色变量只会把文字变浅、底还是浅的，导致浅字浅底看不清；全站统一浅色底，深色模式下也按浅色渲染 */
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI","WenQuanYi Micro Hei","Noto Sans","Noto Sans CJK SC","Noto Sans Thai","Noto Sans Hebrew","Noto Sans Arabic","DejaVu Sans",sans-serif;-webkit-text-size-adjust:100%}
 a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
