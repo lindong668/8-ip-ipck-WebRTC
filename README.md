@@ -20,7 +20,13 @@
 
 每次推送都在这里记一条，最新在最上面。数字以推送时的实测为准。
 
-### v1.58 — 2026-12-05（本次推送）— 16 个文件
+### v1.59 — 2026-12-05（本次推送）— 7 个文件
+
+- /network/ 与 /zh/network/ 浏览器标签标题跟导航统一（用户确认）：英文“Network Status and My IP Lookup — Free Check”→“IP Lookup — Public IP, Attribution & WebRTC”（53 字），中文“网络状态自查 — 查我的 IP 与 WebRTC”→“IP 查询 — 公网 IP、归属与 WebRTC”（34 字，与旧标题同长）；seo.js 里 title 与 name 一并改，线上 <title>、og:title、twitter:title、结构化数据 WebApplication name 与面包屑第二项同步更新；两个静态壳文件按“与线上输出逐字一致”同步改好；中文首页正文一句“讲得明白的网络状态自查”→“讲得明白的 IP 查询”。
+- 两页 sitemap lastmod 打到 2026-12-05（内容今天改了，之前还是 12-04）；sitemap 仍 248/248。
+- Node 直测 16 项全过（其余 6 个动态页 title/name 未动、描述未动、死文件与线上输出逐字一致）；本地浏览器 3 页 × 2 视口 6 次全过；发版前检查 17 项全过；线上核查见 LIVE_CHECK_v159.md。
+
+### v1.58 — 2026-12-05 15:58（`8248e1f`）— 16 个文件
 
 - 中文长文章 H3 全部做完：本批 9 篇共 49 个（ai-tools 6、free-photoshop 6、compress 5、developer-tools 5、generate 6、online-pdf 6、convert 6、health 6、dns 3）+ 财务篇 §四 3 个、文本篇 §三 2 个 + §五 1 个补齐；12 篇累计 73 个（v1.57 的 18 个 + 本批 55 个），去掉 H3 后与改前逐字节一致，正文一个字未动。
 - 中英混排空格 9 处（首页 4、条款 4、网络页 1）：“与IP 查询”→“与 IP 查询”；中文首页模块卡片标题“网络状态”→“IP 查询”，与英文卡片“IP Lookup”对应。

@@ -14,9 +14,9 @@ export const DYNAMIC_SEO = {
     "lang": "zh-CN"
   },
   "/network/": {
-    "title": "Network Status and My IP Lookup — Free Check | Doviren",
+    "title": "IP Lookup — Public IP, Attribution & WebRTC | Doviren",
     "desc": "See your public IP, its offline attribution and the WebRTC candidates your browser exposes. Three separate readings, no guessed values, no stored visit data.",
-    "name": "Network Status",
+    "name": "IP Lookup",
     "lang": "en",
     "ogImage": "/shots/og/network-en.png"
   },
@@ -34,9 +34,9 @@ export const DYNAMIC_SEO = {
     "lang": "en"
   },
   "/zh/network/": {
-    "title": "网络状态自查 — 查我的 IP 与 WebRTC | Doviren",
+    "title": "IP 查询 — 公网 IP、归属与 WebRTC | Doviren",
     "desc": "一次看清公网 IP、该地址段的离线归属字段，以及浏览器通过 WebRTC 给出的候选地址。三项读数来源不同、分开呈现，缺值不补猜，也不留存访问记录。",
-    "name": "网络状态自查",
+    "name": "IP 查询",
     "lang": "zh-CN",
     "ogImage": "/shots/og/network-zh.png"
   },
