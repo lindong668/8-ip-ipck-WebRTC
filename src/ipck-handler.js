@@ -49,7 +49,7 @@ function secHeaders(extra, nonce, env) {
   // 页面用 per-response nonce（无 unsafe-inline）；非 HTML 响应直接禁脚本与样式。
   // [本次改造] 不再发起跨子域探测，connect-src 收紧为 'self' + WebRTC 所需 stun:
   const csp = nonce
-    ? "default-src 'self'; script-src 'nonce-" + nonce + "'; style-src 'nonce-" + nonce + "'; connect-src 'self' stun:; img-src 'self' data:; base-uri 'none'; frame-ancestors 'self'; form-action 'none'"
+    ? "default-src 'self'; script-src 'nonce-" + nonce + "' https://static.cloudflareinsights.com; style-src 'nonce-" + nonce + "'; connect-src 'self' stun:; img-src 'self' data:; base-uri 'none'; frame-ancestors 'self'; form-action 'none'"
     : "default-src 'self'; script-src 'none'; style-src 'none'; connect-src 'none'; img-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'none'";
   const h = {
     'X-Content-Type-Options': 'nosniff',

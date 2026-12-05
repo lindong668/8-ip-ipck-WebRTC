@@ -22,7 +22,7 @@
 [data-theme="light"]{
   --bg:#F4F6FB; --bg2:#EAEEF7; --panel:rgba(255,255,255,.86);
   --panel2:#FFFFFF; --line:rgba(15,23,42,.10); --line2:rgba(15,23,42,.16);
-  --tx:#141B2D; --tx2:#4B5673; --tx3:#8892A8;
+  --tx:#141B2D; --tx2:#4B5673; --tx3:#5f6b7d;
   --acc:#0D9488; --acc2:#4F46E5;
   --c-text:#2563EB;   --c-text-bg:rgba(37,99,235,.10);
   --c-finance:#059669; --c-finance-bg:rgba(5,150,105,.10);
@@ -226,7 +226,7 @@ select{cursor:pointer;appearance:none;background-image:linear-gradient(45deg,tra
   font:inherit;font-size:14px;font-weight:650;transition:.18s;
 }
 .btn-o:hover{border-color:var(--acc);color:var(--acc)}
-.ok-t{color:var(--acc);font-size:13.5px;font-weight:650}
+.ok-t{color:#0F766E;font-size:13.5px;font-weight:650}
 .err-t{color:#FB7185;font-size:13.5px;font-weight:650}
 .out{
   background:var(--bg2);border:1px solid var(--line);border-radius:12px;
@@ -337,7 +337,7 @@ select{cursor:pointer;appearance:none;background-image:linear-gradient(45deg,tra
   --line2:rgba(15,42,80,.18);
   --tx:#16233A;
   --tx2:#4A5A72;
-  --tx3:#8494AB;
+  --tx3:#5f6b7d;
   --acc:#0E7490;
   --acc2:#2563EB;
   --shadow:0 12px 30px rgba(16,35,58,.10);
@@ -353,7 +353,7 @@ select{cursor:pointer;appearance:none;background-image:linear-gradient(45deg,tra
   --line2:rgba(15,42,80,.18);
   --tx:#16233A;
   --tx2:#4A5A72;
-  --tx3:#8494AB;
+  --tx3:#5f6b7d;
   --acc:#0E7490;
   --acc2:#2563EB;
   --shadow:0 12px 30px rgba(16,35,58,.10);
@@ -395,7 +395,7 @@ html:not([data-theme])
   --line2:rgba(15,42,80,.18);
   --tx:#16233A;
   --tx2:#4A5A72;
-  --tx3:#8494AB;
+  --tx3:#5f6b7d;
   --acc:#0E7490;
   --acc2:#2563EB;
   --shadow:0 12px 30px rgba(16,35,58,.10);
@@ -439,7 +439,7 @@ html:not([data-theme])
 /* ===== v7 按钮分色：计算=蓝 / 复制=橙，两键并排 ===== */
 .ux-actions{display:inline-flex;margin:6px 8px 6px 0;vertical-align:middle}
 .btn.ux-go{background:linear-gradient(135deg,#0E7490,#2563EB);color:#fff}
-.btn.ux-copy{background:linear-gradient(135deg,#F59E0B,#EA580C);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.btn.ux-copy{background:linear-gradient(135deg,#9C5708,#8A3A0E);color:#fff;border:1px solid rgba(255,255,255,.16)}
 .btn.ux-copy:hover{filter:brightness(1.08);transform:translateY(-1px)}
 
 /* ===== v8：延伸阅读链接明显可点 + 计算/复制同排 ===== */

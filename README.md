@@ -20,7 +20,14 @@
 
 每次推送都在这里记一条，最新在最上面。数字以推送时的实测为准。
 
-### v1.64 — 2026-12-05（本次推送）— 9 个文件
+### v1.65 — 2026-12-06（本次推送）— 10 个文件
+
+- CSP：全局策略与 network 页 nonce 策略放行 Cloudflare Web Analytics 信标（static.cloudflareinsights.com）；全局 CSP 改每响应新鲜 nonce，使边缘注入的行内脚本（`__CF$cv$params`）放行、不再违规（network 页 0 违规已证明该路可行）。
+- 对比度全修（A 组扫描 2804 条全覆盖）：P0 webrtc 免责声明白字改深色 #243746（1.06→11.54）；导航 meta 绿字 #66aa77→#2e7d46、工具卡片描述 --tx3→#5f6b7d、Copy 按钮橙渐变加深（白字 2.15→5.56/7.80）、相关链接小字、图注、DNS hero 正文、hero 内链接、状态提示青字（.ok-t #0D9488→#0F766E）全部 ≥4.5；本地 12 页 × 桌面/手机 × 浅色/深色 48 次加载 0 flagged，实测颜色与截图复核通过。
+- `/zh/dns/languages/` 404 本次未修：根因是 index.js 把它映射为 `/zh-CN/languages/` 而 dns-handler 只认 `/languages/`，且语言总览页只有英文版、无中文版，最小修复会错发英文内容、canonical 错位，留待定夺；该 URL 不在 sitemap，sitemap 不动。
+- sitemap 不动（颜色修复不打 lastmod）。
+
+### v1.64 — 2026-12-06 00:04（`15203d5`）— 9 个文件
 
 - 全站 CSP 转强制（DNS 页 3 段行内脚本外链化、404 页 1 段外链化、全局强制头、network 页豁免沿用 nonce 策略）。
 

@@ -373,10 +373,29 @@ async function handleCspReport(req, env) {
 // img-src 补 blob:——图片压缩工具预览用 Image.src = blob:URL；
 // style-src 仍放宽 'unsafe-inline'（行内 style 不打算去掉）。
 // network 页自带 nonce 策略，wrapper 里跳过不叠加。
-const CSP_POLICY = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+const CSP_POLICY = "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; "
   + "img-src 'self' data: https: blob:; font-src 'self' data:; connect-src 'self' https:; "
   + "frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; "
   + "report-uri /api/csp-report";
+
+// [v1.65] 全局 CSP 每响应 nonce：Cloudflare 边缘注入的行内脚本（__CF$cv$params，
+// JavaScript Detections / Bot Fight Mode 之类）在免费版后台无开关可关（BFM 本就
+// 是关的，JSD 后台根本不存在），关不掉；CSP 带 nonce 时 CF 会把 nonce 打到自
+// 己注入的脚本上使其放行、不再违规——network 页 6 页带 nonce、KV 16 条违规
+// 无一条来自 /network/，已证明这条路走得通。nonce 每响应新鲜生成，16 字节
+// 随机 → base64（去 = 填充，只含 base64 字符，合法）；除 script-src 加 nonce
+// 外策略其余部分与 CSP_POLICY 一字不差。
+function makeNonce() {
+  const a = new Uint8Array(16);
+  crypto.getRandomValues(a);
+  let raw = '';
+  for (let i = 0; i < a.length; i++) raw += String.fromCharCode(a[i]);
+  return btoa(raw).replace(/=/g, '');
+}
+function cspPolicy(nonce) {
+  return CSP_POLICY.replace("script-src 'self'",
+    "script-src 'self' 'nonce-" + nonce + "'");
+}
 
 
 export default {
@@ -395,7 +414,7 @@ export default {
     if (!h.has('Content-Security-Policy') && (res.status === 200 || res.status === 404)
         && ctNow.startsWith('text/html')
         && !wp.startsWith('/network/') && !wp.startsWith('/api/')) {
-      h.set('Content-Security-Policy', CSP_POLICY);
+      h.set('Content-Security-Policy', cspPolicy(makeNonce()));
     }
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
   },

@@ -579,11 +579,11 @@ body{background:var(--bg)!important;color:var(--text)!important}
 .ipck-legal a:hover,.ipck-attr a:hover{color:#04454f!important}
 
 /* 6) teal 大底上、白卡之外的说明文字：纯白、13px、不透明 */
-.ipck-runbar .ipck-run-note,.ipck-content > .ipck-disclaimer,
+.ipck-runbar .ipck-run-note,
 .ipck-content > .ipck-swipe-hint,.ipck-content > .ipck-sub-title,
 .ipck-content > .ipck-result-title{color:var(--on-dark)!important;font-size:13px!important;
   font-weight:600!important;opacity:1!important;line-height:1.85!important}
-.ipck-content > .ipck-disclaimer{border-top-color:rgba(255,255,255,.5)!important;
+.ipck-content > .ipck-disclaimer{border-top-color:var(--line)!important;
   padding-top:14px!important;font-size:13px!important}
 
 /* 7) 页脚 / 署名：深 teal 底一律浅字；之前 b 是深色 --text 压深底，几乎不可见 */
