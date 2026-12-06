@@ -70,8 +70,8 @@ def shell(lang, slug, title, desc, answer, sections, ld_type, F,
     canon = HOST + path
     # [v1.37] M01：og/twitter 图按 slug 指向本页实测图，不再回退成全站默认
     # /og.png（否则手改完下次 rebuild 又被打回去）。注意 shot 只进 og:image /
-    # twitter:image 两个占位；ld+json 里 TechArticle 的 image 字段按已提交页
-    # 原样用全站默认 /og.png（P7），绝不能用全局 replace 一并换掉。
+    # twitter:image 两个占位与 TechArticle 的 ld image（P7，v1.73 起与 og:image
+    # 一致）；绝不能用全局 replace，以免把别处的 /og.png 一并换掉。
     shot = HOST + '/shots/lab/lab-' + (slug.rstrip('/') or 'overview') + '.png'
     nav = ([('在线工具', '/zh/tools/'), ('导航目录', '/zh/nav/'),
             ('IP 查询', '/zh/network/'), ('域名解析查询', '/zh/dns/'),
@@ -115,14 +115,14 @@ def shell(lang, slug, title, desc, answer, sections, ld_type, F,
     if ld_type == 'Dataset':
         ld_blocks = [dataset_ld()]
     elif ld_type == 'TechArticle':
-        # image intentionally stays the site default /og.png (P7 as committed),
-        # not the per-page shot used by og:image.
+        # P7 (v1.73): image is the per-page shot, same as og:image
+        # (was the site default /og.png before).
         ld_blocks = [{'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': title,
                       'description': desc, 'url': canon, 'mainEntityOfPage': canon,
                       'datePublished': F['date'], 'dateModified': F['date'],
                       'inLanguage': 'zh-CN' if zh else 'en',
                       'author': {'@type': 'Organization', 'name': 'Doviren', 'email': 'akk@dds.lxi.be'},
-                      'publisher': publisher, 'image': HOST + '/og.png'}]
+                      'publisher': publisher, 'image': shot}]
     else:  # CollectionPage (lab home): carries the Dataset block as well
         ld_blocks = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title,
                       'description': desc, 'url': canon, 'inLanguage': 'zh-CN' if zh else 'en',
@@ -165,13 +165,14 @@ def shell(lang, slug, title, desc, answer, sections, ld_type, F,
 <meta name="twitter:image" content="%s">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="675">
+<meta name="twitter:image:alt" content="%s">
 </head>
 <body>
 ''' % ('zh-CN' if zh else 'en', esc(title), esc(desc), canon,
        HOST, en_path, HOST, zh_path, HOST, en_path,
        'article' if ld_type == 'TechArticle' else 'website',
        esc(title), esc(desc), canon, shot, esc(title),
-       ld_json, esc(title), esc(desc), shot)
+       ld_json, esc(title), esc(desc), shot, esc(title))
 
     back = ('<p class="lab-back"><a href="%s/lab/">%s</a> · <a href="%s">%s</a></p>'
             % (pre, '← 返回实测实验室' if zh else '← Measurement lab',

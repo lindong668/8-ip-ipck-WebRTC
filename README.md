@@ -20,7 +20,13 @@
 
 每次推送都在这里记一条，最新在最上面。数字以推送时的实测为准。
 
-### v1.72 — 2026-12-06（本次推送）— 5 个文件
+### v1.73 — 2026-12-06（本次推送）— 21 个文件
+
+- Lab 页缺陷修复（P1–P9 + Q3）：zh aaaa 标题改回“，”版与 H1 统一；en public-resolvers 与 zh ttl-cache 的 ld+json 描述分别同步为 meta 长句版/手写版；7 个英文页 lab-sources 页名去 28 字符截断、引完整页名；8 个中文页 labtool 首句全部重写为各页 meta 描述逐字原文（单源规则，4 处半截句与双标点一并消除）；TechArticle ld image 6 页改成本页专属图；删英文 hub slices 块里非法嵌套的 h3；英文 type-mismatch “Of 40 UDP/53 replies”改为 “Of 40 UDP/53 queries, 38 came back”；16 页补 twitter:image:alt（=页面标题）；另中文 hub labtool “本页「index」”改为“本页”；Q1/Q2 维持现状。
+- 生成器同步改动：`tools/build_lab.py`、`tools/lab_content.py` 与 16 个 Lab 页同步修，`rebuild_lab_pages.py --check` 16/16 逐字节复现、幂等，`check_release.py` PASS；本地渲染 16 页 × 桌面/手机两轮 0 失败。
+- 16 个 Lab 页内容真实改动，lastmod 补打到 2026-12-06（8 个英文页 12-05→12-06，中文 8 页已是 12-06；分布 124×12-05、124×12-06，总数 248）。
+
+### v1.72 — 2026-12-06 21:28（a8f024d）— 5 个文件
 
 - Lab 生成器对齐（独立大活）：`tools/build_lab.py`、`tools/lab_content.py`、`tools/rebuild_lab_pages.py` 3 个工具文件；`rebuild_lab_pages.py --check` 16/16 逐字节复现已提交页、幂等，`check_release.py` PASS；16 个 Lab 页 0 改动、sitemap 未动。
 - 修：导航旧名（Network/网络自查→IP Lookup/IP 查询）、中文 public-resolvers answer 数字颠倒、answer 里 `<code>` 被转义；补：og 图片宽高/alt、twitter 图片宽高、ld+json 完整 publisher/creator（含邮箱）、每页 figure、v131-labtool 段、lab-sources 段、lightbox.js、mx/txt/aaaa JSON 链接、3 页 h3、type-mismatch TCP 对照段、hub 版本段（每周一 03:00 UTC，下一次 2026-12-07）、hub slices 索引块、中文 CTA 空格。
