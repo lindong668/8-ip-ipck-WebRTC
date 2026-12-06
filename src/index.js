@@ -375,7 +375,7 @@ async function handleCspReport(req, env) {
 // network 页自带 nonce 策略，wrapper 里跳过不叠加。
 const CSP_POLICY = "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; "
   + "img-src 'self' data: https: blob:; font-src 'self' data:; connect-src 'self' https:; "
-  + "frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; "
+  + "frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; "
   + "report-uri /api/csp-report";
 
 // [v1.65] 全局 CSP 每响应 nonce：Cloudflare 边缘注入的行内脚本（__CF$cv$params，

@@ -20,7 +20,16 @@
 
 每次推送都在这里记一条，最新在最上面。数字以推送时的实测为准。
 
-### v1.68 — 2026-12-06（本次推送）— 3 个文件
+### v1.69 — 2026-12-06（本次推送）— 10 个文件
+
+- L01：中文 DNS 页改名「域名DNS解析查询」（用户 19:50 定）：标题 41 字「域名DNS解析查询 — A、AAAA、MX、TXT、CNAME | Doviren」（AAAA 保留、DNS 与域名两个词都有了），H1/LD 名/og:site_name/页头 span 同步；英文 `/dns/` 标题 48 字一字不动；L02A 短 form 不再单独做，页面名就取这个新名。
+- L03：全局 CSP_POLICY 在 `report-uri` 前加 `frame-ancestors 'self'`（防点击劫持加固，一行改动）；network 页与 `/api/health` 自有策略不动；全库 `<iframe` 0 处；跨域试嵌实测被拦截。
+- L04：`tools/gen_build_meta.py` 支持 `WORKERS_CI_COMMIT_SHA`（SHA 优先级 env[:7] > git > 内容哈希；版本号优先级 --version > 已提交 buildId > git log）；后台构建命令由用户在 Settings > Build 填好，本版 BUILD_SHA 是否对上以线上 `/version.txt` 为准。
+- L05：删 `app.js` 第 134–207 行同意横幅死代码（74 行）+ 死 CSS 两处各 13 行；主题切换/搜索过滤/复制按钮回归通过（BMI 页 + 分类页过滤实测）。
+- sitemap：只 `/zh/dns/` 一页可见内容变了，lastmod 已是 2026-12-06 不动；分布仍 27×2026-12-04、105×2026-12-05、116×2026-12-06，总数 248/248。
+- 发版前检查：`tools/check_release.py` 全 PASS；本地渲染门禁（/zh/dns/ 标题/H1/og/LD 全同步）+ CSP 响应头抽查 + app.js 回归 + gen_build_meta 四项模拟全部通过。
+
+### v1.68 — 2026-12-06 19:48（e9014ef）— 3 个文件
 
 - sitemap lastmod 补打：108 页从旧日期补到 2026-12-06（106 页 2026-12-05→2026-12-06、2 页 2026-12-04→2026-12-06），分布 27×2026-12-04、105×2026-12-05、116×2026-12-06，总数仍 248/248。
 - 原因：v1.66 改名改了这 108 页的标题/H1/og/ld+json，可见内容变了但 lastmod 没打，Google 复爬会晚几天到几周；补打的是真实改动日（2026-12-06），让 Google 尽早复爬改名后的标题。

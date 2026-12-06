@@ -9,9 +9,9 @@ export const DYNAMIC_SEO = {
     "ogImage": "/shots/og/dns-en.png"
   },
   "/zh/dns/": {
-    "title": "域名解析记录查询 — A、AAAA、MX、TXT、CNAME | Doviren",
+    "title": "域名DNS解析查询 — A、AAAA、MX、TXT、CNAME | Doviren",
     "desc": "免费查询任意域名的 DNS 记录：A、AAAA、MX、TXT、CNAME、NS，列出应答 IP、TTL 与归属地，并给出原始结果，方便自己复核一次。",
-    "name": "域名解析记录查询",
+    "name": "域名DNS解析查询",
     "lang": "zh-CN",
     "ogImage": "/shots/og/dns-zh.png"
   },
