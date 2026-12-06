@@ -20,7 +20,15 @@
 
 每次推送都在这里记一条，最新在最上面。数字以推送时的实测为准。
 
-### v1.66 — 2026-12-06（本次推送）— 143 个文件
+### v1.67 — 2026-12-06（本次推送）— 8 个文件
+
+- K01：3 个中文动态页 H1 与标题主题对齐（标题不动）：/zh/network/「网络总检」→「IP 查询」、/zh/network/ip/「IP 归属查询」→「我的 IP 地址查询」、/zh/network/webrtc/「WebRTC 泄露查询」→「WebRTC 泄露检测」；src/i18n.js 中文键 + 3 个中文 network-runtime bundle 各同步 1 处。
+- K03：src/index.js:204–205 注释改成与实测一致（ld+json 是非执行数据块、不受 script-src 拦截，Report-Only 实测 0 上报；第 244 行 nonce 为防御性保留），代码一行不动。
+- K02 关闭：/zh/dns/ 中文标题保留 40 字现状（含 AAAA），未动。
+- sitemap 只给 3 个 H1 变化页打 2026-12-06 lastmod（/zh/network/、/zh/network/ip/、/zh/network/webrtc/），分布 29×2026-12-04、211×2026-12-05、8×2026-12-06，总数仍 248/248。
+- 发版前检查：tools/check_release.py 全 PASS；本地渲染核查桌面+手机通过。
+
+### v1.66 — 2026-12-06 10:33（fb3e854）— 143 个文件
 
 - 中文工具名改名：全站中文“DNS查询”→“域名解析查询”，英文 DNS Lookup 不动；共 227 处实际替换（228 处扫描计数减 1 处保留注释与 2 处重叠计数），网址/slug/canonical 不动，技术术语里的 DNS 不动。
 - 标题字数：DNS 页 title 40→40 字（AAAA 保留）；首页中文 title 31→30 字；线上真实 H1 `域名 DNS 解析记录查询` 13 字 → `域名解析记录查询` 8 字。

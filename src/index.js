@@ -201,8 +201,8 @@ function seoOverride(html, path, nonce) {
   if (!seo) return html;
   const H = 'https://hub.piccalc.com';
   const t = escHtml(seo.title), d = escHtml(seo.desc);
-  // CSP 是 script-src 'nonce-xxx'：无 nonce 的内联 <script> 会被浏览器直接忽略，
-  // JSON-LD 也就读不到。保持 LD 内联但带上同一个 nonce。
+  // ld+json 是非执行数据块，不受 script-src 拦截；Report-Only 实测 0 上报。
+  // 第 244 行的 nonce 属防御性保留：LD 内联仍带上同一个 nonce。
   const LN = nonce ? ' nonce="' + nonce + '"' : '';
   html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>' + t + '</title>');
   html = html.replace(/<meta name="description" content="[^"]*">/,
