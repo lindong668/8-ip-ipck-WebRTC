@@ -20,7 +20,13 @@
 
 每次推送都在这里记一条，最新在最上面。数字以推送时的实测为准。
 
-### v1.74 — 2026-12-06（本次推送）— 4 个文件
+### v1.75 — 2026-12-06（本次推送）— 5 个文件（删 2、新增 1、改 2）
+
+- 仓库清理：删除 v1.74 误带入的 2 个 Python 缓存文件（`tools/__pycache__/build_lab.cpython-312.pyc`、`tools/__pycache__/lab_content.cpython-312.pyc`；推送前跑 lab --check 生成、被脚本按 git status 带入；位于 `tools/`、不被 Worker 引用，对线上零影响）；新增仓库根 `.gitignore`（`__pycache__/` 与 `*.pyc`）防复发——push 脚本按 `git status` 收集文件，忽略后不会再被带入。
+- 网站可见内容零变化：未改任何页面、脚本与样式；sitemap.xml 一字未动（分布仍 124×12-05、124×12-06，总数 248）。
+- README 补填 v1.74 条目 hash/时间（60d42cd，2026-12-06 22:23）。
+
+### v1.74 — 2026-12-06 22:23（60d42cd）— 4 个文件
 
 - 页脚 `/disclaimer/` 链接统一注入（方案 B）：`src/index.js` 新增 `injectFooterDisclaimer`，Worker 层对 GET + 状态 200/404 + `text/html` 响应统一注入页脚免责声明链接；无页脚块跳过（16 个 answers 页）、已有检查限定页脚块内、动态页多页脚块时选第一个含 Sources 链接的块注入、语言按页脚内容判定、分隔符原样复用；注入改动 body 时删除 `Content-Length` 头，避免页面截断。
 - finance H1 对齐：`assets/zh/guides/finance/index.html` 仅 H1 改为「财务计算器：报价与到手差在哪」，与标题短 form 一致；该页 sitemap lastmod 本已是 2026-12-06，sitemap.xml 一字未动（分布仍 124×12-05、124×12-06，总数 248）。
