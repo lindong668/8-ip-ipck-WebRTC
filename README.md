@@ -20,7 +20,14 @@
 
 每次推送都在这里记一条，最新在最上面。数字以推送时的实测为准。
 
-### v1.69 — 2026-12-06（本次推送）— 10 个文件
+### v1.70 — 2026-12-06（本次推送）— 4 个文件
+
+- 新增 `tools/build_seo.py`：8 个动态页静态占位壳与 `src/seo.js`（DYNAMIC_SEO）同源生成、可复现；`--check` 逐字节比对 8 壳全空、零漂移；二次运行零改动（幂等）。壳的 LD 变体（Organization/WebSite url=页面 canonical + 邮箱）与固定默认 og 图 `/og.png` 按壳自有格式生成，seo.js 的 ogImage 只在线上由 seoOverride 替换。
+- webrtc 中文壳 3 处描述补全 88 字：`assets/zh/network/webrtc/index.html` 的 meta description / og:description / twitter:description 由截断的 80 字（以“无法判定。”结尾）改为与 seo.desc 及壳内 LD 一致的完整 88 字（以“；检测不留存数据。”结尾）；线上实际输出本就是 88 字（seoOverride 覆盖），修壳线上零可见变化；该页 lastmod 已是 2026-12-06，不再打。
+- 其余 7 壳一字不动；`src/seo.js` 不动（头注释“壳与线上逐字一致”与实测不符是遗留问题，本次不改）；sitemap 不动（总数仍 248/248）。
+- 发版前检查：`tools/check_release.py` 全 PASS；`python3 tools/build_seo.py --check` 8/8 OK；`python3 tools/build_seo.py` 二次运行 0 改动。
+
+### v1.69 — 2026-12-06 20:01（485a9c8）— 10 个文件
 
 - L01：中文 DNS 页改名「域名DNS解析查询」（用户 19:50 定）：标题 41 字「域名DNS解析查询 — A、AAAA、MX、TXT、CNAME | Doviren」（AAAA 保留、DNS 与域名两个词都有了），H1/LD 名/og:site_name/页头 span 同步；英文 `/dns/` 标题 48 字一字不动；L02A 短 form 不再单独做，页面名就取这个新名。
 - L03：全局 CSP_POLICY 在 `report-uri` 前加 `frame-ancestors 'self'`（防点击劫持加固，一行改动）；network 页与 `/api/health` 自有策略不动；全库 `<iframe` 0 处；跨域试嵌实测被拦截。
