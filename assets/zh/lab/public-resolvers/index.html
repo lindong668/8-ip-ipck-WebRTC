@@ -33,7 +33,7 @@
 </head>
 <body>
 <div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
-<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">域名解析查询</a><a href="/zh/lab/">实测实验室</a></nav>
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/public-resolvers/" lang="en">English</a><a href="/zh/lab/public-resolvers/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
 <p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a> · <a href="/zh/">返回主页</a></p>
 <h1>八个公共 DNS 解析器实测</h1>
@@ -53,10 +53,10 @@
 <p>排序只代表这一个出口、这一个时刻：DNSPod 是 8.4 毫秒，OpenDNS 是 227.7 毫秒。Anycast 会把同一个 IP 从别的网络导向不同节点，缓存冷热也可能让下一轮顺序反过来，所以它不是解析器固有的速度榜。</p><p>要给自己的机器选解析器，就在那台机器上重跑一次，一条命令就会生成新的 CSV。</p>
 <h2>复现</h2>
 <pre class="labcode"><code>python3 tools/collect_dns.py   # 生成 assets/lab/data/measurement-YYYY-MM-DD.csv</code></pre><p>原始行：<a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a>。相关：<a href="/zh/lab/ttl-cache/">同一条记录，不同的 TTL</a>、<a href="/zh/lab/type-mismatch/">应答类型与查询类型不一致</a>。</p>
-<div class="labcta"><a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/lab/ttl-cache/">为什么 TTL 会不一样 →</a></div>
+<div class="labcta"><a href="/zh/dns/">打开 域名解析查询 →</a> · <a href="/zh/lab/ttl-cache/">为什么 TTL 会不一样 →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">
-<h2>自己动手复核</h2><p>同一出口下实测 8 个公共解析器对 example.com 的 A 查询时延中位数，以及 560 次查询各自成功还是超时；逐次原始行公开。. 本页「public-resolvers」这一组数据里，这些行记录的是一次实测。<a href="/zh/dns/">DNS 查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 能让你对自己当前的网络做同样的核对。</p></section>
+<h2>自己动手复核</h2><p>同一出口下实测 8 个公共解析器对 example.com 的 A 查询时延中位数，以及 560 次查询各自成功还是超时；逐次原始行公开。. 本页「public-resolvers」这一组数据里，这些行记录的是一次实测。<a href="/zh/dns/">域名解析查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 能让你对自己当前的网络做同样的核对。</p></section>
 
 <section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「八个公共 DNS 解析器实测」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「八个公共 DNS 解析器实测」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>
 </main>

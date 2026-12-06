@@ -33,7 +33,7 @@
 </head>
 <body>
 <div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
-<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">域名解析查询</a><a href="/zh/lab/">实测实验室</a></nav>
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/privacy/" lang="en">English</a><a href="/zh/privacy/" lang="zh-CN">中文</a></div></details></div>
 <div class="hubcrumb"><a href="/zh/">← 返回主页</a></div>
 <main class="wrap">
@@ -44,7 +44,7 @@
 <p><strong>IP 归属查询</strong>：只读随站发布的离线库（447 个分片），运行时不用 KV、不用 D1、不调外部归属地服务；接口响应带 <code>no-store</code>，Worker 不写访问日志。</p>
 <p><strong>WebRTC 自查</strong>：只有你明确同意并点击之后才采集，四组公共 STUN 端点、8 秒超时；没有候选只写「无法判定」，不写「安全」。</p>
 <p><strong>本地复测对照值</strong>：上次观测到的公网地址留在浏览器 <code>localStorage</code> 里，不上传，清站点数据即删。</p>
-<p><strong>DNS 查询</strong>：转发到 Cloudflare、Google、阿里的公共 DoH 端点，Worker 不留存查询日志。</p>
+<p><strong>域名解析查询</strong>：转发到 Cloudflare、Google、阿里的公共 DoH 端点，Worker 不留存查询日志。</p>
 <p><strong>托管层</strong>：边缘平台可能保留标准访问日志（IP、UA、路径、时间）。本站不导出、不补充、不合并、不据此画像；没有表单，也没有联系人列表。</p>
 <h2>3. 广告与 Cookie</h2>
 <p><strong>本站由广告支持。</strong>本版尚未加载广告脚本；广告是既定安排，须完成下列准备后才会启用。启用后，第三方广告服务（如 Google AdSense 及其合作方）可能设置 Cookie 或使用同类标识，并处理 IP、UA、页面地址、设备信息，用于投放、频次控制、效果衡量，以及在允许范围内做个性化广告。</p>

@@ -70,7 +70,7 @@ export function matchPath(pathname) {
 const ZH = {
   "diag.scriptError": "页面脚本异常：{err}",
   "shell.brand": "Doviren",
-  "shell.tagline": "网络状态与 DNS 查询，不留日志",
+  "shell.tagline": "网络状态与域名解析查询，不留日志",
   "shell.nav.dashboard": "总览",
   "shell.nav.network": "IP 归属",
   "shell.nav.rtc": "WebRTC 泄露",

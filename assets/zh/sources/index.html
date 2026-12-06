@@ -33,7 +33,7 @@
 </head>
 <body>
 <div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
-<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">域名解析查询</a><a href="/zh/lab/">实测实验室</a></nav>
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/sources/" lang="en">English</a><a href="/zh/sources/" lang="zh-CN">中文</a></div></details></div>
 <div class="hubcrumb"><a href="/zh/">← 返回主页</a></div>
 <main class="wrap">
@@ -48,7 +48,7 @@
 <h2>Lab 实测数据</h2><p>DNS 实测数据是本站自己跑的：2026 年 12 月 2 日一次跑了 560 次 UDP/53 查询，8 个解析器 × 10 个域名 × 7 种记录类型（A、AAAA、MX、TXT、NS、SOA、CNAME），每种组合只测一次，不重试；519 次有返回，41 次超时，24 次返回的答案里没有要查的那种记录。原始 CSV 与 JSON 都在<a href="/lab/data/measurement-2026-12-02.csv">实测文件</a>里，分析页在<a href="/zh/lab/">实测实验室</a>；每次实测都标日期与方法，旧数据不改，只追加新批次。</p>
 <h2>如何核对本站的数字</h2><p>IP 归属看查询结果页脚的快照版本；DNS 实测看实测实验室里对应日期的原始文件；工具结果看各页链出的一手来源。三处对不上，按<a href="/zh/contact/">联系页</a>的方式把页面 URL、原句、源页上印的值、源 URL 发来。</p>
 <h2>内容来源</h2><p>每个工具页与指南页都链了它所依据的一手来源。</p>
-<h2>来源总览</h2><p>本站用到的数据来源一共四类。IP 归属用 DB-IP Lite（CC BY 4.0，月度快照，版本显示在查询结果页脚）与 sapics/ip-location-db 的 rolling 数据集（用于生成离线分片），地名来自 GeoNames，国旗图标来自 flag-icons（MIT 许可证，随站本地打包）。DNS 查询走 Cloudflare DNS、Google DNS 与阿里 DNS 的公共 DoH 端点，只做转发，不附加本站自己的数据。实测数据是本站自己跑的，2026 年 12 月 2 日那批跑了 560 次查询，原始 CSV 与 JSON 全部公开。工具页与指南页的内容来源则各自由该页链出的一手来源，见各页底部的来源链接。</p>
+<h2>来源总览</h2><p>本站用到的数据来源一共四类。IP 归属用 DB-IP Lite（CC BY 4.0，月度快照，版本显示在查询结果页脚）与 sapics/ip-location-db 的 rolling 数据集（用于生成离线分片），地名来自 GeoNames，国旗图标来自 flag-icons（MIT 许可证，随站本地打包）。域名解析查询走 Cloudflare DNS、Google DNS 与阿里 DNS 的公共 DoH 端点，只做转发，不附加本站自己的数据。实测数据是本站自己跑的，2026 年 12 月 2 日那批跑了 560 次查询，原始 CSV 与 JSON 全部公开。工具页与指南页的内容来源则各自由该页链出的一手来源，见各页底部的来源链接。</p>
 </main>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·

@@ -33,7 +33,7 @@
 </head>
 <body>
 <div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
-<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">域名解析查询</a><a href="/zh/lab/">实测实验室</a></nav>
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/" lang="en">English</a><a href="/zh/lab/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
 
 <h1>网络实测实验室</h1>
@@ -56,10 +56,10 @@ python3 tools/build_lab.py</code></pre><p><a href="/lab/data/measurement-2026-12
 <p>单一出口、单一时点、明文 UDP。Anycast 路由、ECS、缓存冷热、本地过滤都会改变结果。这里记录的是 2026-12-02 的一次观测，不是解析器的全球排名，也不代表发起探测之外的任何网络。</p><p>这一批探测发自 中国大陆网络 出口；该出口上的明文 UDP/53 可能受本地网络干预影响，换一个出口或换一种传输方式，拿到的行可能不同。我们把出口条件写明，而不是把这份不确定性塞进一个排名里。</p>
 <h2>数据版本与下一次采集</h2>
 <p>已发布的批次是 2026-12-02（<code>/lab/data/measurement-2026-12-02.csv</code> 与 <code>.json</code>），2026-12-03 的传输对照在 <code>/lab/data/tcp-control-2026-12-03.csv</code> 与 <code>.json</code>。现在每周一 03:00 UTC（北京 11:00）自动采集一次，手动 workflow 仍可随时触发。每次按当天日期生成新文件、单独标注出口、旧批次原样保留；下一次自动采集是 2026-12-07 周一。只有真产出新批次才重发页面，不会为了刷新 lastmod 改页面。</p>
-<div class="labcta"><a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/lab/public-resolvers/">从解析器时延表看起 →</a></div>
+<div class="labcta"><a href="/zh/dns/">打开 域名解析查询 →</a> · <a href="/zh/lab/public-resolvers/">从解析器时延表看起 →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">
-<h2>自己动手复核</h2><p>向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与。. 本页「index」这一组数据里，如果你怀疑自己的出口不同，<a href="/zh/dns/">DNS 查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 提供三个本地复核入口，不会保存查询。</p></section>
+<h2>自己动手复核</h2><p>向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与。. 本页「index」这一组数据里，如果你怀疑自己的出口不同，<a href="/zh/dns/">域名解析查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 提供三个本地复核入口，不会保存查询。</p></section>
 
 <section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「网络实测实验室」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「网络实测实验室」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>
 

@@ -33,7 +33,7 @@
 </head>
 <body>
 <div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
-<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">域名解析查询</a><a href="/zh/lab/">实测实验室</a></nav>
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/aaaa-vs-a/" lang="en">English</a><a href="/zh/lab/aaaa-vs-a/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
 <p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a> · <a href="/zh/">返回主页</a></p>
 <h1>A、AAAA，以及一个域名为什么有很多地址</h1>
@@ -48,15 +48,15 @@
 <h2>两种记录，两个地址族</h2>
 <p>A 放 32 位 IPv4 地址，AAAA 放 128 位 IPv6 地址；双栈区域会同时发布。解析器按客户端所问的类型返回，客户端再决定先试哪一族——有可用 IPv6 路径时通常优先 IPv6。</p><p>本轮成功的 AAAA 查询里，含匹配 AAAA 应答的占 69.3%。这个数字描述的是这十个域名，不是全网 IPv6 普及率。</p>
 <h2>「一个域名的 IP」到底指什么</h2>
-<p>上面那张表就是实际答案：一个名字对应一组地址，会随地理位置、缓存状态、服务商和时间变化。拿自己看到的和别人看到的比对时，要把解析器和时间戳也一起比，光比主机名不够。</p><p>这也是 IP 查询与 DNS 查询回答不同问题的原因：前者描述你已经拿到的那个地址，后者问的是这个名字此刻指向哪些地址。</p>
+<p>上面那张表就是实际答案：一个名字对应一组地址，会随地理位置、缓存状态、服务商和时间变化。拿自己看到的和别人看到的比对时，要把解析器和时间戳也一起比，光比主机名不够。</p><p>这也是 IP 查询与 域名解析查询回答不同问题的原因：前者描述你已经拿到的那个地址，后者问的是这个名字此刻指向哪些地址。</p>
 <h2>双栈排障时怎么用</h2>
 <p>同一个名字同时有 A 和 AAAA，不等于两条链路都通。表里按域名列出的不同地址个数能帮你判断是不是 CDN 或轮询：地址多、且不同解析器看到的不完全一样，通常是 Anycast 或调度，不是配置错乱。若用户侧 IPv6 不通，先分别查 A 与 AAAA，再确认本地是否真的有 IPv6 出口。另外别拿 IP 归属页的结果当域名解析答案——前者描述一个已经拿到的地址，后者才回答「这个名字此刻指向哪些地址」。</p>
 <h2>两种都查一次</h2>
-<p>在查询工具里对同一个名字分别查 A 和 AAAA 再比。<a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/network/">IP 查询 →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a> · 相关：<a href="/zh/lab/public-resolvers/">八个公共解析器实测</a>、<a href="/zh/lab/record-coverage/">哪些记录类型真会应答</a>。</p>
-<div class="labcta"><a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/lab/">回到实验室目录 →</a></div>
+<p>在查询工具里对同一个名字分别查 A 和 AAAA 再比。<a href="/zh/dns/">打开 域名解析查询 →</a> · <a href="/zh/network/">IP 查询 →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a> · 相关：<a href="/zh/lab/public-resolvers/">八个公共解析器实测</a>、<a href="/zh/lab/record-coverage/">哪些记录类型真会应答</a>。</p>
+<div class="labcta"><a href="/zh/dns/">打开 域名解析查询 →</a> · <a href="/zh/lab/">回到实验室目录 →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">
-<h2>自己动手复核</h2><p>实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 DNS 查询回答的是两个不同。. 本页「aaaa-vs-a」这一组数据里，本页的数据来自明文 UDP/53 查询。想看自己这次连接，可以用 <a href="/zh/dns/">DNS 查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a>；三者都不上传查询内容。</p></section>
+<h2>自己动手复核</h2><p>实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 域名解析查询回答的是两个不同。. 本页「aaaa-vs-a」这一组数据里，本页的数据来自明文 UDP/53 查询。想看自己这次连接，可以用 <a href="/zh/dns/">域名解析查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a>；三者都不上传查询内容。</p></section>
 
 <section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「A、AAAA，以及一个域名为什么有很多地址」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「A、AAAA，以及一个域名为什么有很多地址」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>
 </main>

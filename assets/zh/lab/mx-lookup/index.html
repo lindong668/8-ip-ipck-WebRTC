@@ -33,7 +33,7 @@
 </head>
 <body>
 <div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
-<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">域名解析查询</a><a href="/zh/lab/">实测实验室</a></nav>
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/lab/mx-lookup/" lang="en">English</a><a href="/zh/lab/mx-lookup/" lang="zh-CN">中文</a></div></details></div><main class="wrap lab-main">
 <p class="lab-back"><a href="/zh/lab/">← 返回实测实验室</a> · <a href="/zh/">返回主页</a></p>
 <h1>MX 记录不是网站地址</h1>
@@ -52,11 +52,11 @@
 <h2>配置邮件时怎么核对</h2>
 <p>拿到一条 MX 应答，先确认交换主机名是不是你预期那台，再看有没有出现 null MX（0 .）——它表示这个域名明确不收邮件，和「没查到 MX」不是一回事。表里附的剩余 TTL 只说明这份缓存还能用多久，改完 MX 后不同解析器短期不一致是正常的。最容易搞混的是把 MX 主机名当成网站服务器地址去 ping：邮件路由和浏览器访问的 A/AAAA 是两套独立记录，互不替代。</p>
 <h2>发一次同样的查询</h2>
-<p>本站查询工具支持 MX 类型，会显示包含 TTL 的原始应答。<a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a> · 相关：<a href="/zh/lab/record-coverage/">哪些记录类型真会应答</a>、<a href="/zh/lab/txt-records/">TXT 记录里到底装了什么</a>。</p>
-<div class="labcta"><a href="/zh/dns/">打开 DNS 查询 →</a> · <a href="/zh/lab/txt-records/">TXT 里装了什么 →</a></div>
+<p>本站查询工具支持 MX 类型，会显示包含 TTL 的原始应答。<a href="/zh/dns/">打开 域名解析查询 →</a> · <a href="/lab/data/measurement-2026-12-02.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-02.json">JSON</a> · 相关：<a href="/zh/lab/record-coverage/">哪些记录类型真会应答</a>、<a href="/zh/lab/txt-records/">TXT 记录里到底装了什么</a>。</p>
+<div class="labcta"><a href="/zh/dns/">打开 域名解析查询 →</a> · <a href="/zh/lab/txt-records/">TXT 里装了什么 →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">
-<h2>自己动手复核</h2><p>10 个域名实测拿到的真实 MX 应答、null MX 的含义，以及为什么 MX 主机名和浏览器连接的 IP 无关；每条带剩余 TTL 与提供它的解析器，配邮。. 本页「mx-lookup」这一组数据里，本页的数据来自明文 UDP/53 查询。想看自己这次连接，可以用 <a href="/zh/dns/">DNS 查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a>；三者都不上传查询内容。</p></section>
+<h2>自己动手复核</h2><p>10 个域名实测拿到的真实 MX 应答、null MX 的含义，以及为什么 MX 主机名和浏览器连接的 IP 无关；每条带剩余 TTL 与提供它的解析器，配邮。. 本页「mx-lookup」这一组数据里，本页的数据来自明文 UDP/53 查询。想看自己这次连接，可以用 <a href="/zh/dns/">域名解析查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a>；三者都不上传查询内容。</p></section>
 
 <section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「MX 记录不是网站地址」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「MX 记录不是网站地址」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>
 </main>

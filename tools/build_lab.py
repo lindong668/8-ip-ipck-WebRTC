@@ -57,7 +57,7 @@ def shell(lang, slug, title, desc, answer, sections, ld_type, F):
     zh_path = '/zh/lab/' + slug
     canon = HOST + path
     nav = ([('在线工具', '/zh/tools/'), ('导航目录', '/zh/nav/'),
-            ('网络自查', '/zh/network/'), ('DNS 查询', '/zh/dns/'),
+            ('网络自查', '/zh/network/'), ('域名解析查询', '/zh/dns/'),
             ('实测实验室', '/zh/lab/')] if zh else
            [('Tools', '/tools/'), ('Directory', '/nav/'),
             ('Network', '/network/'), ('DNS', '/dns/'),
@@ -138,7 +138,7 @@ def shell(lang, slug, title, desc, answer, sections, ld_type, F):
         body += '<h2>%s</h2>\n%s\n' % (esc(h2), html)
     nxt, en_label, zh_label = CTA_NEXT[slug]
     body += ('<div class="labcta"><a href="%s">%s</a> · <a href="%s/lab/%s">%s</a></div>\n'
-             '</main>\n' % (pre + '/dns/', '打开 DNS 查询 →' if zh else 'Run a DNS lookup →',
+             '</main>\n' % (pre + '/dns/', '打开域名解析查询 →' if zh else 'Run a DNS lookup →',
                             pre, nxt, zh_label if zh else en_label))
 
     foot = ('<footer class="hubfoot homecenter"><span>© Doviren · <a href="%s">%s</a></span>\n'
@@ -273,9 +273,9 @@ def homepage(lang, F):
         hero = '''<section class="heromark">
 <div class="eyebrow">DNS 与网络自查 · 实测，不是断言</div>
 <h1>看网络实际返回了什么</h1>
-<p class="lead">DNS 查询、IP 归属、WebRTC 自查，以及一组公开逐行原始数据的公共解析器实测。查询在浏览器里发起，结论旁边永远放着可以自己复核的数据。</p>
+<p class="lead">域名解析查询、IP 归属、WebRTC 自查，以及一组公开逐行原始数据的公共解析器实测。查询在浏览器里发起，结论旁边永远放着可以自己复核的数据。</p>
 <div class="hero-actions">
-<a class="btn-primary" href="/zh/dns/">运行一次 DNS 查询 →</a>
+<a class="btn-primary" href="/zh/dns/">运行一次域名解析查询 →</a>
 <a class="btn-ghost" href="/zh/lab/">打开实测实验室 →</a>
 </div>
 <p class="herostat">%s</p>

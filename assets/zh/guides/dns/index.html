@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DNS 查询结果该怎么读 | Doviren</title>
+<title>域名解析查询结果该怎么读 | Doviren</title>
 <meta name="description" content="A、AAAA、MX、TXT、CNAME 分别是什么，以及公共解析器为什么会给出不同答案；读懂委派、区域时间参数和返回结果里的每一行，再看懂一次查询的完整链路。">
 <link rel="canonical" href="https://hub.piccalc.com/zh/guides/dns/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/guides/dns/">
@@ -12,16 +12,16 @@
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Doviren">
-<meta property="og:title" content="DNS 查询结果该怎么读 | Doviren">
+<meta property="og:title" content="域名解析查询结果该怎么读 | Doviren">
 <meta property="og:description" content="A、AAAA、MX、TXT、CNAME 分别是什么，以及公共解析器为什么会给出不同答案；读懂委派、区域时间参数和返回结果里的每一行，再看懂一次查询的完整链路。">
 <meta property="og:url" content="https://hub.piccalc.com/zh/guides/dns/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/hub.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DNS 查询结果该怎么读 | Doviren","description":"A、AAAA、MX、TXT、CNAME 分别是什么，以及公共解析器为什么会给出不同答案。","url":"https://hub.piccalc.com/zh/guides/dns/","inLanguage":"zh-CN","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DNS 查询结果该怎么读","description":"A、AAAA、MX、TXT、CNAME 分别是什么，以及公共解析器为什么会给出不同答案；读懂委派、区域时间参数和返回结果里的每一行，再看懂一次查询的完整链路。","url":"https://hub.piccalc.com/zh/guides/dns/","mainEntityOfPage":"https://hub.piccalc.com/zh/guides/dns/","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"},"image":["https://hub.piccalc.com/og.png"],"datePublished":"2026-12-01T00:00:00+08:00","dateModified":"2026-12-02T00:00:00+08:00"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"域名解析查询结果该怎么读 | Doviren","description":"A、AAAA、MX、TXT、CNAME 分别是什么，以及公共解析器为什么会给出不同答案。","url":"https://hub.piccalc.com/zh/guides/dns/","inLanguage":"zh-CN","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"域名解析查询结果该怎么读","description":"A、AAAA、MX、TXT、CNAME 分别是什么，以及公共解析器为什么会给出不同答案；读懂委派、区域时间参数和返回结果里的每一行，再看懂一次查询的完整链路。","url":"https://hub.piccalc.com/zh/guides/dns/","mainEntityOfPage":"https://hub.piccalc.com/zh/guides/dns/","inLanguage":"zh-CN","author":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"},"image":["https://hub.piccalc.com/og.png"],"datePublished":"2026-12-01T00:00:00+08:00","dateModified":"2026-12-02T00:00:00+08:00"}</script>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DNS 查询结果该怎么读 | Doviren">
+<meta name="twitter:title" content="域名解析查询结果该怎么读 | Doviren">
 <meta name="twitter:description" content="A、AAAA、MX、TXT、CNAME 分别是什么，以及公共解析器为什么会给出不同答案；读懂委派、区域时间参数和返回结果里的每一行，再看懂一次查询的完整链路。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/index/zh-guides-dns-index.png">
 <meta name="twitter:image:width" content="1200">
@@ -29,21 +29,21 @@
 <meta property="og:image" content="https://hub.piccalc.com/shots/index/zh-guides-dns-index.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="DNS 查询结果该怎么读 | Doviren">
+<meta property="og:image:alt" content="域名解析查询结果该怎么读 | Doviren">
 </head>
 <body>
 <div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
-<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">域名解析查询</a><a href="/zh/lab/">实测实验室</a></nav>
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/guides/dns/" lang="en">English</a><a href="/zh/guides/dns/" lang="zh-CN">中文</a></div></details></div>
 <div class="hubcrumb"><a href="/zh/">← 返回主页</a></div>
 <main class="wrap">
-<div class="module"><h1>DNS 查询结果该怎么读</h1>
-<p>一次 DNS 查询，问的是递归解析器此刻对「一个完整的名字 + 一种记录类型」保存了什么。拿回来的不是区域文件本身，而是一份带状态码、answer 段和逐条倒计时的缓存应答。要读懂它，得把三件常被混在一起的事分开：这个名字指向哪里、这份答案还能缓存多久、以及是谁给的。</p>
+<div class="module"><h1>域名解析查询结果该怎么读</h1>
+<p>一次 域名解析查询，问的是递归解析器此刻对「一个完整的名字 + 一种记录类型」保存了什么。拿回来的不是区域文件本身，而是一份带状态码、answer 段和逐条倒计时的缓存应答。要读懂它，得把三件常被混在一起的事分开：这个名字指向哪里、这份答案还能缓存多久、以及是谁给的。</p>
 <h2>常碰到的记录类型分别管什么</h2>
 <p><strong>A</strong> 存 IPv4，<strong>AAAA</strong> 存 IPv6，同一个名字可以各有好几条，解析器会在它们之间轮换。<strong>MX</strong> 写的是收信主机和优先级数字，它跟浏览器访问的网站 IP 不是一回事。<strong>TXT</strong> 是自由文本，常见的是 SPF 策略、站点验证令牌和 DKIM 公钥；短到十几个字符也可能是完整策略，而验证记录往往挂在 <code>selector._domainkey</code> 这类子域名上，查主域名问不出来。<strong>CNAME</strong> 是指向另一个名字的别名，所以裸域查 CNAME 通常为空——裸域本来就有 SOA 和 NS。<strong>NS</strong> 看委派，<strong>SOA</strong> 看区域的时间参数。</p>
 <figure class="article-figure">
-  <img class="article-zoom" src="/shots/index/zh-guides-dns-index.png" alt="DNS 查询结果该怎么读 — 本页要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption>图 · 一次 DNS 查询会返回哪些记录类型、每个字段怎么读。来源：上文的查询示例。</figcaption>
+  <img class="article-zoom" src="/shots/index/zh-guides-dns-index.png" alt="域名解析查询结果该怎么读 — 本页要点图，可点放大" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption>图 · 一次 域名解析查询会返回哪些记录类型、每个字段怎么读。来源：上文的查询示例。</figcaption>
 </figure>
 
 <h2>三家解析器为什么会给出不同答案</h2>
@@ -55,15 +55,15 @@
 <h2>一次结果不能替你下什么结论</h2>
 <h3>IP 国家是地址段的登记地，不是机房位置</h3><p>一条记录只描述某个时刻的名字解析，不能证明域名归谁，也不代表主机所在城市（Anycast 地址登记地和实际服务位置常常不同），更不是安全评估。结果里显示的 IP 国家是地址段的登记地，不是机房位置，也不是访客位置。至于连上之后发生什么——证书、跳转、应用行为——是另外的问题。</p>
 <h2>在本站动手试</h2>
-<p>用 <a href="/zh/dns/">DNS 查询</a>选一个名字和记录类型，想看这条路径本身表现如何，再对照 <a href="/zh/lab/public-resolvers/">解析器时延实测</a>。本站工具都在浏览器本地运行，查询的名字只发给用于回答的公共解析器，不保存搜索历史。</p></div>
-<section class="hub-inlinks"><h2>本站相关工具</h2><ul><li><a href="/zh/dns/">DNS 查询</a></li><li><a href="/zh/network/ip/">IP 归属查询</a></li><li><a href="/zh/network/">IP 查询</a></li><li><a href="/zh/lab/public-resolvers/">八个解析器实测</a></li><li><a href="/zh/lab/ttl-cache/">为什么 TTL 会不一样</a></li></ul></section>
+<p>用 <a href="/zh/dns/">域名解析查询</a>选一个名字和记录类型，想看这条路径本身表现如何，再对照 <a href="/zh/lab/public-resolvers/">解析器时延实测</a>。本站工具都在浏览器本地运行，查询的名字只发给用于回答的公共解析器，不保存搜索历史。</p></div>
+<section class="hub-inlinks"><h2>本站相关工具</h2><ul><li><a href="/zh/dns/">域名解析查询</a></li><li><a href="/zh/network/ip/">IP 归属查询</a></li><li><a href="/zh/network/">IP 查询</a></li><li><a href="/zh/lab/public-resolvers/">八个解析器实测</a></li><li><a href="/zh/lab/ttl-cache/">为什么 TTL 会不一样</a></li></ul></section>
 
 <section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
 <h2 style="font-size:1.3rem;margin:0 0 10px">这一页是怎么核对的</h2>
 <p style="margin:0 0 10px">记录类型示例取自本站实测 CSV 的原始行，而不是通用 DNS 教材。 <a href="/zh/about/#how-we-test">看我们的测试方法 →</a></p>
 <p style="margin:0 0 6px"><b>本页核对点</b></p><ul style="margin:0;padding-left:22px"><li>CSV 原始行</li><li>记录类型</li><li>TTL 表述</li></ul>
 </section>
-<section id="dns-split" class="prose" style="margin-top:18px"><h2>三处各管一件事</h2><p>本页讲怎么读一次查询结果；<a href="/zh/dns/">DNS 查询工具</a>负责当场查一个域名；<a href="/zh/lab/">实测实验室</a>公开的是 560 次明文查询的逐行原始数据。三者不互相替代：要答案用工具，要方法看本页，要复核数字去实验室。</p></section></main>
+<section id="dns-split" class="prose" style="margin-top:18px"><h2>三处各管一件事</h2><p>本页讲怎么读一次查询结果；<a href="/zh/dns/">域名解析查询工具</a>负责当场查一个域名；<a href="/zh/lab/">实测实验室</a>公开的是 560 次明文查询的逐行原始数据。三者不互相替代：要答案用工具，要方法看本页，要复核数字去实验室。</p></section></main>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·

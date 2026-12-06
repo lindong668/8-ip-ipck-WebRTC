@@ -74,7 +74,7 @@ function cspNonce(res) {
 function hubBar(zh, mod, path) {
   const home = zh ? '/zh/' : '/';
   const items = zh
-    ? [['在线工具','/zh/tools/'],['导航目录','/zh/nav/'],['IP 查询','/zh/network/'],['DNS 查询','/zh/dns/'],['实测实验室','/zh/lab/']]
+    ? [['在线工具','/zh/tools/'],['导航目录','/zh/nav/'],['IP 查询','/zh/network/'],['域名解析查询','/zh/dns/'],['实测实验室','/zh/lab/']]
     : [['Tools','/tools/'],['Directory','/nav/'],['IP Lookup','/network/'],['DNS','/dns/'],['Lab','/lab/']];
   let enUrl, zhUrl;
   if (mod === 'network') {
@@ -96,7 +96,7 @@ function hubMod(zh, mod, path) {
   const home = zh ? '/zh/' : '/';
   const title = mod === 'network'
     ? (zh ? 'IP 查询 · 个人网络状态与安全排查' : 'IP Lookup · Network Status & Security Check')
-    : (zh ? 'DNS 查询' : 'DNS Lookup');
+    : (zh ? '域名解析查询' : 'DNS Lookup');
   let sub;
   if (mod === 'network') {
     sub = zh
@@ -104,7 +104,7 @@ function hubMod(zh, mod, path) {
       : [['Overview','/network/'],['IP Lookup','/network/ip/'],['WebRTC Leak','/network/webrtc/']];
   } else {
     sub = zh
-      ? [['DNS 查询','/zh/dns/'],['使用指南','/zh/guides/dns/']]
+      ? [['域名解析查询','/zh/dns/'],['使用指南','/zh/guides/dns/']]
       : [['DNS Lookup','/dns/'],['Guide','/guides/dns/']];
   }
   const links = sub.map(x => {

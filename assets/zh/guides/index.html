@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>工具指南、文件限额与 DNS 记录解读 | Doviren</title>
-<meta name="description" content="按类别讲清工具怎么工作、常在哪里出问题、结果该怎么读；含图片、PDF 与开发者工具的实测对比，以及 DNS 查询逐项解读，全部是完整长文。每篇都有实例。">
+<meta name="description" content="按类别讲清工具怎么工作、常在哪里出问题、结果该怎么读；含图片、PDF 与开发者工具的实测对比，以及 域名解析查询逐项解读，全部是完整长文。每篇都有实例。">
 <link rel="canonical" href="https://hub.piccalc.com/zh/guides/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/guides/">
 <link rel="alternate" hreflang="zh-CN" href="https://hub.piccalc.com/zh/guides/">
@@ -13,16 +13,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Doviren">
 <meta property="og:title" content="工具指南、文件限额与 DNS 记录解读 | Doviren">
-<meta property="og:description" content="按类别讲清工具怎么工作、常在哪里出问题、结果该怎么读；含图片、PDF 与开发者工具的实测对比，以及 DNS 查询逐项解读，全部是完整长文。每篇都有实例。">
+<meta property="og:description" content="按类别讲清工具怎么工作、常在哪里出问题、结果该怎么读；含图片、PDF 与开发者工具的实测对比，以及 域名解析查询逐项解读，全部是完整长文。每篇都有实例。">
 <meta property="og:url" content="https://hub.piccalc.com/zh/guides/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/hub.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"使用指南 | Doviren","description":"按类别讲清工具怎么工作、常在哪里出问题、结果该怎么读；含图片、PDF 与开发者工具的实测对比，以及 DNS 查询逐项解读，全部是完整长文。每篇都有实例。","url":"https://hub.piccalc.com/zh/guides/","inLanguage":"zh-CN","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"使用指南 | Doviren","description":"按类别讲清工具怎么工作、常在哪里出问题、结果该怎么读；含图片、PDF 与开发者工具的实测对比，以及 域名解析查询逐项解读，全部是完整长文。每篇都有实例。","url":"https://hub.piccalc.com/zh/guides/","inLanguage":"zh-CN","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="工具指南、文件限额与 DNS 记录解读 | Doviren">
-<meta name="twitter:description" content="按类别讲清工具怎么工作、常在哪里出问题、结果该怎么读；含图片、PDF 与开发者工具的实测对比，以及 DNS 查询逐项解读，全部是完整长文。每篇都有实例。">
+<meta name="twitter:description" content="按类别讲清工具怎么工作、常在哪里出问题、结果该怎么读；含图片、PDF 与开发者工具的实测对比，以及 域名解析查询逐项解读，全部是完整长文。每篇都有实例。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/index/zh-guides-index.png">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="675">
@@ -33,7 +33,7 @@
 </head>
 <body>
 <div class="hubbar"><a class="brand" href="/zh/">Doviren</a>
-<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">DNS 查询</a><a href="/zh/lab/">实测实验室</a></nav>
+<nav class="hubnav"><a href="/zh/tools/">在线工具</a><a href="/zh/nav/">导航目录</a><a href="/zh/network/">IP 查询</a><a href="/zh/dns/">域名解析查询</a><a href="/zh/lab/">实测实验室</a></nav>
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/guides/" lang="en">English</a><a href="/zh/guides/" lang="zh-CN">中文</a></div></details></div>
 <div class="hubcrumb"><a href="/zh/">← 返回主页</a></div>
 <main class="wrap">
@@ -50,7 +50,7 @@
 <a class="hubcard" href="/zh/guides/compress-images-without-losing-quality/"><h3>怎么压缩图片又不把质量压坏</h3><p>手机随手拍一张可能就 5MB，十张放一页，访客多半没等加载完就走了。好消息是，这些体积里很大一部分本来就是多余的。</p><span>阅读 →</span></a>
 <a class="hubcard" href="/zh/guides/convert/"><h3>单位换算工具完整指南</h3><p>十个换算工具，按真正改变的东西分组：精确单位系数、进制、颜色写法、时区与文档结构。每节都写明哪里会不再精确。</p><span>阅读 →</span></a>
 <a class="hubcard" href="/zh/guides/developer-tools-that-save-time/"><h3>8 个真能省时间的在线开发者工具</h3><p>开发里最磨人的往往不是难题，而是反复出现的小麻烦：一段 JSON 解析不了、正则在生产环境行为不一样、时间戳单位搞错、需要一个标识符。</p><span>阅读 →</span></a>
-<a class="hubcard" href="/zh/guides/dns/"><h3>DNS 查询结果该怎么读</h3><p>一次 DNS 查询，问的是公共解析器此刻对某个域名保存了什么记录。常见的几类是 A（IPv4 地址）、AAAA（IPv6 地址）、MX（邮件交换）、TXT（自由文本，常用来做域名验证或 SPF）、CNAME（指向另一个名</p><span>阅读 →</span></a>
+<a class="hubcard" href="/zh/guides/dns/"><h3>域名解析查询结果该怎么读</h3><p>一次 域名解析查询，问的是公共解析器此刻对某个域名保存了什么记录。常见的几类是 A（IPv4 地址）、AAAA（IPv6 地址）、MX（邮件交换）、TXT（自由文本，常用来做域名验证或 SPF）、CNAME（指向另一个名</p><span>阅读 →</span></a>
 <a class="hubcard" href="/zh/guides/finance/"><h3>财务计算工具完整指南</h3><p>九个计算器共用一个前提：利率固定、周期固定。先看逐行明细再看总数，并留意每页刻意没有算进去的东西。</p><span>阅读 →</span></a>
 <a class="hubcard" href="/zh/guides/free-photoshop-alternatives/"><h3>能在浏览器里跑的免费 Photoshop 替代品</h3><p>Photoshop 好，也贵，而且多数时候多数任务根本用不着它。裁切、缩放、修瑕疵、去背景、准备一张网页图——这些活有更轻的做法。</p><span>阅读 →</span></a>
 <a class="hubcard" href="/zh/guides/generate/"><h3>生成与实用工具完整指南</h3><p>十二个页面产出一个可带走的值：口令、标识、颜色、图标或一次随机结果。服务端不保存，要留的就立刻导出。</p><span>阅读 →</span></a>
