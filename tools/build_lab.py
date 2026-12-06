@@ -49,18 +49,35 @@ TINY = {
 }
 
 
-def shell(lang, slug, title, desc, answer, sections, ld_type, F):
+def esc_answer(s):
+    """Escape an answer paragraph but keep its legitimate <code> tags.
+
+    [G2] shell() used to esc() the whole answer, which turned the <code>
+    tags that mx/txt/aaaa answers legitimately contain into visible
+    "&lt;code&gt;" text. Escape everything, then restore only those tags
+    (note: &quot; stays escaped -- the committed pages have it that way).
+    """
+    return esc(s).replace('&lt;code&gt;', '<code>').replace('&lt;/code&gt;', '</code>')
+
+
+def shell(lang, slug, title, desc, answer, sections, ld_type, F,
+          h1=None, ld_desc=None, tail=''):
     zh = lang == 'zh'
     pre = '/zh' if zh else ''
     path = pre + '/lab/' + slug
     en_path = '/lab/' + slug
     zh_path = '/zh/lab/' + slug
     canon = HOST + path
+    # [v1.37] M01：og/twitter 图按 slug 指向本页实测图，不再回退成全站默认
+    # /og.png（否则手改完下次 rebuild 又被打回去）。注意 shot 只进 og:image /
+    # twitter:image 两个占位；ld+json 里 TechArticle 的 image 字段按已提交页
+    # 原样用全站默认 /og.png（P7），绝不能用全局 replace 一并换掉。
+    shot = HOST + '/shots/lab/lab-' + (slug.rstrip('/') or 'overview') + '.png'
     nav = ([('在线工具', '/zh/tools/'), ('导航目录', '/zh/nav/'),
-            ('网络自查', '/zh/network/'), ('域名解析查询', '/zh/dns/'),
+            ('IP 查询', '/zh/network/'), ('域名解析查询', '/zh/dns/'),
             ('实测实验室', '/zh/lab/')] if zh else
            [('Tools', '/tools/'), ('Directory', '/nav/'),
-            ('Network', '/network/'), ('DNS', '/dns/'),
+            ('IP Lookup', '/network/'), ('DNS', '/dns/'),
             ('Lab', '/lab/')])
     brand = pre + '/'
     langsum = '中文 ▾' if zh else 'English ▾'
@@ -71,27 +88,50 @@ def shell(lang, slug, title, desc, answer, sections, ld_type, F):
            '<details class="lang"><summary>%s</summary><div class="langmenu">%s</div></details></div>'
            % (brand, ''.join('<a href="%s">%s</a>' % (h, t) for t, h in nav), langsum, langmenu))
 
+    # [v1.72 lab-generator alignment, D5] full publisher object: the same
+    # shape as the org structured data used by the rest of the site.
+    publisher = {'@type': 'Organization', '@id': HOST + '/#org', 'name': 'Doviren',
+                 'url': HOST + '/', 'logo': {'@type': 'ImageObject', 'url': HOST + '/icon-512.png'},
+                 'parentOrganization': {'@type': 'Organization', 'name': 'PicCalc', 'url': 'https://piccalc.com/'},
+                 'email': 'akk@dds.lxi.be'}
+    # ld_desc overrides the description of the Dataset block only (P2/P3:
+    # en public-resolvers and zh ttl-cache carry a different ld description
+    # than their meta description; zh hub's Dataset block differs too).
+    # CollectionPage / TechArticle always use the meta description.
+    if ld_desc is None:
+        ld_desc = desc
+
+    def dataset_ld():
+        return {'@context': 'https://schema.org', '@type': 'Dataset', 'name': title,
+                'description': ld_desc, 'url': canon,
+                'temporalCoverage': F['date'], 'inLanguage': 'zh-CN' if zh else 'en',
+                'creator': {'@type': 'Organization', 'name': 'Doviren', 'email': 'akk@dds.lxi.be'},
+                'license': 'https://creativecommons.org/licenses/by/4.0/',
+                'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv',
+                                  'contentUrl': HOST + F['csv']},
+                                 {'@type': 'DataDownload', 'encodingFormat': 'application/json',
+                                  'contentUrl': HOST + F['js']}]}
+
     if ld_type == 'Dataset':
-        ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': title,
-              'description': desc, 'url': canon,
-              'temporalCoverage': F['date'], 'inLanguage': 'zh-CN' if zh else 'en',
-              'creator': {'@type': 'Organization', 'name': 'Doviren'},
-              'license': 'https://creativecommons.org/licenses/by/4.0/',
-              'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv',
-                                'contentUrl': HOST + F['csv']},
-                               {'@type': 'DataDownload', 'encodingFormat': 'application/json',
-                                'contentUrl': HOST + F['js']}]}
+        ld_blocks = [dataset_ld()]
     elif ld_type == 'TechArticle':
-        ld = {'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': title,
-              'description': desc, 'url': canon, 'mainEntityOfPage': canon,
-              'datePublished': F['date'], 'dateModified': F['date'],
-              'inLanguage': 'zh-CN' if zh else 'en',
-              'author': {'@type': 'Organization', 'name': 'Doviren'},
-              'publisher': {'@type': 'Organization', 'name': 'Doviren'}}
-    else:
-        ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title,
-              'description': desc, 'url': canon, 'inLanguage': 'zh-CN' if zh else 'en',
-              'publisher': {'@type': 'Organization', 'name': 'Doviren'}}
+        # image intentionally stays the site default /og.png (P7 as committed),
+        # not the per-page shot used by og:image.
+        ld_blocks = [{'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': title,
+                      'description': desc, 'url': canon, 'mainEntityOfPage': canon,
+                      'datePublished': F['date'], 'dateModified': F['date'],
+                      'inLanguage': 'zh-CN' if zh else 'en',
+                      'author': {'@type': 'Organization', 'name': 'Doviren', 'email': 'akk@dds.lxi.be'},
+                      'publisher': publisher, 'image': HOST + '/og.png'}]
+    else:  # CollectionPage (lab home): carries the Dataset block as well
+        ld_blocks = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title,
+                      'description': desc, 'url': canon, 'inLanguage': 'zh-CN' if zh else 'en',
+                      'publisher': publisher},
+                     dataset_ld()]
+    # Compact separators, exactly as the committed pages serialize them.
+    ld_json = ''.join('<script type="application/ld+json">%s</script>'
+                      % json.dumps(b, ensure_ascii=False, separators=(',', ':'))
+                      for b in ld_blocks)
 
     head = '''<!doctype html>
 <html lang="%s">
@@ -110,36 +150,42 @@ def shell(lang, slug, title, desc, answer, sections, ld_type, F):
 <meta property="og:title" content="%s">
 <meta property="og:description" content="%s">
 <meta property="og:url" content="%s">
-<meta property="og:image" content="%s/og.png">
+<meta property="og:image" content="%s">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="%s">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/hub.css">
-<script type="application/ld+json">%s</script>
+%s
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
-<meta name="twitter:image" content="%s/og.png">
+<meta name="twitter:image" content="%s">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="675">
 </head>
 <body>
 ''' % ('zh-CN' if zh else 'en', esc(title), esc(desc), canon,
        HOST, en_path, HOST, zh_path, HOST, en_path,
        'article' if ld_type == 'TechArticle' else 'website',
-       esc(title), esc(desc), canon, HOST,
-       json.dumps(ld, ensure_ascii=False), esc(title), esc(desc), HOST)
+       esc(title), esc(desc), canon, shot, esc(title),
+       ld_json, esc(title), esc(desc), shot)
 
     back = ('<p class="lab-back"><a href="%s/lab/">%s</a> · <a href="%s">%s</a></p>'
             % (pre, '← 返回实测实验室' if zh else '← Measurement lab',
                brand, '返回主页' if zh else 'Home'))
     body = ('<main class="wrap lab-main">\n%s\n<h1>%s</h1>\n'
             '<div class="lab-answer">%s</div>\n'
-            % (back if slug else '', esc(title.split(' — ')[0]), esc(answer)))
+            % (back if slug else '', esc(h1 if h1 is not None else title.split(' — ')[0]),
+               esc_answer(answer)))
     for h2, html in sections:
         body += '<h2>%s</h2>\n%s\n' % (esc(h2), html)
     nxt, en_label, zh_label = CTA_NEXT[slug]
     body += ('<div class="labcta"><a href="%s">%s</a> · <a href="%s/lab/%s">%s</a></div>\n'
-             '</main>\n' % (pre + '/dns/', '打开域名解析查询 →' if zh else 'Run a DNS lookup →',
-                            pre, nxt, zh_label if zh else en_label))
+             '%s</main>\n' % (pre + '/dns/', '打开 域名解析查询 →' if zh else 'Run a DNS lookup →',
+                            pre, nxt, zh_label if zh else en_label, tail))
 
     foot = ('<footer class="hubfoot homecenter"><span>© Doviren · <a href="%s">%s</a></span>\n'
             '<span><a href="%s/about/">%s</a> · <a href="%s/privacy/">%s</a> · '
@@ -152,10 +198,11 @@ def shell(lang, slug, title, desc, answer, sections, ld_type, F):
         pre, '联系' if zh else 'Contact',
         TINY['zh' if zh else 'en'][slug])
 
-    # [v1.37] M01：重生成 lab 页时 og/twitter 图按 slug 指向本页实测图，
-    # 不再回退成全站默认 /og.png（否则手改完下次 rebuild 又被打回去）。
-    shot = HOST + '/shots/lab/lab-' + (slug.rstrip('/') or 'overview') + '.png'
-    head = head.replace(HOST + '/og.png', shot)
+    # lightbox.js pairs with the article-zoom figures (D9); every lab page
+    # carries it just before </body>.
+    foot = foot.replace('</footer>\n</body></html>\n',
+                        '</footer>\n<script src="/assets/js/lightbox.js" defer></script>\n</body></html>\n')
+
     out = ASSETS / ('zh/' if zh else '') / 'lab' / slug / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(head + bar + body + foot, encoding='utf-8')

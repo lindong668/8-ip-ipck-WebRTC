@@ -101,7 +101,57 @@ def derive():
                 date=meta['date'], csv='/lab/data/measurement-%s.csv' % meta['date'],
                 js='/lab/data/measurement-%s.json' % meta['date'],
                 egress=meta.get('egress_label') or 'mainland-China',
-                next_date=(datetime.date.fromisoformat(meta['date']) + datetime.timedelta(days=14)).isoformat())
+                next_date=(datetime.date.fromisoformat(meta['date']) + datetime.timedelta(days=14)).isoformat(),
+                tcp=_tcp_stats(), cname_a=_cname_a(ok),
+                next_monday=_next_monday(meta['date']))
+
+
+def _cname_a(ok):
+    """Apex CNAME queries that came back carrying an A record (hub table, D11e)."""
+    return sum(1 for r in ok if r['qtype'] == 'CNAME'
+               and any(a['type'] == 'A' for a in r['answers']))
+
+
+def _next_monday(batch_date):
+    """First Monday strictly after the batch date, with its weekday names.
+
+    The weekly workflow runs Mondays 03:00 UTC; the old date+14d estimate
+    (kept above as next_date for reference) is no longer used for the
+    version paragraph (D11d).
+    """
+    bd = datetime.date.fromisoformat(batch_date)
+    nm = bd + datetime.timedelta(days=(7 - bd.weekday()) % 7 or 7)
+    return {'date': nm.isoformat(), 'en': nm.strftime('%A'), 'zh': '周一'}
+
+
+def _tcp_stats():
+    """Same-egress UDP/53 vs TCP/53 transport control (v1.26, D11c).
+
+    Reads the newest tcp-control-*.json; numbers feed the TCP_EN/TCP_ZH
+    section templates. Empty dict when no control file exists yet.
+    """
+    files = sorted(_DATA_DIR.glob('tcp-control-*.json'))
+    if not files:
+        return {}
+    td = json.loads(files[-1].read_text(encoding='utf-8'))
+    rows = td['rows']
+    udp = [r for r in rows if r['transport'] == 'udp']
+    tcpr = [r for r in rows if r['transport'] == 'tcp']
+    udp_ok = [r for r in udp if r['status'] == 'ok']
+    resets = sum(1 for r in tcpr if r['status'].endswith('ConnectionResetError'))
+    tcp_ok = sum(1 for r in tcpr if r['status'] == 'ok')
+    tdate = files[-1].name[len('tcp-control-'):-len('.json')]
+    return dict(date=tdate, csv='/lab/data/tcp-control-%s.csv' % tdate,
+                js='/lab/data/tcp-control-%s.json' % tdate,
+                domain=td['domain'], n_resolvers=len({r['resolver'] for r in rows}),
+                n_qtypes=len(td['qtypes']),
+                udp_n=len(udp), udp_ok=len(udp_ok),
+                udp_a_only=sum(1 for r in udp_ok if r['answer_types'] == 'A'),
+                udp_empty=sum(1 for r in udp_ok if r['ancount'] == 0),
+                udp_timeouts=sum(1 for r in udp if r['status'] == 'timeout'),
+                udp_req=sum(1 for r in udp_ok if r['requested_type_present'] != 'no-requested-type'),
+                tcp_n=len(tcpr), tcp_ok=tcp_ok, tcp_resets=resets,
+                tcp_other=len(tcpr) - tcp_ok - resets)
 
 
 def table(headers, rows, cls=''):
@@ -145,6 +195,31 @@ PAGE_TITLES = {
 }
 
 
+# ---- v1.72 Lab 生成器对齐：以下数据表全部从 16 个已提交 Lab 页程序抽取，
+# 禁止手打抄写。抽取脚本见 ~/workspace/hub-audit/extract_lab.py 与
+# /tmp/gen_tables.py；已提交页改动后重跑抽取再贴回。TAIL 含 P4/P5/P8 等
+# 页现状原样（截断、双标点、非法嵌套均未修正）；figure 文案里的批次
+# 日期/CSV 路径/查询总数在生成时由 _figure_html() 换成当前批次的值。
+
+ZH_DESC_NEW = {'': '向 8 个公共解析器发出 560 次明文 UDP/53 查询，应答率、时延、TTL 分歧与反常行逐行公开，附采集脚本与原始 CSV，结论都可复现。', 'public-resolvers/': '同一出口下实测 8 个公共解析器对 example.com 的 A 查询时延中位数，以及 560 次查询各自成功还是超时；逐次原始行公开，可复现。', 'ttl-cache/': '同一条 qq.com 的 NS 记录，在 8 个公共解析器上剩余 TTL 差多少？这一页把逐行读数摊开，并说明为什么缓存未过期也会算出不同结果。', 'record-coverage/': 'A、AAAA、MX、TXT、NS、SOA、CNAME 在 10 域名 × 8 解析器上的真实应答率，含裸域查 CNAME 得空应答的说明，原始数据逐行公开。', 'type-mismatch/': '实测中 24 次应答段里没有所查类型的记录，且全部集中在同一个域名；原始行逐条公开，单一出口不足以判定原因，因此不推断劫持或污染，只呈现事实。', 'mx-lookup/': '10 个域名实测的真实 MX 应答：null MX 是什么意思，MX 主机名为什么与浏览器实际连接的 IP 无关；逐条列出原始记录，不推断、不补全。', 'txt-records/': '10 个域名实测返回的真实 TXT 应答：SPF 策略、站点验证令牌与机器可读字符串逐条列出，未做补全或推断；原始行全部公开，可逐条核对。每条都可回溯。', 'aaaa-vs-a/': '10 个域名 × 8 个解析器实测 A 与 AAAA 应答：同一个域名到底对应多少个不同地址，不同解析器给出的首个地址是否一致，原始行逐条公开，不推断原因。'}
+
+LD_DESC = {('public-resolvers/', 'en'): 'Real UDP/53 latency and success rates for eight public resolvers from one egress, with per-query raw data.', ('ttl-cache/', 'zh'): '同一条 qq.com 的 NS 记录在 8 个解析器上剩余 TTL 差多少？53 组里有 45 组分歧，最大差距逐组列清；并说明公共解析器为什么给不了权威 TTL，改动生效该问谁。', ('', 'zh'): '向 8 个公共解析器发出 560 次明文 UDP/53 查询，应答率、时延、TTL 分歧与反常行逐行公开，附采集脚本与原始 CSV。'}
+
+FIGURE = {('', 'en'): ('index.html — chart drawn from our 560-row UDP/53 measurement, click to enlarge', 'Chart · median A-query latency and answer rate for eight public resolvers, one egress, 2026-12-02. Source: /lab/data/measurement-2026-12-02.csv.'), ('', 'zh'): ('index.html — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大', '图 · 八个公共解析器 A 查询的时延中位数与应答率，单一出口，2026-12-02。数据：/lab/data/measurement-2026-12-02.csv。'), ('public-resolvers/', 'en'): ('public-resolvers — chart drawn from our 560-row UDP/53 measurement, click to enlarge', 'Chart · median latency per resolver, 70 queries each, single egress. Source: /lab/data/measurement-2026-12-02.csv.'), ('public-resolvers/', 'zh'): ('public-resolvers — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大', '图 · 每个解析器 70 次查询的时延中位数，同一出口。数据：/lab/data/measurement-2026-12-02.csv。'), ('ttl-cache/', 'en'): ('ttl-cache — chart drawn from our 560-row UDP/53 measurement, click to enlarge', 'Chart · remaining TTL for one identical NS record across eight resolvers. Source: /lab/data/measurement-2026-12-02.csv.'), ('ttl-cache/', 'zh'): ('ttl-cache — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大', '图 · 同一条 NS 记录在八个解析器上的剩余 TTL。数据：/lab/data/measurement-2026-12-02.csv。'), ('record-coverage/', 'en'): ('record-coverage — chart drawn from our 560-row UDP/53 measurement, click to enlarge', 'Chart · answer rate by DNS record type across ten domains. Source: /lab/data/measurement-2026-12-02.csv.'), ('record-coverage/', 'zh'): ('record-coverage — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大', '图 · 十域名下各 DNS 记录类型的应答率。数据：/lab/data/measurement-2026-12-02.csv。'), ('type-mismatch/', 'en'): ('type-mismatch — chart drawn from our 560-row UDP/53 measurement, click to enlarge', 'Chart · 24 responses whose answer section lacked the requested type. Source: /lab/data/measurement-2026-12-02.csv.'), ('type-mismatch/', 'zh'): ('type-mismatch — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大', '图 · 24 条应答段里缺所查类型的记录。数据：/lab/data/measurement-2026-12-02.csv。'), ('mx-lookup/', 'en'): ('mx-lookup — chart drawn from our 560-row UDP/53 measurement, click to enlarge', 'Chart · MX answer types across ten domains. Source: /lab/data/measurement-2026-12-02.csv.'), ('mx-lookup/', 'zh'): ('mx-lookup — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大', '图 · 十个域名实测的 MX 应答类型分布。数据：/lab/data/measurement-2026-12-02.csv。'), ('txt-records/', 'en'): ('txt-records — chart drawn from our 560-row UDP/53 measurement, click to enlarge', 'Chart · TXT answer shapes across ten domains. Source: /lab/data/measurement-2026-12-02.csv.'), ('txt-records/', 'zh'): ('txt-records — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大', '图 · 十个域名返回的不同 TXT 应答形态。数据：/lab/data/measurement-2026-12-02.csv。'), ('aaaa-vs-a/', 'en'): ('aaaa-vs-a — chart drawn from our 560-row UDP/53 measurement, click to enlarge', 'Chart · A and AAAA answer rates across ten domains and eight resolvers. Source: /lab/data/measurement-2026-12-02.csv.'), ('aaaa-vs-a/', 'zh'): ('aaaa-vs-a — 由本站 560 条 UDP/53 实测数据绘制的插图，可点放大', '图 · 十个域名、八个解析器上 A 与 AAAA 的应答率。数据：/lab/data/measurement-2026-12-02.csv。')}
+
+H3 = {('', 'en', 'What was measured'): 'Each of 8 resolvers was asked for A, AAAA, MX, TXT, NS, SOA, CNAME on 10 domains', ('', 'en', 'The seven reports'): 'Eight public resolvers, measured', ('', 'en', 'How to check us'): 'The numbers are generated by tools/collect_dns.py and injected into these pages by tools/build_lab.py', ('', 'en', 'Where this does not apply'): 'One egress, one point in time, plain UDP', ('', 'en', 'Data version and the next run'): 'The published batch is 2026-12-02', ('type-mismatch/', 'en', 'The rows'): 'These are the first 14 of 24', ('type-mismatch/', 'en', 'Shape of the anomaly'): 'All 24 rows are queries for wikipedia.org', ('type-mismatch/', 'en', 'Why we keep it instead of dropping it'): 'A measurement that quietly removes inconvenient rows is not reproducible', ('type-mismatch/', 'en', 'Re-run from another egress'): 'One vantage point cannot separate an unexpected answer from an on-path modification', ('mx-lookup/', 'en', 'What the resolvers actually returned'): 'One genuine MX answer per domain from the 2026-12-02 run', ('mx-lookup/', 'en', 'The null MX on example.com'): '0 . is not a broken record', ('mx-lookup/', 'en', 'Why the hostname is not an IP'): 'MX data is a hostname plus a preference number', ('mx-lookup/', 'en', 'Run the same query'): 'The lookup tool on this site accepts MX as a record type and shows the raw answer, including TTL'}
+
+TAIL = {('', 'en'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>Check your own connection</h2><p>A reproducible measurement of eight public DNS resolvers across ten domains and seven record types, with the raw data published alongside every conclusion. Before applying these findings to your own network, run <a href="/dns/">DNS lookup</a>, <a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — none of the three uploads what you query.</p></section>\n\n<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "Network measurement lab" are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;Network measurement lab&rdquo;, the specifications above cover the fields used; this page\'s own measurements and collection limits are stated in the body and do not replace those specs.</p></section>\n\n<!-- SLICES_BEGIN -->\n<h2>Twelve slices by resolver, record type and domain</h2>\n<ul class="lablist">\n<h3>How did 8.8.8.8 answer 70 plain UDP/53 queries from one egress?</h3>\n<li><a href="/lab/slices/resolver-8-8-8-8/">How did 8.8.8.8 answer 70 plain UDP/53 queries from one egress?</a></li>\n<li><a href="/lab/slices/resolver-1-1-1-1/">Did 1.1.1.1 time out at all in the 70-query run?</a></li>\n<li><a href="/lab/slices/resolver-9-9-9-9/">What did the six Quad9 timeouts look like in the raw rows?</a></li>\n<li><a href="/lab/slices/resolver-opendns/">Why does OpenDNS show the largest answer count in this batch?</a></li>\n<li><a href="/lab/slices/resolver-alidns/">What does a 1389 ms outlier do to the AliDNS slice?</a></li>\n<li><a href="/lab/slices/resolver-114dns/">Where did the 23 timeouts in this batch come from?</a></li>\n<li><a href="/lab/slices/record-a/">How often did an A query return at least one address?</a></li>\n<li><a href="/lab/slices/record-aaaa/">How many AAAA queries came back with no IPv6 address?</a></li>\n<li><a href="/lab/slices/record-mx/">Does an MX answer tell you the IP a browser connects to?</a></li>\n<li><a href="/lab/slices/record-txt/">Why do TXT queries produce the most empty answer sections?</a></li>\n<li><a href="/lab/slices/domain-wikipedia-org/">Did eight resolvers return the same A address for wikipedia.org?</a></li>\n<li><a href="/lab/slices/domain-example-com/">Why did an apex CNAME query for example.com come back empty?</a></li>\n</ul>\n<!-- SLICES_END -->\n', ('', 'zh'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>自己动手复核</h2><p>向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与。. 本页「index」这一组数据里，如果你怀疑自己的出口不同，<a href="/zh/dns/">域名解析查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 提供三个本地复核入口，不会保存查询。</p></section>\n\n<section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「网络实测实验室」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「网络实测实验室」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>\n\n<!-- SLICES_BEGIN -->\n<h2>按解析器、记录类型与域名下钻的十二个切片</h2>\n<ul class="lablist">\n<li><a href="/zh/lab/slices/resolver-8-8-8-8/">同一出口下，8.8.8.8 的 70 次明文 UDP/53 查询答得怎么样？</a></li>\n<li><a href="/zh/lab/slices/resolver-1-1-1-1/">1.1.1.1 在这轮 70 次查询里有没有超时？</a></li>\n<li><a href="/zh/lab/slices/resolver-9-9-9-9/">Quad9 那 6 次超时在原始行里长什么样？</a></li>\n<li><a href="/zh/lab/slices/resolver-opendns/">为什么 OpenDNS 在这一批里应答条数最多？</a></li>\n<li><a href="/zh/lab/slices/resolver-alidns/">AliDNS 那个 1389 毫秒的离群值说明了什么？</a></li>\n<li><a href="/zh/lab/slices/resolver-114dns/">这一批 41 次超时里，有 23 次来自哪里？</a></li>\n<li><a href="/zh/lab/slices/record-a/">A 查询有多少次真的带回了地址？</a></li>\n<li><a href="/zh/lab/slices/record-aaaa/">AAAA 查询里有多少次没带回 IPv6 地址？</a></li>\n<li><a href="/zh/lab/slices/record-mx/">MX 应答能告诉你浏览器连的是哪个 IP 吗？</a></li>\n<li><a href="/zh/lab/slices/record-txt/">为什么 TXT 查询的空应答最多？</a></li>\n<li><a href="/zh/lab/slices/domain-wikipedia-org/">八个解析器给 wikipedia.org 返回的 A 地址一样吗？</a></li>\n<li><a href="/zh/lab/slices/domain-example-com/">example.com 裸域查 CNAME 为什么是空应答？</a></li>\n</ul>\n<!-- SLICES_END -->\n', ('public-resolvers/', 'en'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>Check your own connection</h2><p>Real UDP/53 latency and success rates for eight public resolvers from one egress, with the per-query raw data published alongside. These rows come from plain UDP/53 queries. To check your own connection, run <a href="/dns/">DNS lookup</a>, <a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — none of them uploads what you query.</p></section>\n\n<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "Eight public DNS resolvers, " are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;Eight public DNS resolvers, &rdquo;, the specifications above cover the fields used; this page\'s own measurements and collection limits are stated in the body and do not replace those specs.</p></section>\n', ('public-resolvers/', 'zh'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>自己动手复核</h2><p>同一出口下实测 8 个公共解析器对 example.com 的 A 查询时延中位数，以及 560 次查询各自成功还是超时；逐次原始行公开。. 本页「public-resolvers」这一组数据里，这些行记录的是一次实测。<a href="/zh/dns/">域名解析查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 能让你对自己当前的网络做同样的核对。</p></section>\n\n<section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「八个公共 DNS 解析器实测」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「八个公共 DNS 解析器实测」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>\n', ('ttl-cache/', 'en'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>Check your own connection</h2><p>A measurement of how the remaining DNS TTL for one identical record varies between eight public resolvers. Before applying these findings to your own network, run <a href="/dns/">DNS lookup</a>, <a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — all three stay local.</p></section>\n\n<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "The same record, different r" are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;The same record, different r&rdquo;, the specifications above cover the fields used; this page\'s own measurements and collection limits are stated in the body and do not replace those specs.</p></section>\n', ('ttl-cache/', 'zh'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>自己动手复核</h2><p>同一条 qq.com 的 NS 记录，在 8 个公共解析器上剩余 TTL 差多少？这一页把逐行读数摊开，并说明为什么缓存未过期也会算出不同结果。. 本页「ttl-cache」这一组数据里，如果你怀疑自己的出口不同，<a href="/zh/dns/">域名解析查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 提供三个本地复核入口，不会保存查询。</p></section>\n\n<section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「同一条记录，不同的剩余 TTL」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「同一条记录，不同的剩余 TTL」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>\n', ('record-coverage/', 'en'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>Check your own connection</h2><p>Measured answer rates for A, AAAA, MX, TXT, NS, SOA and CNAME across ten domains and eight public resolvers. These rows come from plain UDP/53 queries. To check your own connection, run <a href="/dns/">DNS lookup</a>, <a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — none of them uploads what you query.</p></section>\n\n<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "Which DNS record types actua" are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;Which DNS record types actua&rdquo;, the specifications above cover the fields used; this page\'s own measurements and collection limits are stated in the body and do not replace those specs.</p></section>\n', ('record-coverage/', 'zh'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>自己动手复核</h2><p>A、AAAA、MX、TXT、NS、SOA、CNAME 在 10 域名 × 8 解析器上的真实应答率，按类型和按域名两张表展开；裸域查 CNAME 得空应答是预。. 本页「record-coverage」这一组数据里，把本页结论套到自己网络之前，建议先用 <a href="/zh/dns/">域名解析查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 各看一次，结果只在本机产生。</p></section>\n\n<section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「哪些 DNS 记录类型真会应答」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「哪些 DNS 记录类型真会应答」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>\n', ('type-mismatch/', 'en'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>Check your own connection</h2><p>24 measured responses whose answer section contained no record of the requested type, published with the raw rows. The measurement above used one exit, so it cannot separate server behaviour from a middlebox on the path. Check your own egress with <a href="/dns/">DNS lookup</a>, <a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> before drawing a conclusion.</p></section>\n\n<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "When a DNS answer is not the" are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;When a DNS answer is not the&rdquo;, the specifications above cover the fields used; this page\'s own measurements and collection limits are stated in the body and do not replace those specs.</p></section>\n', ('type-mismatch/', 'zh'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>自己动手复核</h2><p>实测中 24 次应答段里没有所查类型的记录，且全部集中在同一个域名。原始行逐条公开，单一出口不足以判定原因，因此不推断劫持或污染。. 本页「type-mismatch」这一组数据里，如果你怀疑自己的出口不同，<a href="/zh/dns/">域名解析查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a> 提供三个本地复核入口，不会保存查询。</p></section>\n\n<section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「DNS 应答类型与查询类型不一致」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「DNS 应答类型与查询类型不一致」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>\n', ('mx-lookup/', 'en'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>Check your own connection</h2><p>Real MX answers from a ten-domain measurement, what a null MX means, and why an MX hostname is unrelated to the IP a browser connects to. Your own egress may differ; check the same domain from your own network with the <a href="/dns/">DNS lookup page</a> before changing anything.</p></section>\n\n<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "MX records are not website a" are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;MX records are not website a&rdquo;, the specifications above cover the fields used; this page\'s own measurements and collection limits are stated in the body and do not replace those specs.</p></section>\n', ('mx-lookup/', 'zh'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>自己动手复核</h2><p>10 个域名实测拿到的真实 MX 应答、null MX 的含义，以及为什么 MX 主机名和浏览器连接的 IP 无关；每条带剩余 TTL 与提供它的解析器，配邮。. 本页「mx-lookup」这一组数据里，本页的数据来自明文 UDP/53 查询。想看自己这次连接，可以用 <a href="/zh/dns/">域名解析查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a>；三者都不上传查询内容。</p></section>\n\n<section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「MX 记录不是网站地址」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「MX 记录不是网站地址」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>\n', ('txt-records/', 'en'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>Check your own connection</h2><p>Real TXT answers from a ten-domain measurement: SPF policies, site-verification tokens and other machine-readable strings. Before applying these findings, run <a href="/dns/">DNS lookup</a>, <a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — all three stay local.</p></section>\n\n<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "What DNS TXT records really " are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;What DNS TXT records really &rdquo;, the specifications above cover the fields used; this page\'s own measurements and collection limits are stated in the body and do not replace those specs.</p></section>\n', ('txt-records/', 'zh'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>自己动手复核</h2><p>10 个域名实测返回的真实 TXT 应答：SPF 策略、站点验证令牌与机器可读字符串都逐条列出，未做补全或推断。. 本页「txt-records」这一组数据里，本页的数据来自明文 UDP/53 查询。想看自己这次连接，可以用 <a href="/zh/dns/">域名解析查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a>；三者都不上传查询内容。</p></section>\n\n<section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「DNS TXT 记录里到底装了什么」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「DNS TXT 记录里到底装了什么」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>\n', ('aaaa-vs-a/', 'en'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>Check your own connection</h2><p>Measured A and AAAA coverage across ten domains and eight resolvers, plus how many distinct addresses a single name returned in this run. These rows come from plain UDP/53 queries. To check your own connection, run <a href="/dns/">DNS lookup</a>, <a href="/network/ip/">IP lookup</a> or <a href="/network/webrtc/">WebRTC leak test</a> once each — none of them uploads what you query.</p></section>\n\n<section class="lab-sources"><h2>Sources and further reading</h2><p>The record types and fields used in "A, AAAA, and why one domain " are defined by the specifications below. Our own measurements are published separately and do not replace them.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — Domain names: concepts and facilities</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS Parameters</a></li></ul><p class="sources-note">For &ldquo;A, AAAA, and why one domain &rdquo;, the specifications above cover the fields used; this page\'s own measurements and collection limits are stated in the body and do not replace those specs.</p></section>\n', ('aaaa-vs-a/', 'zh'): '\n<section class="v131-labtool prose" style="margin-top:18px">\n<h2>自己动手复核</h2><p>实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与 域名解析查询回答的是两个不同。. 本页「aaaa-vs-a」这一组数据里，本页的数据来自明文 UDP/53 查询。想看自己这次连接，可以用 <a href="/zh/dns/">域名解析查询</a>、<a href="/zh/network/ip/">IP 归属查询</a> 或 <a href="/zh/network/webrtc/">WebRTC 泄露自查</a>；三者都不上传查询内容。</p></section>\n\n<section class="lab-sources"><h2>依据与延伸阅读</h2><p>本页「A、AAAA，以及一个域名为什么有很多地址」用到的记录类型与字段，定义见下列规范；本站自己的测量数据另行公布，不替代规范。</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc1034" rel="noopener noreferrer" target="_blank">RFC 1034 — 域名概念与设施</a></li><li><a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml" rel="noopener noreferrer" target="_blank">IANA DNS 参数登记</a></li></ul><p class="sources-note">以上规范对应「A、AAAA，以及一个域名为什么有很多地址」用到的字段；本页测量数据与采集口径另见正文表格，不替代规范。</p></section>\n'}
+
+TCP_EN = '<section class="v126-tcp" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">\n<h2 style="font-size:1.3rem;margin:0 0 10px">Same-egress transport control: UDP/53 vs TCP/53</h2>\n<p style="margin:0 0 10px">We re-ran the same %(udp_n)d queries (%(n_resolvers)d public resolvers × %(n_qtypes)d non-A record types on %(tcp_domain)s) over both transports, in one process, at one time, from the same egress. Of %(udp_n)d UDP/53 replies, %(udp_ok)d arrived: %(udp_a_only)d carried only an A record, %(udp_empty)d had an empty answer section, and %(udp_timeouts)d timed out. None of the %(udp_ok)d replies contained the record type that was asked for.</p>\n<div style="overflow-x:auto"><table style="width:100%%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style=\'text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)\'>Transport</th><th style=\'text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)\'>Queries</th><th style=\'text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)\'>Usable replies</th><th style=\'text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)\'>Requested type present</th><th style=\'text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)\'>Outcome</th></tr></thead><tbody><tr><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>UDP/53</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(udp_n)d</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(udp_ok)d</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(udp_req)d</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(udp_a_only)d A-only, %(udp_empty)d empty, %(udp_timeouts)d timeout</td></tr><tr><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>TCP/53</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(tcp_n)d</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(tcp_ok)d</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>—</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(tcp_resets)d connection resets, %(tcp_other)d other errors</td></tr></tbody></table></div>\n<h3>TCP/53 produced no comparison answers at all</h3>\n<p style="margin:12px 0 10px">TCP/53 produced no comparison answers at all: %(tcp_resets)d of %(tcp_n)d connections were reset and %(tcp_other)d failed otherwise, so there is not a single TCP response to put beside the UDP rows. A DNS-over-HTTPS channel was also tried from this egress and returned HTTP 403. We publish those failures as rows instead of filling the gap with an inferred answer.</p>\n<h3>This control therefore does not establish a cause</h3>\n<p style="margin:0 0 10px">This control therefore does not establish a cause. It shows that the UDP/53 path and the TCP/53 path behave differently on this egress, and that no second vantage point was available. An overseas egress comparison is still not done; we do not label these rows as hijacking, resolver policy or a zone change.</p>\n<p style="margin:0"><code>python3 tools/collect_dns_tcp.py</code> · <a href="%(tcp_csv)s">control CSV</a> · <a href="%(tcp_js)s">control JSON</a></p>\n</section>'
+
+TCP_ZH = '<section class="v126-tcp" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">\n<h2 style="font-size:1.3rem;margin:0 0 10px">同一出口的传输对照：UDP/53 与 TCP/53</h2>\n<p style="margin:0 0 10px">我们用同一进程、同一时刻、同一出口，把同一组 %(udp_n)d 次查询（%(n_resolvers)d 个公共解析器 × %(tcp_domain)s 的 %(n_qtypes)d 种非 A 记录）在两种传输上各跑一遍。%(udp_n)d 次 UDP/53 查询里 %(udp_ok)d 次收到应答：%(udp_a_only)d 条只带 A 记录、%(udp_empty)d 条应答段为空、%(udp_timeouts)d 次超时；%(udp_ok)d 条应答中没有一条包含所查类型。</p>\n<div style="overflow-x:auto"><table style="width:100%%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style=\'text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)\'>传输方式</th><th style=\'text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)\'>查询数</th><th style=\'text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)\'>可用应答</th><th style=\'text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)\'>含所查类型</th><th style=\'text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)\'>结果</th></tr></thead><tbody><tr><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>UDP/53</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(udp_n)d</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(udp_ok)d</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(udp_req)d</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(udp_a_only)d 条仅 A、%(udp_empty)d 条空、%(udp_timeouts)d 次超时</td></tr><tr><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>TCP/53</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(tcp_n)d</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(tcp_ok)d</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>—</td><td style=\'padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)\'>%(tcp_resets)d 次连接重置、%(tcp_other)d 次其它错误</td></tr></tbody></table></div>\n<p style="margin:12px 0 10px">TCP/53 一条可比应答都没拿到：%(tcp_n)d 次里 %(tcp_resets)d 次连接被重置、%(tcp_other)d 次以其它错误结束，没有可摆到 UDP 旁边的响应。同一出口再试 DNS-over-HTTPS 通道，返回 HTTP 403。我们把这些失败也逐行公开，不拿推测值补空。</p>\n<p style="margin:0 0 10px">所以这份对照不能判定原因：它只说明该出口上 UDP/53 与 TCP/53 表现不同，且没有第二个观察点可用。海外出口对照仍未做，本页也不把这些行标成劫持、解析器策略或区域变更。</p>\n<p style="margin:0"><code>python3 tools/collect_dns_tcp.py</code> · <a href="%(tcp_csv)s">对照 CSV</a> · <a href="%(tcp_js)s">对照 JSON</a></p>\n</section>'
+
+VERSION_EN = 'The published batch is %(date)s (<code>%(csv)s</code> and <code>.json</code>), and the %(tcp_date)s transport control is in <code>%(tcp_csv)s</code> and <code>.json</code>. A weekly workflow now runs every Monday at 03:00 UTC (11:00 Beijing); the manual workflow is still available for an ad-hoc run. Each run writes files named for its own date, labels its egress separately and leaves older batches untouched — the next scheduled collection is %(next_wd_en)s %(next_monday)s. Pages are republished only when a batch really exists, never to refresh a lastmod.'
+
+VERSION_ZH = '已发布的批次是 %(date)s（<code>%(csv)s</code> 与 <code>.json</code>），%(tcp_date)s 的传输对照在 <code>%(tcp_csv)s</code> 与 <code>.json</code>。现在每周一 03:00 UTC（北京 11:00）自动采集一次，手动 workflow 仍可随时触发。每次按当天日期生成新文件、单独标注出口、旧批次原样保留；下一次自动采集是 %(next_monday)s %(next_wd_zh)s。只有真产出新批次才重发页面，不会为了刷新 lastmod 改页面。'
+
+
 def build_pages(F):
     """Return list of page dicts; each has its own section list and prose."""
     m, lat, cov, spread = F['meta'], F['lat'], F['coverage'], F['spread']
@@ -159,8 +234,8 @@ def build_pages(F):
     hub_rows = [
         ['560 queries', '%d returned a response, %d timed out' % (len(ok), len(to))],
         ['8 resolvers', 'median A-probe latency %s–%s ms from one egress' % (fastest['median'], slowest['median'])],
-        ['7 record types', 'A answered every time; CNAME answered none of the apex names'],
-        ['%d of %d groups' % (len(spread), F['groups']), 'the same record carried a different remaining TTL across resolvers'],
+        ['7 record types', 'A answered every time; CNAME returned an A record %d times, never a true CNAME record' % F['cname_a']],
+        ['%d of %d groups that reported a TTL' % (len(spread), F['groups']), 'the same record carried a different remaining TTL across resolvers'],
         ['%d anomalies' % len(mism), 'responses whose answer section did not contain the requested type'],
     ]
     pages.append(dict(slug='', ld='CollectionPage', data_note=True,
@@ -182,14 +257,15 @@ def build_pages(F):
             ]),
         zh=dict(title='网络实测实验室 — Doviren',
             desc='对八个公共 DNS 解析器、十个域名、七种记录类型做的可复现实测，逐条原始数据与每个结论一起公开。',
+            ld_desc=LD_DESC[('', 'zh')],
             answer='%s 我们从单一出口发出 %d 次明文 UDP/53 查询，%d 次收到应答，%d 次超时，另有 %d 次应答段里没有所查的记录类型。每次查询的 CSV 与完整 JSON 都放在这里，下面每个数字都能自己核。' % (day, q, len(ok), len(to), len(mism)),
             sections=[
                 ('这次测了什么', p('向 %d 个解析器分别查询 %d 个域名的 %s 共七种记录：%s 等。每个组合只发一次，不重试、不带 EDNS0、不做 DNSSEC 校验。时延另用每个解析器对 <code>example.com</code> 的三次 A 查询取中位数。' % (len(m['resolvers']), len(m['domains']), '、'.join(m['types']), '、'.join(m['domains'][:4])))
                     + table(['观测项', '实测结果'], [[esc(a), esc(b)] for a, b in [
                         ['%d 次查询' % q, '%d 次有应答，%d 次超时' % (len(ok), len(to))],
                         ['%d 个解析器' % len(m['resolvers']), 'A 探测时延中位数 %s–%s 毫秒（同一出口）' % (fastest['median'], slowest['median'])],
-                        ['7 种记录类型', 'A 每次都应答；对裸域查 CNAME 一次都没命中'],
-                        ['%d / %d 组' % (len(spread), F['groups']), '同一条记录在不同解析器上剩余 TTL 不同'],
+                        ['7 种记录类型', 'A 每次都应答；CNAME 查了 %d 次都返回 A 记录，没有一次返回真正的 CNAME 记录' % F['cname_a']],
+                        ['%d / %d 个上报了 TTL 的组' % (len(spread), F['groups']), '同一条记录在不同解析器上剩余 TTL 不同'],
                         ['%d 次异常' % len(mism), '应答段里不含所查类型'],
                     ]])),
                 ('七篇报告', '<ul class="lablist">'
@@ -208,7 +284,8 @@ def build_pages(F):
     to_rows = [[esc(x['name']), esc(x['ip']), '%d' % x['timeout']] for x in sorted(lat, key=lambda y: -y['timeout']) if x['timeout']]
     pages.append(dict(slug='public-resolvers/', ld='Dataset', data_note=True,
         en=dict(title='Eight public DNS resolvers, measured — Doviren',
-            desc='Real UDP/53 latency and success rates for eight public resolvers from one egress, with per-query raw data.',
+            desc='Real UDP/53 latency and success rates for eight public resolvers from one egress, with per-query raw data. A timeout is a measurement, not a missing row.',
+            ld_desc=LD_DESC[('public-resolvers/', 'en')],
             answer='From the egress that ran this measurement, the fastest resolver answered an A probe in %s ms and the slowest in %s ms — a %s× spread. %d of %d queries returned a response; %d timed out, and those timeouts were not evenly distributed.' % (fastest['median'], slowest['median'], ratio, len(ok), q, len(to)),
             sections=[
                 ('Median A-probe latency and completion', p('Three A queries for <code>example.com</code> per resolver; the median of the three is shown. The completion column counts all %d queries per resolver across seven record types.' % (len(m['domains']) * len(m['types'])))
@@ -223,7 +300,7 @@ def build_pages(F):
             ]),
         zh=dict(title='八个公共 DNS 解析器实测 — Doviren',
             desc='同一出口下八个公共解析器的真实 UDP/53 时延与成功率，附逐次查询原始数据。',
-            answer='在发起探测的这个出口上，最快的解析器 A 探测中位数 %s 毫秒，最慢的 %s 毫秒，相差 %s 倍；%d 次查询里有 %d 次收到应答、%d 次超时，而且超时并不是平均分布的。' % (fastest['median'], slowest['median'], ratio, len(ok), q, len(to)),
+            answer='在发起探测的这个出口上，最快的解析器 A 探测中位数 %s 毫秒，最慢的 %s 毫秒，相差 %s 倍；%d 次查询里 %d 次收到应答、%d 次超时，而且超时并不是平均分布的。' % (fastest['median'], slowest['median'], ratio, q, len(ok), len(to)),
             sections=[
                 ('A 探测时延中位数与完成情况', p('每个解析器对 <code>example.com</code> 发三次 A 查询，取中位数；完成列统计的是该解析器在七种记录类型上的全部 %d 次查询。' % (len(m['domains']) * len(m['types'])))
                     + table(['解析器', 'IP', '中位数 ms', '收到应答', '超时'], lat_rows)),
@@ -257,6 +334,7 @@ def build_pages(F):
             ]),
         zh=dict(title='同一条记录，不同的剩余 TTL — Doviren',
             desc='实测同一条 DNS 记录在八个公共解析器上剩余 TTL 的差异，附逐次查询原始数据。',
+            ld_desc=LD_DESC[('ttl-cache/', 'zh')],
             answer='DNS 应答里的 TTL 是倒计时的剩余值，不是区域文件里写死的那个数。至少有四个解析器应答的 %d 组「域名＋类型」里，%d 组对同一条记录给出了不同的剩余 TTL，本轮最大差距 %d 秒。' % (F['groups'], len(spread), top['diff']),
             sections=[
                 ('本轮差距最大的几组', p('每组都在同一时段向所有解析器问了同一个问题。最低、最高两列是实际收到的剩余 TTL 端点。')
@@ -358,7 +436,7 @@ def build_pages(F):
                     ('MX is a separate question', p('Asking for MX and asking for A are different queries against the same zone. The measurement kept them as separate rows, which is why the coverage table can show A at 100%% while MX sits at %.1f%%.' % next(c['rate'] for c in cov if c['type'] == 'MX'))),
                 ('Why the hostname is not an IP', p('MX data is a hostname plus a preference number. A mail transfer agent resolves that hostname separately, then connects to port 25. None of that touches the address your browser uses on port 443. If you are checking whether a site is reachable, an MX lookup will not answer that; use an A or AAAA lookup instead.')
                     + p('Preferences only order multiple MX hosts for the same domain; a lower number is tried first. They are not priorities across different domains and they say nothing about speed.')),
-                ('Run the same query', p('The lookup tool on this site accepts MX as a record type and shows the raw answer, including TTL. <a href="/dns/">Open DNS lookup →</a> · <a href="%s">CSV</a> · related: %s, %s.' % (CSV, link('record-coverage/', 'en'), link('txt-records/', 'en')))),
+                ('Run the same query', p('The lookup tool on this site accepts MX as a record type and shows the raw answer, including TTL. <a href="/dns/">Open DNS lookup →</a> · <a href="%s">CSV</a> · <a href="%s">JSON</a> · related: %s, %s.' % (CSV, JS, link('record-coverage/', 'en'), link('txt-records/', 'en')))),
             ]),
         zh=dict(title='MX 记录不是网站地址 — Doviren',
             desc='十个域名实测拿到的真实 MX 应答、null MX 的含义，以及为什么 MX 主机名和浏览器连的 IP 无关。',
@@ -370,7 +448,7 @@ def build_pages(F):
                     ('MX 是另一个问题', p('查 MX 和查 A 是对同一区域的两个不同查询。实测把它们分开记行，所以覆盖表里 A 是 100%%，MX 却只有 %.1f%%。' % next(c['rate'] for c in cov if c['type'] == 'MX'))),
                 ('为什么这里写的是主机名不是 IP', p('MX 的内容是「优先级数字 ＋ 主机名」。邮件传输代理要再解析一次这个主机名，然后连 25 端口；这跟浏览器在 443 端口上用的地址完全没有关系。想确认网站能不能访问，查 MX 得不到答案，要查 A 或 AAAA。')
                     + p('优先级只给同一域名的多个 MX 排序，数字小的先试；它不是跨域名的权重，也不代表快慢。')),
-                ('发一次同样的查询', p('本站查询工具支持 MX 类型，会显示包含 TTL 的原始应答。<a href="/zh/dns/">打开域名解析查询 →</a> · <a href="%s">CSV</a> · 相关：%s、%s。' % (CSV, link('record-coverage/', 'zh'), link('txt-records/', 'zh')))),
+                ('发一次同样的查询', p('本站查询工具支持 MX 类型，会显示包含 TTL 的原始应答。<a href="/zh/dns/">打开 域名解析查询 →</a> · <a href="%s">CSV</a> · <a href="%s">JSON</a> · 相关：%s、%s。' % (CSV, JS, link('record-coverage/', 'zh'), link('txt-records/', 'zh')))),
             ])))
 
     # ---------- txt ----------
@@ -385,7 +463,7 @@ def build_pages(F):
                 ('One string, several unrelated jobs', p('SPF uses TXT to list which hosts may send mail for a domain. Domain ownership checks put a token there so a provider can confirm control. DKIM public keys and DMARC policies use the same mechanism under their own prefixes. The record type does not distinguish them; the string inside does.')
                     + p('<code>v=spf1 -all</code> is a complete, valid policy meaning "no host is authorised to send mail for this domain" — short does not mean unfinished.')),
                 ('Why a TXT lookup can come back empty', p('%.1f%% of successful TXT queries in this run contained a matching TXT answer. A domain with no SPF, no verification token and no DMARC simply has nothing to publish, and a NOERROR response with no TXT is the correct result. An empty answer is data, not an error.' % next(c['rate'] for c in cov if c['type'] == 'TXT'))),
-                ('Inspecting your own domain', p('Use the lookup tool with type TXT and read every string separately: a zone commonly publishes several TXT records at once. <a href="/dns/">Open DNS lookup →</a> · <a href="%s">CSV</a> · related: %s, %s.' % (CSV, link('mx-lookup/', 'en'), link('record-coverage/', 'en')))),
+                ('Inspecting your own domain', p('Use the lookup tool with type TXT and read every string separately: a zone commonly publishes several TXT records at once. <a href="/dns/">Open DNS lookup →</a> · <a href="%s">CSV</a> · <a href="%s">JSON</a> · related: %s, %s.' % (CSV, JS, link('mx-lookup/', 'en'), link('record-coverage/', 'en')))),
             ]),
         zh=dict(title='DNS TXT 记录里到底装了什么 — Doviren',
             desc='十个域名实测拿到的真实 TXT 应答：SPF 策略、站点验证令牌与机器可读字符串。',
@@ -396,7 +474,7 @@ def build_pages(F):
                 ('同一种字符串，好几件不相干的事', p('SPF 用 TXT 列出哪些主机可以代这个域名发信；域名归属验证把令牌放进去，让服务方确认控制权；DKIM 公钥、DMARC 策略也各自带前缀塞在同一个类型里。记录类型本身不区分它们，靠的是串里的前缀。')
                     + p('<code>v=spf1 -all</code> 是一条完整且有效的策略，意思是「不允许任何主机代本域名发信」——短不等于没写完。')),
                 ('TXT 查出来是空的也很正常', p('本轮成功的 TXT 查询里，含匹配 TXT 应答的占 %.1f%%。一个域名如果没配 SPF、没做验证、也没上 DMARC，就确实没有可发布的 TXT；回 NOERROR 而没有 TXT 是正确结果。空应答是数据，不是报错。' % next(c['rate'] for c in cov if c['type'] == 'TXT'))),
-                ('查自己的域名', p('用查询工具选 TXT 类型，逐条读每个字符串：一个区域常常同时发布好几条 TXT。<a href="/zh/dns/">打开域名解析查询 →</a> · <a href="%s">CSV</a> · 相关：%s、%s。' % (CSV, link('mx-lookup/', 'zh'), link('record-coverage/', 'zh')))),
+                ('查自己的域名', p('用查询工具选 TXT 类型，逐条读每个字符串：一个区域常常同时发布好几条 TXT。<a href="/zh/dns/">打开 域名解析查询 →</a> · <a href="%s">CSV</a> · <a href="%s">JSON</a> · 相关：%s、%s。' % (CSV, JS, link('mx-lookup/', 'zh'), link('record-coverage/', 'zh')))),
             ])))
 
     # ---------- aaaa ----------
@@ -415,9 +493,12 @@ def build_pages(F):
                     + p('%.1f%% of successful AAAA queries in this run contained a matching AAAA answer. That number describes this ten-domain sample, not IPv6 adoption on the internet.' % aaaa_rate)),
                 ('What "the IP of a domain" actually means', p('The table above is the practical answer: a name maps to a set of addresses that changes with geography, cache state, provider and time. If you are comparing what you see with what a colleague sees, compare the resolver and the timestamp too, not just the hostname.')
                     + p('This is also why an IP lookup and a DNS lookup answer different questions. The first describes an address you already have; the second asks which addresses a name currently points to.')),
-                ('Try both', p('Run A and AAAA for the same name in the lookup tool and compare. <a href="/dns/">Open DNS lookup →</a> · <a href="/network/">IP lookup →</a> · <a href="%s">CSV</a> · related: %s, %s.' % (CSV, link('public-resolvers/', 'en'), link('record-coverage/', 'en')))),
+                ('Try both', p('Run A and AAAA for the same name in the lookup tool and compare. <a href="/dns/">Open DNS lookup →</a> · <a href="/network/">IP lookup →</a> · <a href="%s">CSV</a> · <a href="%s">JSON</a> · related: %s, %s.' % (CSV, JS, link('public-resolvers/', 'en'), link('record-coverage/', 'en')))),
             ]),
-        zh=dict(title='A、AAAA，以及一个域名为什么有很多地址 — Doviren',
+        zh=dict(title='A、AAAA 以及一个域名为什么有很多地址 — Doviren',
+            # D3/P1 as committed: title family uses the 以及 wording while
+            # the H1 keeps the ， wording; shell() takes h1 from here.
+            h1='A、AAAA，以及一个域名为什么有很多地址',
             desc='十个域名、八个解析器上实测的 A / AAAA 覆盖情况，以及同一个名字返回了多少个不同地址。',
             answer='A 在成功查询里应答 %.1f%%，AAAA 是 %.1f%%。而且一个名字很少只对应一个地址：本轮 <code>%s</code> 在不同解析器上共出现 %d 个不同的 A 值——负载均衡与基于 DNS 的调度本来就会给不同调用方不同地址。' % (
                 a_rate, aaaa_rate, esc(F['a_div'][0]['domain']), F['a_div'][0]['n']),
@@ -427,22 +508,14 @@ def build_pages(F):
                 ('两种记录，两个地址族', p('A 放 32 位 IPv4 地址，AAAA 放 128 位 IPv6 地址；双栈区域会同时发布。解析器按客户端所问的类型返回，客户端再决定先试哪一族——有可用 IPv6 路径时通常优先 IPv6。')
                     + p('本轮成功的 AAAA 查询里，含匹配 AAAA 应答的占 %.1f%%。这个数字描述的是这十个域名，不是全网 IPv6 普及率。' % aaaa_rate)),
                 ('「一个域名的 IP」到底指什么', p('上面那张表就是实际答案：一个名字对应一组地址，会随地理位置、缓存状态、服务商和时间变化。拿自己看到的和别人看到的比对时，要把解析器和时间戳也一起比，光比主机名不够。')
-                    + p('这也是 IP 查询与域名解析查询回答不同问题的原因：前者描述你已经拿到的那个地址，后者问的是这个名字此刻指向哪些地址。')),
-                ('两种都查一次', p('在查询工具里对同一个名字分别查 A 和 AAAA 再比。<a href="/zh/dns/">打开域名解析查询 →</a> · <a href="/zh/network/">IP 查询 →</a> · <a href="%s">CSV</a> · 相关：%s、%s。' % (CSV, link('public-resolvers/', 'zh'), link('record-coverage/', 'zh')))),
+                    + p('这也是 IP 查询与 域名解析查询回答不同问题的原因：前者描述你已经拿到的那个地址，后者问的是这个名字此刻指向哪些地址。')),
+                ('两种都查一次', p('在查询工具里对同一个名字分别查 A 和 AAAA 再比。<a href="/zh/dns/">打开 域名解析查询 →</a> · <a href="/zh/network/">IP 查询 →</a> · <a href="%s">CSV</a> · <a href="%s">JSON</a> · 相关：%s、%s。' % (CSV, JS, link('public-resolvers/', 'zh'), link('record-coverage/', 'zh')))),
             ])))
 
     # ---------------- v1.25：上线审核整改（保守版，不批量铺矩阵） ----------------
     # 中文 8 页 meta description 逐页手写 75–85 字，贴各自数据，不共用句式。
-    ZH_DESC = {
-        '': '向 8 个公共解析器发出 560 次明文 UDP/53 查询，逐行 CSV 与完整 JSON 可下载：应答率、时延、TTL 分歧和反常行都能复核，附采集脚本与单一出口、单一时点的边界。',
-        'public-resolvers/': '同一出口下实测 8 个公共解析器对 example.com 的 A 查询时延中位数，以及 560 次查询各自成功还是超时；逐次原始行公开。时延是这条路径的性质，不是服务商速度榜。',
-        'ttl-cache/': '同一条 qq.com 的 NS 记录在 8 个解析器上剩余 TTL 差多少？53 组里有 45 组分歧，最大差距逐组列清；并说明公共解析器为什么给不了权威 TTL，改动生效该问谁。',
-        'record-coverage/': 'A、AAAA、MX、TXT、NS、SOA、CNAME 在 10 域名 × 8 解析器上的真实应答率，按类型和按域名两张表展开；裸域查 CNAME 得空应答是预期结果，不是解析器坏了。',
-        'type-mismatch/': '实测中 24 次应答段里没有所查类型的记录，全部集中在同一个域名，逐行公开，不推断劫持或污染。附复跑命令与换出口、改用 TCP/53 的对照方法：单一出口下成因无法区分。',
-        'mx-lookup/': '10 个域名实测拿到的真实 MX 应答、null MX 的含义，以及为什么 MX 主机名和浏览器连接的 IP 无关；每条带剩余 TTL 与提供它的解析器，配邮件时可直接核对。',
-        'txt-records/': '10 个域名实测返回的真实 TXT 应答：SPF 策略、站点验证令牌与机器可读字符串。短字符串也可以是完整策略，长字符串不是说明文；表里做了显示截断，完整值在 CSV。',
-        'aaaa-vs-a/': '实测 A 与 AAAA 在 10 个域名、8 个解析器上的覆盖情况，以及同一个名字返回了多少个不同地址；并说明 IP 归属查询与域名解析查询回答的是两个不同问题。',
-    }
+    # 中文 8 页 meta description：以已提交页为准（D2），见文末 ZH_DESC_NEW。
+    # 旧版 ZH_DESC 已删除；ld+json 描述覆盖见 LD_DESC。
     # 每页一段「怎么用」，章节名 / 内容 / 插入位置都不同，不套统一 FAQ。
     ZH_USAGE = {
         '': (1, '从哪一页开始看',
@@ -466,11 +539,15 @@ def build_pages(F):
         'en': 'This batch was run from a %s network egress. Plain UDP/53 on that egress may be subject to local network intervention, so a different egress or a different transport can return different rows. We state the vantage point instead of folding that uncertainty into a ranking.' % F['egress'],
         'zh': '这一批探测发自 %s 出口；该出口上的明文 UDP/53 可能受本地网络干预影响，换一个出口或换一种传输方式，拿到的行可能不同。我们把出口条件写明，而不是把这份不确定性塞进一个排名里。' % ('中国大陆网络' if F['egress'] == 'mainland-China' else F['egress']),
     }
+    # D11d：按真实计划写——每周一 03:00 UTC 自动采集，下一次是批次日期之后
+    # 的下一个周一（_next_monday 算出，非 date+14 天）。文案模板见 VERSION_EN/ZH。
+    _ver_vals = dict(date=F['date'], csv=F['csv'], js=F['js'],
+                     tcp_date=F['tcp']['date'], tcp_csv=F['tcp']['csv'],
+                     tcp_js=F['tcp']['js'], next_monday=F['next_monday']['date'],
+                     next_wd_en=F['next_monday']['en'], next_wd_zh=F['next_monday']['zh'])
     VERSION = {
-        'en': ('Data version and the next run',
-               p('This is the %s batch: <code>%s</code> and <code>%s</code>. A later run writes files named for its own date and leaves this batch in place, so a link to a number never silently changes meaning. The next collection is planned for around %s; pages are republished only when a new batch actually exists, not to refresh a timestamp.' % (F['date'], F['csv'], F['js'], F['next_date']))),
-        'zh': ('数据版本与下一次采集',
-               p('当前是 %s 这一批：<code>%s</code> 与 <code>%s</code>。以后每次采集都按当天日期生成新文件，旧批次原样留着，指向某个数字的链接不会悄悄换含义。下一次采集计划在 %s 前后；只有真的产出新一批数据时才重发页面，不会为了刷新时间戳而改页面。' % (F['date'], F['csv'], F['js'], F['next_date']))),
+        'en': ('Data version and the next run', p(VERSION_EN % _ver_vals)),
+        'zh': ('数据版本与下一次采集', p(VERSION_ZH % _ver_vals)),
     }
     RERUN = {
         'en': ('Re-run from another egress',
@@ -480,7 +557,7 @@ def build_pages(F):
     }
     for pg in pages:
         slug = pg['slug']
-        pg['zh']['desc'] = ZH_DESC[slug]
+        pg['zh']['desc'] = ZH_DESC_NEW[slug]
         pos, head, text = ZH_USAGE[slug]
         secs = list(pg['zh']['sections']); secs.insert(pos, (head, p(text))); pg['zh']['sections'] = secs
         # hub：补出口说明到「不适用」段，并新增数据版本段
@@ -494,6 +571,53 @@ def build_pages(F):
         if slug == 'type-mismatch/':
             for lang in ('en', 'zh'):
                 ss = list(pg[lang]['sections']); ss.append(RERUN[lang]); pg[lang]['sections'] = ss
+            # D11c：v126-tcp 传输对照段（数字由 _tcp_stats() 派生，见 TCP_EN/ZH）。
+            # 英文挂在「Shape of the anomaly」段后，中文挂在「复跑时该盯哪一行」段后。
+            _tcp_target = {'en': 'Shape of the anomaly', 'zh': '复跑时该盯哪一行'}
+            _tcp_tpl = {'en': TCP_EN, 'zh': TCP_ZH}
+            _t = F['tcp']
+            _tcp_vals = dict(udp_n=_t['udp_n'], udp_ok=_t['udp_ok'],
+                             udp_a_only=_t['udp_a_only'], udp_empty=_t['udp_empty'],
+                             udp_timeouts=_t['udp_timeouts'], udp_req=_t['udp_req'],
+                             tcp_n=_t['tcp_n'], tcp_ok=_t['tcp_ok'],
+                             tcp_resets=_t['tcp_resets'], tcp_other=_t['tcp_other'],
+                             n_resolvers=_t['n_resolvers'], n_qtypes=_t['n_qtypes'],
+                             tcp_domain=_t['domain'], tcp_date=_t['date'],
+                             tcp_csv=_t['csv'], tcp_js=_t['js'])
+            for lang in ('en', 'zh'):
+                ss = list(pg[lang]['sections'])
+                for i, (h, html) in enumerate(ss):
+                    if h == _tcp_target[lang]:
+                        ss[i] = (h, html + '\n\n' + (_tcp_tpl[lang] % _tcp_vals))
+                pg[lang]['sections'] = ss
+        # D7/D8/D11f：CTA 之后、</main> 之前的尾部（labtool + sources + hub slices），
+        # 已提交页现状原样，见 TAIL。
+        pg['tail'] = {'en': TAIL[(slug, 'en')], 'zh': TAIL[(slug, 'zh')]}
+        # D11a：h3 只给有 h3 的 3 个英文页逐节加（其余 13 页不补）；D6：每页第一
+        # 章节段首之后插 figure。
+        for lang in ('en', 'zh'):
+            ss = []
+            for h, html in pg[lang]['sections']:
+                if (slug, lang, h) in H3:
+                    html = '<h3>%s</h3>\n' % esc(H3[(slug, lang, h)]) + html
+                ss.append((h, html))
+            h0, html0 = ss[0]
+            ss[0] = (h0, html0.replace('</p>', '</p>\n' + _figure_html(slug, lang, F) + '\n', 1))
+            pg[lang]['sections'] = ss
     # -------------------------------------------------------------------------
 
     return pages
+
+
+def _figure_html(slug, lang, F):
+    """First-section figure (D6): alt/caption come from the FIGURE table
+    (extracted from committed pages); the batch-derived tokens inside them
+    (query count, batch date, CSV path) are swapped for the current batch.
+    """
+    alt, cap = FIGURE[(slug, lang)]
+    alt = alt.replace('560-row', '%d-row' % F['q']).replace('560 条', '%d 条' % F['q'])
+    cap = cap.replace('/lab/data/measurement-2026-12-02.csv', F['csv']).replace('2026-12-02', F['date'])
+    src = '/shots/lab/lab-' + (slug.rstrip('/') or 'overview') + '.png'
+    return ('<figure class="article-figure">\n'
+            '  <img class="article-zoom" src="%s" alt="%s" width="1200" height="675" loading="lazy" decoding="async">\n'
+            '  <figcaption>%s</figcaption>\n</figure>' % (src, esc(alt), esc(cap)))

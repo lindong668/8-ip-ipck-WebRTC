@@ -20,7 +20,13 @@
 
 每次推送都在这里记一条，最新在最上面。数字以推送时的实测为准。
 
-### v1.71 — 2026-12-06（本次推送）— 47 个文件
+### v1.72 — 2026-12-06（本次推送）— 5 个文件
+
+- Lab 生成器对齐（独立大活）：`tools/build_lab.py`、`tools/lab_content.py`、`tools/rebuild_lab_pages.py` 3 个工具文件；`rebuild_lab_pages.py --check` 16/16 逐字节复现已提交页、幂等，`check_release.py` PASS；16 个 Lab 页 0 改动、sitemap 未动。
+- 修：导航旧名（Network/网络自查→IP Lookup/IP 查询）、中文 public-resolvers answer 数字颠倒、answer 里 `<code>` 被转义；补：og 图片宽高/alt、twitter 图片宽高、ld+json 完整 publisher/creator（含邮箱）、每页 figure、v131-labtool 段、lab-sources 段、lightbox.js、mx/txt/aaaa JSON 链接、3 页 h3、type-mismatch TCP 对照段、hub 版本段（每周一 03:00 UTC，下一次 2026-12-07）、hub slices 索引块、中文 CTA 空格。
+- 漂移根因：已提交页与生成器在 v1.39 同批提交里就已分叉（页是生成后手工精修的成品，生成器只留初版骨架），其后 v1.46、v1.61 各加一层手工内容；本轮把生成器补齐到与成品一致（漂移清单见 LAB_DRIFT.md：+102/−428 行，数字零漂移）。页疑似错误 9 项（P1–P9：zh aaaa 标题≠H1、两页描述内外不一、英文 sources 截断、中文 labtool 双标点与半截句、LD 图片用默认图等）另行定夺，本批不动页。
+
+### v1.71 — 2026-12-06 20:56（6a4327c）— 47 个文件
 
 - 第 1 项：`src/seo.js` 头注释修正（仅注释，代码一行不动）：壳只是占位文件，线上由 `src/index.js` 的 `seoOverride` 逐项覆盖（title/描述/og/twitter 用 seo.title、seo.desc，og:image 按 seo.ogImage 换专属图；壳 LD 是壳自有变体，url=页面 canonical 且带邮箱）；v1.70 的 webrtc 中文壳 80→88 字是前车之鉴。
 - 第 2 项：27 页过期 lastmod 补打到真实改动日 2026-12-05（v1.61 的 25 页 + v1.63 的 2 页；方法 B 单提交取法是错的——bca6c94 是 2026-12-06 的提交、只改 10 个非页面文件，已按窗口 diff B′ 修正；命令写 12-06 与期望分布矛盾，已按真实改动日 12-05 执行）。打后分布 0×2026-12-04、132×2026-12-05、116×2026-12-06，总数 248/248。
