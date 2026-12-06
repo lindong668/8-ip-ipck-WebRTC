@@ -82,14 +82,14 @@
 
 <p class="note"><b>编码网址</b>会保留 <code>/</code>、<code>:</code>、<code>&amp;</code>、<code>=</code> 这些结构符号；<b>编码组件</b>会把所有字符转义，适合处理单个查询参数。</p></div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
-<h2 style="font-size:1.3rem;margin:0 0 12px">关于 URL 编码解码工具</h2>
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于 URL 编解码工具</h2>
 <p style="margin:0 0 12px">URL 是结构化字符串，没编码的字符会改动这个结构。空格在某些上下文里会截断路径，&amp; 会另起一个查询参数，字面量 ? 会把你想传的值切断。</p>
 
 
 
 <h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
 <p style="margin:0 0 12px">按 encodeURIComponent 的语义处理你粘贴的值，保留字符按 UTF-8 字节序列做百分号编码。把整条 URL 丢进去连 :// 和 ? 也会转义——当参数值带 URL 时正好，当你要访问这条 URL 时就错了。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">&#x27;a b&amp;c=1&#x27; 变成 &#x27;a%20b%26c%3D1&#x27;；空格是 %20，不是加号。在 URL 编码解码工具上结果是浏览器本地算出来的，URL 编码解码工具每次都按同一套公式重跑，不读取中间缓存值。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">&#x27;a b&amp;c=1&#x27; 变成 &#x27;a%20b%26c%3D1&#x27;；空格是 %20，不是加号。在 URL 编解码工具上结果是浏览器本地算出来的，URL 编解码工具每次都按同一套公式重跑，不读取中间缓存值。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
 <h3 style="font-size:1rem;margin:18px 0 6px">空格为什么不用 +？</h3>
 <p style="margin:0 0 10px">加号属于 application/x-www-form-urlencoded；本页用百分号编码，放进路径同样合法。</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">整条 URL 都要编码吗？</h3>
@@ -98,10 +98,10 @@
 <p style="margin:0 0 10px">会，跑两遍 % 会变 %25。重编之前先解一次。</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">中文安全吗？</h3>
 <p style="margin:0 0 10px">会变成多字节百分号序列，中文路径段看着长，但能正确往返。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 URL 编码解码工具之后：三个相关页面</h2>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 URL 编解码工具之后：三个相关页面</h2>
 <p style="margin:0 0 12px">这一页刚给出百分号编码文本。</p>
 <ul style="margin:0 0 12px;padding-left:22px">
-<li><a href="/zh/tools/base64-tool/">Base64 编码解码工具</a></li>
+<li><a href="/zh/tools/base64-tool/">Base64 编解码工具</a></li>
 <li><a href="/zh/tools/hash-generator/">哈希值生成器</a></li>
 <li><a href="/zh/tools/jwt-decoder/">JWT 解析工具</a></li>
 </ul>
@@ -111,9 +111,9 @@
 <li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
 <li><a href="/zh/guides/text/">text 指南</a></li>
 </ul><div class="v126-extra">
-<h2 style="font-size:1.3rem;margin:24px 0 12px">URL 编码解码工具：输入到输出核对</h2><p style="margin:0 0 12px">`a b&amp;c=d` 编码为 `a%20b%26c%3Dd`；组件模式连 `/` 也编码，整 URL 模式保留路径分隔符。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">URL 编码解码工具：什么时候会不准</h2><p style="margin:0 0 12px">编码不是净化：对已编码字符串再编一次会得到 `%25`，页面也不解码或校验 URL 协议。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">URL 编码解码工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">模式</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">`a b&amp;c=d` 变为</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>组件</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>a%20b%26c%3Dd</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>二次编码</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>a%2520b</td></tr></tbody></table></div>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">URL 编解码工具：输入到输出核对</h2><p style="margin:0 0 12px">`a b&amp;c=d` 编码为 `a%20b%26c%3Dd`；组件模式连 `/` 也编码，整 URL 模式保留路径分隔符。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">URL 编解码工具：什么时候会不准</h2><p style="margin:0 0 12px">编码不是净化：对已编码字符串再编一次会得到 `%25`，页面也不解码或校验 URL 协议。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">URL 编解码工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">模式</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">`a b&amp;c=d` 变为</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>组件</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>a%20b%26c%3Dd</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>二次编码</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>a%2520b</td></tr></tbody></table></div>
 </div>
 </section>
 
@@ -132,7 +132,7 @@
 <p style="margin:0 0 10px">空格编一次是 `%20`，再编一次变 `%2520`，服务端解出来是字面 `%20` 而不是空格。拼接 URL 时先分清哪一段已经编过、哪一段是刚拼进去的原始文本，只对后者编码。另外 `+` 在查询串里代表空格、在路径段里是字面加号，两种模式别混用。</p>
 <p style="margin:0 0 10px">路径段里的空格应编成 `%20`，查询参数值里的空格用 `+` 或 `%20` 都常见，但同一套接口最好只用一种。整条 URL 交给编码器时，连 `?` 和 `=` 一起编掉会把查询结构破坏掉，按段处理才稳。</p>
 <div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">URL 编码解码工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">URL 编码解码工具 · 取值</th></tr></thead><tbody>
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">URL 编解码工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">URL 编解码工具 · 取值</th></tr></thead><tbody>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`/`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">通常保留</td></tr>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">中文 1 字</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 3 个 %XX</td></tr>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">空格</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`%20` 或 `+`</td></tr>

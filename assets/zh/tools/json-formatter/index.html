@@ -82,14 +82,14 @@
 <div class="fld" style="margin-top:12px"><label>输出</label><textarea id="jOut" readonly=""></textarea></div>
 </div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
-<h2 style="font-size:1.3rem;margin:0 0 12px">关于 JSON 格式化与校验工具</h2>
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于 JSON 格式化工具</h2>
 <p style="margin:0 0 12px">接口返回压缩成一行的 JSON 没法读，而读不清的地方最容易藏着多一个逗号或错一层嵌套。格式化其实是校验的第一步：解析器都不收，缩进再漂亮也没用。</p>
 
 
 
 <h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
 <p style="margin:0 0 12px">输入先过 JSON.parse，再按选定缩进重新序列化。这一圈会归一空白，键顺序沿用插入顺序；不排序键、不修尾逗号、不接受注释，因为这些都不属于 JSON。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">{&quot;a&quot;:1,&quot;b&quot;:[2,3]} 用两空格缩进会展开成三行、数组另起；而 {&quot;a&quot;:1,} 会被直接拒绝。在 JSON 格式化与校验工具上这一行是JSON 格式化与校验工具对该输入的完整输出；换一组输入就是另一行，不是把旧结果改写一遍。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">{&quot;a&quot;:1,&quot;b&quot;:[2,3]} 用两空格缩进会展开成三行、数组另起；而 {&quot;a&quot;:1,} 会被直接拒绝。在 JSON 格式化工具上这一行是JSON 格式化工具对该输入的完整输出；换一组输入就是另一行，不是把旧结果改写一遍。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
 <h3 style="font-size:1rem;margin:18px 0 6px">尾逗号为什么不给过？</h3>
 <p style="margin:0 0 10px">JSON 没有尾逗号。能收的工具解析的是 JSON5 之类的超集，不是 JSON。</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">格式化会改我的数据吗？</h3>
@@ -98,12 +98,12 @@
 <p style="margin:0 0 10px">JSON 的键一律是字符串，保留原始写法，不会转成数值下标。</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">能只校验不排版吗？</h3>
 <p style="margin:0 0 10px">解析本身就是校验，能成功格式化就说明输入是合法 JSON。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 JSON 格式化与校验工具之后：三个相关页面</h2>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 JSON 格式化工具之后：三个相关页面</h2>
 <p style="margin:0 0 12px">这一页刚给出缩进后的 JSON。</p>
 <ul style="margin:0 0 12px;padding-left:22px">
 <li><a href="/zh/tools/json-to-typescript/">JSON 转 TypeScript 工具</a></li>
 <li><a href="/zh/tools/xml-formatter/">XML 格式化工具</a></li>
-<li><a href="/zh/tools/yaml-json-converter/">YAML 与 JSON 互转工具</a></li>
+<li><a href="/zh/tools/yaml-json-converter/">YAML JSON 互转</a></li>
 </ul>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
 <ul style="margin:0;padding-left:22px">
@@ -111,9 +111,9 @@
 <li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
 <li><a href="/zh/guides/online-pdf-tools-compared/">online pdf tools compared 指南</a></li>
 </ul><div class="v126-extra">
-<h2 style="font-size:1.3rem;margin:24px 0 12px">JSON 格式化与校验工具：可复算的一组值</h2><p style="margin:0 0 12px">粘贴 `{&quot;a&quot;:1,&quot;b&quot;:[2,3]}` 选 2 空格缩进，会展开成 6 行结构树；末尾多逗号时校验器指出具体位置而不是静默失败。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">JSON 格式化与校验工具：什么时候会不准</h2><p style="margin:0 0 12px">格式化不改数值，但会先完整解析；极深嵌套、重复键以及超出 IEEE-754 精度的数字不会被修复。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">JSON 格式化与校验工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>单行对象</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>缩进结构树 + 有效标记</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>末尾逗号</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>带行列号的错误</td></tr></tbody></table></div>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">JSON 格式化工具：可复算的一组值</h2><p style="margin:0 0 12px">粘贴 `{&quot;a&quot;:1,&quot;b&quot;:[2,3]}` 选 2 空格缩进，会展开成 6 行结构树；末尾多逗号时校验器指出具体位置而不是静默失败。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">JSON 格式化工具：什么时候会不准</h2><p style="margin:0 0 12px">格式化不改数值，但会先完整解析；极深嵌套、重复键以及超出 IEEE-754 精度的数字不会被修复。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">JSON 格式化工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输入</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>单行对象</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>缩进结构树 + 有效标记</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>末尾逗号</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>带行列号的错误</td></tr></tbody></table></div>
 </div>
 </section>
 
@@ -132,7 +132,7 @@
 <p style="margin:0 0 10px">键重复、数字写成字符串、超长浮点精度丢失，这些在缩进后依然存在，只是缩进让层级和断点更明显。把格式化输出提交给下游之前，仍要按业务规则校验字段；别因为「看起来整齐了」就默认数据没问题。</p>
 <p style="margin:0 0 10px">格式化后的缩进空格也算字节，日志或接口对体积敏感时应该存压缩版、只在阅读时展开。页面两种方向都给，别把排好版的多行 JSON 直接当传输载荷发出去，那是拿带宽换 readability。</p>
 <div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">JSON 格式化与校验工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">JSON 格式化与校验工具 · 取值</th></tr></thead><tbody>
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">JSON 格式化工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">JSON 格式化工具 · 取值</th></tr></thead><tbody>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">格式化</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">只增删空白</td></tr>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`1.0`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">保持 1.0</td></tr>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">字符串内空格</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">原样保留</td></tr>

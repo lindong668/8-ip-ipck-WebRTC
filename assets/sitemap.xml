@@ -2,8 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hub.piccalc.com/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/about/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://hub.piccalc.com/contact/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/data-rights/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/contact/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/data-rights/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/disclaimer/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/dns/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/guides/</loc><lastmod>2026-12-05</lastmod></url>
@@ -28,31 +28,31 @@
   <url><loc>https://hub.piccalc.com/lab/txt-records/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/lab/aaaa-vs-a/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/nav/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://hub.piccalc.com/nav/tools/base64-encode/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/nav/tools/base64-encode/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/nav/tools/calchub/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/nav/tools/chatpdf/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://hub.piccalc.com/nav/tools/cloudconvert/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/nav/tools/convert-case/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/nav/tools/convertio/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/nav/tools/epoch-converter/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/nav/tools/favicon-io/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/nav/tools/cloudconvert/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/nav/tools/convert-case/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/nav/tools/convertio/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/nav/tools/epoch-converter/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/nav/tools/favicon-io/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/nav/tools/firefly/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/nav/tools/ilovepdf/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://hub.piccalc.com/nav/tools/jsonlint/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/nav/tools/paraphraser/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/nav/tools/jsonlint/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/nav/tools/paraphraser/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/nav/tools/pdf24/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://hub.piccalc.com/nav/tools/photopea/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/nav/tools/photopea/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/nav/tools/piccalc/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://hub.piccalc.com/nav/tools/regex101/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/nav/tools/remove-bg/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/nav/tools/regex101/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/nav/tools/remove-bg/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/nav/tools/smallpdf/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://hub.piccalc.com/nav/tools/tinypng/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/nav/tools/uuid-generator/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/nav/tools/tinypng/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/nav/tools/uuid-generator/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/network/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://hub.piccalc.com/network/ip/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/network/webrtc/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/network/ip/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/network/webrtc/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/privacy/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://hub.piccalc.com/sources/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/sources/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/terms/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/tools/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/tools/age-calculator/</loc><lastmod>2026-12-05</lastmod></url>
@@ -63,8 +63,8 @@
   <url><loc>https://hub.piccalc.com/tools/category/convert/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/tools/category/finance/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/tools/category/generate/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://hub.piccalc.com/tools/category/health/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/tools/category/text/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/category/health/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/tools/category/text/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/tools/coin-flip/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/tools/color-converter/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/tools/color-picker/</loc><lastmod>2026-12-05</lastmod></url>
@@ -232,13 +232,13 @@
   <url><loc>https://hub.piccalc.com/zh/tools/word-counter/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://hub.piccalc.com/zh/tools/xml-formatter/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://hub.piccalc.com/zh/tools/yaml-json-converter/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://hub.piccalc.com/answers/bmi-value-175cm-72kg-3f1a98/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/answers/discount-value-199-price-25-off-eb05d8/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/answers/loan-value-10000-principal-5-5-apr-36months-e42f74/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/answers/storage-value-1gib-951784/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/answers/temp-value-32-f-862ae9/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/answers/tip-value-86-4-bill-18-3people-50f2fe/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://hub.piccalc.com/answers/unit-km-value-1km-5f34d3/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hub.piccalc.com/answers/bmi-value-175cm-72kg-3f1a98/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/answers/discount-value-199-price-25-off-eb05d8/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/answers/loan-value-10000-principal-5-5-apr-36months-e42f74/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/answers/storage-value-1gib-951784/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/answers/temp-value-32-f-862ae9/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/answers/tip-value-86-4-bill-18-3people-50f2fe/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://hub.piccalc.com/answers/unit-km-value-1km-5f34d3/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/zh/answers/bmi-value-175cm-72kg-3f1a98/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/zh/answers/discount-value-199-price-25-off-eb05d8/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://hub.piccalc.com/zh/answers/loan-value-10000-principal-5-5-apr-36months-e42f74/</loc><lastmod>2026-12-05</lastmod></url>

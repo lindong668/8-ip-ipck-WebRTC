@@ -87,14 +87,14 @@
 </div>
 <div id="icDl" style="margin-top:12px"></div></div>
 <div class="ux-actions ux-row"><button class="btn ux-go" data-h01="3">计算</button><button class="btn ux-copy" data-h01="4" data-target="icMsg">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
-<h2 style="font-size:1.3rem;margin:0 0 12px">关于图片压缩工具</h2>
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于图片压缩</h2>
 <p style="margin:0 0 12px">压缩是三个互相拉扯的旋钮：质量、最大宽度、输出格式。文章头图和带小字的截图要的是两套参数，一个滑块伺候不了两种图。</p>
 
 
 
 <h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
 <p style="margin:0 0 12px">图片先按指定最大宽度画到 canvas，再交给浏览器编码器导出。JPEG 有损且丢透明通道，PNG 无损且保留透明，WebP 通常更省体积但要看目标环境认不认。canvas 重编码会丢掉 EXIF，含方向信息在内。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">3000×2000 的 JPEG 在质量 0.8、宽度压到 1200 像素时，常从约 2.4 MB 落到 180 KB 左右。在图片压缩工具上图片压缩工具的每个字段都只服务于这一个结果；清空或改动后得到的是新答案，而不是改过的旧答案。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">3000×2000 的 JPEG 在质量 0.8、宽度压到 1200 像素时，常从约 2.4 MB 落到 180 KB 左右。在图片压缩上图片压缩的每个字段都只服务于这一个结果；清空或改动后得到的是新答案，而不是改过的旧答案。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
 <h3 style="font-size:1rem;margin:18px 0 6px">透明 logo 怎么变白底了？</h3>
 <p style="margin:0 0 10px">JPEG 没有 alpha 通道，背景要透明就选 PNG 或 WebP。</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">先缩尺寸还是先压质量？</h3>
@@ -103,7 +103,7 @@
 <p style="margin:0 0 10px">有损压缩针对平滑的照片渐变，锐利边缘最吃亏；截图和图表用 PNG。</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">照片会上传吗？</h3>
 <p style="margin:0 0 10px">不会，文件留在当前页，canvas 运算在你浏览器里跑，没有发到服务器。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">算完图片压缩工具之后：三个相关页面</h2>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完图片压缩之后：三个相关页面</h2>
 <p style="margin:0 0 12px">这一页刚给出更小的 JPEG。</p>
 <ul style="margin:0 0 12px;padding-left:22px">
 <li><a href="/zh/tools/favicon-generator/">网站图标生成器</a></li>
@@ -116,9 +116,9 @@
 <li><a href="/zh/guides/compress-images-without-losing-quality/">图片压缩不失真</a></li>
 <li><a href="/zh/guides/free-photoshop-alternatives/">free photoshop alternatives 指南</a></li>
 </ul><div class="v126-extra">
-<h2 style="font-size:1.3rem;margin:24px 0 12px">图片压缩工具：一次实际运行</h2><p style="margin:0 0 12px">1.8 MB 的 JPEG 在质量 0.7 下重新编码约 420 KB，页面并排显示压缩前后大小与节省比例。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">图片压缩工具：什么时候会不准</h2><p style="margin:0 0 12px">重编码有损且不可逆，二次保存会再次劣化；PNG 透明通道保留，但 EXIF 方向与元数据会丢弃。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">图片压缩工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">质量</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">典型输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0.9</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 900 KB</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0.7</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 420 KB</td></tr></tbody></table></div>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">图片压缩：一次实际运行</h2><p style="margin:0 0 12px">1.8 MB 的 JPEG 在质量 0.7 下重新编码约 420 KB，页面并排显示压缩前后大小与节省比例。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">图片压缩：什么时候会不准</h2><p style="margin:0 0 12px">重编码有损且不可逆，二次保存会再次劣化；PNG 透明通道保留，但 EXIF 方向与元数据会丢弃。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">图片压缩：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">质量</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">典型输出</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0.9</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 900 KB</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>0.7</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>约 420 KB</td></tr></tbody></table></div>
 </div>
 </section>
 
@@ -137,7 +137,7 @@
 <p style="margin:0 0 10px">文字截图在 JPEG 质量 70 时体积可能很漂亮，但笔画周围会出现色块和振铃。把结果放到 200% 看边缘、再看纯色区域有没有带状条纹，比盯着文件大小判断更靠谱。页面在浏览器内处理且不上传原图，压缩前后可以并排开两个窗口直接对比。</p>
 <p style="margin:0 0 10px">压完发现文字边缘发糊，先别把质量调回去——换成 PNG 或 WebP 无损往往体积更小且笔画更干净。格式选错时，把质量滑条从 70 拉到 95 只是在用更大的文件换一点改善，方向不对。</p>
 <div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">图片压缩工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">图片压缩工具 · 取值</th></tr></thead><tbody>
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">图片压缩 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">图片压缩 · 取值</th></tr></thead><tbody>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">JPEG</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">有损，质量敏感</td></tr>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">PNG</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">无损</td></tr>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">文字截图</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">优先 PNG</td></tr>

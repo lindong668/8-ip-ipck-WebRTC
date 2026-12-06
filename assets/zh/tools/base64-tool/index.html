@@ -81,14 +81,14 @@
 <div class="fld" style="margin-top:12px"><label>结果</label><textarea id="bOut" readonly=""></textarea></div>
 </div>
 <section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
-<h2 style="font-size:1.3rem;margin:0 0 12px">关于 Base64 编码解码工具</h2>
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于 Base64 编解码工具</h2>
 <p style="margin:0 0 12px">Base64 是传输编码，不是锁。常见场景是接口要把二进制塞进 JSON 字符串，或把小图标内联成 data URI。大多数人找到这一页，是因为转了一圈回来 emoji、带声调的字母全花了。</p>
 
 
 
 <h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
 <p style="margin:0 0 12px">编码作用在 UTF-8 字节上，非 ASCII 字符会先变成 2～4 个字节，再按 6 位一组切分；解码把字节流经 UTF-8 还原回去。体积大约涨三分之一，没有密钥、没有盐，也不提供任何保密性。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">把「café ☕」编码得到 Y2Fmw6kg4piV，é 和咖啡 emoji 在「解码再编码」一圈后仍原样回来。在 Base64 编码解码工具上结果是浏览器本地算出来的，Base64 编码解码工具每次都按同一套公式重跑，不读取中间缓存值。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">把「café ☕」编码得到 Y2Fmw6kg4piV，é 和咖啡 emoji 在「解码再编码」一圈后仍原样回来。在 Base64 编解码工具上结果是浏览器本地算出来的，Base64 编解码工具每次都按同一套公式重跑，不读取中间缓存值。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
 <h3 style="font-size:1rem;margin:18px 0 6px">能用 Base64 存密码吗？</h3>
 <p style="margin:0 0 10px">不能，任何人都能瞬间解回来。它只是把字节写成文本，不是保护手段。</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">为什么结果里有 + 和 /？</h3>
@@ -97,10 +97,10 @@
 <p style="margin:0 0 10px">多半是对方用了 Latin-1 之类的字节编码。本页一律按 UTF-8 处理。</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">结尾的 = 能去掉吗？</h3>
 <p style="margin:0 0 10px">那是把最后一组补齐到 4 的倍数用的填充符，有些解析器能容忍缺失，有些不行。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 Base64 编码解码工具之后：三个相关页面</h2>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 Base64 编解码工具之后：三个相关页面</h2>
 <p style="margin:0 0 12px">这一页刚给出 Base64 文本。</p>
 <ul style="margin:0 0 12px;padding-left:22px">
-<li><a href="/zh/tools/url-encoder/">URL 编码解码工具</a></li>
+<li><a href="/zh/tools/url-encoder/">URL 编解码工具</a></li>
 <li><a href="/zh/tools/hash-generator/">哈希值生成器</a></li>
 <li><a href="/zh/tools/jwt-decoder/">JWT 解析工具</a></li>
 </ul>
@@ -110,9 +110,9 @@
 <li><a href="/zh/guides/compress-images-without-losing-quality/">图片压缩不失真</a></li>
 <li><a href="/zh/guides/compress-images-without-losing-quality/">compress images without losing quality 指南</a></li>
 </ul><div class="v126-extra">
-<h2 style="font-size:1.3rem;margin:24px 0 12px">Base64 编码解码工具：可复算的一组值</h2><p style="margin:0 0 12px">在编码框输入 Hello, world 得到 SGVsbG8sIHdvcmxk；把这段粘回解码框，连逗号和空格一起还原。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">Base64 编码解码工具：什么时候会不准</h2><p style="margin:0 0 12px">Base64 只是编码不是加密。非 UTF-8 的二进制字节在这里会解成乱码，因为页面把结果当字符串处理。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">Base64 编码解码工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">操作</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>编码 `Hello, world`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>SGVsbG8sIHdvcmxk</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>解码 `SGVsbG8=`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Hello</td></tr></tbody></table></div>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Base64 编解码工具：可复算的一组值</h2><p style="margin:0 0 12px">在编码框输入 Hello, world 得到 SGVsbG8sIHdvcmxk；把这段粘回解码框，连逗号和空格一起还原。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Base64 编解码工具：什么时候会不准</h2><p style="margin:0 0 12px">Base64 只是编码不是加密。非 UTF-8 的二进制字节在这里会解成乱码，因为页面把结果当字符串处理。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Base64 编解码工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">操作</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>编码 `Hello, world`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>SGVsbG8sIHdvcmxk</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>解码 `SGVsbG8=`</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Hello</td></tr></tbody></table></div>
 </div>
 </section>
 
@@ -132,7 +132,7 @@
 <p style="margin:0 0 10px">Data URL 场景要在编码串前加 `data:;base64,`，而纯 Base64 字段不该带这个前缀；有些网关会把长串按 76 字符折行，标准解码器通常能忽略 CRLF，但严格实现会直接报错。末尾 `=` 被 URL 编码器再处理成 `%3D` 时，取用前要先做一次 URL 解码再交给 Base64 解码，顺序反了会解出空值。</p>
 <p style="margin:0 0 10px">同一段文本用 UTF-8 与 GBK 编码再转 Base64，得到的串完全不同，但解码回文本时若没按原编码还原就会乱码。页面按 UTF-8 处理；拿到别人给的编码串时，先问清原文的字符集，别只盯着那串字母数字猜内容。</p>
 <div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Base64 编码解码工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Base64 编码解码工具 · 取值</th></tr></thead><tbody>
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Base64 编解码工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Base64 编解码工具 · 取值</th></tr></thead><tbody>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`Hello, world`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">SGVsbG8sIHdvcmxk</td></tr>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">`SGVsbG8=`</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">Hello</td></tr>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">每 3 字节</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">变成 4 个字符</td></tr>

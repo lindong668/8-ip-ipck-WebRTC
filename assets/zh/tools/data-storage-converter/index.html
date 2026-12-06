@@ -81,14 +81,14 @@
 <div class="panel" style="margin-top:12px"><div class="panel-t">全部单位</div><div id="dsAll"></div></div>
 <p class="note">硬盘按十进制 GB 销售，Windows 按二进制 GiB 显示，所以标称 1 TB 的硬盘实际只显示约 931 GB。</p></div>
 <div class="ux-actions ux-row"><button class="btn ux-go" data-h01="2">转换</button><button class="btn ux-copy" data-h01="3" data-target="dsAll">复制</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
-<h2 style="font-size:1.3rem;margin:0 0 12px">关于数据存储单位换算器</h2>
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于数据存储换算器</h2>
 <p style="margin:0 0 12px">存储数字对不上，是因为「千」还并行着两套定义。标 1 TB 的硬盘在按 2 的幂计数的系统里显示约 931 GiB，这属于单位问题，不是空间丢了。</p>
 
 
 
 <h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
 <p style="margin:0 0 12px">二进制一侧按 1024 递进（KiB/MiB/GiB），十进制一侧按 1000 递进（kB/MB/GB），由进制选择决定走哪把梯子；比特按 8 位一字节换算，不计协议开销，也不管格式化。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">1 TB（十进制）= 1000 GB = 931.3 GiB（二进制）；1 Gbit 等于 125 MB，尚未扣任何协议开销。在数据存储单位换算器上这一行是数据存储单位换算器对该输入的完整输出；换一组输入就是另一行，不是把旧结果改写一遍。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">1 TB（十进制）= 1000 GB = 931.3 GiB（二进制）；1 Gbit 等于 125 MB，尚未扣任何协议开销。在数据存储换算器上这一行是数据存储换算器对该输入的完整输出；换一组输入就是另一行，不是把旧结果改写一遍。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
 <h3 style="font-size:1rem;margin:18px 0 6px">1 TB 硬盘怎么只显示 931 GB？</h3>
 <p style="margin:0 0 10px">厂商标的是 10^12 字节，系统报的是 2^30 字节单位却写成 GB，说的是同一块盘。</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">一千比特是 1000 还是 1024？</h3>
@@ -97,7 +97,7 @@
 <p style="margin:0 0 10px">没有，只换算裸数量；格式化、RAID 校验、保留块另算。</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">最大能填多少？</h3>
 <p style="margin:0 0 10px">按 JavaScript 数字处理，超过约 2^53 的超长数字串会丢精度。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">算完数据存储单位换算器之后：三个相关页面</h2>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完数据存储换算器之后：三个相关页面</h2>
 <p style="margin:0 0 12px">这一页刚给出字节数量。</p>
 <ul style="margin:0 0 12px;padding-left:22px">
 <li><a href="/zh/tools/unit-converter/">单位换算器</a></li>
@@ -110,9 +110,9 @@
 <li><a href="/zh/guides/convert/">单位换算分类指南</a></li>
 <li><a href="/zh/guides/best-free-background-removers/">best free background removers 指南</a></li>
 </ul><div class="v126-extra">
-<h2 style="font-size:1.3rem;margin:24px 0 12px">数据存储单位换算器：可复算的一组值</h2><p style="margin:0 0 12px">1 GiB 换算为 1,073,741,760 字节，也就是 1.074 GB；页面把二进制（1024）与十进制（1000）分列显示。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">数据存储单位换算器：什么时候会不准</h2><p style="margin:0 0 12px">硬盘厂商标十进制 GB，操作系统常显示二进制 GiB；1 TB 盘显示约 931 GiB 是单位差异，不是容量缩水。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">数据存储单位换算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">单位</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">折合字节</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 KiB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1,024 B</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 KB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1,000 B</td></tr></tbody></table></div>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">数据存储换算器：可复算的一组值</h2><p style="margin:0 0 12px">1 GiB 换算为 1,073,741,760 字节，也就是 1.074 GB；页面把二进制（1024）与十进制（1000）分列显示。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">数据存储换算器：什么时候会不准</h2><p style="margin:0 0 12px">硬盘厂商标十进制 GB，操作系统常显示二进制 GiB；1 TB 盘显示约 931 GiB 是单位差异，不是容量缩水。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">数据存储换算器：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">单位</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">折合字节</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 KiB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1,024 B</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 KB</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1,000 B</td></tr></tbody></table></div>
 </div>
 </section>
 
@@ -132,7 +132,7 @@
 <p style="margin:0 0 10px">100 Mbps 的理论上限约 12.5 MB/s，但 TCP/IP 头、TLS 记录层、重传和磁盘写入都会吃掉一部分，实测常落在 10–11 MB/s。用页面换算出的「理想秒数」去承诺交付时间会偏乐观；做排期时留一成到两成余量，并把 MiB/s 与 MB/s 写清楚。</p>
 <p style="margin:0 0 10px">备份与容量规划里「1 TB」到底指 10^12 还是 2^40，合同和监控面板常常各说各话。把单位写全（TB / TiB、MB / MiB）比写「1 T」安全；对账时回到字节数做整数运算，别拿换算后的小数反复乘除。</p>
 <div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数据存储单位换算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数据存储单位换算器 · 取值</th></tr></thead><tbody>
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数据存储换算器 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">数据存储换算器 · 取值</th></tr></thead><tbody>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 KiB</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1024 B</td></tr>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 kB</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1000 B</td></tr>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">1 TB 标称</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">约 931 GiB</td></tr>

@@ -1,5 +1,13 @@
 // v1.27 · 8 个 Worker 动态页的 SEO 单一数据源。
-// 由 tools/build_seo.py 同源生成，静态壳与线上真实输出逐字一致。
+// tools/build_seo.py 用本文件同源生成 8 个静态壳；壳只是占位文件，
+// 不是线上输出：线上由 src/index.js:199 起的 seoOverride 逐项覆盖
+// （title / description / og / twitter 用 seo.title、seo.desc，
+// og:image 按 seo.ogImage 换成各页专属图；壳的 og:image 固定
+// https://hub.piccalc.com/og.png）。壳的 LD 也是壳自有变体
+// （Organization / WebSite 的 url = 页面 canonical，带 email
+// akk@dds.lxi.be）；线上 ldFor() 的 url = 首页、无 email。
+// 前车之鉴：v1.70 发现 /zh/network/webrtc/ 中文壳的 meta 描述曾被
+// 截断为 80 字，线上一直是完整 88 字——壳与线上输出并不逐字一致。
 export const DYNAMIC_SEO = {
   "/dns/": {
     "title": "DNS Lookup: A, AAAA, MX, TXT and CNAME | Doviren",
@@ -44,14 +52,14 @@ export const DYNAMIC_SEO = {
     "ogImage": "/shots/og/network-zh.png"
   },
   "/zh/network/ip/": {
-    "title": "我的 IP 地址查询 — IP 归属与地理位置 | Doviren",
+    "title": "我的 IP 地址查询 — 归属与地理位置 | Doviren",
     "desc": "我的 IP 是什么？输入任意 IPv4 / IPv6 地址，查随站离线库登记的国家、地区、ASN 与运营商，并说明字段为什么会空、精度边界在哪里。",
     "name": "我的 IP 地址查询",
     "lang": "zh-CN",
     "ogImage": "/shots/og/network-ip-zh.png"
   },
   "/zh/network/webrtc/": {
-    "title": "WebRTC 泄露检测 — 检查暴露的 IP | Doviren",
+    "title": "WebRTC 泄露检测 — 暴露的 IP | Doviren",
     "desc": "检测浏览器通过 WebRTC 暴露了哪些 ICE 候选地址，讲清 host、srflx、relay 与 mDNS .local 的区别，以及为什么有时无法判定；检测不留存数据。",
     "name": "WebRTC 泄露检测",
     "lang": "zh-CN",

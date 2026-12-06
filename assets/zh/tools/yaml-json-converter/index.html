@@ -89,14 +89,14 @@ owner:
 
 <p class="note">支持常用语法：映射、序列、标量、布尔值、数字和 null。锚点、别名和多文档流暂不支持。</p></div>
 <div class="ux-actions ux-row"><button class="btn ux-go" data-h01="1">转换</button><button class="btn-o ux-copy" data-h01="2" data-target="yjOut">复制输出</button></div><section class="ux-guide" data-guide="1" style="margin:26px 0 0;padding:24px;border:1px solid var(--bd,rgba(127,127,127,.25));border-radius:14px;line-height:1.8">
-<h2 style="font-size:1.3rem;margin:0 0 12px">关于 YAML 与 JSON 互转工具</h2>
+<h2 style="font-size:1.3rem;margin:0 0 12px">关于 YAML JSON 互转</h2>
 <p style="margin:0 0 12px">YAML 和 JSON 看着能互换，直到某个值悄悄换了类型：YAML 1.1 里没加引号的 no 是布尔值，007 可能变成 7，像日期的字符串可能被解析成日期对象——JSON 里这些都不存在。</p>
 
 
 
 <h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
 <p style="margin:0 0 12px">转换把源解析成普通 JavaScript 值再重新序列化；注释、锚点、别名、标签在 JSON 里没有对应物，会被丢掉。JSON 既无注释也无日期类型，往返有损是设计使然，不是意外。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">name: Ana\nenabled: true 变成 {&quot;name&quot;:&quot;Ana&quot;,&quot;enabled&quot;:true}；第一行上的注释消失。在 YAML 与 JSON 互转工具上同样的输入、同样的YAML 与 JSON 互转工具输出，可以自己复现一遍；旁边不会并排放着上一次的尝试。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">name: Ana\nenabled: true 变成 {&quot;name&quot;:&quot;Ana&quot;,&quot;enabled&quot;:true}；第一行上的注释消失。在 YAML JSON 互转上同样的输入、同样的YAML JSON 互转输出，可以自己复现一遍；旁边不会并排放着上一次的尝试。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
 <h3 style="font-size:1rem;margin:18px 0 6px">no 怎么成了 false？</h3>
 <p style="margin:0 0 10px">YAML 1.1 把若干未加引号的词当布尔值。要字面字符串就在源里加引号。</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">注释保得住吗？</h3>
@@ -105,11 +105,11 @@ owner:
 <p style="margin:0 0 10px">会被解析成具体值或丢弃，JSON 没有引用机制。</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">输出能直接给接口用吗？</h3>
 <p style="margin:0 0 10px">先核对类型：键、布尔、数字都是解析器推断的结果，未必符合接口 schema。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 YAML 与 JSON 互转工具之后：三个相关页面</h2>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">算完 YAML JSON 互转之后：三个相关页面</h2>
 <p style="margin:0 0 12px">这一页刚给出序列化文档。</p>
 <ul style="margin:0 0 12px;padding-left:22px">
-<li><a href="/zh/tools/csv-json-converter/">CSV 与 JSON 互转工具</a></li>
-<li><a href="/zh/tools/json-formatter/">JSON 格式化与校验工具</a></li>
+<li><a href="/zh/tools/csv-json-converter/">CSV JSON 互转</a></li>
+<li><a href="/zh/tools/json-formatter/">JSON 格式化工具</a></li>
 <li><a href="/zh/tools/json-to-typescript/">JSON 转 TypeScript 工具</a></li>
 </ul>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">延伸阅读</h2>
@@ -118,9 +118,9 @@ owner:
 <li><a href="/zh/guides/developer-tools-that-save-time/">8 个真能省时间的开发者工具</a></li>
 <li><a href="/zh/guides/ai-tools-for-content-creators/">ai tools for content creators 指南</a></li>
 </ul><div class="v126-extra">
-<h2 style="font-size:1.3rem;margin:24px 0 12px">YAML 与 JSON 互转工具：输入到输出核对</h2><p style="margin:0 0 12px">`a: 1\nb:\n  - x\n  - y` 转成 `{&quot;a&quot;:1,&quot;b&quot;:[&quot;x&quot;,&quot;y&quot;]}`；反向转换输出两空格缩进的 YAML。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">YAML 与 JSON 互转工具：什么时候会不准</h2><p style="margin:0 0 12px">不支持 YAML 锚点、别名、标签与多文档流；`01` 这类数字在两种格式间可能改变类型。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">YAML 与 JSON 互转工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">来源</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>3 行 YAML</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>含数组的 JSON 对象</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>JSON 数组</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>块式 YAML</td></tr></tbody></table></div>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">YAML JSON 互转：输入到输出核对</h2><p style="margin:0 0 12px">`a: 1\nb:\n  - x\n  - y` 转成 `{&quot;a&quot;:1,&quot;b&quot;:[&quot;x&quot;,&quot;y&quot;]}`；反向转换输出两空格缩进的 YAML。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">YAML JSON 互转：什么时候会不准</h2><p style="margin:0 0 12px">不支持 YAML 锚点、别名、标签与多文档流；`01` 这类数字在两种格式间可能改变类型。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">YAML JSON 互转：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">来源</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">结果</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>3 行 YAML</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>含数组的 JSON 对象</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>JSON 数组</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>块式 YAML</td></tr></tbody></table></div>
 </div>
 </section>
 
@@ -139,7 +139,7 @@ owner:
 <p style="margin:0 0 10px">`&amp;anchor` / `*alias` 会被展开成重复内容，注释不会带过去，对象键顺序 JSON 也不保证。若配置文件依赖这些特性，就别走 JSON 这一道；只是要喂给接口消费，转换后用一条真实记录跑一遍解析，确认字段没丢、类型没变。</p>
 <p style="margin:0 0 10px">配置里若用了 `!!str`、`!!int` 这类显式标签或多文档 `---` 分隔，转成单个 JSON 对象会丢掉结构信息。转换前先扫一眼有没有这些特性，有的话按文档分别处理，别一次全塞进去。</p>
 <div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem">
-<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">YAML 与 JSON 互转工具 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">YAML 与 JSON 互转工具 · 取值</th></tr></thead><tbody>
+<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">YAML JSON 互转 · 核对项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">YAML JSON 互转 · 取值</th></tr></thead><tbody>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">缩进</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">决定层级</td></tr>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">Tab</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">通常不允许</td></tr>
 <tr><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">注释</td><td style="padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)">转换后丢失</td></tr>

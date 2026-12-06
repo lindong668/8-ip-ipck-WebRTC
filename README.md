@@ -20,7 +20,17 @@
 
 每次推送都在这里记一条，最新在最上面。数字以推送时的实测为准。
 
-### v1.70 — 2026-12-06（本次推送）— 4 个文件
+### v1.71 — 2026-12-06（本次推送）— 47 个文件
+
+- 第 1 项：`src/seo.js` 头注释修正（仅注释，代码一行不动）：壳只是占位文件，线上由 `src/index.js` 的 `seoOverride` 逐项覆盖（title/描述/og/twitter 用 seo.title、seo.desc，og:image 按 seo.ogImage 换专属图；壳 LD 是壳自有变体，url=页面 canonical 且带邮箱）；v1.70 的 webrtc 中文壳 80→88 字是前车之鉴。
+- 第 2 项：27 页过期 lastmod 补打到真实改动日 2026-12-05（v1.61 的 25 页 + v1.63 的 2 页；方法 B 单提交取法是错的——bca6c94 是 2026-12-06 的提交、只改 10 个非页面文件，已按窗口 diff B′ 修正；命令写 12-06 与期望分布矛盾，已按真实改动日 12-05 执行）。打后分布 0×2026-12-04、132×2026-12-05、116×2026-12-06，总数 248/248。
+- 第 3 项（P2 复核）：(a) slogan 当 og:title 不属实（v1.56 F04 已修，5 页 og:title 全部 = `<title>`），关闭；(b) 中文标题超 30 字修 2 处（ilovepdf 36→29、smallpdf 34→29，5 槽位同步），36 处保留（各有理由：试点页观测期、用户定的 /zh/dns/ 41 字、Lab noindex、仅超 1 字、无干净改法等），另 2 处 seo.js 标题提案（/zh/network/ip/ 33→30、/zh/network/webrtc/ 32→30）本批一并执行、壳已重生成；(c) markdown 描述 167 字不属实（v1.56 F03 已重写 156 字，全站 0 页 >160），关闭；(d) 5 个中文分类页偏薄不属实（1844–3078 字，结构中英一一对应、远超 ≥800 线），关闭，不补。
+- 第 4 项 + 延伸：82 处正文旧名清零（9 文件：F06 改名后正文残留的旧名变体）+ 65 处跨页引用改 59 处（35 文件：56 链接文字 + 2 分类表 + 1 ld+json 描述）；未改 18 处全部只在 `data-search` 搜索关键词属性内（6 处大写 + 12 处小写），页面不可见、不进索引，保留可让用户搜旧名仍命中（`app.js` 的 utilixoFilter 做子串匹配）。
+- 第 5 项（页脚 /disclaimer/ 链接）：未做。页脚来自 4 个互不统属的位置（258 个静态文件内联页脚有 26 种写法、Worker `hubFoot()` 只服务动态页、`build_seo.py` 只管 8 个壳、`build_lab.py` 只管 lab 页），不存在全站共享来源；只有两个首页页脚有 Disclaimer 链接。后续选项 A（脚本批量改 256 文件 + 3 模板）、B（Worker 层统一注入）、C（维持现状）留待定夺。
+- sitemap：本批 43 个内容改动页的 lastmod 已是 2026-12-06（真实改动日），统一打 lastmod 时 0 页需移动（两批 40+3 执行，脚本 0 newly stamped、文件 md5 不变）；分布仍 0×2026-12-04、132×2026-12-05、116×2026-12-06，总数 248/248。
+- 发版前检查：`tools/check_release.py` 全 PASS；`python3 tools/build_seo.py --check` 8/8 OK；本地 43 页逐页渲染核对（标题/H1/新名/链接）+ Playwright 10 页 × 桌面/手机抽查（CSP 0 违规、旧名 0 残留）+ DNS 查询出 A 记录 + BMI 72/175 得 23.5。
+
+### v1.70 — 2026-12-06 20:30（8b2627a）— 4 个文件
 
 - 新增 `tools/build_seo.py`：8 个动态页静态占位壳与 `src/seo.js`（DYNAMIC_SEO）同源生成、可复现；`--check` 逐字节比对 8 壳全空、零漂移；二次运行零改动（幂等）。壳的 LD 变体（Organization/WebSite url=页面 canonical + 邮箱）与固定默认 og 图 `/og.png` 按壳自有格式生成，seo.js 的 ogImage 只在线上由 seoOverride 替换。
 - webrtc 中文壳 3 处描述补全 88 字：`assets/zh/network/webrtc/index.html` 的 meta description / og:description / twitter:description 由截断的 80 字（以“无法判定。”结尾）改为与 seo.desc 及壳内 LD 一致的完整 88 字（以“；检测不留存数据。”结尾）；线上实际输出本就是 88 字（seoOverride 覆盖），修壳线上零可见变化；该页 lastmod 已是 2026-12-06，不再打。
