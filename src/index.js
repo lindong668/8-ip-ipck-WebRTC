@@ -398,10 +398,64 @@ function cspPolicy(nonce) {
 }
 
 
+// [v1.74] 页脚 /disclaimer/ 链接统一注入（方案 B）：全站页脚没有共享来源
+// （258 个静态文件各自内联、动态页由 hubFoot() 生成），逐文件改必然漂移，
+// 故在 wrapper 层对 served HTML 统一注入。注意：该链接不在任何静态文件里，
+// 只存在于线上/本地 Worker 的 served HTML——审计时以渲染输出为准，
+// 不要拿磁盘 grep 结果当线上状态。
+// 已有链接检查必须限定在页脚块内、绝不能对整页检查：38 个页面正文里
+// 本来就有指向 /disclaimer/ 的链接但页脚没有，整页检查会把这 38 页
+// 全部误判为“已有”而跳过，页脚将永远缺链。
+function injectFooterDisclaimer(html) {
+  // 目标块选择：动态页有 handler 自己的 <footer>（dns 页脚 / network 的
+  // ipck-sourcebar）在 hubFoot 之前，直接取第一个 <footer> 会注错块。
+  // 故在所有页脚块里选第一个含 Sources 链接的块（全站 hubFoot 与全部
+  // 静态页脚都有 Sources 链）；一个都没有时才退回第一个页脚块走 fallback。
+  const blocks = [...html.matchAll(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi)];
+  if (!blocks.length) return html; // 无页脚（16 个 answers 页）→ 原样不动
+  const m = blocks.find(b => /href="(\/zh)?\/sources\/"/.test(b[0])) || blocks[0];
+  let foot = m[0];
+  if (/href="(\/zh)?\/disclaimer\/"/i.test(foot)) return html; // 页脚已有 → 不重复
+  // 语言按页脚块内容判定（不依赖 URL）：页脚含 /zh/ 链接即中文页脚
+  const zh = foot.includes('href="/zh/');
+  const pre = zh ? '/zh' : '';
+  const link = '<a href="' + pre + '/disclaimer/">' + (zh ? '免责声明' : 'Disclaimer') + '</a>';
+  // 主锚点：页脚块内 Sources 链接起始标签之前插入，并原样复用锚点前的
+  // 分隔符（多行页是 " ·\n"、单行页是 " · "），使产出与首页页脚逐字同式。
+  const srcTag = '<a href="' + pre + '/sources/">';
+  const i = foot.indexOf(srcTag);
+  if (i >= 0) {
+    const sepMatch = foot.slice(0, i).match(/ ·(\s*)$/);
+    const sep = sepMatch ? sepMatch[1] : ' ';
+    foot = foot.slice(0, i) + link + ' ·' + sep + foot.slice(i);
+  } else {
+    // 防御性 fallback：当前语料触发 0 次；留可观测标记，绝不静默跳过。
+    console.warn('[footer-inject] footer without Sources anchor; fell back to </footer> insertion');
+    foot = foot.replace(/<\/footer>/i, link + '</footer>');
+  }
+  return html.slice(0, m.index) + foot + html.slice(m.index + m[0].length);
+}
+
 export default {
   async fetch(req, env, ctx) {
     const res = await handleFetch(req, env, ctx);
+    // [v1.74] 页脚注入：只对 GET + text/html + 200/404 才读 body 注入；
+    // /api/* JSON、sitemap.xml、version.txt、robots.txt、CSS/JS/图片、
+    // GSC 验证文件等非 HTML 响应在读 body 前就被 Content-Type 门拦截。
+    let body = res.body;
+    let injectedChanged = false;
+    if (req.method === 'GET' && (res.status === 200 || res.status === 404)) {
+      const ct0 = res.headers.get('Content-Type') || '';
+      if (ct0.startsWith('text/html')) {
+        const html0 = await res.text();
+        body = html0.includes('<body') ? injectFooterDisclaimer(html0) : html0;
+        injectedChanged = body !== html0;
+      }
+    }
     const h = new Headers(res.headers);
+    // 注入后 body 变长：上游（ASSETS）的 Content-Length 已失效，必须删掉，
+    // 否则响应会按旧长度被截断（本地实测页尾被切掉、</footer> 丢失）。
+    if (injectedChanged) h.delete('Content-Length');
     const ctNow = h.get('Content-Type') || '';
     if (ctNow.startsWith('text/html') && !ctNow.includes('charset')) h.set('Content-Type', 'text/html; charset=utf-8');
     if (!h.has('X-Content-Type-Options')) h.set('X-Content-Type-Options', 'nosniff');
@@ -416,7 +470,7 @@ export default {
         && !wp.startsWith('/network/') && !wp.startsWith('/api/')) {
       h.set('Content-Security-Policy', cspPolicy(makeNonce()));
     }
-    return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+    return new Response(body, { status: res.status, statusText: res.statusText, headers: h });
   },
   async scheduled(event, env, ctx) {
     if (ipck.scheduled) return ipck.scheduled(event, env, ctx);

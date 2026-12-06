@@ -20,7 +20,12 @@
 
 每次推送都在这里记一条，最新在最上面。数字以推送时的实测为准。
 
-### v1.73 — 2026-12-06（本次推送）— 21 个文件
+### v1.74 — 2026-12-06（本次推送）— 4 个文件
+
+- 页脚 `/disclaimer/` 链接统一注入（方案 B）：`src/index.js` 新增 `injectFooterDisclaimer`，Worker 层对 GET + 状态 200/404 + `text/html` 响应统一注入页脚免责声明链接；无页脚块跳过（16 个 answers 页）、已有检查限定页脚块内、动态页多页脚块时选第一个含 Sources 链接的块注入、语言按页脚内容判定、分隔符原样复用；注入改动 body 时删除 `Content-Length` 头，避免页面截断。
+- finance H1 对齐：`assets/zh/guides/finance/index.html` 仅 H1 改为「财务计算器：报价与到手差在哪」，与标题短 form 一致；该页 sitemap lastmod 本已是 2026-12-06，sitemap.xml 一字未动（分布仍 124×12-05、124×12-06，总数 248）。
+
+### v1.73 — 2026-12-06 21:59（99e8d17）— 21 个文件
 
 - Lab 页缺陷修复（P1–P9 + Q3）：zh aaaa 标题改回“，”版与 H1 统一；en public-resolvers 与 zh ttl-cache 的 ld+json 描述分别同步为 meta 长句版/手写版；7 个英文页 lab-sources 页名去 28 字符截断、引完整页名；8 个中文页 labtool 首句全部重写为各页 meta 描述逐字原文（单源规则，4 处半截句与双标点一并消除）；TechArticle ld image 6 页改成本页专属图；删英文 hub slices 块里非法嵌套的 h3；英文 type-mismatch “Of 40 UDP/53 replies”改为 “Of 40 UDP/53 queries, 38 came back”；16 页补 twitter:image:alt（=页面标题）；另中文 hub labtool “本页「index」”改为“本页”；Q1/Q2 维持现状。
 - 生成器同步改动：`tools/build_lab.py`、`tools/lab_content.py` 与 16 个 Lab 页同步修，`rebuild_lab_pages.py --check` 16/16 逐字节复现、幂等，`check_release.py` PASS；本地渲染 16 页 × 桌面/手机两轮 0 失败。
