@@ -31,8 +31,8 @@ export const DYNAMIC_SEO = {
     "ogImage": "/shots/og/network-en.png"
   },
   "/network/ip/": {
-    "title": "What Is My IP? IP Lookup and Geolocation | Doviren",
-    "desc": "What is my IP? Look up any IPv4 or IPv6 address for country, region, ASN and operator from a bundled offline database. No logs and no sign-up.",
+    "title": "What Is My IP? Residential or Datacenter Check | Doviren",
+    "desc": "What is my IP? Check any IPv4 or IPv6 address for country, ASN and operator, and whether it looks residential, datacenter or mobile. No logs, no sign-up.",
     "name": "IP Lookup",
     "lang": "en",
     "ogImage": "/shots/og/network-ip-en.png"
@@ -52,8 +52,8 @@ export const DYNAMIC_SEO = {
     "ogImage": "/shots/og/network-zh.png"
   },
   "/zh/network/ip/": {
-    "title": "我的 IP 地址查询 — 归属与地理位置 | Doviren",
-    "desc": "我的 IP 是什么？输入任意 IPv4 / IPv6 地址，查随站离线库登记的国家、地区、ASN 与运营商，并说明字段为什么会空、精度边界在哪里。",
+    "title": "我的 IP 地址查询 — 家宽/机房检测与归属 | Doviren",
+    "desc": "我的 IP 是什么？查任意 IPv4/IPv6 的国家、地区、ASN 与运营商，并判断疑似家宽、机房或移动网络，给出不打分的风险提示。",
     "name": "我的 IP 地址查询",
     "lang": "zh-CN",
     "ogImage": "/shots/og/network-ip-zh.png"
