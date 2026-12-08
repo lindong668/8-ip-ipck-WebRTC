@@ -29,12 +29,13 @@ const DATACENTER_ORG = [
   'amazon', 'google', 'microsoft', 'meta platforms', 'facebook', 'cloudflare', 'akamai', 'fastly',
   'digitalocean', 'ovh', 'hetzner', 'linode', 'vultr', 'oracle cloud',
   'alibaba cloud', 'aliyun', 'tencent cloud', 'baidu cloud', 'huawei cloud',
-  'ucloud', 'contabo', 'leaseweb', 'choopa', 'm247', 'cdn77', 'scaleway',
-  'data center', 'datacenter', 'hosting', 'vps', 'dedicated server',
+  'ucloud', 'contabo', 'leaseweb', 'choopa', 'm247', 'cdn77', 'scaleway', 'tencent',
+  'huawei', 'ibm cloud', 'ntt america', 'zayo', 'equinix', 'colt', 'larus', 'seacom', 'dimension data', 'hurricane electric', 'datacamp', 'cloud', 'host', 'server',
+  'data center', 'datacenter', 'vps',
 ];
 const MOBILE_ORG = [
   'china mobile', 'cmcc', 'mobile communications', 'wireless', 'cellular',
-  't-mobile', '中国移动',
+  't-mobile', '中国移动', 'docomo', 'true move', 'vodacom', 'turkcell', 'cell c', 'safaricom', 'telkomsel', 'telekomunikasi selular', 'mobile communication company', 'ooredoo', 'mtn', 'free mobile', 'iran cell', 'megafon', 'scancom', 'mobinil', 'mobile services',
 ];
 const RESIDENTIAL_ORG = [
   'china telecom', 'chinanet', 'china unicom', 'unicom', '中国电信', '中国联通',
@@ -43,6 +44,27 @@ const RESIDENTIAL_ORG = [
   'british telecom', 'virgin media', 'sky broadband', 'orange', 'deutsche telekom',
   'vodafone', 'telefonica', 'kddi', 'ntt communications', 'softbank', 'sk broadband',
   'korea telecom', 'broadband', 'cable', 'telecom', 'communications',
+  'sfr', 'uninet', 'telstra', 'lg powercomm', 'lg dacom', 'tim s/a', 'free sas',
+  'vnpt', 'te-as', 'wind tre', 'kpn', 'turk telekom', 'sky uk', 'telia', 'tele2',
+  'etisalat', 'bharat sanchar', 'bsnl', 'fastweb', 'itissalat', 'singtel', 'optus',
+  'tdc', 'viettel', 'claro', 'jcom', 'internet initiative japan', 'comcel', 'rcn',
+  'telekomunikasi indonesia', 'telenor', 'reliance jio', 'proximus', 'biglobe',
+  'swisscom', 'bharti airtel', 'airtel', 'brightspeed', 'arteria', 'pccw',
+  'total access communication', 'true internet', 'tot public', 'sify', 'tikona',
+  'lg hellovision', 'gehua catv', 'digi romania', 'spark new zealand', 'zain',
+  'omantel', 'tpg internet', 'telkom', 'taiwan fixed network', 'fiber', 'fibre',
+  'internet service', 'internet services', 'isp', 'dsl', 'telekom', 'telefon',
+  'tm technology', 'optage', 'philippine long distance', 'videotron', 'a1 telekom',
+  'cantv', 'v tal', 'telenet', 'sunrise', 'telmex', 'dna oyj', 'odido', 'meo -',
+  '1&1', 'vimpelcom', 'o2 czech', 'mts pjsc', 'superonline', 'linkdotnet', 'wana corporate', 'asahi net', 'axtel', 'netia', 'liberty global', 'viasat', 'vocus', 'eircom', 'lyse tele', 'breezeline', 'vivacom', 'globalconnect', 'digital united', 'nos comunicacoes', 'banda ancha', 'cellcom', 'allstream',
+];
+const ENTERPRISE_ORG = [
+  'department of defense', 'dod network', 'university', 'college', 'education',
+  'research network', 'academic network', 'bank', 'ministry', 'government',
+  'hospital', 'mercedes-benz', 'ford motor', 'eli lilly', 'procter', 'headquarters',
+  'national institute', 'research organization', 'surf b.v.', 'jisc', 'tanet',
+  'forschungsnetz', 'ripe network', 'usda', 'consortium garr', 'renater',
+  'merit network', 'universitaet', 'department', 'commission', 'wal-mart', 'fujitsu', 'samsung', 'cisco', 'schlumberger', 'rtx corporation', 'avaya', 'national aeronautics', 'cenic', 'china networks inter-exchange',
 ];
 export function classifyNetwork(asn, org) {
   const num = Number(String(asn || '').replace(/^AS/i, ''));
@@ -53,6 +75,8 @@ export function classifyNetwork(asn, org) {
     return { type: 'datacenter', confidence: 'medium', basis: 'org', risk: 'higher' };
   if (name && MOBILE_ORG.some(function (k) { return name.indexOf(k) >= 0; }))
     return { type: 'mobile', confidence: 'medium', basis: 'org', risk: 'medium' };
+  if (name && ENTERPRISE_ORG.some(function (k) { return name.indexOf(k) >= 0; }))
+    return { type: 'enterprise', confidence: 'medium', basis: 'org', risk: 'medium' };
   if (name && RESIDENTIAL_ORG.some(function (k) { return name.indexOf(k) >= 0; }))
     return { type: 'residential', confidence: 'medium', basis: 'org', risk: 'lower' };
   return { type: 'unknown', confidence: 'low', basis: 'none', risk: 'unknown' };
