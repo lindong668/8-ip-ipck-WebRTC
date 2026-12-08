@@ -452,10 +452,10 @@ function injectBrand(html) {
 // hub.css 有 1 天缓存，关键布局内联注入，避免用户手机一天内看不到新版。
 const NAV_MOBILE_STYLE = '<style>@media(max-width:680px){'
   + '.hubbar{gap:10px!important;padding:8px 14px 10px!important}'
-  + '.hubbar .brand{order:1}.hubbar .lang{order:2;margin-left:auto!important}'
-  + '.hubnav{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:flex-start;gap:12px;overflow-x:auto;scrollbar-width:none}'
-  + '.hubnav::-webkit-scrollbar{display:none}.hubnav a{font-size:13px!important}}'
-  + '@media(max-width:380px){.hubnav{gap:9px}.hubnav a{font-size:13px!important}}</style>';
+  + '.hubbar .brand{order:1;font-size:clamp(19px,5.4vw,22px)}.hubbar .brand-mark{width:clamp(26px,7.5vw,32px);height:clamp(26px,7.5vw,32px)}.hubbar .lang{order:2;margin-left:auto!important}'
+  + '.hubnav{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:flex-start;gap:clamp(8px,3.2vw,16px);overflow-x:auto;scrollbar-width:none}'
+  + '.hubnav::-webkit-scrollbar{display:none}.hubnav a{font-size:clamp(12.5px,3.7vw,15px)!important;font-weight:600;color:#fff!important}}'
+  + '</style>';
 function injectNavStyle(html) {
   if (!html.includes('class="hubbar"') || html.includes(NAV_MOBILE_STYLE)) return html;
   return html.replace(/<\/head>/i, NAV_MOBILE_STYLE + '</head>');
