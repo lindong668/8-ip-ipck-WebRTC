@@ -66,7 +66,7 @@ const ENTERPRISE_ORG = [
   'forschungsnetz', 'ripe network', 'usda', 'consortium garr', 'renater',
   'merit network', 'universitaet', 'department', 'commission', 'wal-mart', 'fujitsu', 'samsung', 'cisco', 'schlumberger', 'rtx corporation', 'avaya', 'national aeronautics', 'cenic', 'china networks inter-exchange',
 ];
-export function classifyNetwork(asn, org) {
+export function classifyNetwork(asn, org, asnCategory) {
   const num = Number(String(asn || '').replace(/^AS/i, ''));
   const name = String(org || '').toLowerCase();
   if (DATACENTER_ASNS.has(num)) return { type: 'datacenter', confidence: 'high', basis: 'asn', risk: 'higher' };
@@ -79,7 +79,31 @@ export function classifyNetwork(asn, org) {
     return { type: 'enterprise', confidence: 'medium', basis: 'org', risk: 'medium' };
   if (name && RESIDENTIAL_ORG.some(function (k) { return name.indexOf(k) >= 0; }))
     return { type: 'residential', confidence: 'medium', basis: 'org', risk: 'lower' };
+  // 互补兜底：现有规则判不出时，用 ipverse/as-metadata（CC0）的 ASN 类别。
+  // 现有规则优先，避免该库把 Google Ireland 标成 business 这类误判覆盖机房结论。
+  if (asnCategory === 'hosting') return { type: 'datacenter', confidence: 'medium', basis: 'asn-category', risk: 'higher' };
+  if (asnCategory === 'isp') return { type: 'residential', confidence: 'medium', basis: 'asn-category', risk: 'lower' };
+  if (asnCategory === 'business' || asnCategory === 'education_research' || asnCategory === 'government_admin')
+    return { type: 'enterprise', confidence: 'medium', basis: 'asn-category', risk: 'medium' };
   return { type: 'unknown', confidence: 'low', basis: 'none', risk: 'unknown' };
+}
+
+// ipverse/as-metadata ASN 类别表（CC0，随站部署在 assets/geo/asn-category.json）。
+let ASN_CATEGORY_CACHE = null;
+async function asnCategoryOf(asn, env) {
+  const num = Number(String(asn || '').replace(/^AS/i, ''));
+  if (!num || !env || !env.ASSETS || typeof env.ASSETS.fetch !== 'function') return null;
+  try {
+    if (!ASN_CATEGORY_CACHE) {
+      const r = await env.ASSETS.fetch(new Request('https://ipckit.assets/geo/asn-category.json'));
+      if (!r || !r.ok) return null;
+      const j = await r.json();
+      const m = new Map();
+      for (const k of Object.keys(j)) for (const a of j[k]) m.set(a, k);
+      ASN_CATEGORY_CACHE = m;
+    }
+    return ASN_CATEGORY_CACHE.get(num) || null;
+  } catch (_) { return null; }
 }
 
 function attribution() {
@@ -170,7 +194,7 @@ async function fromLibrary(ip, env, mode, ipVersion, pre) {
       message: 'No public attribution row covers this address in the loaded library build. Reserved, private or newly allocated ranges commonly have no row.',
     });
   }
-  const network = classifyNetwork(hit.asn, hit.org);
+  const network = classifyNetwork(hit.asn, hit.org, await asnCategoryOf(hit.asn, env));
   const fields = {
     country: hit.country || null,
     region: hit.region || null,
