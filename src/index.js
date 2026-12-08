@@ -436,6 +436,17 @@ function injectFooterDisclaimer(html) {
   return html.slice(0, m.index) + foot + html.slice(m.index + m[0].length);
 }
 
+// [v1.81] 左上角品牌统一注入：V3 立体立方体图标 + E 渐变字。
+// 静态页 258 个文件各自内联 brand 锚点，逐文件改必然漂移，故与页脚注入
+// 同理在 wrapper 层统一替换；只匹配 class="brand" 的 Doviren 锚点。
+const BRAND_HTML = '<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
+  + '<path d="m20 4 14 8-14 8L6 12Z" fill="#35d07f"/>'
+  + '<path d="M6 12v16l14 8V20ZM34 12v16l-14 8V20Z" fill="none" stroke="#38d6ff" stroke-width="2" stroke-linejoin="round"/></svg>'
+  + '<span class="brand-word">Doviren</span>';
+function injectBrand(html) {
+  return html.replace(/(<a class="brand" href="[^"]*">)Doviren(<\/a>)/g, '$1' + BRAND_HTML + '$2');
+}
+
 export default {
   async fetch(req, env, ctx) {
     const res = await handleFetch(req, env, ctx);
@@ -448,7 +459,7 @@ export default {
       const ct0 = res.headers.get('Content-Type') || '';
       if (ct0.startsWith('text/html')) {
         const html0 = await res.text();
-        body = html0.includes('<body') ? injectFooterDisclaimer(html0) : html0;
+        body = html0.includes('<body') ? injectBrand(injectFooterDisclaimer(html0)) : html0;
         injectedChanged = body !== html0;
       }
     }

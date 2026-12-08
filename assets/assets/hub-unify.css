@@ -70,7 +70,7 @@ body .ipck-btn.ipck-run-main{background:#0a7a55!important}
 .hubbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 20px;
   background:#0e2b2a;color:#fff;
   font:14px/1.5 system-ui,-apple-system,"Segoe UI","WenQuanYi Micro Hei","Noto Sans CJK SC",sans-serif}
-.hubbar .brand{font-weight:700;font-size:19px;color:#7fe3c4;letter-spacing:.4px;text-decoration:none;white-space:nowrap}
+.hubbar .brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:21px;letter-spacing:-.4px;text-decoration:none;white-space:nowrap}.hubbar .brand-mark{width:30px;height:30px;flex:0 0 auto}.hubbar .brand-word{background:linear-gradient(90deg,#fff,#7ef0c1 55%,#38d6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hubnav{display:flex;gap:16px;flex-wrap:wrap;flex:1}
 .hubnav a{color:#dceae7;font-size:14px;text-decoration:none;white-space:nowrap}
 .hubbar a:hover{text-decoration:underline}
