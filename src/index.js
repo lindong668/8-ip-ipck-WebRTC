@@ -439,12 +439,13 @@ function injectFooterDisclaimer(html) {
 // [v1.81] 左上角品牌统一注入：V3 立体立方体图标 + E 渐变字。
 // 静态页 258 个文件各自内联 brand 锚点，逐文件改必然漂移，故与页脚注入
 // 同理在 wrapper 层统一替换；只匹配 class="brand" 的 Doviren 锚点。
-const BRAND_HTML = '<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
+const BRAND_HTML = '<svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
   + '<path d="m20 4 14 8-14 8L6 12Z" fill="#35d07f"/>'
   + '<path d="M6 12v16l14 8V20ZM34 12v16l-14 8V20Z" fill="none" stroke="#38d6ff" stroke-width="2" stroke-linejoin="round"/></svg>'
-  + '<span class="brand-word">Doviren</span>';
+  + '<span class="brand-word" style="background:linear-gradient(90deg,#fff,#7ef0c1 55%,#38d6ff);-webkit-background-clip:text;background-clip:text;color:transparent">Doviren</span>';
 function injectBrand(html) {
-  return html.replace(/(<a class="brand" href="[^"]*">)Doviren(<\/a>)/g, '$1' + BRAND_HTML + '$2');
+  return html.replace(/<a class="brand" href="([^"]*)">Doviren<\/a>/g,
+    '<a class="brand" style="display:inline-flex;align-items:center;gap:8px" href="$1">' + BRAND_HTML + '</a>');
 }
 
 export default {
