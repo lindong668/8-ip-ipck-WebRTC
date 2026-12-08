@@ -189,6 +189,8 @@ export function renderResultBlocks(data, labels, mode) {
     var rows = [
       ['ov.country', loc('country', f.country), f.country], ['ov.region', loc('region', f.region)],
       ['ov.asn', f.asn], ['ov.isp', loc('isp', f.isp)],
+      ['ov.networkType', f.networkType ? L('ov.networkType.' + f.networkType) : null],
+      ['ov.networkRisk', f.networkRisk ? L('ov.networkRisk.' + f.networkRisk) : null],
     ];
     var big = m === 'ip'
       ? '<div class="ipck-big">' + escHtml(d.ip.ip || L('state.notExposed')) + '</div>'

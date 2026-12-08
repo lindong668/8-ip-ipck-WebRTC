@@ -114,7 +114,9 @@ export const CLIENT_JS = `
       ['ov.country', '国家', loc(G, 'country', f.country), f.country],
       ['ov.region', '地区', loc(G, 'region', f.region)],
       ['ov.asn', 'ASN', f.asn],
-      ['ov.isp', '运营商', loc(G, 'isp', f.isp)]
+      ['ov.isp', '运营商', loc(G, 'isp', f.isp)],
+      ['ov.networkType', '网络类型', f.networkType ? T('ov.networkType.' + f.networkType, f.networkType) : null],
+      ['ov.networkRisk', '风险提示', f.networkRisk ? T('ov.networkRisk.' + f.networkRisk, f.networkRisk) : null]
     ];
     var out = subjectLine(ip, false) + '<div class="ipck-summary-ip"><span>' + esc(T('ov.ip', 'IP 地址')) + '</span><b>' +
       esc(ip.ip || T('state.notExposed', '浏览器未暴露')) + '</b></div>';
@@ -175,7 +177,9 @@ export const CLIENT_JS = `
       ['ov.country', '国家', loc(G, 'country', f.country), f.country],
       ['ov.region', '地区', loc(G, 'region', f.region)],
       ['ov.asn', 'ASN', f.asn],
-      ['ov.isp', '运营商', loc(G, 'isp', f.isp)]
+      ['ov.isp', '运营商', loc(G, 'isp', f.isp)],
+      ['ov.networkType', '网络类型', f.networkType ? T('ov.networkType.' + f.networkType, f.networkType) : null],
+      ['ov.networkRisk', '风险提示', f.networkRisk ? T('ov.networkRisk.' + f.networkRisk, f.networkRisk) : null]
     ];
     out += '<div class="ipck-summary-ip"><span>' + esc(T('ov.ip', 'IP 地址')) + '</span><b>' + esc(ip.ip || '') + '</b></div>';
     out += '<div class="ipck-grid-fields">';

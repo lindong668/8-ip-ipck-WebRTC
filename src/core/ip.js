@@ -11,10 +11,51 @@ export const IP_SOURCE = 'DB-IP Lite offline library (local read, no external re
 export const LOOKUP_SOURCE = IP_SOURCE;
 export const IP_LIB_VERSION_FALLBACK = 'DB-IP Lite offline library not loaded (version unknown)';
 
-const FIELD_KEYS = ['country', 'region', 'city', 'asn', 'isp', 'tz', 'colo'];
+const FIELD_KEYS = ['country', 'region', 'city', 'asn', 'isp', 'networkType', 'tz', 'colo'];
 
 function emptyFields() {
-  return { country: null, region: null, city: null, asn: null, isp: null, tz: null, colo: null };
+  return { country: null, region: null, city: null, asn: null, isp: null, networkType: null, networkConfidence: null, networkRisk: null, tz: null, colo: null };
+}
+
+// 网络类型启发式分类：只用离线库已有的 ASN + 组织名，不接外部接口、不打纯净度分。
+// 结果是推断而非事实：家宽代理、机房转售等情形可能误判，故展示层一律写「疑似」。
+const DATACENTER_ASNS = new Set([
+  16509, 14618, 15169, 396982, 8075, 13335, 20940, 54113, 14061, 16276,
+  24940, 63949, 20473, 9009, 60068, 49392, 31898, 45102, 37963, 45090,
+  132203, 133478, 21859, 12876, 51167, 35540, 29802, 36352, 46562, 55286,
+]);
+const MOBILE_ASNS = new Set([9808, 56040, 56041, 56042, 56044, 56046, 56047, 56048]);
+const DATACENTER_ORG = [
+  'amazon', 'google cloud', 'microsoft azure', 'cloudflare', 'akamai', 'fastly',
+  'digitalocean', 'ovh', 'hetzner', 'linode', 'vultr', 'oracle cloud',
+  'alibaba cloud', 'aliyun', 'tencent cloud', 'baidu cloud', 'huawei cloud',
+  'ucloud', 'contabo', 'leaseweb', 'choopa', 'm247', 'cdn77', 'scaleway',
+  'data center', 'datacenter', 'hosting', 'vps', 'dedicated server',
+];
+const MOBILE_ORG = [
+  'china mobile', 'cmcc', 'mobile communications', 'wireless', 'cellular',
+  't-mobile', '中国移动',
+];
+const RESIDENTIAL_ORG = [
+  'china telecom', 'chinanet', 'china unicom', 'unicom', '中国电信', '中国联通',
+  'comcast', 'charter communications', 'spectrum', 'at&t', 'verizon', 'centurylink',
+  'frontier communications', 'cox communications', 'rogers', 'bell canada', 'telus',
+  'british telecom', 'virgin media', 'sky broadband', 'orange', 'deutsche telekom',
+  'vodafone', 'telefonica', 'kddi', 'ntt communications', 'softbank', 'sk broadband',
+  'korea telecom', 'broadband', 'cable', 'telecom', 'communications',
+];
+export function classifyNetwork(asn, org) {
+  const num = Number(String(asn || '').replace(/^AS/i, ''));
+  const name = String(org || '').toLowerCase();
+  if (DATACENTER_ASNS.has(num)) return { type: 'datacenter', confidence: 'high', basis: 'asn', risk: 'higher' };
+  if (MOBILE_ASNS.has(num)) return { type: 'mobile', confidence: 'high', basis: 'asn', risk: 'medium' };
+  if (name && DATACENTER_ORG.some(function (k) { return name.indexOf(k) >= 0; }))
+    return { type: 'datacenter', confidence: 'medium', basis: 'org', risk: 'higher' };
+  if (name && MOBILE_ORG.some(function (k) { return name.indexOf(k) >= 0; }))
+    return { type: 'mobile', confidence: 'medium', basis: 'org', risk: 'medium' };
+  if (name && RESIDENTIAL_ORG.some(function (k) { return name.indexOf(k) >= 0; }))
+    return { type: 'residential', confidence: 'medium', basis: 'org', risk: 'lower' };
+  return { type: 'unknown', confidence: 'low', basis: 'none', risk: 'unknown' };
 }
 
 function attribution() {
@@ -42,6 +83,7 @@ function precision() {
     asn: 'IP-range registration, autonomous system of the announcing network',
     city: 'library estimate, not exact physical location; emitted when the library provides it',
     tz: 'library timezone field; absent for some ranges',
+    networkType: 'heuristic inference from ASN and organisation name only; not a purity score',
   };
 }
 
@@ -104,12 +146,16 @@ async function fromLibrary(ip, env, mode, ipVersion, pre) {
       message: 'No public attribution row covers this address in the loaded library build. Reserved, private or newly allocated ranges commonly have no row.',
     });
   }
+  const network = classifyNetwork(hit.asn, hit.org);
   const fields = {
     country: hit.country || null,
     region: hit.region || null,
     city: hit.city || null,
     asn: hit.asn || null,
     isp: hit.org || null,
+    networkType: network.type,
+    networkConfidence: network.confidence,
+    networkRisk: network.risk,
     tz: hit.tz || null,
     colo: null,
   };
