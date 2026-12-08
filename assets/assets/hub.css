@@ -101,7 +101,7 @@ img{max-width:100%}
 }
 /* 导航紧凑断点与动态页 hub-unify.css 一致（680px）：521–680px 之间静态页与动态页顶栏同高同字号 */
 @media(max-width:680px){
-  .hubbar{gap:8px 10px;padding:10px 14px}
+  .hubbar{gap:10px;padding:8px 14px 10px}
   .hubbar .brand{order:1}
   .hubbar .lang{order:2;margin-left:auto}
   .hubnav{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:8px;overflow-x:auto;scrollbar-width:none}

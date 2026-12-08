@@ -451,7 +451,7 @@ function injectBrand(html) {
 // [v1.83] 手机端导航布局：品牌左上、语言右上、菜单整排在下。
 // hub.css 有 1 天缓存，关键布局内联注入，避免用户手机一天内看不到新版。
 const NAV_MOBILE_STYLE = '<style>@media(max-width:680px){'
-  + '.hubbar{gap:8px 10px!important;padding:10px 14px!important}'
+  + '.hubbar{gap:10px!important;padding:8px 14px 10px!important}'
   + '.hubbar .brand{order:1}.hubbar .lang{order:2;margin-left:auto!important}'
   + '.hubnav{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:space-between;gap:8px;overflow-x:auto;scrollbar-width:none}'
   + '.hubnav::-webkit-scrollbar{display:none}.hubnav a{font-size:13px!important}}'
