@@ -22,11 +22,11 @@ function emptyFields() {
 const DATACENTER_ASNS = new Set([
   16509, 14618, 15169, 396982, 8075, 13335, 20940, 54113, 14061, 16276,
   24940, 63949, 20473, 9009, 60068, 49392, 31898, 45102, 37963, 45090,
-  132203, 133478, 21859, 12876, 51167, 35540, 29802, 36352, 46562, 55286,
+  132203, 133478, 43515, 32934, 714, 6185, 35994, 21859, 12876, 51167, 35540, 29802, 36352, 46562, 55286,
 ]);
 const MOBILE_ASNS = new Set([9808, 56040, 56041, 56042, 56044, 56046, 56047, 56048]);
 const DATACENTER_ORG = [
-  'amazon', 'google cloud', 'microsoft azure', 'cloudflare', 'akamai', 'fastly',
+  'amazon', 'google', 'microsoft', 'meta platforms', 'facebook', 'cloudflare', 'akamai', 'fastly',
   'digitalocean', 'ovh', 'hetzner', 'linode', 'vultr', 'oracle cloud',
   'alibaba cloud', 'aliyun', 'tencent cloud', 'baidu cloud', 'huawei cloud',
   'ucloud', 'contabo', 'leaseweb', 'choopa', 'm247', 'cdn77', 'scaleway',
