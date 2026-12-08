@@ -104,11 +104,11 @@ img{max-width:100%}
   .hubbar{gap:10px;padding:8px 14px 10px}
   .hubbar .brand{order:1}
   .hubbar .lang{order:2;margin-left:auto}
-  .hubnav{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .hubnav{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:flex-start;gap:12px;overflow-x:auto;scrollbar-width:none}
   .hubnav::-webkit-scrollbar{display:none}
-  .hubnav a{font-size:13px}
+  .hubnav a{font-size:14px;font-weight:600;color:#fff}
 }
-@media(max-width:380px){.hubnav a{font-size:12px}}
+@media(max-width:380px){.hubnav{gap:9px}.hubnav a{font-size:13px}}
 
 
 /* ===== v1.10：二级页「返回主页」与主内容左对齐（不再飘在整页左上角）===== */

@@ -453,9 +453,9 @@ function injectBrand(html) {
 const NAV_MOBILE_STYLE = '<style>@media(max-width:680px){'
   + '.hubbar{gap:10px!important;padding:8px 14px 10px!important}'
   + '.hubbar .brand{order:1}.hubbar .lang{order:2;margin-left:auto!important}'
-  + '.hubnav{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:space-between;gap:8px;overflow-x:auto;scrollbar-width:none}'
+  + '.hubnav{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:flex-start;gap:12px;overflow-x:auto;scrollbar-width:none}'
   + '.hubnav::-webkit-scrollbar{display:none}.hubnav a{font-size:13px!important}}'
-  + '@media(max-width:380px){.hubnav a{font-size:12px!important}}</style>';
+  + '@media(max-width:380px){.hubnav{gap:9px}.hubnav a{font-size:13px!important}}</style>';
 function injectNavStyle(html) {
   if (!html.includes('class="hubbar"') || html.includes(NAV_MOBILE_STYLE)) return html;
   return html.replace(/<\/head>/i, NAV_MOBILE_STYLE + '</head>');
