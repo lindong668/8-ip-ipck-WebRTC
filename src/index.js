@@ -448,6 +448,19 @@ function injectBrand(html) {
     '<a class="brand" style="display:inline-flex;align-items:center;gap:8px" href="$1">' + BRAND_HTML + '</a>');
 }
 
+// [v1.83] 手机端导航布局：品牌左上、语言右上、菜单整排在下。
+// hub.css 有 1 天缓存，关键布局内联注入，避免用户手机一天内看不到新版。
+const NAV_MOBILE_STYLE = '<style>@media(max-width:680px){'
+  + '.hubbar{gap:8px 10px!important;padding:10px 14px!important}'
+  + '.hubbar .brand{order:1}.hubbar .lang{order:2;margin-left:auto!important}'
+  + '.hubnav{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:space-between;gap:8px;overflow-x:auto;scrollbar-width:none}'
+  + '.hubnav::-webkit-scrollbar{display:none}.hubnav a{font-size:13px!important}}'
+  + '@media(max-width:380px){.hubnav a{font-size:12px!important}}</style>';
+function injectNavStyle(html) {
+  if (!html.includes('class="hubbar"') || html.includes(NAV_MOBILE_STYLE)) return html;
+  return html.replace(/<\/head>/i, NAV_MOBILE_STYLE + '</head>');
+}
+
 export default {
   async fetch(req, env, ctx) {
     const res = await handleFetch(req, env, ctx);
@@ -460,7 +473,7 @@ export default {
       const ct0 = res.headers.get('Content-Type') || '';
       if (ct0.startsWith('text/html')) {
         const html0 = await res.text();
-        body = html0.includes('<body') ? injectBrand(injectFooterDisclaimer(html0)) : html0;
+        body = html0.includes('<body') ? injectNavStyle(injectBrand(injectFooterDisclaimer(html0))) : html0;
         injectedChanged = body !== html0;
       }
     }
