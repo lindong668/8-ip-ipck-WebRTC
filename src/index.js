@@ -453,12 +453,17 @@ function injectBrand(html) {
 const NAV_MOBILE_STYLE = '<style>@media(max-width:680px){'
   + '.hubbar{gap:10px!important;padding:8px 14px 10px!important}'
   + '.hubbar .brand{order:1;font-size:clamp(19px,5.4vw,22px)}.hubbar .brand-mark{width:clamp(26px,7.5vw,32px);height:clamp(26px,7.5vw,32px)}.hubbar .lang{order:2;margin-left:auto!important}'
-  + '.hubnav{order:3!important;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:clamp(9px,3vw,14px)!important;overflow-x:auto;scrollbar-width:none}'
-  + '.hubnav::-webkit-scrollbar{display:none}.hubnav a{font-size:clamp(12.5px,3.7vw,14.5px)!important;font-weight:700!important;color:#fff!important}}'
+  + '.hubnav{order:3!important;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:clamp(6px,2.2vw,12px)!important;overflow-x:auto;scrollbar-width:none}'
+  + '.hubnav::-webkit-scrollbar{display:none}.hubnav a{font-size:clamp(11px,3.45vw,14.5px)!important;font-weight:700!important;color:#fff!important}}'
   + '</style>';
-function injectNavStyle(html) {
-  if (!html.includes('class="hubbar"') || html.includes(NAV_MOBILE_STYLE)) return html;
-  return html.replace(/<\/head>/i, NAV_MOBILE_STYLE + '</head>');
+function injectNavStyle(html, csp) {
+  if (!html.includes('class="hubbar"')) return html;
+  // network 页 CSP 只认 nonce 样式，无 nonce 的内联 <style> 会被浏览器拦下
+  // （IP 页菜单一直是旧样式的根因）；从响应 CSP 头取 nonce 补上。
+  const m = /'nonce-([A-Za-z0-9+/=_-]+)'/.exec(csp || '');
+  const style = m ? NAV_MOBILE_STYLE.replace('<style>', '<style nonce="' + m[1] + '">') : NAV_MOBILE_STYLE;
+  if (html.includes(style)) return html;
+  return html.replace(/<\/head>/i, style + '</head>');
 }
 
 export default {
@@ -473,7 +478,7 @@ export default {
       const ct0 = res.headers.get('Content-Type') || '';
       if (ct0.startsWith('text/html')) {
         const html0 = await res.text();
-        body = html0.includes('<body') ? injectNavStyle(injectBrand(injectFooterDisclaimer(html0))) : html0;
+        body = html0.includes('<body') ? injectNavStyle(injectBrand(injectFooterDisclaimer(html0)), res.headers.get('Content-Security-Policy')) : html0;
         injectedChanged = body !== html0;
       }
     }
