@@ -453,9 +453,8 @@ function injectBrand(html) {
 const NAV_MOBILE_STYLE = '<style>@media(max-width:680px){'
   + '.hubbar{gap:10px!important;padding:8px 14px 10px!important}'
   + '.hubbar .brand{order:1;font-size:clamp(19px,5.4vw,22px)}.hubbar .brand-mark{width:clamp(26px,7.5vw,32px);height:clamp(26px,7.5vw,32px)}.hubbar .lang{order:2;margin-left:auto!important}'
-  + '.hubnav{order:3!important;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:0!important;overflow-x:auto;scrollbar-width:none}'
-  + '.hubnav::-webkit-scrollbar{display:none}.hubnav a{font-size:clamp(13px,3.9vw,15px)!important;font-weight:700!important;color:#fff!important}'
-  + '.hubnav a:not(:last-child)::after{content:"\\2022";margin:0 clamp(5px,1.8vw,9px);color:#35d07f;font-weight:700}}'
+  + '.hubnav{order:3!important;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:clamp(9px,3vw,14px)!important;overflow-x:auto;scrollbar-width:none}'
+  + '.hubnav::-webkit-scrollbar{display:none}.hubnav a{font-size:clamp(12.5px,3.7vw,14.5px)!important;font-weight:700!important;color:#fff!important}}'
   + '</style>';
 function injectNavStyle(html) {
   if (!html.includes('class="hubbar"') || html.includes(NAV_MOBILE_STYLE)) return html;
