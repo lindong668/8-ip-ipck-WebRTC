@@ -1,3 +1,1 @@
-# hub.piccalc.com
-# Advertising is planned but no third-party ad script is loaded in this release.
-# No third-party publisher ID is declared here.
+google.com, pub-8915931557404979, DIRECT, f08c47fec0942fa0

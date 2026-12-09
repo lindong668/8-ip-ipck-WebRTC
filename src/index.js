@@ -415,11 +415,16 @@ function injectFooterDisclaimer(html) {
   if (!blocks.length) return html; // 无页脚（16 个 answers 页）→ 原样不动
   const m = blocks.find(b => /href="(\/zh)?\/sources\/"/.test(b[0])) || blocks[0];
   let foot = m[0];
-  if (/href="(\/zh)?\/disclaimer\/"/i.test(foot)) return html; // 页脚已有 → 不重复
+  const hasDisclaimer = /href="(\/zh)?\/disclaimer\/"/i.test(foot);
+  const hasPicCalc = foot.includes('href="https://piccalc.com');
+  if (hasDisclaimer && hasPicCalc) return html;
   // 语言按页脚块内容判定（不依赖 URL）：页脚含 /zh/ 链接即中文页脚
   const zh = foot.includes('href="/zh/');
   const pre = zh ? '/zh' : '';
-  const link = '<a href="' + pre + '/disclaimer/">' + (zh ? '免责声明' : 'Disclaimer') + '</a>';
+  const parts = [];
+  if (!hasDisclaimer) parts.push('<a href="' + pre + '/disclaimer/">' + (zh ? '免责声明' : 'Disclaimer') + '</a>');
+  if (!hasPicCalc) parts.push('<a href="https://piccalc.com' + (zh ? '/zh/' : '/') + '">' + (zh ? 'PicCalc 图片工具' : 'PicCalc image tools') + '</a>');
+  const link = parts.join(' · ');
   // 主锚点：页脚块内 Sources 链接起始标签之前插入，并原样复用锚点前的
   // 分隔符（多行页是 " ·\n"、单行页是 " · "），使产出与首页页脚逐字同式。
   const srcTag = '<a href="' + pre + '/sources/">';
