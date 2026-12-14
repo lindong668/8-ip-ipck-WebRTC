@@ -1,0 +1,81 @@
+transport,resolver,resolver_name,domain,qtype,status,rtt_ms,rcode,ancount,answer_types,first_value,requested_type_present
+udp,8.8.8.8,Google Public DNS,wikipedia.org,MX,ok,21.2,0,2,"MX,MX",000a096d782d696e323030310977696b696d65646961c016,match
+udp,8.8.8.8,Google Public DNS,wikipedia.org,TXT,ok,19.2,0,3,"TXT,TXT,TXT",(v=spf1 include:_cidrs.wikimedia.org ~all,match
+udp,8.8.8.8,Google Public DNS,wikipedia.org,NS,ok,20.9,0,3,"NS,NS,NS",036e73300977696b696d65646961c016,match
+udp,8.8.8.8,Google Public DNS,wikipedia.org,CNAME,ok,21.4,0,0,,,no-requested-type
+udp,8.8.8.8,Google Public DNS,wikipedia.org,SOA,ok,19.1,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+udp,1.1.1.1,Cloudflare,wikipedia.org,MX,ok,38.6,0,2,"MX,MX",000a096d782d696e313030310977696b696d65646961c016,match
+udp,1.1.1.1,Cloudflare,wikipedia.org,TXT,ok,41.7,0,3,"TXT,TXT,TXT",%yandex-verification: 35c08d23099dc863,match
+udp,1.1.1.1,Cloudflare,wikipedia.org,NS,ok,26.4,0,3,"NS,NS,NS",036e73300977696b696d65646961c016,match
+udp,1.1.1.1,Cloudflare,wikipedia.org,CNAME,ok,48.3,0,0,,,no-requested-type
+udp,1.1.1.1,Cloudflare,wikipedia.org,SOA,ok,43.0,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+udp,1.0.0.1,Cloudflare secondary,wikipedia.org,MX,ok,40.6,0,2,"MX,MX",000a096d782d696e313030310977696b696d65646961c016,match
+udp,1.0.0.1,Cloudflare secondary,wikipedia.org,TXT,ok,40.3,0,3,"TXT,TXT,TXT",%yandex-verification: 35c08d23099dc863,match
+udp,1.0.0.1,Cloudflare secondary,wikipedia.org,NS,ok,9.2,0,3,"NS,NS,NS",036e73300977696b696d65646961c016,match
+udp,1.0.0.1,Cloudflare secondary,wikipedia.org,CNAME,ok,48.3,0,0,,,no-requested-type
+udp,1.0.0.1,Cloudflare secondary,wikipedia.org,SOA,ok,40.2,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+udp,9.9.9.9,Quad9,wikipedia.org,MX,ok,21.2,0,2,"MX,MX",000a096d782d696e313030310977696b696d65646961c016,match
+udp,9.9.9.9,Quad9,wikipedia.org,TXT,ok,24.4,0,3,"TXT,TXT,TXT",(v=spf1 include:_cidrs.wikimedia.org ~all,match
+udp,9.9.9.9,Quad9,wikipedia.org,NS,ok,40.8,0,3,"NS,NS,NS",036e73310977696b696d65646961c016,match
+udp,9.9.9.9,Quad9,wikipedia.org,CNAME,ok,37.4,0,0,,,no-requested-type
+udp,9.9.9.9,Quad9,wikipedia.org,SOA,ok,28.5,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+udp,208.67.222.222,OpenDNS,wikipedia.org,MX,ok,38.5,0,2,"MX,MX",000a096d782d696e313030310977696b696d65646961c016,match
+udp,208.67.222.222,OpenDNS,wikipedia.org,TXT,ok,20.5,0,3,"TXT,TXT,TXT",%yandex-verification: 35c08d23099dc863,match
+udp,208.67.222.222,OpenDNS,wikipedia.org,NS,ok,19.1,0,3,"NS,NS,NS",036e73300977696b696d65646961c016,match
+udp,208.67.222.222,OpenDNS,wikipedia.org,CNAME,ok,74.3,0,0,,,no-requested-type
+udp,208.67.222.222,OpenDNS,wikipedia.org,SOA,ok,10.4,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+udp,223.5.5.5,AliDNS,wikipedia.org,MX,ok,101.1,0,2,"MX,MX",000a096d782d696e313030310977696b696d65646961036f726700,match
+udp,223.5.5.5,AliDNS,wikipedia.org,TXT,ok,38.2,0,3,"TXT,TXT,TXT",%yandex-verification: 35c08d23099dc863,match
+udp,223.5.5.5,AliDNS,wikipedia.org,NS,ok,115.4,0,3,"NS,NS,NS",036e73310977696b696d65646961036f726700,match
+udp,223.5.5.5,AliDNS,wikipedia.org,CNAME,ok,43.5,0,0,,,no-requested-type
+udp,223.5.5.5,AliDNS,wikipedia.org,SOA,ok,109.1,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+udp,119.29.29.29,DNSPod,wikipedia.org,MX,ok,65.6,0,2,"MX,MX",000a096d782d696e323030310977696b696d65646961c016,match
+udp,119.29.29.29,DNSPod,wikipedia.org,TXT,ok,71.7,0,3,"TXT,TXT,TXT",(v=spf1 include:_cidrs.wikimedia.org ~all,match
+udp,119.29.29.29,DNSPod,wikipedia.org,NS,ok,70.2,0,3,"NS,NS,NS",036e73320977696b696d65646961c016,match
+udp,119.29.29.29,DNSPod,wikipedia.org,CNAME,ok,70.0,0,0,,,no-requested-type
+udp,119.29.29.29,DNSPod,wikipedia.org,SOA,ok,70.1,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+udp,114.114.114.114,114DNS,wikipedia.org,MX,ok,39.1,0,2,"MX,MX",000a096d782d696e313030310977696b696d65646961c016,match
+udp,114.114.114.114,114DNS,wikipedia.org,TXT,ok,40.1,0,3,"TXT,TXT,TXT",%yandex-verification: 35c08d23099dc863,match
+udp,114.114.114.114,114DNS,wikipedia.org,NS,ok,39.4,0,3,"NS,NS,NS",036e73300977696b696d65646961c016,match
+udp,114.114.114.114,114DNS,wikipedia.org,CNAME,ok,37.8,0,0,,,no-requested-type
+udp,114.114.114.114,114DNS,wikipedia.org,SOA,ok,36.9,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+tcp,8.8.8.8,Google Public DNS,wikipedia.org,MX,ok,30.6,0,2,"MX,MX",000a096d782d696e313030310977696b696d65646961c016,match
+tcp,8.8.8.8,Google Public DNS,wikipedia.org,TXT,ok,56.1,0,3,"TXT,TXT,TXT",%yandex-verification: 35c08d23099dc863,match
+tcp,8.8.8.8,Google Public DNS,wikipedia.org,NS,ok,34.1,0,3,"NS,NS,NS",036e73320977696b696d65646961c016,match
+tcp,8.8.8.8,Google Public DNS,wikipedia.org,CNAME,ok,44.0,0,0,,,no-requested-type
+tcp,8.8.8.8,Google Public DNS,wikipedia.org,SOA,ok,54.6,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+tcp,1.1.1.1,Cloudflare,wikipedia.org,MX,ok,61.6,0,2,"MX,MX",000a096d782d696e313030310977696b696d65646961c016,match
+tcp,1.1.1.1,Cloudflare,wikipedia.org,TXT,ok,49.5,0,3,"TXT,TXT,TXT",%yandex-verification: 35c08d23099dc863,match
+tcp,1.1.1.1,Cloudflare,wikipedia.org,NS,ok,29.0,0,3,"NS,NS,NS",036e73300977696b696d65646961c016,match
+tcp,1.1.1.1,Cloudflare,wikipedia.org,CNAME,ok,50.4,0,0,,,no-requested-type
+tcp,1.1.1.1,Cloudflare,wikipedia.org,SOA,ok,60.4,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+tcp,1.0.0.1,Cloudflare secondary,wikipedia.org,MX,ok,35.7,0,2,"MX,MX",000a096d782d696e313030310977696b696d65646961c016,match
+tcp,1.0.0.1,Cloudflare secondary,wikipedia.org,TXT,ok,27.3,0,3,"TXT,TXT,TXT",%yandex-verification: 35c08d23099dc863,match
+tcp,1.0.0.1,Cloudflare secondary,wikipedia.org,NS,ok,31.4,0,3,"NS,NS,NS",036e73300977696b696d65646961c016,match
+tcp,1.0.0.1,Cloudflare secondary,wikipedia.org,CNAME,ok,32.7,0,0,,,no-requested-type
+tcp,1.0.0.1,Cloudflare secondary,wikipedia.org,SOA,ok,59.9,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+tcp,9.9.9.9,Quad9,wikipedia.org,MX,ok,45.0,0,2,"MX,MX",000a096d782d696e313030310977696b696d65646961c016,match
+tcp,9.9.9.9,Quad9,wikipedia.org,TXT,ok,42.9,0,3,"TXT,TXT,TXT",Dgoogle-site-verification=AMHkgs-4ViEvIJf5znZle-BSE2EPNFqM1n,match
+tcp,9.9.9.9,Quad9,wikipedia.org,NS,ok,32.5,0,3,"NS,NS,NS",036e73310977696b696d65646961c016,match
+tcp,9.9.9.9,Quad9,wikipedia.org,CNAME,ok,58.5,0,0,,,no-requested-type
+tcp,9.9.9.9,Quad9,wikipedia.org,SOA,ok,26.4,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+tcp,208.67.222.222,OpenDNS,wikipedia.org,MX,ok,41.4,0,2,"MX,MX",000a096d782d696e313030310977696b696d65646961c016,match
+tcp,208.67.222.222,OpenDNS,wikipedia.org,TXT,ok,57.1,0,3,"TXT,TXT,TXT",%yandex-verification: 35c08d23099dc863,match
+tcp,208.67.222.222,OpenDNS,wikipedia.org,NS,ok,16.7,0,3,"NS,NS,NS",036e73300977696b696d65646961c016,match
+tcp,208.67.222.222,OpenDNS,wikipedia.org,CNAME,ok,84.2,0,0,,,no-requested-type
+tcp,208.67.222.222,OpenDNS,wikipedia.org,SOA,ok,29.8,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+tcp,223.5.5.5,AliDNS,wikipedia.org,MX,ok,75.9,0,2,"MX,MX",000a096d782d696e323030310977696b696d65646961c016,match
+tcp,223.5.5.5,AliDNS,wikipedia.org,TXT,ok,78.1,0,3,"TXT,TXT,TXT",(v=spf1 include:_cidrs.wikimedia.org ~all,match
+tcp,223.5.5.5,AliDNS,wikipedia.org,NS,ok,78.8,0,3,"NS,NS,NS",036e73300977696b696d65646961c016,match
+tcp,223.5.5.5,AliDNS,wikipedia.org,CNAME,ok,162.5,0,0,,,no-requested-type
+tcp,223.5.5.5,AliDNS,wikipedia.org,SOA,ok,76.4,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match
+tcp,119.29.29.29,DNSPod,wikipedia.org,MX,ok,433.0,0,0,,,no-requested-type
+tcp,119.29.29.29,DNSPod,wikipedia.org,TXT,ok,441.8,0,0,,,no-requested-type
+tcp,119.29.29.29,DNSPod,wikipedia.org,NS,ok,425.3,0,0,,,no-requested-type
+tcp,119.29.29.29,DNSPod,wikipedia.org,CNAME,ok,418.7,0,0,,,no-requested-type
+tcp,119.29.29.29,DNSPod,wikipedia.org,SOA,ok,437.2,0,0,,,no-requested-type
+tcp,114.114.114.114,114DNS,wikipedia.org,MX,ok,334.7,0,2,"MX,MX",000a096d782d696e323030310977696b696d65646961c016,match
+tcp,114.114.114.114,114DNS,wikipedia.org,TXT,ok,342.6,0,3,"TXT,TXT,TXT",Dgoogle-site-verification=AMHkgs-4ViEvIJf5znZle-BSE2EPNFqM1n,match
+tcp,114.114.114.114,114DNS,wikipedia.org,NS,ok,322.8,0,3,"NS,NS,NS",036e73320977696b696d65646961c016,match
+tcp,114.114.114.114,114DNS,wikipedia.org,CNAME,ok,326.8,0,0,,,no-requested-type
+tcp,114.114.114.114,114DNS,wikipedia.org,SOA,ok,323.6,0,1,SOA,036e73300977696b696d65646961c0160a686f73746d6173746572c02f78c406060000a8c000001c200012750000000e10,match

@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/hub.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Which DNS record types actually answer — Doviren","description":"Measured answer rates for A, AAAA, MX, TXT, NS, SOA and CNAME across ten domains and eight public resolvers.","url":"https://hub.piccalc.com/lab/record-coverage/","temporalCoverage":"2026-12-07","inLanguage":"en","creator":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"license":"https://creativecommons.org/licenses/by/4.0/","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-07.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-07.json"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Which DNS record types actually answer — Doviren","description":"Measured answer rates for A, AAAA, MX, TXT, NS, SOA and CNAME across ten domains and eight public resolvers.","url":"https://hub.piccalc.com/lab/record-coverage/","temporalCoverage":"2026-12-14","inLanguage":"en","creator":{"@type":"Organization","name":"Doviren","email":"akk@dds.lxi.be"},"license":"https://creativecommons.org/licenses/by/4.0/","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-14.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://hub.piccalc.com/lab/data/measurement-2026-12-14.json"}]}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Which DNS record types actually answer — Doviren">
 <meta name="twitter:description" content="Measured answer rates for A, AAAA, MX, TXT, NS, SOA and CNAME across ten domains and eight public resolvers.">
@@ -43,7 +43,7 @@
 <p>A query counts as answered only when the answer section contains at least one record of the requested type. Timeouts are excluded from the denominator; the raw CSV keeps them as explicit rows.</p>
 <figure class="article-figure">
   <img class="article-zoom" src="/shots/lab/lab-record-coverage.png" alt="record-coverage — chart drawn from our 560-row UDP/53 measurement, click to enlarge" width="1200" height="675" loading="lazy" decoding="async">
-  <figcaption>Chart · answer rate by DNS record type across ten domains. Source: /lab/data/measurement-2026-12-07.csv.</figcaption>
+  <figcaption>Chart · answer rate by DNS record type across ten domains. Source: /lab/data/measurement-2026-12-14.csv.</figcaption>
 </figure>
 <div class="lab-scroll"><table class="labtable "><thead><tr><th>Type</th><th>Answered</th><th>Successful queries</th><th>Rate</th></tr></thead><tbody><tr><td>A</td><td>80</td><td>80</td><td>100.0%</td></tr><tr><td>AAAA</td><td>56</td><td>80</td><td>70.0%</td></tr><tr><td>MX</td><td>64</td><td>80</td><td>80.0%</td></tr><tr><td>TXT</td><td>56</td><td>80</td><td>70.0%</td></tr><tr><td>NS</td><td>72</td><td>80</td><td>90.0%</td></tr><tr><td>SOA</td><td>72</td><td>80</td><td>90.0%</td></tr><tr><td>CNAME</td><td>0</td><td>80</td><td>0.0%</td></tr></tbody></table></div>
 <h2>Per-domain matrix</h2>
@@ -51,7 +51,7 @@
 <h2>Reading the zero under CNAME</h2>
 <p>CNAME is an alias record. <code>www.example.com</code> may point at another name, but <code>example.com</code> itself must carry SOA and NS records and cannot be a CNAME under the standard zone rules. Asking ten apex names for CNAME therefore mostly returns NOERROR with an empty or unrelated answer — which is exactly what this run recorded.</p><p>If you want to see a CNAME chain, query the hostname that is actually an alias, not the bare domain. The lookup tool on this site accepts any name and any of these types.</p>
 <h2>Coverage is not availability</h2>
-<p>A missing TXT record means the zone does not publish one, not that the domain is broken. These rates describe this ten-domain sample on 2026-12-07 only; they are not internet-wide statistics. <a href="/lab/data/measurement-2026-12-07.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-07.json">JSON</a>. Related: <a href="/lab/mx-lookup/">MX records are not website addresses</a>, <a href="/lab/txt-records/">What TXT records really contain</a>.</p>
+<p>A missing TXT record means the zone does not publish one, not that the domain is broken. These rates describe this ten-domain sample on 2026-12-14 only; they are not internet-wide statistics. <a href="/lab/data/measurement-2026-12-14.csv">CSV</a> · <a href="/lab/data/measurement-2026-12-14.json">JSON</a>. Related: <a href="/lab/mx-lookup/">MX records are not website addresses</a>, <a href="/lab/txt-records/">What TXT records really contain</a>.</p>
 <div class="labcta"><a href="/dns/">Run a DNS lookup →</a> · <a href="/lab/type-mismatch/">The odd rows, published →</a></div>
 
 <section class="v131-labtool prose" style="margin-top:18px">
