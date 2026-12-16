@@ -44,11 +44,15 @@
 <li><strong>GeoNames</strong> — 地名数据。<a href="https://www.geonames.org/">geonames.org</a>。</li>
 <li><strong>flag-icons</strong> — MIT 许可证，随站本地打包，不引外部图标 CDN。</li>
 </ul><h2>DNS 解析服务</h2><p>Cloudflare DNS、Google DNS 与阿里 DNS 的公共 DoH 端点；只做转发，不附加本站自己的数据。</p>
-<h2>广告服务（规划中）</h2><p>本站由广告支持。本版尚未启用广告脚本，因此暂不列发布号。广告上线前，会把服务商名称、其隐私政策与 <code>ads.txt</code> 发布号补到本页和<a href="/zh/privacy/">隐私政策</a>里；没拿到手的号，不编。</p>
+<h2>广告服务（尚未启用）</h2><p>本站页面尚未加载广告脚本，没有广告在投放。根目录 <code>ads.txt</code> 已登记一行 google.com 的 DIRECT 授权记录（发布者编号见本页下方），那是授权声明文件，不等于广告已启用；根域名 piccalc.com 尚在 AdSense 审核中。广告真上线前，会把服务商名称、其隐私政策与同意方式补到本页和<a href="/zh/privacy/">隐私政策</a>里。</p>
 <h2>Lab 实测数据</h2><p>DNS 实测数据是本站自己跑的：2026 年 12 月 2 日一次跑了 560 次 UDP/53 查询，8 个解析器 × 10 个域名 × 7 种记录类型（A、AAAA、MX、TXT、NS、SOA、CNAME），每种组合只测一次，不重试；519 次有返回，41 次超时，24 次返回的答案里没有要查的那种记录。原始 CSV 与 JSON 都在<a href="/lab/data/measurement-2026-12-02.csv">实测文件</a>里，分析页在<a href="/zh/lab/">实测实验室</a>；每次实测都标日期与方法，旧数据不改，只追加新批次。</p>
 <h2>如何核对本站的数字</h2><p>IP 归属看查询结果页脚的快照版本；DNS 实测看实测实验室里对应日期的原始文件；工具结果看各页链出的一手来源。三处对不上，按<a href="/zh/contact/">联系页</a>的方式把页面 URL、原句、源页上印的值、源 URL 发来。</p>
 <h2>内容来源</h2><p>每个工具页与指南页都链了它所依据的一手来源。</p>
 <h2>来源总览</h2><p>本站用到的数据来源一共四类。IP 归属用 DB-IP Lite（CC BY 4.0，月度快照，版本显示在查询结果页脚）与 sapics/ip-location-db 的 rolling 数据集（用于生成离线分片），地名来自 GeoNames，国旗图标来自 flag-icons（MIT 许可证，随站本地打包）。域名解析查询走 Cloudflare DNS、Google DNS 与阿里 DNS 的公共 DoH 端点，只做转发，不附加本站自己的数据。实测数据是本站自己跑的，2026 年 12 月 2 日那批跑了 560 次查询，原始 CSV 与 JSON 全部公开。工具页与指南页的内容来源则各自由该页链出的一手来源，见各页底部的来源链接。</p>
+<h2>来源怎么分级，广告文件算哪一类</h2>
+<p>本站引用来源时分三级，核对方法也不同。一手规范最优先：单位定义、记录类型、公式出处直接链标准原文，不转述二手总结。数据集其次：IP 归属用的 DB-IP Lite 是 CC BY 4.0 许可的月度快照，sapics/ip-location-db 是生成离线分片的上游，GeoNames 提供地名，flag-icons 是 MIT 许可的本地图标包；这一级要核对的是版本和许可，查询结果页脚标了快照版本，转载本站的归属结果时请保留署名与查询日期。第三级是本站自己的实测，原始 CSV 与 JSON 全部公开，结论对不对得上，自己下载了就能验。Doviren 与根域名 PicCalc 图片站由同一团队维护，来源疑问统一发 akk@dds.lxi.be。</p>
+<p>广告相关的文件单独说明：根目录 ads.txt 里有一行 google.com 的 DIRECT 授权记录，发布者编号 pub-8915931557404979，它是给广告交易系统核对出售权限的公开声明，不运行代码、不设 Cookie、不收集数据。本站页面目前没有加载广告脚本，根域名 piccalc.com 尚在 AdSense 审核中，所以这里没有「正在投放的广告服务商」可列；将来真启用时，服务商名称、其隐私政策和同意方式会补进本页与隐私政策，而不是只改 ads.txt 一行了事。</p>
+<p>许可这一级还有个实际后果：DB-IP Lite 的署名要求意味着本站不能把归属数据包装成自有数据库出售或转授；你从本站拿到的查询结果，引用时保留署名和日期，就同时满足了上游许可和可复核两个要求。</p>
 </main>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·

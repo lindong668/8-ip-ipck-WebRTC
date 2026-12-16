@@ -57,5 +57,9 @@ table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtabl
 <p>This is an exact conversion between two defined scales, so it holds at any temperature, not just near freezing. The only thing to watch is rounding: results are shown to two decimal places, so a value like 1.666…°C appears as 1.67 °C. Fahrenheit is still used day to day in the United States, while most of the world — and all of science — uses Celsius, so the same weather report can legitimately show two different numbers. Neither is wrong; they are two labels for the same temperature.</p>
 <h2>Related pages</h2>
 <p><a href="/tools/unit-converter/">Unit converter</a> · <a href="/answers/unit-km-value-1km-5f34d3/">1 km in miles: 0.6214 mi</a> · <a href="/answers/storage-value-1gib-951784/">1 GiB in GB: 1.0737 GB</a></p>
+
+<h2>Using 32°F as a calibration point</h2>
+<p>Since the subtraction zeroes out, 32°F tests a converter's offset, not its scaling. Two exact checks follow: 50°F gives (50 − 32) × 5/9 = 10.00°C, and 68°F gives 20.00°C, typical room temperature. If an app, oven dial or thermometer disagrees there, its unit setting is wrong, not the formula. The freezing result matters for frost warnings and overnight pipe or plant risk.</p>
+<p>Multiplying before subtracting is the classic error: 32 × 5/9 − 32 = −14.22°C. Differences also drop the offset — a rise of 18°F is a rise of 10°C. Below 0°C, wet roads can freeze.</p>
 </main>
 </body></html>

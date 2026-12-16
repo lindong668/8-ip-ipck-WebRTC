@@ -57,5 +57,9 @@ table.matrixtable,.matrixtable tbody,.matrixtable tr,.matrixtable th,.matrixtabl
 <p>This is the decimal conversion, the one storage makers print on the box. Operating systems usually report binary units, so the same disk shows a smaller number in GiB than in GB — that is a unit difference, not missing space. The conversion is exact by definition: 1 GiB is always 2³⁰ bytes and 1 GB is always 10⁹ bytes, so the factor 1.073741824 never changes. Do not use it for bits: 1 gibibit is a different unit again, and mixing bits with bytes is the most common mistake in this conversion.</p>
 <h2>Related pages</h2>
 <p><a href="/tools/data-storage-converter/">Data storage converter</a> · <a href="/answers/unit-km-value-1km-5f34d3/">1 km in miles: 0.6214 mi</a> · <a href="/answers/temp-value-32-f-862ae9/">32°F in Celsius: 0°C</a></p>
+
+<h2>Scaling the 7.37% gap up</h2>
+<p>In reverse, 1.073741824 GB × 1,000,000,000 bytes ÷ 2³⁰ returns exactly 1 GiB. The percentage gap grows with size: 100 GiB is 107.37 GB, and an 8 GiB memory stick holds 8.59 GB in decimal terms. So a 100 GiB backup can honestly fit a drive whose box promised 110 GB, with room to spare.</p>
+<p>Use this when a cloud plan billed in GB must hold files measured in GiB, or a GiB download meets a GB data cap. Using 1.024 — the MiB-to-GiB step — as the factor understates every conversion. The bytes never change; only the ruler does. Check the unit printed on the box before judging capacity.</p>
 </main>
 </body></html>

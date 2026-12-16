@@ -56,6 +56,9 @@
 <h3>IP 国家是地址段的登记地，不是机房位置</h3><p>一条记录只描述某个时刻的名字解析，不能证明域名归谁，也不代表主机所在城市（Anycast 地址登记地和实际服务位置常常不同），更不是安全评估。结果里显示的 IP 国家是地址段的登记地，不是机房位置，也不是访客位置。至于连上之后发生什么——证书、跳转、应用行为——是另外的问题。</p>
 <h2>在本站动手试</h2>
 <p>用 <a href="/zh/dns/">域名解析查询</a>选一个名字和记录类型，想看这条路径本身表现如何，再对照 <a href="/zh/lab/public-resolvers/">解析器时延实测</a>。本站工具都在浏览器本地运行，查询的名字只发给用于回答的公共解析器，不保存搜索历史。</p></div>
+<h2>一次完整的排查顺序</h2>
+<p>真遇到「域名不对劲」时，按固定顺序看结果，能少走很多弯路。第一步看状态码：NXDOMAIN 是名字不存在，先检查拼写和子域名层级；SERVFAIL 是解析器没能拿到答案，问题多半在权威服务器或委派链上，换一家解析器再查能区分是单家故障还是全网如此；REFUSED 则常是查询被策略拒绝。第二步看 answer 段里实际返回的类型和条数，查 A 却只回来 CNAME，说明这个名字是别名，要顺着别名再查它的 A 记录，浏览器是自动追的，手动排查时要自己追完这一链。第三步才看 TTL，它决定你还要等多久才能看到新值。</p>
+<p>改完记录验证生效时，最容易犯的错是只查一家公共解析器就下结论。正确做法是先直接问权威 nameserver，确认新值已经写进区域；再查两三家公共解析器，看它们是已经刷新还是还在倒计时旧缓存。邮件相关问题另有一条线：收不到信先查 MX 的优先级数字，小的先投递，再查 TXT 里的 SPF 是否包含实际发信服务器，最后看 DKIM 选择器子域名下有没有公钥——三者缺一，信就可能进垃圾箱而不是被退回。把这几步走完再去改配置，能避免越改越乱。</p>
 <section class="hub-inlinks"><h2>本站相关工具</h2><ul><li><a href="/zh/dns/">域名解析查询</a></li><li><a href="/zh/network/ip/">IP 归属查询</a></li><li><a href="/zh/network/">IP 查询</a></li><li><a href="/zh/lab/public-resolvers/">八个解析器实测</a></li><li><a href="/zh/lab/ttl-cache/">为什么 TTL 会不一样</a></li></ul></section>
 
 <section class="v126-checked" style="margin:26px 0 0;padding:20px;border:1px solid rgba(127,127,127,.25);border-radius:14px;line-height:1.8">
@@ -63,7 +66,8 @@
 <p style="margin:0 0 10px">记录类型示例取自本站实测 CSV 的原始行，而不是通用 DNS 教材。 <a href="/zh/about/#how-we-test">看我们的测试方法 →</a></p>
 <p style="margin:0 0 6px"><b>本页核对点</b></p><ul style="margin:0;padding-left:22px"><li>CSV 原始行</li><li>记录类型</li><li>TTL 表述</li></ul>
 </section>
-<section id="dns-split" class="prose" style="margin-top:18px"><h2>三处各管一件事</h2><p>本页讲怎么读一次查询结果；<a href="/zh/dns/">域名解析查询工具</a>负责当场查一个域名；<a href="/zh/lab/">实测实验室</a>公开的是 560 次明文查询的逐行原始数据。三者不互相替代：要答案用工具，要方法看本页，要复核数字去实验室。</p></section></main>
+<section id="dns-split" class="prose" style="margin-top:18px"><h2>三处各管一件事</h2><p>本页讲怎么读一次查询结果；<a href="/zh/dns/">域名解析查询工具</a>负责当场查一个域名；<a href="/zh/lab/">实测实验室</a>公开的是 560 次明文查询的逐行原始数据。三者不互相替代：要答案用工具，要方法看本页，要复核数字去实验室。</p></section><p>还有一个时间维度别忘了：同一次排查里把查询时刻记下来。缓存是在倒计时的，十分钟前查到的旧值和现在查到的新值并不矛盾，矛盾的是拿两个不同时刻的结果去推断配置被改了两次。把解析器、记录类型、TTL 和时刻四样一起记，复盘时才对得上。</p>
+</main>
 <footer class="hubfoot homecenter"><span>© Doviren · <a href="/zh/">首页</a></span>
 <span><a href="/zh/about/">关于</a> ·
 <a href="/zh/privacy/">隐私</a> ·
