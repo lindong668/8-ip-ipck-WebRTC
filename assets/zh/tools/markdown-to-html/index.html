@@ -152,6 +152,15 @@ Some **bold** and *italic* text.
 <p>输入 **粗体** 与 [链接](https://example.com) 得到 &lt;strong&gt;粗体&lt;/strong&gt; 与带 href 的 &lt;a&gt;；输入 3 行列表得到 &lt;ul&gt; 包 3 个 &lt;li&gt;。把标题写成一个 #，输出 &lt;h1&gt; 而不是 &lt;h2&gt;，层级可核对。</p>
 </section>
 <!-- ZHEXTRA_END -->
+
+<!-- v1.95 -->
+<section class="v195-extra" style="margin:26px 0 0;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">版本说明转 HTML：标题、3 条列表、1 个链接</h2>
+<p>把更新说明写成 <code>## 版本 2.4</code>、三行 <code>- </code> 开头的改动清单，再加一行带 <code>[下载页](https://example.com)</code> 和行内代码的说明，点「转换」后，HTML 区应出现一个 <code>&lt;h2&gt;</code>、一个包着 3 个 <code>&lt;li&gt;</code> 的 <code>&lt;ul&gt;</code>、一个带 href 的 <code>&lt;a&gt;</code> 和一个 <code>&lt;code&gt;</code>。核对时数 <code>&lt;li&gt;</code> 的个数是否等于清单行数，再看预览区的层级，而不是只看源码顺不顺眼。</p>
+<p>本页只实现标题、列表、链接、强调、行内代码和围栏代码块这套子集：表格会原样留在段落里，任务列表 <code>- [ ] 待办</code> 只会变成普通列表项、不会生成勾选框，引用符号 <code>&gt;</code> 会被转义成文字显示，缩进的二级列表也会被拉平到同一层。标题井号后必须有空格，<code>##版本</code> 不会被识别。源文里的裸 HTML 一律转义，不会执行，这对粘贴外部内容是好事，但想嵌视频 iframe 就得在 CMS 里另行添加。转义规则拿不准时查<a href="/zh/tools/html-entity/">HTML 实体工具</a>，改版前后逐字核对则用<a href="/zh/tools/text-diff/">文本差异对比工具</a>。</p>
+<p>围栏代码块写成 <code>```js</code> 带语言名也能识别，块内内容按原文转义显示；忘了写收尾的三个反引号时，页面会在文末自动闭合，但中间所有标题和列表都会被吞进代码块。转换后若预览只剩一大块等宽字体，先查围栏是否成对。</p>
+<p>有序列表同理：源文从 5. 开始编号，转换出的 <code>&lt;ol&gt;</code> 仍从 1 显示，起始编号不会被保留，步骤类文档要逐条核对序号。</p>
+</section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/tools/zh/markdown-to-html.js?v=20261205"></script>

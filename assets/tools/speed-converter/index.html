@@ -108,10 +108,13 @@
 <li><a href="/guides/generate/">Generate Guide</a></li>
 </ul><div class="v126-extra">
 <h2 style="font-size:1.3rem;margin:24px 0 12px">Checked input to output on Speed Converter</h2><p style="margin:0 0 12px">100 km/h converts to 27.78 m/s and 62.14 mph; the page keeps the exact factor in the calculation and rounds only the displayed value.</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Speed Converter stops being exact</h2><p style="margin:0 0 12px">Knots and mach are not included, and mach depends on air temperature. Rounding to two decimals is a display choice, not the precision of the conversion.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Speed Converter stops being exact</h2><p style="margin:0 0 12px">Knots are included; mach is not, because it depends on air temperature and altitude. Rounding to two decimals is a display choice, not the precision of the conversion.</p>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">Speed Converter: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">From</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">To</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>100 km/h</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>27.78 m/s</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>100 km/h</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>62.14 mph</td></tr></tbody></table></div>
 </div>
 </section>
+
+<!-- v1.95 -->
+<section class="v195-extra" style="margin:26px 0 0;line-height:1.8"><h2 style="font-size:1.3rem;margin:24px 0 12px">Reading a training pace off the same number</h2><p>A runner at 12 km/h on a treadmill wants the pace a watch shows and the mph a US race page quotes. Enter 12 with km/h selected: the list reads 3.33 m/s, 7.46 mph, 6.48 knots, 10.94 ft/s, plus 5:00 per kilometre and 8:03 per mile. The pace is the sanity check — 60 ÷ 12 is exactly 5 minutes per kilometre, so a watch showing 5:00/km agrees with the belt.</p><p>Two traps: pace is inverse — doubling speed halves the minutes — and only positive values are accepted, so a signed sensor velocity must lose its minus sign, direction noted separately. Convert back to verify: 7.46 mph should return about 12.01 km/h, the excess being display rounding. For other quantities use the <a href="/tools/unit-converter/">unit converter</a>; for the timestamp a GPS track was recorded at, the <a href="/tools/timestamp-converter/">timestamp converter</a> is the right page.</p></section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/tools/speed-converter.js?v=20261205"></script>

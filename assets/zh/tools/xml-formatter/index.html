@@ -152,6 +152,14 @@
 <p>XML 要求单一根元素，两个并列根节点就是格式错误；属性值里的尖括号必须写成实体，格式化不会替你转义，转义错了会直接解析失败。本页只做排版，不做 XSD 校验，也不处理 DTD 外部实体。</p>
 </section>
 <!-- ZH1800_END -->
+
+<!-- v1.95 -->
+<section class="v195-extra" style="margin:26px 0 0;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">发票接口返回一长行：展开后先数四行结构</h2>
+<p>对接开票接口时拿到 <code>&lt;invoice&gt;&lt;buyer&gt;泉州木雕工坊&lt;/buyer&gt;&lt;total currency="CNY"&gt;1280.00&lt;/total&gt;&lt;/invoice&gt;</code>，粘贴后点「格式化」，结果应为 4 行：<code>invoice</code> 起止标签各占一行，<code>buyer</code> 与 <code>total</code> 两行各缩进 2 个空格，金额仍是 1280.00、币种属性仍是 CNY。核对顺序是先看根元素只有一个，再看金额文本和属性有没有被改，最后才看缩进是否顺眼；本页先用浏览器解析器验格式良好，再按标签边界排版。</p>
+<p>混合内容是它的边界：<code>&lt;p&gt;请在&lt;b&gt;周五&lt;/b&gt;前付款&lt;/p&gt;</code> 这类句子里标签与文字交错，格式化后仍可能挤在一行，这不代表解析失败，也不要为了对齐手工加换行，那会改变文本节点。带 <code>&lt;!-- 备注 --&gt;</code> 注释的文档，后续行的缩进还可能整体右移，所以缩进只能辅助阅读，不能当作父子层级的证据。若接口同时提供 JSON 版本，可把同一份数据放进<a href="/zh/tools/json-formatter/">JSON 格式化工具</a>对照字段；配置文件是 YAML 时，则用<a href="/zh/tools/yaml-json-converter/">YAML 与 JSON 转换器</a>核对层级。</p>
+<p>文档若以 <code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</code> 声明开头，它会留在第一行且不增加缩进层级；属性的书写顺序也按原文保留，不会按字母重排。拿格式化结果与接口文档对照时，属性顺序不同不算数据不同，属性值不同才是。</p>
+</section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/tools/zh/xml-formatter.js?v=20261205"></script>

@@ -93,7 +93,7 @@
 <h3 style="font-size:1rem;margin:18px 0 6px">字符串值会被改吗？</h3>
 <p style="margin:0 0 10px">不会，字面量逐字保留，引号里出现的关键字也不动。</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">注释怎么跑偏了？</h3>
-<p style="margin:0 0 10px">注释按文本保留但不做结构解析，复杂块注释的缩进位置可能不理想。</p>
+<p style="margin:0 0 10px">以 -- 开头的行注释会在格式化时被删掉，字符串里的 -- 也一样；注释重要的话先留一份原稿。</p>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">算完 SQL 格式化工具之后：三个相关页面</h2>
 <p style="margin:0 0 12px">这一页刚给出可读 SQL。</p>
 <ul style="margin:0 0 12px;padding-left:22px">
@@ -151,6 +151,14 @@
 <p>格式化只调整空白与缩进，不改语义；尾逗号、缺引号这类语法错不会被偷偷补一个 NULL 修好。不同数据库的关键字清单不一样，本页按通用 SQL 处理，窗口函数或方言特有语法可能不换行。</p>
 </section>
 <!-- ZH1800_END -->
+
+<!-- v1.95 -->
+<section class="v195-extra" style="margin:26px 0 0;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">订单查询一行展开：关键字各占一层共 14 行</h2>
+<p>把 <code>select id,total from orders where status='paid' and total&gt;=500 order by created_at desc limit 20</code> 粘进来点「格式化」，输出 14 行：SELECT、FROM、WHERE、ORDER BY、LIMIT 等关键字大写并顶格，列名与条件缩进，AND 单独成行。核对时逐项数：2 列、1 张表、2 个条件、1 个排序、limit 20，字符串 <code>'paid'</code> 保持原样。格式化只动空白和关键字大小写，不校验语法，表名拼错它照样排得整整齐齐，执行前仍要在数据库里跑一遍或看执行计划。</p>
+<p>最要紧的边界是注释：以 <code>--</code> 开头的行注释会被整段删掉，字符串里若含有 <code>--</code>，例如 <code>note='加急--优先'</code>，从双连字符往后的内容也会被当注释切掉，粘贴带备注的查询前先把注释摘出来另存。方言写法如 TOP、IFNULL、双冒号类型转换不会被移植，跨库迁移要先改语法再排版。排版后某段缩进突然整体左移，通常是上一层少了右括号，先查括号再怀疑工具。查询结果要转成 JSON 时用<a href="/zh/tools/json-formatter/">JSON 格式化工具</a>，条件里的模式匹配则用<a href="/zh/tools/regex-tester/">正则表达式测试器</a>验证。</p>
+<p>引号内的普通关键字会被保护，例如 <code>status='paid and shipped'</code> 里的 and 不会被拆行，反引号包住的表名、列名也保持原样；唯独双连字符注释的切除发生在保护之前，所以含 <code>--</code> 的字符串是唯一要提前处理的情况。</p>
+</section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/tools/zh/sql-formatter.js?v=20261205"></script>

@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>文本差异对比工具 — 并排对比 | Doviren</title>
-<meta content="差异比对好不好用，取决于「怎么算一行」；按行比较，依序给出新增、删除和未变的块，不把一行再切成词，所以改一个字符也会把整行标成变动。免费在线使用。" name="description"/>
+<meta content="逐字差异对比：新增、删除和未变的字符原地高亮，并给出各自字数。免费在线使用，文本不上传。" name="description"/>
 
 
 
@@ -26,7 +26,7 @@
 
 
 <meta content="文本差异对比工具 — 并排对比 | Doviren" property="og:title"/>
-<meta content="差异比对好不好用，取决于「怎么算一行」；按行比较，依序给出新增、删除和未变的块，不把一行再切成词，所以改一个字符也会把整行标成变动。免费在线使用。" property="og:description"/>
+<meta content="逐字差异对比：新增、删除和未变的字符原地高亮，并给出各自字数。免费在线使用，文本不上传。" property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/text-zh.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
@@ -42,7 +42,7 @@
 
 <script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-zh.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"文本差异对比工具","url":"https://hub.piccalc.com/zh/tools/text-diff/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"差异比对好不好用，取决于「怎么算一行」；按行比较，依序给出新增、删除和未变的块，不把一行再切成词，所以改一个字符也会把整行标成变动。免费在线使用。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"文本差异对比工具","url":"https://hub.piccalc.com/zh/tools/text-diff/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"需要启用 JavaScript 的现代浏览器","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"逐字差异对比：新增、删除和未变的字符原地高亮，并给出各自字数。免费在线使用，文本不上传。","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hub.piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"文本与代码","item":"https://hub.piccalc.com/zh/tools/category/text/"},{"@type":"ListItem","position":3,"name":"文本差异对比工具","item":"https://hub.piccalc.com/zh/tools/text-diff/"}]}</script>
 <link rel="canonical" href="https://hub.piccalc.com/zh/tools/text-diff/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/text-diff/">
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/assets/hub.css">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="文本差异对比工具 — 并排对比 | Doviren">
-<meta name="twitter:description" content="差异比对好不好用，取决于「怎么算一行」；按行比较，依序给出新增、删除和未变的块，不把一行再切成词，所以改一个字符也会把整行标成变动。免费在线使用。">
+<meta name="twitter:description" content="逐字差异对比：新增、删除和未变的字符原地高亮，并给出各自字数。免费在线使用，文本不上传。">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/text-zh.png">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
@@ -86,7 +86,7 @@
 
 
 <h2 style="font-size:1.3rem;margin:24px 0 12px">算法与边界</h2>
-<p style="margin:0 0 12px">按行比较，依序给出新增、删除和未变的块；不把一行再切成词，所以改一个字符也会把整行标成变动。行按原始字符串比较，纯空白差异照样看得出来。</p>
+<p style="margin:0 0 12px">逐字比较（最长公共子序列），依序标出新增、删除和未变的字符，改一个标点只高亮那一个字。原文连换行一起按原始字符串比较，纯空白差异照样看得出来；两边都超过约 4000 字时整块红绿显示，避免页面卡死。</p>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">一组真实输入</h2><p style="margin:0 0 12px">把 &#x27;version 1.2&#x27; 改成 &#x27;version 1.3&#x27;，会报一行删除、一行新增，前后几行作为未变上下文显示。在文本差异对比工具上文本差异对比工具的每个字段都只服务于这一个结果；清空或改动后得到的是新答案，而不是改过的旧答案。</p><h2 style="font-size:1.3rem;margin:24px 0 12px">常见疑问</h2>
 <h3 style="font-size:1rem;margin:18px 0 6px">整段怎么都标成改过了？</h3>
 <p style="margin:0 0 10px">比对单位是行。一行一旦重排，对 diff 来说里面每个字符都是新的，哪怕措辞没变。</p>
@@ -110,7 +110,7 @@
 <li><a href="/zh/guides/generate/">generate 指南</a></li>
 </ul><div class="v126-extra">
 <h2 style="font-size:1.3rem;margin:24px 0 12px">文本差异对比工具：输入到输出核对</h2><p style="margin:0 0 12px">比较 `a\nb\nc` 与 `a\nB\nc`，第 2 行标为修改并显示一组 −/+，新增或删除行各自占一行。</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">文本差异对比工具：什么时候会不准</h2><p style="margin:0 0 12px">按行比较且区分大小写；不做词级 diff，也不单独标出移动块与纯空白改动。</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">文本差异对比工具：什么时候会不准</h2><p style="margin:0 0 12px">逐字比较且区分大小写；不单独标出移动块，纯空白改动会以字符增删的形式出现。</p>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">文本差异对比工具：速查对比</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">改动</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Diff 显示</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>第 2 行 b → B</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 删 + 1 增</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>追加 d 行</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 增</td></tr></tbody></table></div>
 </div>
 </section>
@@ -156,6 +156,14 @@
 
 <!-- ZH1800_TAIL -->
 <p class="zh-param-tail">两段各 200 行时，工具先按换行切成行数组再逐行比较，时间复杂度随行数线性增长，不会做词级 LCS，所以移动一整段文字会被记成「删一段 + 加一段」而不是「移动」。需要词级差异请先用编辑器把长段落拆成短行，再看结果会更接近人眼的改动位置。</p>
+
+<!-- v1.95 -->
+<section class="v195-extra" style="margin:26px 0 0;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">合同金额改了两处：逐字对比报新增 3、删除 2</h2>
+<p>把原句「定金为12,000元，尾款在验收后7日内支付。」与修改版「定金为15,000元，尾款在验收后10日内支付。」分别粘进左右两框，点「比较」后，红色删除应是「2」和「7」共 2 个字符，绿色新增应是「5」和「10」共 3 个字符，未变 21 个字符。验算很简单：原文 23 字、修改版 24 字，新增减删除正好等于多出的 1 字；三项计数对不上这个关系，就说明粘贴时混进了空格或换行。</p>
+<p>本页是逐字找最长公共子序列，不是按行比对，所以段落整体搬位置时，搬动的那段可能被标成大片删除加新增，看起来像重写，其实只是顺序变了。长度也有上限：两边各约 4,500 字时，字符数乘积超过工具的精细比对阈值，结果会退化成整段删除加整段新增，此时应按章节拆开逐段比。标点从半角逗号改成全角逗号也会算一删一增，核对合同时别把这类格式差异误读成金额变化。比对前想先清掉重复条款行，可用<a href="/zh/tools/duplicate-line-remover/">重复行去重工具</a>；改完要发布成网页，再用<a href="/zh/tools/markdown-to-html/">Markdown 转 HTML</a>看排版。</p>
+<p>看不见的字符也按字符计数：行尾多一个空格、句中混入全角空格，都会各记一次新增。计数比预期多出几处时，先把两版文本逐行对齐看行尾，而不是怀疑金额数字被改；把可疑行删掉重打一遍，往往比肉眼找空格快。</p>
+</section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/tools/zh/text-diff.js?v=20261205"></script>

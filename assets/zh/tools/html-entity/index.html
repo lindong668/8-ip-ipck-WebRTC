@@ -142,6 +142,9 @@
 <p>输入 &lt;b&gt; 得到 &lt;b&gt;；把结果原样再编码一次得到 &amp;lt;b&amp;gt;，页面标注这是二次编码，不推荐用于输出。</p>
 </section>
 <!-- ZHEXTRA_END -->
+
+<!-- v1.95 -->
+<section class="v195-extra" style="margin:26px 0 0;line-height:1.8"><h2 style="font-size:1.3rem;margin:24px 0 12px">同一个字符，放在三个位置转义规则不同</h2><p>HTML实体转换只做字符替换，但你要先判断这段文本将出现在哪里，三个位置的要求并不一样。</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th>出现位置</th><th>例子</th><th>要转义什么</th></tr></thead><tbody><tr><td>正文文本</td><td>价格 &lt; 100 &amp; 包邮</td><td>&amp;lt;、&amp;gt;、&amp;amp; 三个基本字符</td></tr><tr><td>属性值</td><td>title=&quot;他说&amp;quot;好&amp;quot;&quot;</td><td>在上面基础上再加引号，否则属性会被提前截断</td></tr><tr><td>链接地址写进HTML</td><td>href=&quot;?a=1&amp;amp;b=2&quot;</td><td>源码里&amp;写成&amp;amp;，浏览器解析后仍是?a=1&amp;b=2</td></tr></tbody></table></div><p>第三行最容易误解：网址本身用&amp;分隔参数没错，但把网址写进HTML源码时，&amp;要写成&amp;amp;，浏览器读回时自动还原，链接照常工作。反过来，把已经转义好的&amp;amp;再转义一次得到&amp;amp;amp;，页面上就会字面显示&amp;amp;，这是双重转义的典型症状，修法是找到上游多转的那一层，而不是在显示层打补丁。</p><p>版权符号©可以写命名实体&amp;copy;，也可以写数字实体&amp;#169;，两者指向同一个字符；不换行空格&amp;nbsp;与普通空格不同，它会阻止在此处断行，排版时用错会让段落无法正常换行。本工具在浏览器本地处理文本，不上传；它只负责字符级转义，不做完整的HTML净化，脚本与样式上下文另有规则。相关工具：<a href="/zh/tools/markdown-to-html/">Markdown转HTML</a>、<a href="/zh/tools/xml-formatter/">XML格式化工具</a>、<a href="/zh/tools/json-formatter/">JSON格式化工具</a>。</p><p>把文本嵌进脚本或JSON时要换一套规则：在JavaScript字符串里，危险字符是引号和反斜杠，&amp;lt;不会被当作小于号解析；JSON里则用反斜杠转义引号与换行。把HTML实体转义的结果直接塞进脚本，既防不住脚本上下文的注入，又会让页面显示出字面实体。先确定目标上下文是HTML文本、属性、网址、脚本还是JSON，再选对应转义，不要指望一次转换通吃所有位置。</p></section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/tools/zh/html-entity.js?v=20261205"></script>

@@ -94,7 +94,7 @@
 
 
 <h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
-<p style="margin:0 0 12px">The input is parsed in the selected source base and re-rendered in bases 2 through 36, using digits then letters for values above nine. Negative values keep their sign. Fractional parts are not supported, so 10.5 in decimal is rejected rather than truncated.</p>
+<p style="margin:0 0 12px">The input is parsed in the selected source base and re-rendered in binary, octal, decimal and hexadecimal. Negative values keep their sign. Fractional parts are not supported, so 10.5 in decimal is rejected rather than truncated.</p>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">255 in decimal becomes FF in hex, 377 in octal and 11111111 in binary; 0x1F becomes 31. On Number Base Converter, Press Calculate again after editing any field. Number Base Converter recalculates from scratch and does not stack previous results.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
 <h3 style="font-size:1rem;margin:18px 0 6px">Why do letters appear in the result?</h3>
 <p style="margin:0 0 10px">Bases above ten need single-character digits beyond 9, so A–Z stand for 10–35.</p>
@@ -117,10 +117,13 @@
 <li><a href="/guides/finance/">Finance Guide</a></li>
 </ul><div class="v126-extra">
 <h2 style="font-size:1.3rem;margin:24px 0 12px">Checked input to output on Number Base Converter</h2><p style="margin:0 0 12px">Decimal 255 converts to FF in base 16, 11111111 in base 2 and 377 in base 8; switching the target base again recomputes from the original decimal value.</p>
-<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Number Base Converter stops being exact</h2><p style="margin:0 0 12px">Inputs are integers within JavaScript&#x27;s safe range. Fractions, negative bases and arbitrary-precision values above 2^53 are not supported.</p>
+<h2 style="font-size:1.3rem;margin:24px 0 12px">Where Number Base Converter stops being exact</h2><p style="margin:0 0 12px">Inputs are integers; the conversion uses BigInt, so values beyond 2^53 still convert exactly. Fractions and bases other than 2, 8, 10 and 16 are not supported.</p>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">Number Base Converter: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Base</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">255 becomes</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>16</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>FF</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>11111111</td></tr></tbody></table></div>
 </div>
 </section>
+
+<!-- v1.95 -->
+<section class="v195-extra" style="margin:26px 0 0;line-height:1.8"><h2 style="font-size:1.3rem;margin:24px 0 12px">Why chmod 755 is 493 in decimal</h2><p>File permissions are the octal most people meet unknowingly. Type 755, choose Octal (8), and the page returns decimal 493, hex 1ED, binary 111101101. Split the binary as 111 101 101 and each group is one permission digit: 7 owner (read/write/execute), 5 group, 5 others (read/execute). Check: 7×64 + 5×8 + 5 = 493.</p><p>Watch the Signed 32-bit row: decimal 4294967295 shows hex FFFFFFFF but signed −1, the same 32 bits read as two's complement — how C misreports an unsigned value printed with %d. Inputs are integers only; an 8 or 9 in octal is rejected, and negatives are accepted in decimal entry. A hex colour channel is this conversion in miniature; the <a href="/tools/color-converter/">color converter</a> does that job, while the <a href="/tools/unit-converter/">unit converter</a> handles scaled quantities instead.</p></section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/tools/number-base-converter.js?v=20261205"></script>

@@ -155,6 +155,14 @@
 <p>格式化不校验日期、数字精度或业务语义，只保证语法合法；重复键在很多解析器里会保留最后一个值，本页不额外报错。需要校验字段类型请用 JSON Schema，格式化工具不替你做数据验证。</p>
 </section>
 <!-- ZH1800_END -->
+
+<!-- v1.95 -->
+<section class="v195-extra" style="margin:26px 0 0;line-height:1.8">
+<h2 style="font-size:1.3rem;margin:24px 0 12px">订单号 16 位数字：格式化后末位可能变样</h2>
+<p>接口返回 <code>{"shop":"泉州店","stock":12,"tags":["木雕","现货"]}</code> 时，选 2 个空格缩进点「格式化」，输出展开为 8 行，<code>tags</code> 的两个元素各占一行；点「压缩」则回到一行。核对时数一遍大括号层级，再确认 <code>stock</code> 仍是数字 12 而不是字符串。</p>
+<p>真正的坑在长整数：把 <code>{"orderId":9007199254740993}</code> 粘进来，格式化结果会变成 9007199254740992，末位悄悄差了 1，因为 JavaScript 数字只能精确表示到 2<sup>53</sup> 附近。订单号、流水号这类标识符必须在源头写成字符串 <code>"9007199254740993"</code>，格式化工具不会替你发现。重复键也一样，<code>{"status":"待付款","status":"已付款"}</code> 解析后只保留后一个值且不报错；<code>1.0</code> 会被写回 <code>1</code>。语法错误时页面只给笼统提示、不标位置，排查要靠二分删减字段。字段结构确认后，可用<a href="/zh/tools/json-to-typescript/">JSON 转 TypeScript</a>生成类型，或用<a href="/zh/tools/csv-json-converter/">CSV 与 JSON 转换器</a>把明细表转成数组。</p>
+<p>缩进选 4 个空格或制表符只影响阅读，不影响解析结果；把格式化输出再压缩、再格式化，结构应保持不变，变的只会是前面说的长整数末位和重复键。顶层是数组或单个字符串也算合法 JSON，粘贴接口返回的列表时不必先手工套一层大括号。</p>
+</section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/tools/zh/json-formatter.js?v=20261205"></script>

@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Hash generator — MD5, SHA-1, SHA-256, SHA-512 | Doviren</title>
-<meta content="Generate MD5, SHA-1, SHA-256 and SHA-512 checksums locally. Paste text or a file to read MD5, SHA-1, SHA-256 and SHA-512 digests." name="description"/>
+<meta content="Generate MD5, SHA-1, SHA-256 and SHA-512 checksums locally. Paste text to read its MD5, SHA-1, SHA-256 and SHA-512 digests." name="description"/>
 
 
 
@@ -26,7 +26,7 @@
 
 
 <meta content="Hash generator — MD5, SHA-1, SHA-256, SHA-512 | Doviren" property="og:title"/>
-<meta content="Generate MD5, SHA-1, SHA-256 and SHA-512 checksums locally. Paste text or a file to read MD5, SHA-1, SHA-256 and SHA-512 digests." property="og:description"/>
+<meta content="Generate MD5, SHA-1, SHA-256 and SHA-512 checksums locally. Paste text to read its MD5, SHA-1, SHA-256 and SHA-512 digests." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/text-en.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/assets/hub.css">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hash generator — MD5, SHA-1, SHA-256, SHA-512 | Doviren">
-<meta name="twitter:description" content="Generate MD5, SHA-1, SHA-256 and SHA-512 checksums locally. Paste text or a file to read MD5, SHA-1, SHA-256 and SHA-512 digests.">
+<meta name="twitter:description" content="Generate MD5, SHA-1, SHA-256 and SHA-512 checksums locally. Paste text to read its MD5, SHA-1, SHA-256 and SHA-512 digests.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/text-en.png">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
@@ -72,7 +72,7 @@
 <span class="ic" style="background:var(--c-text-bg);color:var(--c-text)"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M5 9h14"></path><path d="M5 15h14"></path><path d="M10 4L8 20"></path><path d="M16 4l-2 16"></path></svg></span>
 <h1 style="margin:0">Hash generator — MD5, SHA-1, SHA-256, SHA-512</h1></div>
 
-<p>Generate MD5, SHA-1, SHA-256 and SHA-512 checksums locally. Nothing is uploaded. Paste text or a file to read MD5, SHA-1, SHA-256 and SHA-512 digests.</p></div>
+<p>Generate MD5, SHA-1, SHA-256 and SHA-512 checksums locally. Nothing is uploaded. Paste text to read its MD5, SHA-1, SHA-256 and SHA-512 digests.</p></div>
 <div class="panel"><div class="fld"><label for="hIn">Text to hash</label><textarea id="hIn" placeholder="Type anything"></textarea></div>
 <div class="ux-actions ux-row"><button class="btn ux-go" data-h01="0">Generate hashes</button><button class="btn ux-copy" data-h01="1" data-target="hOut">Copy</button></div>
 <div id="hOut" style="margin-top:14px"></div></div>
@@ -111,6 +111,9 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">Hash Generator: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Text</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">SHA-256</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>hello</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>2cf24dba…b9824</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>(empty string)</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>e3b0c442…b855</td></tr></tbody></table></div>
 </div>
 </section>
+
+<!-- v1.95 -->
+<section class="v195-extra" style="margin:26px 0 0;line-height:1.8"><h2 style="font-size:1.3rem;margin:24px 0 12px">Confirming an invoice reference was copied exactly</h2><p>Enter <code>invoice-2026-0042</code> and SHA-256 reads <code>f408834de090fefcbe65d13200e387ce4e8e1cc4ae47234eafd59fd8dc5b0228</code> — 64 hex characters, beside MD5 (32), SHA-1 (40) and SHA-512 (128). If a colleague's copy yields that digest, the strings match byte for byte; comparing digests beats spelling out punctuation over the phone.</p><p>The classic mismatch is invisible whitespace: the same reference with a trailing newline hashes to a SHA-256 beginning 8ea1d208, so check for stray spaces before assuming content changed. Only text is hashed here, not file bytes, and MD5/SHA-1 are legacy checksums, not security. To inspect a token instead, use the <a href="/tools/jwt-decoder/">JWT decoder</a>; to move text through a URL safely, the <a href="/tools/url-encoder/">URL encoder</a> is the companion tool.</p></section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/tools/hash-generator.js?v=20261205"></script>

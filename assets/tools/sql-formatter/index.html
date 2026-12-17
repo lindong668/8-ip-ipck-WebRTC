@@ -93,7 +93,7 @@
 <h3 style="font-size:1rem;margin:18px 0 6px">Does formatting change string values?</h3>
 <p style="margin:0 0 10px">No. Literal contents are preserved verbatim, including keywords appearing inside quotes.</p>
 <h3 style="font-size:1rem;margin:18px 0 6px">Why did a comment move oddly?</h3>
-<p style="margin:0 0 10px">Comments are kept as text but are not structurally parsed; complex block comments may sit at an unexpected indent.</p>
+<p style="margin:0 0 10px">Line comments starting with -- are removed during formatting, including -- inside a string literal, so keep a copy of the original query if the comments matter.</p>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">After SQL Formatter: three related pages</h2>
 <p style="margin:0 0 12px">You just produced readable SQL on this page. </p>
 <ul style="margin:0 0 12px;padding-left:22px">
@@ -112,6 +112,9 @@
 <h2 style="font-size:1.3rem;margin:24px 0 12px">SQL Formatter: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Input</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Formatted</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>select a,b from t</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>SELECT a, b\nFROM t</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>where a=1</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>WHERE a = 1</td></tr></tbody></table></div>
 </div>
 </section>
+
+<!-- v1.95 -->
+<section class="v195-extra" style="margin:26px 0 0;line-height:1.8"><h2 style="font-size:1.3rem;margin:24px 0 12px">Making a reporting query reviewable</h2><p>The query <code>select id, total from orders where status = 'paid' and total &gt; 100 order by total desc limit 20</code> becomes a block with SELECT, FROM, WHERE, ORDER BY and LIMIT each starting a line, keywords upper-cased, the AND condition broken out. Quoted text is excluded from keyword handling, so <code>note = 'order by phone'</code> survives unsplit.</p><p>Before pasting production SQL: -- comments are stripped entirely, so keep the original if a comment explains a filter. And this is a pretty-printer, not a parser — a misspelled table formats neatly; only running it proves validity. Check the formatted version returns the same row count before committing. Beside the query, the <a href="/tools/json-formatter/">JSON formatter</a> and <a href="/tools/xml-formatter/">XML formatter</a> cover the neighbouring formats.</p></section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/tools/sql-formatter.js?v=20261205"></script>

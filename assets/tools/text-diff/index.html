@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Text diff checker — side-by-side compare | Doviren</title>
-<meta content="A diff is only as useful as its notion of a line. The comparison works line by line, reporting additions, removals and unchanged blocks in order." name="description"/>
+<meta content="Character-level diff: additions, removals and unchanged characters are highlighted in place, with counts for each. Free, in your browser." name="description"/>
 
 
 
@@ -26,7 +26,7 @@
 
 
 <meta content="Text diff checker — side-by-side compare | Doviren" property="og:title"/>
-<meta content="A diff is only as useful as its notion of a line. The comparison works line by line, reporting additions, removals and unchanged blocks in order." property="og:description"/>
+<meta content="Character-level diff: additions, removals and unchanged characters are highlighted in place, with counts for each. Free, in your browser." property="og:description"/>
 
 <meta content="https://hub.piccalc.com/shots/og/text-en.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
@@ -42,7 +42,7 @@
 
 <script src="/assets/js/theme.js?v=20261205"></script>
 <link href="/assets/css/style-en.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Text Diff Checker","url":"https://hub.piccalc.com/tools/text-diff/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A diff is only as useful as its notion of a line. The comparison works line by line, reporting additions, removals and unchanged blocks in order.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Text Diff Checker","url":"https://hub.piccalc.com/tools/text-diff/","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires a modern browser with JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Character-level diff: additions, removals and unchanged characters are highlighted in place, with counts for each. Free, in your browser.","publisher":{"@type":"Organization","@id":"https://hub.piccalc.com/#org","name":"Doviren","url":"https://hub.piccalc.com/","logo":{"@type":"ImageObject","url":"https://hub.piccalc.com/icon-512.png"},"parentOrganization":{"@type":"Organization","name":"PicCalc","url":"https://piccalc.com/"},"email":"akk@dds.lxi.be"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hub.piccalc.com/"},{"@type":"ListItem","position":2,"name":"Text & Code","item":"https://hub.piccalc.com/tools/category/text/"},{"@type":"ListItem","position":3,"name":"Text Diff Checker","item":"https://hub.piccalc.com/tools/text-diff/"}]}</script>
 <link rel="canonical" href="https://hub.piccalc.com/tools/text-diff/">
 <link rel="alternate" hreflang="en" href="https://hub.piccalc.com/tools/text-diff/">
@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/assets/hub.css">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Text diff checker — side-by-side compare | Doviren">
-<meta name="twitter:description" content="A diff is only as useful as its notion of a line. The comparison works line by line, reporting additions, removals and unchanged blocks in order.">
+<meta name="twitter:description" content="Character-level diff: additions, removals and unchanged characters are highlighted in place, with counts for each. Free, in your browser.">
 <meta name="twitter:image" content="https://hub.piccalc.com/shots/og/text-en.png">
 <meta name="twitter:image:width" content="1200">
 <meta name="twitter:image:height" content="630">
@@ -86,7 +86,7 @@
 
 
 <h2 style="font-size:1.3rem;margin:24px 0 12px">How it actually works</h2>
-<p style="margin:0 0 12px">The comparison works line by line, reporting additions, removals and unchanged blocks in order. It does not tokenise words within a line, so a one-character edit marks the whole line as changed. Whitespace-only differences are visible because lines are compared as raw strings.</p>
+<p style="margin:0 0 12px">The comparison works character by character (longest common subsequence), reporting added, removed and unchanged characters in order, so a one-character edit highlights only that character. Whitespace differences are visible because the raw text, line breaks included, is compared as-is. Very long inputs (over about 4,000 characters on each side) fall back to showing the two blocks whole instead of freezing the page.</p>
 <h2 style="font-size:1.3rem;margin:24px 0 12px">A worked example</h2><p style="margin:0 0 12px">Changing &#x27;version 1.2&#x27; to &#x27;version 1.3&#x27; reports one removed and one added line, with the surrounding lines shown as unchanged context. On Text Diff Checker, Use Copy for the number as text. Text Diff Checker deliberately leaves nothing behind for a later visit to pick up.</p><h2 style="font-size:1.3rem;margin:24px 0 12px">Questions people ask</h2>
 <h3 style="font-size:1rem;margin:18px 0 6px">Why is the whole paragraph marked as changed?</h3>
 <p style="margin:0 0 10px">The unit of comparison is a line. Reflow a line and every character in it is new to the diff, even if the wording did not change.</p>
@@ -118,6 +118,9 @@ c` marks line 2 as changed and shows a single −/+ pair, while added or removed
 <h2 style="font-size:1.3rem;margin:24px 0 12px">Text Diff Checker: quick reference</h2><div style="overflow-x:auto;margin:0 0 8px"><table style="width:100%;border-collapse:collapse;font-size:.94rem"><thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Change</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(127,127,127,.35)">Diff shows</th></tr></thead><tbody><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>b → B on line 2</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 removed + 1 added</td></tr><tr><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>Append line d</td><td style='padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.2)'>1 added</td></tr></tbody></table></div>
 </div>
 </section>
+
+<!-- v1.95 -->
+<section class="v195-extra" style="margin:26px 0 0;line-height:1.8"><h2 style="font-size:1.3rem;margin:24px 0 12px">Spot the one-character config change</h2><p>Suppose a deploy note says only the timeout changed. Paste <code>retry_limit = 3</code> / <code>timeout = 30</code> as Original and the version ending <code>timeout = 300</code> as Changed. This checker compares character by character, not line by line, so it reports exactly 1 added character, 0 removed, 28 unchanged — only the extra zero lights up green. If a supposedly single edit shows dozens added, a formatter or line-ending change rode along.</p><p>Moving a paragraph looks like a large deletion plus insertion, since order is all the algorithm sees, and texts whose lengths multiply past 16 million fall back to whole-block red/green — trim logs before pasting. To hunt a pattern in one version use the <a href="/tools/regex-tester/">regex tester</a>; to clean repeated lines first, the <a href="/tools/duplicate-line-remover/">duplicate line remover</a> pairs well with this page.</p></section>
 </main>
 <script src="/assets/js/app.js?v=20261113"></script>
 <script src="/assets/js/tools/text-diff.js?v=20261205"></script>
