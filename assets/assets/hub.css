@@ -802,3 +802,5 @@ main.guide-en>.info b,.info b{color:#ffc61a!important}
 .nav-cta-row .nav-rev{background:transparent!important;border:1px solid #39434f!important;color:#ffc61a!important}
 table tr{background:transparent!important}
 .matrixtable tr,.labtable tr{background:#10141b!important}
+a.alltools,a.btn,a.cta,a.nav-cta,.alltools,.btn,.cta,.nav-cta{color:#0a0c10!important}
+.hub-mod-sub a.is-active{color:#0a0c10!important}

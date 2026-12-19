@@ -368,3 +368,6 @@ body a:not(.alltools):not(.ipck-btn){color:#ffc61a}
 @media(max-width:680px){.hub-mod{padding:0 14px!important}.ipck-main{padding:0 14px 20px!important}main.wrap{padding:0 14px!important}}
 .wrap{max-width:1180px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}
 @media(max-width:680px){.wrap{padding-left:14px!important;padding-right:14px!important}}
+body .hub-mod-sub a.is-active{color:#0a0c10!important}
+body a.alltools,body a.btn,body a.cta,body .ipck-btn:not(:disabled){color:#0a0c10!important}
+body .ipck-btn:disabled{background:#141a23!important;color:#66727f!important}
