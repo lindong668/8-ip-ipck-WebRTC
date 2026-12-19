@@ -18,6 +18,10 @@
 
 ## 更新日志
 
+### v1.99（2026-12-19）第二批长尾查量改标题（剩余 44 工具页）
+- 依据 seodata.dev 美国月搜索量逐词查剩余工具词（coin flip 122万、gpa calculator 67.3万、tip/due date calculator 各45万、dice roller 30.1万、color picker 24.6万、salary/time card calculator 各20.1万、json formatter 13.5万、sleep calculator 11万、base64 decoder 9.05万等），44 个英文工具页标题全改 Free+核心词在前（≤60 字符，去品牌后缀），描述改 ≤160 字符核心词开头带功能，og 同步；试点页、中文页、URL/canonical 未动。
+- 首页 Popular tools 新增 Coin Flip / GPA Calculator / Tip Calculator 三卡；sitemap 改动页 lastmod 打 2026-12-19。
+
 ### v1.98（2026-12-19）修复 v1.97 head 误吞
 - v1.97 正则误吞 12 个工具页 title/description 等 head 标签，已从原版恢复后以安全正则重做 v1.97 标题/描述，逐文件 diff 核对（每页仅标题/描述行变化）。
 
