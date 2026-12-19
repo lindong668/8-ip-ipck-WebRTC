@@ -18,6 +18,10 @@
 
 ## 更新日志
 
+### v1.97（2026-12-19）按搜索量×CPC优化高价值工具页
+- 依据 Keywords Everywhere 美国月量/CPC 排序（QR code generator、percentage calculator、mortgage calculator、loan calculator 等），12 个英文工具页标题改 Free+核心词在前（≤60 字符），描述从约285字符文学腔改 ≤160 字符带核心词与功能，og/twitter 同步；试点页未动。
+- 首页 Popular tools 12 卡按价值重排，loan/compound/calorie/age/unit 进精选；sitemap 13 条 lastmod 打 2026-12-19。
+
 ### v1.96（2026-12-19）SEO 标题优化（免费工具审计）
 - Lab 切片 10 页长标题去掉品牌后缀（问句保留），About/Privacy/Answers 索引短标题补长；试点页标题未动。
 - 依据：Lighthouse + 自写爬虫审计（替代 Screaming Frog/Detailed SEO，免费）；英文工具页标题均长 51、已在 60 内。
