@@ -343,3 +343,15 @@ th{background:#141a23;color:#f4f7fb}
 }
 @media(max-width:680px){.hubnav{justify-content:flex-start;gap:18px}}
 @media(max-width:680px){.hubnav{gap:14px}.hubnav a{font-size:12px;letter-spacing:.07em}}
+
+/* v2.01 补强：旧浅底层用 body .ipck-main>… !important，装甲层同级前缀才压得住 */
+body .ipck-main>.ipck-runbar,body .ipck-main>.ipck-lookup,body .ipck-main>.ipck-diag{
+  background:#10141b!important;border:1px solid #26303f!important;border-radius:0!important;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+body .ipck-main>.ipck-diag{color:#9aa7b4!important}
+body .ipck-btn{background:#1a212d!important;color:#eef2f7!important;border:1px solid #39434f!important}
+body .ipck-btn:hover{border-color:#ffc61a!important;color:#ffc61a!important}
+body .ipck-btn.ipck-run-main{background:linear-gradient(92deg,#ffc61a,#ff8a00)!important;color:#0a0c10!important;border:0!important}
+body .ipck-lookup-row input{background:#0b0f16!important;color:#eef2f7!important;border:1px solid #303a49!important}
+body .ipck-panel,body .ipck-method,body .ipck-legal{background:#10141b!important;border:1px solid #26303f!important}
+body .ipck-field,body .ipck-cross{background:#0d1117!important;border:1px solid #26303f!important}

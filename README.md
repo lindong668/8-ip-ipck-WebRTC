@@ -18,6 +18,9 @@
 
 ## 更新日志
 
+### v2.01（2026-12-19）ARMOR 补修：IP 页白盒子
+- 线上截图发现 IP 页顶部 runbar/lookup/diag 仍是白底（旧浅底层 `body .ipck-main>… !important` 优先级更高，字几乎看不见）；hub-unify.css 末尾加同级前缀强覆盖，按钮/输入框/面板一并压住。样式表版本 ?v=200→201 防缓存。
+
 ### v2.00（2026-12-19）全站 UI 重做：ARMOR 重工风（用户选定图）
 - 按用户选定的黑底黄橙切角图落全站：顶栏切角 D 标 + DOVIREN 双色字标 + TOOLS // ARMOR // LAB + ALL 56 TOOLS 黄按钮；中英首页 hero 改 BUILT LIKE MACHINERY. / 像机器一样造出来 + 状态框 + UNIT-01~04 切角卡（QR/百分比/抛硬币/房贷，带搜索量）+ 分类药丸。
 - 静态 274 页、工具页、指南、Lab、导航、答案页共用 hub.css 主题层；IP/DNS 动态页 hub-unify.css 同步翻深色装甲；favicon 换切角 D 标；样式表链接统一打 ?v=200 防一天缓存旧皮。
