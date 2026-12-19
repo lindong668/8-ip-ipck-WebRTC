@@ -371,3 +371,6 @@ body a:not(.alltools):not(.ipck-btn){color:#ffc61a}
 body .hub-mod-sub a.is-active{color:#0a0c10!important}
 body a.alltools,body a.btn,body a.cta,body .ipck-btn:not(:disabled){color:#0a0c10!important}
 body .ipck-btn:disabled{background:#141a23!important;color:#66727f!important}
+body .ipck-btn:not(.ipck-run-main){background:#1a212d!important;color:#eef2f7!important;border:1px solid #39434f!important}
+body .ipck-btn.ghost{background:transparent!important;color:#b8c2cf!important}
+body .ipck-btn.ipck-run-main{color:#0a0c10!important}
