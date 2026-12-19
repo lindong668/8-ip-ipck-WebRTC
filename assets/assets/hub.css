@@ -765,3 +765,40 @@ summary{color:#f4f7fb}
 }
 @media(max-width:680px){.hubnav{justify-content:flex-start;gap:18px}}
 @media(max-width:680px){.hubnav{gap:14px}.hubnav a{font-size:12px;letter-spacing:.07em}}
+
+/* ================================================================
+   v2.03 · 整站逐页点查修复（用户截图：错位/白底看不清/旧截图）
+   1) 左边缘统一：.wrap 内容左缘 24px，hubcrumb 与所有 980 内层
+      容器不再二次居中/二次内边距，返回主页与标题同左缘。
+   2) 残留浅底（answers 内联样式、lab-answer、表格、代码）翻深。
+   3) 旧绿链接/暗字在黑底上提亮。
+   ================================================================ */
+.hubcrumb{padding:14px 24px 0!important}
+main.wrap>h1{margin-left:0!important}
+.nav-hero,.nav-feat,.nav-anchors,.nav-sec,.nav-info,.nav-article,
+.nav-proscons,.nav-faq,.nav-back,.nav-relwrap,.nav-note,.toc,p.toc,
+.meta,.lede,.proscons,.faq,.tw,.back,.rel-wrap,.catsection{
+  max-width:none!important;margin-left:0!important;margin-right:0!important;
+  padding-left:0!important;padding-right:0!important}
+.nav-note{padding:14px 20px!important}
+.toc,p.toc,.nav-toc{padding:11px 13px!important}
+main .lab-answer,.lab-answer{background:#10141b!important;color:#c3cedb!important}
+.matrix-wrap{background:#10141b!important;border-color:#26303f!important}
+.matrixtable th,.matrixtable td,caption{background:#141a23!important;color:#eef2f7!important;border-color:#26303f!important}
+.matrixtable td{background:#10141b!important;color:#c3cedb!important}
+table th,table td{border-color:#26303f}
+main code,code{background:#161d28!important;color:#ffd84d!important}
+.article-figure img.article-zoom{background:#10141b!important}
+figure.shot img{background:#10141b!important}
+a{color:#ffc61a}
+main a:not(.btn):not(.cta):not(.nav-cta):not(.alltools):not(.unit-card):not(.card):not(.hubcard){color:#ffc61a}
+.nav-related,.rel-wrap,.nav-relwrap{color:#9aa7b4}
+main li,main p{color:#c3cedb}
+.ipck-risk-note,.ipck-hint.warn{background:#2a2312!important;border-color:#8a6a22!important;color:#e8c66a!important}
+@media(max-width:680px){.hubcrumb{padding:12px 14px 0!important}}
+.module li,.module p,.nav-hero p,.nav-feat-item p,.nav-info p,.nav-faq details p{color:#c3cedb!important}
+main.guide-en>.info,.info{background:#10141b!important;border:1px solid #26303f!important;color:#c3cedb!important}
+main.guide-en>.info b,.info b{color:#ffc61a!important}
+.nav-cta-row .nav-rev{background:transparent!important;border:1px solid #39434f!important;color:#ffc61a!important}
+table tr{background:transparent!important}
+.matrixtable tr,.labtable tr{background:#10141b!important}

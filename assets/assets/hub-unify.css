@@ -356,3 +356,15 @@ body .ipck-lookup-row input{background:#0b0f16!important;color:#eef2f7!important
 body .ipck-panel,body .ipck-method,body .ipck-legal{background:#10141b!important;border:1px solid #26303f!important}
 body .ipck-field,body .ipck-cross{background:#0d1117!important;border:1px solid #26303f!important}
 body .ipck-btn:disabled{background:#141a23!important;color:#66727f!important;border-color:#26303f!important;opacity:1}
+
+/* v2.03 · 动态页左边缘统一 + 残留浅底/暗字修复 */
+.hub-mod{padding:0 24px!important}
+.ipck-main{padding:0 24px 24px!important}
+main.wrap{max-width:1180px!important;margin:0 auto!important;padding:0 24px!important;width:100%!important;box-sizing:border-box}
+.hero .wrap,.hero>div{max-width:1180px!important;margin:0 auto!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}
+body .ipck-risk-note,body .ipck-hint.warn{background:#2a2312!important;border-color:#8a6a22!important;color:#e8c66a!important}
+body .ipck-panel h2,body .ipck-lookup-head h2{color:#ffc61a!important}
+body a:not(.alltools):not(.ipck-btn){color:#ffc61a}
+@media(max-width:680px){.hub-mod{padding:0 14px!important}.ipck-main{padding:0 14px 20px!important}main.wrap{padding:0 14px!important}}
+.wrap{max-width:1180px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}
+@media(max-width:680px){.wrap{padding-left:14px!important;padding-right:14px!important}}
