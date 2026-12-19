@@ -175,3 +175,171 @@ body .ipck-main>.ipck-sourcebar .ipck-attr-block{font-size:12.5px;line-height:1.
   body .ipck-main>.ipck-sourcebar .ipck-attr-block{font-size:12px;line-height:2}
   body .ipck-main>.ipck-sourcebar .ipck-attr-block a{max-width:100%}
 }
+
+/* ================================================================
+   v2.00 · ARMOR 重工风（动态 IP / DNS 页，与静态页同一套）
+   覆盖上方 v1.20 浅底强制层；功能/文案/URL 不动，只换皮。
+   ================================================================ */
+:root{--bg:#080a0e;--card:#10141b;--ink:#eef2f7;--muted:#9aa7b4;--line:#26303f;
+  --brand:#ffc61a;--brand2:#ff8a00;--ok:#34d399;--bad:#fb7185;
+  --panel:#10141b;--panel2:#0d1117;--text:#eef2f7;--accent:#ffc61a;
+  --green:#34d399;--gray:#8d99a9;--red:#fb7185;color-scheme:dark}
+html,body{background:#080a0e!important;color:#dbe3ec}
+body{background:
+  radial-gradient(900px 480px at 88% -10%,rgba(255,138,0,.13),transparent 62%),
+  repeating-linear-gradient(115deg,rgba(255,198,26,.028) 0 1px,transparent 1px 15px),
+  #080a0e!important}
+::selection{background:#ffc61a;color:#0a0c10}
+a{color:#ffc61a}
+h1,h2,h3{color:#f4f7fb}
+
+/* 顶栏与静态页一致 */
+.hubbar{background:rgba(8,10,14,.96);border-bottom:1px solid #2a323f;padding:14px 28px;gap:26px;
+  position:sticky;top:0;z-index:200}
+.hubbar .brand{gap:12px;text-decoration:none}
+.hubbar .brand:hover{text-decoration:none}
+.hubbar .brand-mark{width:38px;height:38px}
+.hubbar .brand-word{background:none;-webkit-background-clip:initial;background-clip:initial;
+  color:#fff;font-size:23px;font-weight:950;letter-spacing:.22em;line-height:1}
+.hubbar .brand-word em{font-style:normal;color:#ffc61a}
+.hubbar .brand-sub{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:8.5px;letter-spacing:.34em;color:#ffc61a;margin-top:4px;font-weight:600}
+.hubnav{gap:30px;justify-content:center}
+.hubnav a{color:#dbe3ec;font-size:13.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hubnav a:hover{color:#ffc61a;text-decoration:none}
+.lang>summary{border:1px solid #39434f!important;border-radius:4px!important;color:#dbe3ec!important;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;padding:9px 14px!important}
+.lang>summary:hover{border-color:#ffc61a!important;color:#ffc61a!important}
+.hubbar>details.lang>.langmenu{background:#10141b;border:1px solid #303a49;border-radius:4px;
+  box-shadow:0 18px 44px rgba(0,0,0,.55);color:#dbe3ec!important}
+.hubbar>details.lang .langmenu a{color:#dbe3ec!important}
+.hubbar>details.lang .langmenu a:hover{background:#1a212d;color:#ffc61a!important}
+.alltools{background:linear-gradient(92deg,#ffc61a,#ff8a00);color:#0a0c10!important;
+  font-weight:950;font-size:13.5px;letter-spacing:.08em;padding:12px 20px;border-radius:4px;
+  text-decoration:none!important;white-space:nowrap;box-shadow:0 0 26px rgba(255,170,0,.28)}
+.alltools:hover{filter:brightness(1.07);color:#0a0c10!important}
+
+/* 模块头 */
+.hub-mod{max-width:1180px}
+.hub-mod-title{color:#fff;font-weight:950;text-transform:uppercase;letter-spacing:.01em}
+.hub-mod-home{color:#ffc61a;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.hub-mod-sub a{background:#10141b;border:1px solid #303a49;border-radius:4px;color:#dbe3ec;
+  font-weight:700;letter-spacing:.05em}
+.hub-mod-sub a:hover{border-color:#ffc61a;color:#ffc61a;text-decoration:none}
+.hub-mod-sub a.is-active{background:linear-gradient(92deg,#ffc61a,#ff8a00);color:#0a0c10;border-color:transparent}
+
+/* IP 页：翻回深色装甲 */
+.ipck-shell,.ipck-main{background:transparent!important;background-image:none!important}
+.ipck-main{max-width:1180px!important}
+body .ipck-content{background:transparent!important;color:#c3cedb!important}
+body .ipck-sc-p,body .ipck-sc-ul li,body .ipck-sc-table td,body .ipck-sc-table th,
+body .ipck-run-note,body .ipck-precision,body .ipck-scope,body .ipck-empty,
+body .ipck-disclaimer,body .ipck-swipe-hint,body .ipck-sub-title,body .ipck-result-title,
+body .ipck-build,body .ipck-attr,body .ipck-sb-attr,body .ipck-legend-line,
+body .ipck-sc-lead,body .ipck-sc-lead-top,body .ipck-sc-jump,
+body .ipck-lookup-head p,body .ipck-lookup p,body .ipck-hint,body .ipck-notice,
+body .ipck-verdict-note,body .ipck-sc-qa,body .ipck-summary-ip td,
+body .ipck-content p,body .ipck-content li,body .ipck-content td,
+body .ipck-content small,body .ipck-content label,
+body #ipck-static-content p,body #ipck-static-content li,body #ipck-static-content td,
+body #ipck-static-content th,body #ipck-static-content div,body #ipck-static-content span{
+  color:#c3cedb!important}
+body #ipck-static-content .ipck-sc-table th{background:#141a23!important;color:#f4f7fb!important}
+body .ipck-sc-qa{background:#10141b!important;color:#c3cedb!important}
+body .ipck-sc-qa p,body .ipck-sc-qa h3,body .ipck-sc-qa summary{color:#c3cedb!important}
+body .ipck-content a{color:#ffc61a!important}
+body .ipck-runbar{background:#10141b!important}
+.ipck-main>.ipck-runbar,.ipck-main>.ipck-lookup,.ipck-main>.ipck-diag{
+  background:#10141b!important;border:1px solid #26303f!important;border-radius:0!important;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+body .ipck-main>.ipck-runbar>p.ipck-run-note{color:#c3cedb!important}
+.ipck-panel,.ipck-method,.ipck-legal{background:#10141b;border:1px solid #26303f;border-radius:0;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.ipck-field,.ipck-cross{background:#0d1117;border:1px solid #26303f;border-radius:0}
+.ipck-panel h2{color:#ffc61a;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em}
+.ipck-big,.ipck-summary-ip b{color:#fff}
+.ipck-field b{color:#eef2f7}
+.ipck-field span,.ipck-summary-ip span,.ipck-precision,.ipck-empty,.ipck-hint{color:#8d99a9}
+.ipck-table th{color:#8d99a9;border-bottom-color:#26303f}
+.ipck-table td{color:#dbe3ec;border-bottom-color:#1c242f}
+.ipck-diag{background:#0b0f16!important;color:#9aa7b4}
+.ipck-diag-ok{color:#34d399}.ipck-diag-bad{color:#fb7185}.ipck-diag-warn{color:#ffc61a}
+.ipck-progress{background:#1c242f}
+.ipck-progress-fill{background:linear-gradient(92deg,#ffc61a,#ff8a00)}
+.ipck-btn{background:#1a212d;color:#eef2f7;border:1px solid #39434f;border-radius:4px;
+  font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.ipck-btn:hover{background:#232d3b;border-color:#ffc61a;color:#ffc61a}
+body .ipck-btn.ipck-run-main,.ipck-btn.ipck-run-main{
+  background:linear-gradient(92deg,#ffc61a,#ff8a00)!important;color:#0a0c10!important;border:0;
+  font-weight:950;box-shadow:0 0 22px rgba(255,170,0,.22)}
+.ipck-btn.ghost{background:transparent;border-color:#39434f;color:#b8c2cf}
+.ipck-btn.ghost:hover{color:#ffc61a;border-color:#ffc61a}
+.ipck-lookup-row input{background:#0b0f16;color:#eef2f7;border:1px solid #303a49;border-radius:4px}
+.ipck-lookup-row input:focus{border-color:#ffc61a;outline:none;box-shadow:0 0 0 3px rgba(255,198,26,.16)}
+.ipck-notice{border-left:3px solid #ffc61a}
+.ipck-notice b{color:#f4f7fb}.ipck-notice p{color:#b8c2cf}
+.ipck-method h2{color:#f4f7fb}
+.ipck-method ol{color:#b8c2cf}
+body .ipck-main>.ipck-sourcebar{background:transparent!important;border-top:1px solid #232b37!important;
+  color:#8d99a9!important}
+body .ipck-main>.ipck-sourcebar a{color:#ffc61a!important}
+body .ipck-main>.ipck-sourcebar .ipck-attr-block,
+body .ipck-main>.ipck-sourcebar .ipck-attr-block *{color:#8d99a9!important}
+body .ipck-main>.ipck-sourcebar .ipck-attr-block b{color:#c3cedb!important}
+body .ipck-main>.ipck-sourcebar .ipck-attr-block a{color:#ffc61a!important}
+body .ipck-main>.ipck-sourcebar .ipck-attr-version,
+body .ipck-main>.ipck-sourcebar .ipck-build{color:#66727f!important}
+body .ipck-flag-credit,body .ipck-sourcebar{color:#8d99a9!important}
+
+/* DNS 页 */
+.hero{background:transparent;border-bottom:1px solid #232b37}
+.card,.prose.card{background:#10141b;border:1px solid #26303f;border-radius:0;box-shadow:none;color:#c3cedb;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.pcard{background:#10141b;border:1px solid #26303f;border-radius:0;color:#c3cedb;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.pcard:hover{border-color:#ffc61a;text-decoration:none}
+.q input[type=text],.q select,.q input[type=search]{background:#0b0f16;border:1px solid #303a49;
+  color:#eef2f7;border-radius:4px}
+.q input:focus,.q select:focus{border-color:#ffc61a;outline:none;box-shadow:0 0 0 3px rgba(255,198,26,.16)}
+.btn{background:linear-gradient(92deg,#ffc61a,#ff8a00);color:#0a0c10;border-radius:4px;
+  font-weight:950;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 22px rgba(255,170,0,.22)}
+.btn:hover{filter:brightness(1.08)}
+.ghost{border:1px solid #39434f;color:#b8c2cf;border-radius:4px;background:transparent}
+.ghost:hover{border-color:#ffc61a;color:#ffc61a}
+.rblock{background:#0d1117;border:1px solid #26303f;border-radius:0}
+.rec{background:#0b0f16;border:1px solid #232b37;border-radius:0}
+.tag{background:#141a23;border:1px solid #303a49;color:#ffc61a}
+.copy{background:#1a212d;border:1px solid #39434f;color:#b8c2cf;border-radius:4px}
+.copy:hover{color:#ffc61a;border-color:#ffc61a}
+details{background:#10141b;border:1px solid #26303f;border-radius:0}
+summary{color:#f4f7fb}
+.prose{color:#c3cedb}
+.prose h2,.prose h3{color:#f4f7fb}
+.prose p,.prose li{color:#b8c2cf}
+.prose a,.btnlink{color:#ffc61a}
+.hintline{color:#8d99a9}
+.clear{color:#8d99a9}.clear:hover{background:#1a212d;color:#ffc61a}
+body>footer:not(.hubfoot){background:transparent!important;color:#8d99a9!important;
+  border-top:1px solid #232b37!important}
+body>footer:not(.hubfoot) a{color:#ffc61a}
+input,select,textarea{background:#0b0f16;color:#eef2f7;border-color:#303a49;color-scheme:dark}
+::placeholder{color:#66727f}
+code{background:#161d28;color:#ffd84d;border:1px solid #26303f}
+td,th{border-color:#26303f;color:#c3cedb}
+th{background:#141a23;color:#f4f7fb}
+
+/* 页脚 */
+.hubfoot{background:#06080b;border-top:1px solid #2a323f;color:#8d99a9;padding:26px 20px}
+.hubfoot a{color:#ffc61a}
+
+@media(max-width:680px){
+  .hubbar{padding:10px 14px;gap:10px}
+  .hubbar .brand-word{font-size:19px}
+  .hubbar .brand-mark{width:32px;height:32px}
+  .hubbar .brand-sub{font-size:7.5px;letter-spacing:.26em}
+  .alltools{display:none}
+  .hub-mod{padding:0 14px}
+}
+@media(max-width:680px){.hubnav{justify-content:flex-start;gap:18px}}
+@media(max-width:680px){.hubnav{gap:14px}.hubnav a{font-size:12px;letter-spacing:.07em}}

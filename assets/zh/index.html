@@ -38,15 +38,32 @@
 <details class="lang"><summary>中文 ▾</summary><div class="langmenu"><a href="/" lang="en">English</a><a href="/zh/" lang="zh-CN">中文</a></div></details></div>
 
 <main class="wrap">
-<section class="heromark">
-<div class="eyebrow">DNS 与 IP 查询 · 实测，不是断言</div>
-<h1>浏览器里跑完的工具，和能自己复核的网络数据</h1>
-<p class="lead">56 个工具、IP 与 DNS 自查、以及一组公开逐行原始数据的解析器实测，都在这一处。共同点只有一条：输入留在你的浏览器，结论旁边放着可以自己核对的依据。不注册、不上传、不拿结论冒充事实。</p>
-<div class="hero-actions">
-<a class="btn-primary" href="/zh/dns/">运行一次 域名解析查询 →</a>
-<a class="btn-ghost" href="/zh/lab/">打开实测实验室 →</a>
+<section class="armor-hero">
+<p class="armor-eyebrow">▲ 重工级在线工具</p>
+<div class="armor-top"><div>
+<h1>像机器一样<span class="yl">造出来。</span></h1>
+<p class="armor-sub">56 个工业级浏览器工具——计算器、转换器、IP 与 DNS 自查。不注册、不上传、只出活。</p>
+<div class="armor-actions">
+<a class="btn-primary" href="/zh/tools/">全部 56 工具 ▸</a>
+<a class="btn-ghost" href="/zh/dns/">运行一次域名解析查询 →</a>
+</div></div>
+<div class="armor-status">动力&nbsp; <b>100% 本地</b><br>机组&nbsp; <b>0 注册</b><br>状态&nbsp; <span class="ok">● 就绪</span></div>
 </div>
-<p class="herostat">560 次真实 UDP/53 查询 · 8 个解析器 · 10 个域名 · 7 种记录类型 · 采集于 2026-12-02</p>
+<div class="armor-units">
+<a class="unit-card" href="/zh/tools/qr-code-generator/"><span class="unit-top"><span class="unit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span><span class="unit-no">UNIT-01</span></span><h2>二维码生成器</h2><p>生成并下载二维码</p><span class="unit-meta">▸ 823K/mo · 启动</span></a>
+<a class="unit-card" href="/zh/tools/percentage-calculator/"><span class="unit-top"><span class="unit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.6"/><circle cx="17.5" cy="17.5" r="2.6"/></svg></span><span class="unit-no">UNIT-02</span></span><h2>百分比计算</h2><p>占比、涨幅与差值</p><span class="unit-meta">▸ 673K/mo · 启动</span></a>
+<a class="unit-card" href="/zh/tools/coin-flip/"><span class="unit-top"><span class="unit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2s1 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.3 0-2.4-.5-3-1.5"/></svg></span><span class="unit-no">UNIT-03</span></span><h2>抛硬币</h2><p>正反面，立刻出结果</p><span class="unit-meta">▸ 1.2M/mo · 启动</span></a>
+<a class="unit-card" href="/zh/tools/mortgage-calculator/"><span class="unit-top"><span class="unit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="unit-no">UNIT-04</span></span><h2>房贷计算器</h2><p>月供与逐期摊还表</p><span class="unit-meta">▸ 2.2M/mo · 启动</span></a>
+</div>
+<nav class="armor-cats" aria-label="工具分类">
+<a href="/zh/tools/category/finance/">财务<b>9</b></a>
+<a href="/zh/tools/category/text/">文本代码<b>17</b></a>
+<a href="/zh/tools/category/convert/">换算图片<b>10</b></a>
+<a href="/zh/tools/category/health/">健康<b>8</b></a>
+<a href="/zh/tools/category/generate/">生成<b>12</b></a>
+<a href="/zh/lab/">实验室<b>560</b></a>
+</nav>
+<p class="support-lead" style="margin-top:26px">56 个工具、IP 与 DNS 自查、以及一组公开逐行原始数据的解析器实测，都在这一处。共同点只有一条：输入留在你的浏览器，结论旁边放着可以自己核对的依据。不注册、不上传、不拿结论冒充事实。560 次真实 UDP/53 查询 · 8 个解析器 · 10 个域名 · 7 种记录类型 · 采集于 2026-12-02。</p>
 </section>
 <section class="featured"><h2>这轮实测发现了什么</h2><div class="featgrid"><a href="/zh/lab/public-resolvers/"><span class="featnum">27.1×</span><b>同一出口下的时延差</b><small>最快的解析器 8.4 ms，最慢的 227.7 ms；这是路径特性，不是速度榜。</small></a><a href="/zh/lab/ttl-cache/"><span class="featnum">45/53</span><b>同一记录，不同 TTL</b><small>有足够应答的组里，这么多组对同一条记录给出不同的剩余 TTL。</small></a><a href="/zh/lab/type-mismatch/"><span class="featnum">24</span><b>类型不符的应答</b><small>逐行公开，不推断成因；41 次超时也照原样留在数据里。</small></a></div></section>
 <p class="support-kicker">把常用工具和 IP 查询，放到同一个地方</p>

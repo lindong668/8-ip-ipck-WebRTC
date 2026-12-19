@@ -441,13 +441,15 @@ function injectFooterDisclaimer(html) {
   return html.slice(0, m.index) + foot + html.slice(m.index + m[0].length);
 }
 
-// [v1.81] 左上角品牌统一注入：V3 立体立方体图标 + E 渐变字。
+// [v2.00] 左上角品牌统一注入：ARMOR 切角 D 标 + DOVIREN 双色字标（用户选定图）。
 // 静态页 258 个文件各自内联 brand 锚点，逐文件改必然漂移，故与页脚注入
 // 同理在 wrapper 层统一替换；只匹配 class="brand" 的 Doviren 锚点。
-const BRAND_HTML = '<svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
-  + '<path d="m20 4 14 8-14 8L6 12Z" fill="#35d07f"/>'
-  + '<path d="M6 12v16l14 8V20ZM34 12v16l-14 8V20Z" fill="none" stroke="#38d6ff" stroke-width="2" stroke-linejoin="round"/></svg>'
-  + '<span class="brand-word" style="background:linear-gradient(90deg,#fff,#7ef0c1 55%,#38d6ff);-webkit-background-clip:text;background-clip:text;color:transparent">Doviren</span>';
+const BRAND_HTML = '<svg class="brand-mark" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
+  + '<path d="M4 4h21l11 11v21H15L4 25Z" fill="none" stroke="#ffc61a" stroke-width="2.4" stroke-linejoin="round"/>'
+  + '<path d="M14.5 10.5h6.2A9.5 9.5 0 0 1 20.7 29.5h-6.2Z" fill="#ffc61a"/>'
+  + '<path d="M19 15.8h1.6a4.2 4.2 0 0 1 0 8.4H19Z" fill="#080a0e"/></svg>'
+  + '<span><span class="brand-word">DOVI<em>REN</em></span>'
+  + '<span class="brand-sub">TOOLS // ARMOR // LAB</span></span>';
 function injectBrand(html) {
   return html.replace(/<a class="brand" href="([^"]*)">Doviren<\/a>/g,
     '<a class="brand" style="display:inline-flex;align-items:center;gap:8px" href="$1">' + BRAND_HTML + '</a>');
@@ -457,12 +459,26 @@ function injectBrand(html) {
 // hub.css 有 1 天缓存，关键布局内联注入，避免用户手机一天内看不到新版。
 const NAV_MOBILE_STYLE = '<style>@media(max-width:680px){'
   + '.hubbar{gap:10px!important;padding:8px 14px 10px!important}'
-  + '.hubbar .brand{order:1;font-size:clamp(19px,5.4vw,22px)}.hubbar .brand-mark{width:clamp(26px,7.5vw,32px);height:clamp(26px,7.5vw,32px)}.hubbar .lang{order:2;margin-left:auto!important}'
-  + '.hubnav{order:3!important;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:clamp(6px,2.2vw,12px)!important;overflow-x:auto;scrollbar-width:none}'
-  + '.hubnav::-webkit-scrollbar{display:none}.hubnav a{font-size:clamp(11px,3.45vw,14.5px)!important;font-weight:700!important;color:#fff!important}}'
+  + '.hubbar .brand{order:1}.hubbar .brand-word{font-size:19px}.hubbar .brand-mark{width:32px;height:32px}.hubbar .brand-sub{font-size:7.5px}.alltools{display:none!important}.hubbar .lang{order:2;margin-left:auto!important}'
+  + '.hubnav{order:3!important;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:14px!important;overflow-x:auto;scrollbar-width:none}'
+  + '.hubnav::-webkit-scrollbar{display:none}.hubnav a{font-size:12px!important;letter-spacing:.07em!important;font-weight:800!important;color:#eef2f7!important}}'
   + '</style>';
 function injectNavStyle(html, csp) {
+  // [v2.00] CSS 文件名无哈希、有一天缓存：统一给样式表链接打版本，
+  // 否则用户一天内看到的是旧皮新骨。只改 href 查询串，不改 URL 结构。
+  html = html.replace(/\/assets\/(hub|hub-unify|network)\.css"/g, '/assets/$1.css?v=200"')
+             .replace(/\/assets\/css\/(style-(?:en|zh))\.css"/g, '/assets/css/$1.css?v=200"');
   if (!html.includes('class="hubbar"')) return html;
+  // [v2.00] 顶栏右侧黄按钮（选定图 ALL 56 TOOLS），与语言框同排；
+  // 静态页 258 个文件各自内联顶栏，统一在 wrapper 层注入防漂移。
+  if (!html.includes('class="alltools"')) {
+    const zhBar = html.includes('<a class="brand"') && /class="brand"[^>]*href="\/zh\//.test(html);
+    const btn = zhBar
+      ? '<a class="alltools" href="/zh/tools/">全部 56 工具 ▸</a>'
+      : '<a class="alltools" href="/tools/">ALL 56 TOOLS ▸</a>';
+    html = html.replace(/(<details class="lang">[\s\S]*?<\/details>)(\s*<\/div>)/,
+                        (m, a, b) => a + btn + b);
+  }
   // network 页 CSP 只认 nonce 样式，无 nonce 的内联 <style> 会被浏览器拦下
   // （IP 页菜单一直是旧样式的根因）；从响应 CSP 头取 nonce 补上。
   const m = /'nonce-([A-Za-z0-9+/=_-]+)'/.exec(csp || '');

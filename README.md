@@ -18,6 +18,11 @@
 
 ## 更新日志
 
+### v2.00（2026-12-19）全站 UI 重做：ARMOR 重工风（用户选定图）
+- 按用户选定的黑底黄橙切角图落全站：顶栏切角 D 标 + DOVIREN 双色字标 + TOOLS // ARMOR // LAB + ALL 56 TOOLS 黄按钮；中英首页 hero 改 BUILT LIKE MACHINERY. / 像机器一样造出来 + 状态框 + UNIT-01~04 切角卡（QR/百分比/抛硬币/房贷，带搜索量）+ 分类药丸。
+- 静态 274 页、工具页、指南、Lab、导航、答案页共用 hub.css 主题层；IP/DNS 动态页 hub-unify.css 同步翻深色装甲；favicon 换切角 D 标；样式表链接统一打 ?v=200 防一天缓存旧皮。
+- URL/title/canonical/试点页/正文内容一字不动（首页 hero 文案按图改，原 lead 与实测数据行保留在 hero 下方）；211 条旧站 301 与根域名未动。
+
 ### v1.99（2026-12-19）第二批长尾查量改标题（剩余 44 工具页）
 - 依据 seodata.dev 美国月搜索量逐词查剩余工具词（coin flip 122万、gpa calculator 67.3万、tip/due date calculator 各45万、dice roller 30.1万、color picker 24.6万、salary/time card calculator 各20.1万、json formatter 13.5万、sleep calculator 11万、base64 decoder 9.05万等），44 个英文工具页标题全改 Free+核心词在前（≤60 字符，去品牌后缀），描述改 ≤160 字符核心词开头带功能，og 同步；试点页、中文页、URL/canonical 未动。
 - 首页 Popular tools 新增 Coin Flip / GPA Calculator / Tip Calculator 三卡；sitemap 改动页 lastmod 打 2026-12-19。
