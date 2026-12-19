@@ -18,6 +18,9 @@
 
 ## 更新日志
 
+### v2.02（2026-12-19）ARMOR 收尾：CSP 内联样式
+- 品牌注入去掉内联 style（布局已由 hub.css/hub-unify.css 的 .brand 覆盖），消除 IP 页 CSP style-src 报错；IP 页禁用态按钮改深色。样式表版本 ?v=201→202。
+
 ### v2.01（2026-12-19）ARMOR 补修：IP 页白盒子
 - 线上截图发现 IP 页顶部 runbar/lookup/diag 仍是白底（旧浅底层 `body .ipck-main>… !important` 优先级更高，字几乎看不见）；hub-unify.css 末尾加同级前缀强覆盖，按钮/输入框/面板一并压住。样式表版本 ?v=200→201 防缓存。
 

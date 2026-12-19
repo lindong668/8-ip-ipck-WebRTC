@@ -355,3 +355,4 @@ body .ipck-btn.ipck-run-main{background:linear-gradient(92deg,#ffc61a,#ff8a00)!i
 body .ipck-lookup-row input{background:#0b0f16!important;color:#eef2f7!important;border:1px solid #303a49!important}
 body .ipck-panel,body .ipck-method,body .ipck-legal{background:#10141b!important;border:1px solid #26303f!important}
 body .ipck-field,body .ipck-cross{background:#0d1117!important;border:1px solid #26303f!important}
+body .ipck-btn:disabled{background:#141a23!important;color:#66727f!important;border-color:#26303f!important;opacity:1}

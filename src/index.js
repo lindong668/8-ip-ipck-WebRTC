@@ -452,7 +452,7 @@ const BRAND_HTML = '<svg class="brand-mark" width="38" height="38" viewBox="0 0 
   + '<span class="brand-sub">TOOLS // ARMOR // LAB</span></span>';
 function injectBrand(html) {
   return html.replace(/<a class="brand" href="([^"]*)">Doviren<\/a>/g,
-    '<a class="brand" style="display:inline-flex;align-items:center;gap:8px" href="$1">' + BRAND_HTML + '</a>');
+    '<a class="brand" href="$1">' + BRAND_HTML + '</a>');
 }
 
 // [v1.83] 手机端导航布局：品牌左上、语言右上、菜单整排在下。
@@ -466,8 +466,8 @@ const NAV_MOBILE_STYLE = '<style>@media(max-width:680px){'
 function injectNavStyle(html, csp) {
   // [v2.00] CSS 文件名无哈希、有一天缓存：统一给样式表链接打版本，
   // 否则用户一天内看到的是旧皮新骨。只改 href 查询串，不改 URL 结构。
-  html = html.replace(/\/assets\/(hub|hub-unify|network)\.css"/g, '/assets/$1.css?v=201"')
-             .replace(/\/assets\/css\/(style-(?:en|zh))\.css"/g, '/assets/css/$1.css?v=201"');
+  html = html.replace(/\/assets\/(hub|hub-unify|network)\.css"/g, '/assets/$1.css?v=202"')
+             .replace(/\/assets\/css\/(style-(?:en|zh))\.css"/g, '/assets/css/$1.css?v=202"');
   if (!html.includes('class="hubbar"')) return html;
   // [v2.00] 顶栏右侧黄按钮（选定图 ALL 56 TOOLS），与语言框同排；
   // 静态页 258 个文件各自内联顶栏，统一在 wrapper 层注入防漂移。
