@@ -374,3 +374,61 @@ body .ipck-btn:disabled{background:#141a23!important;color:#66727f!important}
 body .ipck-btn:not(.ipck-run-main){background:#1a212d!important;color:#eef2f7!important;border:1px solid #39434f!important}
 body .ipck-btn.ghost{background:transparent!important;color:#b8c2cf!important}
 body .ipck-btn.ipck-run-main{color:#0a0c10!important}
+
+/* v2.06 · 动态页状态类整类修复（用户截图：WebRTC「检测中…」黑字深底、
+   泄露结果白底浅字）。根因：network.css 旧浅色皮肤层用 !important 给
+   结果/错误/徽标/诊断状态写死浅底与深状态色，装甲层没覆盖这一类；
+   禁用态主按钮又被末尾「主按钮深字」规则压成黑字压深底。
+   本层把所有状态类统一翻深底亮字，禁用态单独给可读配色。 */
+body .ipck-verdict{background:#0d1117!important;border:1px solid #26303f!important;
+  border-left:4px solid #8d99a9!important;color:#dbe3ec!important;box-shadow:none!important}
+body .ipck-verdict.ok{background:#0c241c!important;border-color:#1f6b4d!important;border-left-color:#34d399!important}
+body .ipck-verdict.leak{background:#2a1218!important;border-color:#8a3030!important;border-left-color:#fb7185!important}
+body .ipck-verdict.gray{background:#0d1117!important;border-color:#26303f!important;border-left-color:#8d99a9!important}
+body .ipck-verdict h3{color:#f4f7fb!important}
+body .ipck-verdict.ok h3{color:#34d399!important}
+body .ipck-verdict.leak h3{color:#fda4af!important}
+body .ipck-verdict.gray h3{color:#c3cedb!important}
+body .ipck-verdict p,body .ipck-verdict-note,body .ipck-verdict-sup,
+body .ipck-verdict-exit{color:#dbe3ec!important;opacity:1!important}
+body .ipck-verdict-note{border-top-color:#26303f!important}
+body .ipck-error-box{background:#2a1218!important;border-color:#8a3030!important;color:#fecdd3!important}
+body .ipck-error-box b{color:#fda4af!important}
+body .ipck-error-box p{color:#fecdd3!important}
+body .ipck-hint.warn,body .ipck-risk-note{background:#2a2312!important;border-color:#8a6a22!important;color:#e8c66a!important}
+body .ipck-hint.warn b,body .ipck-hint.warn p{color:#e8c66a!important}
+body .ipck-badge.pub,body .ipck-tag.ok{color:#34d399!important;background:#0c241c!important;border-color:#1f6b4d!important}
+body .ipck-badge.priv{color:#e8c66a!important;background:#2a2312!important;border-color:#8a6a22!important}
+body .ipck-badge.other{color:#c3cedb!important;background:#141a23!important;border-color:#303a49!important}
+body .ipck-tag.bad{color:#fda4af!important;background:#2a1218!important;border-color:#8a3030!important}
+body .ipck-diag-ok,body .ipck-diag .ipck-diag-ok{color:#34d399!important}
+body .ipck-diag-bad,body .ipck-diag .ipck-diag-bad{color:#fda4af!important}
+body .ipck-diag-warn,body .ipck-diag .ipck-diag-warn{color:#ffc61a!important}
+body .ipck-cross.ok{border-color:#1f6b4d!important}
+body .ipck-cross.warn{border-color:#8a6a22!important}
+body .ipck-net-legend,body .ipck-subject{background:#0d1117!important;border-color:#26303f!important;color:#dbe3ec!important}
+body .ipck-subject.manual{border-color:#8a6a22!important;color:#f4f7fb!important}
+body .ipck-loading,body .ipck-loading-box{color:#ffc61a!important}
+body .ipck-spinner{border-color:#26303f!important;border-top-color:#ffc61a!important}
+body .ipck-progress{background:#1c242f!important}
+body .ipck-progress-fill{background:linear-gradient(92deg,#ffc61a,#ff8a00)!important}
+body .ipck-table-wrap{scrollbar-color:#8a6a22 #0d1117!important}
+body .ipck-table-wrap::-webkit-scrollbar-track{background:#0d1117!important}
+body .ipck-table-wrap::-webkit-scrollbar-thumb{background:#39434f!important;border-color:#0d1117!important}
+/* 卡内链接：旧层写死深青 !important，压在深卡上看不清，统一回黄 */
+body .ipck-panel a,body .ipck-verdict a,body .ipck-hint a,body .ipck-legal a,
+body .ipck-privacy a,body .ipck-method a,body .ipck-lookup a,body .ipck-diag a,
+body .ipck-cross a,body .ipck-error-box a{color:#ffc61a!important}
+body .ipck-panel a:hover,body .ipck-verdict a:hover,body .ipck-hint a:hover,
+body .ipck-legal a:hover,body .ipck-method a:hover{color:#ffd84d!important}
+/* 禁用态整类：主按钮检测中、普通/幽灵按钮、输入框、DNS 按钮都要看得见字 */
+body .ipck-btn.ipck-run-main:disabled{background:#3a2f14!important;color:#ffd84d!important;
+  border:1px solid #8a6a22!important;opacity:1!important;box-shadow:none!important;cursor:wait}
+body .ipck-btn:not(.ipck-run-main):disabled{background:#141a23!important;color:#9aa7b4!important;
+  border-color:#26303f!important;opacity:1!important}
+body .ipck-btn.ghost:disabled{background:transparent!important;color:#9aa7b4!important;border-color:#26303f!important}
+body .ipck-lookup-row input:disabled{background:#0b0f16!important;color:#9aa7b4!important;
+  border-color:#26303f!important;opacity:1!important}
+body .btn:disabled{background:#3a2f14!important;color:#ffd84d!important;opacity:1!important;cursor:wait}
+body .ghost:disabled,body button:disabled{opacity:1}
+body input:disabled,body select:disabled,body textarea:disabled{color:#9aa7b4!important;opacity:1!important}
