@@ -1,0 +1,561 @@
+resolver,resolver_name,domain,qtype,status,rtt_ms,rcode,ancount,min_ttl,first_value
+8.8.8.8,Google Public DNS,example.com,CNAME,ok,10.4,0,0,,
+8.8.8.8,Google Public DNS,example.com,MX,ok,10.9,0,1,211,0 
+8.8.8.8,Google Public DNS,cloudflare.com,SOA,ok,14.1,0,1,101,ns3.cloudflare.com dns.cloudflare.com serial=2423007994 refresh=10000
+8.8.8.8,Google Public DNS,cloudflare.com,MX,ok,16.6,0,4,362,5 mxa-canary.global.inbound.cf-emailsecurity.net
+8.8.8.8,Google Public DNS,example.com,NS,ok,19.4,0,2,21600,hera.ns.cloudflare.com
+8.8.8.8,Google Public DNS,example.com,A,ok,20.8,0,2,300,104.20.23.154
+8.8.8.8,Google Public DNS,example.com,SOA,ok,20.1,0,1,1800,elliott.ns.cloudflare.com dns.cloudflare.com serial=2422151317 refresh=10000
+8.8.8.8,Google Public DNS,cloudflare.com,AAAA,ok,21.9,0,2,300,2606:4700::6810:85e5
+8.8.8.8,Google Public DNS,cloudflare.com,CNAME,ok,21.7,0,0,,
+8.8.8.8,Google Public DNS,example.com,AAAA,ok,23.9,0,2,300,2606:4700:10::ac42:93f3
+8.8.8.8,Google Public DNS,cloudflare.com,NS,ok,22.6,0,5,21600,ns4.cloudflare.com
+8.8.8.8,Google Public DNS,cloudflare.com,A,ok,23.6,0,2,300,104.16.133.229
+8.8.8.8,Google Public DNS,example.com,TXT,ok,24.3,0,2,300,v=spf1 -all
+8.8.8.8,Google Public DNS,github.com,AAAA,ok,6.2,0,0,,
+8.8.8.8,Google Public DNS,github.com,NS,ok,8.0,0,8,108,dns2.p08.nsone.net
+8.8.8.8,Google Public DNS,wikipedia.org,SOA,ok,14.7,0,1,2799,ns0.wikimedia.org hostmaster.wikimedia.org serial=2026112518 refresh=43200
+8.8.8.8,Google Public DNS,github.com,A,ok,13.2,0,1,59,48.200.82.112
+8.8.8.8,Google Public DNS,python.org,A,ok,9.4,0,4,42,151.101.0.223
+8.8.8.8,Google Public DNS,wikipedia.org,NS,ok,18.5,0,3,19358,ns2.wikimedia.org
+8.8.8.8,Google Public DNS,github.com,TXT,ok,11.5,0,0,,
+8.8.8.8,Google Public DNS,cloudflare.com,TXT,ok,33.9,0,0,,
+8.8.8.8,Google Public DNS,github.com,CNAME,ok,11.2,0,0,,
+8.8.8.8,Google Public DNS,github.com,MX,ok,13.4,0,1,84,0 github-com.mail.protection.outlook.com
+8.8.8.8,Google Public DNS,wikipedia.org,AAAA,ok,32.7,0,1,180,2620:0:863:ed1a::1
+8.8.8.8,Google Public DNS,python.org,AAAA,ok,14.7,0,4,79,2a04:4e42:600::223
+8.8.8.8,Google Public DNS,mozilla.org,A,ok,10.4,0,1,10,35.190.14.201
+8.8.8.8,Google Public DNS,mozilla.org,AAAA,ok,10.0,0,1,1565,2600:1901:0:c197::
+8.8.8.8,Google Public DNS,mozilla.org,NS,ok,12.1,0,4,410,ns5-65.akam.net
+8.8.8.8,Google Public DNS,github.com,SOA,ok,24.6,0,1,900,ns-1707.awsdns-21.co.uk awsdns-hostmaster.amazon.com serial=1 refresh=7200
+8.8.8.8,Google Public DNS,baidu.com,A,ok,8.5,0,4,261,111.63.65.247
+8.8.8.8,Google Public DNS,python.org,SOA,ok,19.8,0,1,900,ns-2046.awsdns-63.co.uk awsdns-hostmaster.amazon.com serial=1 refresh=7200
+8.8.8.8,Google Public DNS,python.org,CNAME,ok,19.8,0,0,,
+8.8.8.8,Google Public DNS,wikipedia.org,CNAME,ok,36.6,0,0,,
+8.8.8.8,Google Public DNS,wikipedia.org,A,ok,54.9,0,1,180,198.35.26.224
+8.8.8.8,Google Public DNS,mozilla.org,MX,ok,20.6,0,4,60,1 aspmx.l.google.com
+8.8.8.8,Google Public DNS,python.org,TXT,ok,24.4,0,0,,
+8.8.8.8,Google Public DNS,mozilla.org,TXT,ok,24.8,0,0,,
+8.8.8.8,Google Public DNS,wikipedia.org,MX,ok,49.9,0,2,300,10 mx-in2001.wikimedia.org
+8.8.8.8,Google Public DNS,baidu.com,AAAA,ok,13.8,0,0,,
+8.8.8.8,Google Public DNS,qq.com,MX,ok,5.9,0,3,2212,10 mx3.qq.com
+8.8.8.8,Google Public DNS,wikipedia.org,TXT,ok,52.0,0,3,600,yandex-verification: 35c08d23099dc863
+8.8.8.8,Google Public DNS,mozilla.org,CNAME,ok,18.4,0,0,,
+8.8.8.8,Google Public DNS,qq.com,A,ok,9.1,0,3,476,203.205.254.157
+8.8.8.8,Google Public DNS,mozilla.org,SOA,ok,23.9,0,1,3600,ns5-65.akam.net hostmaster.mozilla.com serial=2024020869 refresh=180
+8.8.8.8,Google Public DNS,qq.com,TXT,ok,7.0,0,1,272,v=spf1 include:spf.mail.qq.com ~all
+8.8.8.8,Google Public DNS,baidu.com,TXT,ok,14.7,0,4,4468,9279nznttl321bxp1j464rd9vpps246v
+8.8.8.8,Google Public DNS,qq.com,AAAA,ok,12.8,0,0,,
+8.8.8.8,Google Public DNS,python.org,NS,ok,36.6,0,4,21600,ns-484.awsdns-60.com
+8.8.8.8,Google Public DNS,python.org,MX,ok,41.9,0,1,60,50 mail.python.org
+8.8.8.8,Google Public DNS,baidu.com,NS,ok,20.1,0,5,18822,ns3.baidu.com
+8.8.8.8,Google Public DNS,qq.com,SOA,ok,14.0,0,1,576,ns1.qq.com webmaster.qq.com serial=1330914143 refresh=3600
+8.8.8.8,Google Public DNS,qq.com,NS,ok,19.3,0,4,3087,ns4.qq.com
+8.8.8.8,Google Public DNS,piccalc.com,A,ok,36.8,0,2,300,172.67.220.51
+8.8.8.8,Google Public DNS,piccalc.com,NS,ok,36.8,0,2,21600,nucum.ns.cloudflare.com
+8.8.8.8,Google Public DNS,piccalc.com,TXT,ok,39.5,0,2,300,google-site-verification=SvRpfNncoHQCPQT0HOvYMSLsAsH4plfawvA4Jqi15fU
+8.8.8.8,Google Public DNS,piccalc.com,AAAA,ok,42.5,0,2,300,2606:4700:3035::ac43:dc33
+8.8.8.8,Google Public DNS,hub.piccalc.com,A,ok,40.5,0,2,300,172.67.220.51
+8.8.8.8,Google Public DNS,hub.piccalc.com,AAAA,ok,42.4,0,2,300,2606:4700:3032::6815:4e62
+1.1.1.1,Cloudflare 1.1.1.1,example.com,A,ok,12.3,0,2,113,104.20.23.154
+1.1.1.1,Cloudflare 1.1.1.1,example.com,AAAA,ok,11.7,0,2,244,2606:4700:10::ac42:93f3
+8.8.8.8,Google Public DNS,hub.piccalc.com,MX,ok,43.9,0,0,,
+8.8.8.8,Google Public DNS,piccalc.com,SOA,ok,49.5,0,1,1800,nucum.ns.cloudflare.com dns.cloudflare.com serial=2422954060 refresh=10000
+1.1.1.1,Cloudflare 1.1.1.1,example.com,MX,ok,7.6,0,1,127,0 
+8.8.8.8,Google Public DNS,piccalc.com,MX,ok,56.6,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,example.com,NS,ok,6.8,0,2,78426,hera.ns.cloudflare.com
+1.1.1.1,Cloudflare 1.1.1.1,cloudflare.com,A,ok,8.7,0,2,189,104.16.133.229
+8.8.8.8,Google Public DNS,hub.piccalc.com,NS,ok,46.0,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,example.com,SOA,ok,9.3,0,1,1800,elliott.ns.cloudflare.com dns.cloudflare.com serial=2422151317 refresh=10000
+1.1.1.1,Cloudflare 1.1.1.1,cloudflare.com,MX,ok,7.1,0,4,1739,5 mxa-canary.global.inbound.cf-emailsecurity.net
+1.1.1.1,Cloudflare 1.1.1.1,cloudflare.com,AAAA,ok,11.0,0,2,77,2606:4700::6810:85e5
+1.1.1.1,Cloudflare 1.1.1.1,example.com,CNAME,ok,11.8,0,0,,
+8.8.8.8,Google Public DNS,hub.piccalc.com,CNAME,ok,24.7,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,example.com,TXT,ok,13.6,0,2,300,v=spf1 -all
+1.1.1.1,Cloudflare 1.1.1.1,cloudflare.com,TXT,ok,9.4,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,cloudflare.com,NS,ok,7.8,0,5,80617,ns3.cloudflare.com
+1.1.1.1,Cloudflare 1.1.1.1,wikipedia.org,A,ok,5.4,0,1,163,198.35.26.224
+1.1.1.1,Cloudflare 1.1.1.1,wikipedia.org,TXT,ok,6.8,0,3,33,yandex-verification: 35c08d23099dc863
+1.1.1.1,Cloudflare 1.1.1.1,cloudflare.com,SOA,ok,10.6,0,1,300,ns3.cloudflare.com dns.cloudflare.com serial=2423007994 refresh=10000
+1.1.1.1,Cloudflare 1.1.1.1,wikipedia.org,NS,ok,9.4,0,3,172231,ns0.wikimedia.org
+1.1.1.1,Cloudflare 1.1.1.1,cloudflare.com,CNAME,ok,12.2,0,0,,
+8.8.8.8,Google Public DNS,hub.piccalc.com,SOA,ok,39.8,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,github.com,A,ok,7.7,0,1,14,172.194.155.208
+1.1.1.1,Cloudflare 1.1.1.1,github.com,AAAA,ok,6.8,0,0,,
+8.8.8.8,Google Public DNS,hub.piccalc.com,TXT,ok,67.4,0,0,,
+8.8.8.8,Google Public DNS,piccalc.com,CNAME,ok,75.9,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,github.com,TXT,ok,7.0,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,wikipedia.org,CNAME,ok,12.0,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,github.com,MX,ok,9.2,0,1,300,0 github-com.mail.protection.outlook.com
+1.1.1.1,Cloudflare 1.1.1.1,github.com,SOA,ok,8.3,0,1,3600,dns1.p08.nsone.net hostmaster.nsone.net serial=1656468023 refresh=43200
+1.1.1.1,Cloudflare 1.1.1.1,github.com,CNAME,ok,6.3,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,github.com,NS,ok,10.5,0,8,1693,dns1.p08.nsone.net
+1.1.1.1,Cloudflare 1.1.1.1,python.org,A,ok,6.8,0,4,145,151.101.192.223
+1.1.1.1,Cloudflare 1.1.1.1,python.org,NS,ok,9.4,0,4,86400,ns-1134.awsdns-13.org
+1.1.1.1,Cloudflare 1.1.1.1,python.org,MX,ok,10.6,0,1,60,50 mail.python.org
+1.1.1.1,Cloudflare 1.1.1.1,python.org,CNAME,ok,8.0,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,python.org,AAAA,ok,13.5,0,4,300,2a04:4e42:200::223
+1.1.1.1,Cloudflare 1.1.1.1,python.org,TXT,ok,13.6,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,mozilla.org,AAAA,ok,9.8,0,1,1105,2600:1901:0:c197::
+1.1.1.1,Cloudflare 1.1.1.1,wikipedia.org,AAAA,ok,30.3,0,1,180,2620:0:863:ed1a::1
+1.1.1.1,Cloudflare 1.1.1.1,mozilla.org,MX,ok,10.3,0,4,60,5 alt1.aspmx.l.google.com
+1.1.1.1,Cloudflare 1.1.1.1,mozilla.org,A,ok,14.6,0,1,579,35.190.14.201
+1.1.1.1,Cloudflare 1.1.1.1,wikipedia.org,MX,ok,35.5,0,2,300,10 mx-in1001.wikimedia.org
+1.1.1.1,Cloudflare 1.1.1.1,baidu.com,A,ok,6.1,0,4,367,111.63.65.247
+1.1.1.1,Cloudflare 1.1.1.1,mozilla.org,TXT,ok,10.5,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,mozilla.org,SOA,ok,10.0,0,1,3600,ns5-65.akam.net hostmaster.mozilla.com serial=2024020869 refresh=180
+1.1.1.1,Cloudflare 1.1.1.1,baidu.com,MX,ok,10.0,0,2,438,10 mx.maillb.baidu.com
+1.1.1.1,Cloudflare 1.1.1.1,mozilla.org,NS,ok,14.1,0,4,2328,ns1-240.akam.net
+1.1.1.1,Cloudflare 1.1.1.1,baidu.com,AAAA,ok,10.4,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,wikipedia.org,SOA,ok,36.9,0,1,3600,ns0.wikimedia.org hostmaster.wikimedia.org serial=2026112518 refresh=43200
+1.1.1.1,Cloudflare 1.1.1.1,baidu.com,TXT,ok,10.1,0,4,4181,v=spf1 include:spf1.baidu.com include:spf2.baidu.com include:spf3.baidu.com include:spf4.baidu.com -all
+1.1.1.1,Cloudflare 1.1.1.1,mozilla.org,CNAME,ok,13.6,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,baidu.com,NS,ok,7.8,0,5,84403,ns7.baidu.com
+1.1.1.1,Cloudflare 1.1.1.1,python.org,SOA,ok,29.6,0,1,900,ns-2046.awsdns-63.co.uk awsdns-hostmaster.amazon.com serial=1 refresh=7200
+1.1.1.1,Cloudflare 1.1.1.1,qq.com,A,ok,9.8,0,3,435,203.205.254.157
+1.1.1.1,Cloudflare 1.1.1.1,qq.com,CNAME,ok,7.6,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,qq.com,AAAA,ok,13.5,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,qq.com,MX,ok,10.2,0,3,4160,10 mx3.qq.com
+1.1.1.1,Cloudflare 1.1.1.1,piccalc.com,A,ok,11.0,0,2,300,104.21.78.98
+1.1.1.1,Cloudflare 1.1.1.1,piccalc.com,CNAME,ok,7.6,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,piccalc.com,TXT,ok,15.1,0,2,300,v=spf1 -all
+1.1.1.1,Cloudflare 1.1.1.1,piccalc.com,NS,ok,12.7,0,2,86400,rick.ns.cloudflare.com
+1.1.1.1,Cloudflare 1.1.1.1,piccalc.com,SOA,ok,12.0,0,1,1800,nucum.ns.cloudflare.com dns.cloudflare.com serial=2422954060 refresh=10000
+1.1.1.1,Cloudflare 1.1.1.1,piccalc.com,MX,ok,15.7,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,hub.piccalc.com,A,ok,16.8,0,2,300,104.21.78.98
+1.1.1.1,Cloudflare 1.1.1.1,piccalc.com,AAAA,ok,27.7,0,2,300,2606:4700:3032::6815:4e62
+1.1.1.1,Cloudflare 1.1.1.1,qq.com,SOA,ok,29.7,0,1,600,ns1.qq.com webmaster.qq.com serial=1330914143 refresh=3600
+1.1.1.1,Cloudflare 1.1.1.1,hub.piccalc.com,MX,ok,13.8,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,hub.piccalc.com,SOA,ok,13.4,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,qq.com,TXT,ok,35.6,0,1,600,v=spf1 include:spf.mail.qq.com ~all
+1.1.1.1,Cloudflare 1.1.1.1,hub.piccalc.com,CNAME,ok,7.0,0,0,,
+1.1.1.1,Cloudflare 1.1.1.1,qq.com,NS,ok,36.0,0,4,86400,ns1.qq.com
+1.0.0.1,Cloudflare secondary,example.com,A,ok,8.1,0,2,109,104.20.23.154
+1.1.1.1,Cloudflare 1.1.1.1,hub.piccalc.com,TXT,ok,19.6,0,0,,
+1.0.0.1,Cloudflare secondary,example.com,AAAA,ok,10.4,0,2,155,2606:4700:10::6814:179a
+1.1.1.1,Cloudflare 1.1.1.1,hub.piccalc.com,NS,ok,19.1,0,0,,
+1.0.0.1,Cloudflare secondary,example.com,MX,ok,6.2,0,1,225,0 
+1.1.1.1,Cloudflare 1.1.1.1,hub.piccalc.com,AAAA,ok,24.1,0,2,300,2606:4700:3032::6815:4e62
+1.0.0.1,Cloudflare secondary,example.com,NS,ok,6.3,0,2,79107,hera.ns.cloudflare.com
+8.8.8.8,Google Public DNS,qq.com,CNAME,ok,149.6,0,0,,
+1.0.0.1,Cloudflare secondary,cloudflare.com,A,ok,9.8,0,2,84,104.16.132.229
+1.0.0.1,Cloudflare secondary,example.com,SOA,ok,11.3,0,1,1628,elliott.ns.cloudflare.com dns.cloudflare.com serial=2422151317 refresh=10000
+1.0.0.1,Cloudflare secondary,example.com,TXT,ok,12.7,0,2,300,v=spf1 -all
+1.0.0.1,Cloudflare secondary,example.com,CNAME,ok,13.0,0,0,,
+1.0.0.1,Cloudflare secondary,cloudflare.com,NS,ok,8.1,0,5,86400,ns3.cloudflare.com
+1.0.0.1,Cloudflare secondary,cloudflare.com,MX,ok,9.9,0,4,1135,5 mxa-canary.global.inbound.cf-emailsecurity.net
+1.0.0.1,Cloudflare secondary,wikipedia.org,A,ok,8.9,0,1,26,198.35.26.224
+1.0.0.1,Cloudflare secondary,cloudflare.com,AAAA,ok,12.0,0,2,30,2606:4700::6810:85e5
+1.0.0.1,Cloudflare secondary,cloudflare.com,TXT,ok,11.9,0,0,,
+1.0.0.1,Cloudflare secondary,cloudflare.com,SOA,ok,11.9,0,1,300,ns3.cloudflare.com dns.cloudflare.com serial=2423007994 refresh=10000
+1.0.0.1,Cloudflare secondary,cloudflare.com,CNAME,ok,14.2,0,0,,
+1.0.0.1,Cloudflare secondary,wikipedia.org,SOA,ok,7.5,0,1,3600,ns0.wikimedia.org hostmaster.wikimedia.org serial=2026112518 refresh=43200
+1.0.0.1,Cloudflare secondary,wikipedia.org,NS,ok,7.7,0,3,162528,ns0.wikimedia.org
+1.0.0.1,Cloudflare secondary,wikipedia.org,TXT,ok,9.6,0,3,33,yandex-verification: 35c08d23099dc863
+1.0.0.1,Cloudflare secondary,wikipedia.org,AAAA,ok,13.2,0,1,180,2620:0:863:ed1a::1
+1.0.0.1,Cloudflare secondary,github.com,A,ok,9.8,0,1,56,4.149.173.80
+1.0.0.1,Cloudflare secondary,github.com,TXT,ok,7.0,0,0,,
+1.0.0.1,Cloudflare secondary,github.com,AAAA,ok,8.5,0,0,,
+1.0.0.1,Cloudflare secondary,github.com,MX,ok,10.2,0,1,300,0 github-com.mail.protection.outlook.com
+1.0.0.1,Cloudflare secondary,github.com,NS,ok,8.7,0,8,3341,dns1.p08.nsone.net
+1.0.0.1,Cloudflare secondary,github.com,SOA,ok,8.0,0,1,337,dns1.p08.nsone.net hostmaster.nsone.net serial=1656468023 refresh=43200
+1.0.0.1,Cloudflare secondary,github.com,CNAME,ok,9.5,0,0,,
+1.0.0.1,Cloudflare secondary,python.org,NS,ok,6.2,0,4,86400,ns-1134.awsdns-13.org
+1.0.0.1,Cloudflare secondary,python.org,AAAA,ok,10.0,0,4,37,2a04:4e42::223
+1.0.0.1,Cloudflare secondary,python.org,A,ok,13.5,0,4,300,151.101.0.223
+8.8.8.8,Google Public DNS,baidu.com,CNAME,ok,185.3,0,0,,
+1.0.0.1,Cloudflare secondary,python.org,MX,ok,10.8,0,1,60,50 mail.python.org
+1.0.0.1,Cloudflare secondary,python.org,SOA,ok,9.4,0,1,900,ns-2046.awsdns-63.co.uk awsdns-hostmaster.amazon.com serial=1 refresh=7200
+1.0.0.1,Cloudflare secondary,mozilla.org,A,ok,8.5,0,1,571,35.190.14.201
+1.0.0.1,Cloudflare secondary,python.org,TXT,ok,12.6,0,0,,
+1.0.0.1,Cloudflare secondary,mozilla.org,AAAA,ok,7.3,0,1,1724,2600:1901:0:c197::
+1.0.0.1,Cloudflare secondary,python.org,CNAME,ok,9.3,0,0,,
+1.0.0.1,Cloudflare secondary,mozilla.org,MX,ok,7.2,0,4,60,5 alt2.aspmx.l.google.com
+1.0.0.1,Cloudflare secondary,wikipedia.org,MX,ok,29.4,0,2,300,10 mx-in1001.wikimedia.org
+1.0.0.1,Cloudflare secondary,mozilla.org,TXT,ok,7.5,0,0,,
+1.0.0.1,Cloudflare secondary,mozilla.org,NS,ok,7.1,0,4,1379,ns1-240.akam.net
+1.0.0.1,Cloudflare secondary,baidu.com,TXT,ok,5.9,0,4,3103,v=spf1 include:spf1.baidu.com include:spf2.baidu.com include:spf3.baidu.com include:spf4.baidu.com -all
+1.0.0.1,Cloudflare secondary,mozilla.org,SOA,ok,8.9,0,1,3600,ns5-65.akam.net hostmaster.mozilla.com serial=2024020869 refresh=180
+1.0.0.1,Cloudflare secondary,baidu.com,NS,ok,6.6,0,5,84403,ns7.baidu.com
+1.0.0.1,Cloudflare secondary,baidu.com,AAAA,ok,7.9,0,0,,
+1.0.0.1,Cloudflare secondary,baidu.com,A,ok,9.6,0,4,367,111.63.65.103
+1.0.0.1,Cloudflare secondary,mozilla.org,CNAME,ok,10.8,0,0,,
+1.0.0.1,Cloudflare secondary,qq.com,AAAA,ok,6.5,0,0,,
+1.0.0.1,Cloudflare secondary,qq.com,A,ok,7.5,0,3,180,123.150.76.218
+8.8.8.8,Google Public DNS,baidu.com,MX,ok,206.8,0,2,600,10 mx.maillb.baidu.com
+1.0.0.1,Cloudflare secondary,qq.com,TXT,ok,6.9,0,1,281,v=spf1 include:spf.mail.qq.com ~all
+1.0.0.1,Cloudflare secondary,qq.com,NS,ok,7.9,0,4,82599,ns3.qq.com
+1.0.0.1,Cloudflare secondary,qq.com,CNAME,ok,9.4,0,0,,
+1.0.0.1,Cloudflare secondary,piccalc.com,AAAA,ok,10.5,0,2,300,2606:4700:3032::6815:4e62
+1.0.0.1,Cloudflare secondary,piccalc.com,MX,ok,10.5,0,0,,
+1.0.0.1,Cloudflare secondary,piccalc.com,TXT,ok,13.8,0,2,300,v=spf1 -all
+1.0.0.1,Cloudflare secondary,piccalc.com,A,ok,16.6,0,2,300,104.21.78.98
+1.0.0.1,Cloudflare secondary,wikipedia.org,CNAME,ok,48.2,0,0,,
+1.0.0.1,Cloudflare secondary,piccalc.com,NS,ok,12.0,0,2,86400,rick.ns.cloudflare.com
+1.0.0.1,Cloudflare secondary,qq.com,MX,ok,19.5,0,3,687,10 mx3.qq.com
+1.0.0.1,Cloudflare secondary,hub.piccalc.com,A,ok,9.1,0,2,300,104.21.78.98
+1.0.0.1,Cloudflare secondary,hub.piccalc.com,SOA,ok,8.3,0,0,,
+1.0.0.1,Cloudflare secondary,hub.piccalc.com,AAAA,ok,12.1,0,2,300,2606:4700:3032::6815:4e62
+1.0.0.1,Cloudflare secondary,qq.com,SOA,ok,26.3,0,1,600,ns1.qq.com webmaster.qq.com serial=1330914143 refresh=3600
+1.0.0.1,Cloudflare secondary,hub.piccalc.com,TXT,ok,12.3,0,0,,
+1.0.0.1,Cloudflare secondary,piccalc.com,CNAME,ok,20.7,0,0,,
+1.0.0.1,Cloudflare secondary,piccalc.com,SOA,ok,25.6,0,1,1800,nucum.ns.cloudflare.com dns.cloudflare.com serial=2422954060 refresh=10000
+1.0.0.1,Cloudflare secondary,hub.piccalc.com,CNAME,ok,16.7,0,0,,
+1.0.0.1,Cloudflare secondary,hub.piccalc.com,MX,ok,17.1,0,0,,
+9.9.9.9,Quad9,example.com,AAAA,ok,8.4,0,2,224,2606:4700:10::6814:179a
+8.8.8.8,Google Public DNS,baidu.com,SOA,ok,233.6,0,1,7200,dns.baidu.com sa.baidu.com serial=2012151833 refresh=300
+9.9.9.9,Quad9,example.com,A,ok,14.7,0,2,48,172.66.147.243
+9.9.9.9,Quad9,example.com,MX,ok,13.3,0,1,300,0 
+9.9.9.9,Quad9,cloudflare.com,A,ok,5.5,0,2,71,104.16.132.229
+9.9.9.9,Quad9,example.com,SOA,ok,9.1,0,1,1800,elliott.ns.cloudflare.com dns.cloudflare.com serial=2422151317 refresh=10000
+9.9.9.9,Quad9,cloudflare.com,AAAA,ok,6.2,0,2,215,2606:4700::6810:84e5
+1.0.0.1,Cloudflare secondary,hub.piccalc.com,NS,ok,26.7,0,0,,
+9.9.9.9,Quad9,example.com,NS,ok,14.6,0,2,8870,elliott.ns.cloudflare.com
+9.9.9.9,Quad9,example.com,CNAME,ok,11.7,0,0,,
+9.9.9.9,Quad9,cloudflare.com,MX,ok,10.0,0,4,1800,5 mxa-canary.global.inbound.cf-emailsecurity.net
+9.9.9.9,Quad9,example.com,TXT,ok,18.9,0,2,300,v=spf1 -all
+9.9.9.9,Quad9,cloudflare.com,NS,ok,7.3,0,5,12435,ns6.cloudflare.com
+9.9.9.9,Quad9,wikipedia.org,A,ok,6.7,0,1,75,198.35.26.224
+9.9.9.9,Quad9,cloudflare.com,CNAME,ok,7.3,0,0,,
+9.9.9.9,Quad9,wikipedia.org,NS,ok,7.2,0,3,15404,ns2.wikimedia.org
+9.9.9.9,Quad9,github.com,A,ok,7.9,0,1,24,20.64.190.225
+9.9.9.9,Quad9,cloudflare.com,SOA,ok,13.7,0,1,300,ns3.cloudflare.com dns.cloudflare.com serial=2423007994 refresh=10000
+9.9.9.9,Quad9,github.com,MX,ok,7.2,0,1,300,0 github-com.mail.protection.outlook.com
+9.9.9.9,Quad9,github.com,AAAA,ok,7.7,0,0,,
+9.9.9.9,Quad9,cloudflare.com,TXT,ok,20.6,0,0,,
+9.9.9.9,Quad9,github.com,TXT,ok,5.6,0,0,,
+9.9.9.9,Quad9,github.com,SOA,ok,6.4,0,1,3547,dns1.p08.nsone.net hostmaster.nsone.net serial=1656468023 refresh=43200
+9.9.9.9,Quad9,github.com,NS,ok,6.8,0,8,3489,ns-421.awsdns-52.com
+9.9.9.9,Quad9,wikipedia.org,AAAA,ok,26.0,0,1,180,2620:0:863:ed1a::1
+9.9.9.9,Quad9,python.org,NS,ok,6.8,0,4,15800,ns-484.awsdns-60.com
+9.9.9.9,Quad9,github.com,CNAME,ok,13.5,0,0,,
+9.9.9.9,Quad9,python.org,A,ok,13.6,0,4,300,151.101.0.223
+9.9.9.9,Quad9,wikipedia.org,TXT,ok,27.4,0,3,600,yandex-verification: 35c08d23099dc863
+9.9.9.9,Quad9,mozilla.org,MX,ok,6.1,0,4,60,5 alt2.aspmx.l.google.com
+9.9.9.9,Quad9,mozilla.org,AAAA,ok,9.9,0,1,1423,2600:1901:0:c197::
+9.9.9.9,Quad9,mozilla.org,A,ok,11.1,0,1,130,35.190.14.201
+9.9.9.9,Quad9,python.org,TXT,ok,28.2,0,0,,
+9.9.9.9,Quad9,mozilla.org,NS,ok,9.8,0,4,2797,ns7-66.akam.net
+9.9.9.9,Quad9,mozilla.org,TXT,ok,12.6,0,0,,
+9.9.9.9,Quad9,mozilla.org,CNAME,ok,7.4,0,0,,
+9.9.9.9,Quad9,mozilla.org,SOA,ok,16.1,0,1,3600,ns5-65.akam.net hostmaster.mozilla.com serial=2024020869 refresh=180
+9.9.9.9,Quad9,baidu.com,AAAA,ok,7.1,0,0,,
+9.9.9.9,Quad9,baidu.com,A,ok,10.7,0,4,172,111.63.65.103
+9.9.9.9,Quad9,baidu.com,NS,ok,5.3,0,5,41664,dns.baidu.com
+9.9.9.9,Quad9,python.org,MX,ok,48.8,0,1,60,50 mail.python.org
+9.9.9.9,Quad9,python.org,AAAA,ok,50.7,0,4,300,2a04:4e42::223
+9.9.9.9,Quad9,wikipedia.org,SOA,ok,65.7,0,1,3600,ns0.wikimedia.org hostmaster.wikimedia.org serial=2026112518 refresh=43200
+9.9.9.9,Quad9,wikipedia.org,MX,ok,67.1,0,2,300,10 mx-in2001.wikimedia.org
+9.9.9.9,Quad9,python.org,CNAME,ok,48.8,0,0,,
+9.9.9.9,Quad9,wikipedia.org,CNAME,ok,77.8,0,0,,
+9.9.9.9,Quad9,python.org,SOA,ok,56.2,0,1,900,ns-2046.awsdns-63.co.uk awsdns-hostmaster.amazon.com serial=1 refresh=7200
+9.9.9.9,Quad9,qq.com,A,ok,16.7,0,3,184,123.150.76.218
+9.9.9.9,Quad9,qq.com,NS,ok,9.5,0,4,11725,ns3.qq.com
+9.9.9.9,Quad9,qq.com,MX,ok,18.6,0,3,3718,10 mx3.qq.com
+1.0.0.1,Cloudflare secondary,baidu.com,SOA,ok,141.4,0,1,7200,dns.baidu.com sa.baidu.com serial=2012151833 refresh=300
+1.1.1.1,Cloudflare 1.1.1.1,baidu.com,SOA,ok,221.4,0,1,7200,dns.baidu.com sa.baidu.com serial=2012151833 refresh=300
+9.9.9.9,Quad9,piccalc.com,A,ok,20.9,0,2,300,172.67.220.51
+1.1.1.1,Cloudflare 1.1.1.1,baidu.com,CNAME,ok,230.0,0,0,,
+9.9.9.9,Quad9,piccalc.com,AAAA,ok,19.0,0,2,300,2606:4700:3035::ac43:dc33
+9.9.9.9,Quad9,piccalc.com,MX,ok,15.4,0,0,,
+9.9.9.9,Quad9,piccalc.com,TXT,ok,13.4,0,2,300,google-site-verification=SvRpfNncoHQCPQT0HOvYMSLsAsH4plfawvA4Jqi15fU
+9.9.9.9,Quad9,piccalc.com,NS,ok,13.5,0,2,43200,rick.ns.cloudflare.com
+9.9.9.9,Quad9,piccalc.com,SOA,ok,9.8,0,1,1800,nucum.ns.cloudflare.com dns.cloudflare.com serial=2422954060 refresh=10000
+9.9.9.9,Quad9,piccalc.com,CNAME,ok,13.8,0,0,,
+9.9.9.9,Quad9,hub.piccalc.com,MX,ok,14.6,0,0,,
+9.9.9.9,Quad9,hub.piccalc.com,AAAA,ok,18.5,0,2,300,2606:4700:3032::6815:4e62
+9.9.9.9,Quad9,hub.piccalc.com,TXT,ok,18.8,0,0,,
+9.9.9.9,Quad9,hub.piccalc.com,SOA,ok,9.1,0,0,,
+208.67.222.222,OpenDNS,example.com,AAAA,ok,5.2,0,2,132,2606:4700:10::6814:179a
+9.9.9.9,Quad9,hub.piccalc.com,NS,ok,18.7,0,0,,
+208.67.222.222,OpenDNS,example.com,A,ok,12.6,0,2,276,172.66.147.243
+9.9.9.9,Quad9,hub.piccalc.com,CNAME,ok,14.1,0,0,,
+208.67.222.222,OpenDNS,example.com,MX,ok,9.6,0,1,29,0 
+208.67.222.222,OpenDNS,example.com,NS,ok,5.0,0,2,3119,hera.ns.cloudflare.com
+208.67.222.222,OpenDNS,cloudflare.com,A,ok,7.1,0,2,30,104.16.132.229
+208.67.222.222,OpenDNS,example.com,SOA,ok,8.5,0,1,1549,elliott.ns.cloudflare.com dns.cloudflare.com serial=2422151317 refresh=10000
+208.67.222.222,OpenDNS,example.com,TXT,ok,13.8,0,2,300,v=spf1 -all
+208.67.222.222,OpenDNS,cloudflare.com,AAAA,ok,9.1,0,2,162,2606:4700::6810:84e5
+1.0.0.1,Cloudflare secondary,baidu.com,MX,ok,197.5,0,2,600,10 mx.maillb.baidu.com
+208.67.222.222,OpenDNS,cloudflare.com,NS,ok,5.5,0,5,2608,ns3.cloudflare.com
+208.67.222.222,OpenDNS,cloudflare.com,MX,ok,8.3,0,4,1800,5 mxa-canary.global.inbound.cf-emailsecurity.net
+208.67.222.222,OpenDNS,cloudflare.com,SOA,ok,7.6,0,1,77,ns3.cloudflare.com dns.cloudflare.com serial=2423007994 refresh=10000
+208.67.222.222,OpenDNS,cloudflare.com,TXT,ok,12.7,0,9,300,MS=ms70274184
+208.67.222.222,OpenDNS,cloudflare.com,CNAME,ok,10.4,0,0,,
+208.67.222.222,OpenDNS,example.com,CNAME,ok,25.8,0,0,,
+1.0.0.1,Cloudflare secondary,baidu.com,CNAME,ok,222.9,0,0,,
+208.67.222.222,OpenDNS,wikipedia.org,NS,ok,26.8,0,3,172800,ns0.wikimedia.org
+208.67.222.222,OpenDNS,wikipedia.org,MX,ok,32.1,0,2,300,10 mx-in1001.wikimedia.org
+208.67.222.222,OpenDNS,wikipedia.org,CNAME,ok,11.1,0,0,,
+208.67.222.222,OpenDNS,wikipedia.org,A,ok,47.6,0,1,180,198.35.26.224
+208.67.222.222,OpenDNS,github.com,AAAA,ok,12.5,0,0,,
+208.67.222.222,OpenDNS,wikipedia.org,AAAA,ok,47.0,0,1,180,2620:0:863:ed1a::1
+208.67.222.222,OpenDNS,github.com,A,ok,12.9,0,1,60,20.29.134.23
+9.9.9.9,Quad9,hub.piccalc.com,A,ok,100.7,0,2,300,104.21.78.98
+208.67.222.222,OpenDNS,github.com,SOA,ok,6.4,0,1,3600,dns1.p08.nsone.net hostmaster.nsone.net serial=1656468023 refresh=43200
+208.67.222.222,OpenDNS,github.com,CNAME,ok,10.8,0,0,,
+208.67.222.222,OpenDNS,python.org,A,ok,6.7,0,4,235,151.101.0.223
+9.9.9.9,Quad9,qq.com,CNAME,ok,130.3,0,0,,
+208.67.222.222,OpenDNS,wikipedia.org,SOA,ok,50.7,0,1,3600,ns0.wikimedia.org hostmaster.wikimedia.org serial=2026112518 refresh=43200
+208.67.222.222,OpenDNS,python.org,AAAA,ok,8.7,0,4,300,2a04:4e42::223
+9.9.9.9,Quad9,qq.com,SOA,ok,135.7,0,1,600,ns1.qq.com webmaster.qq.com serial=1330914143 refresh=3600
+208.67.222.222,OpenDNS,python.org,NS,ok,5.3,0,4,76310,ns-484.awsdns-60.com
+208.67.222.222,OpenDNS,github.com,MX,ok,30.7,0,1,300,0 github-com.mail.protection.outlook.com
+9.9.9.9,Quad9,qq.com,AAAA,ok,155.2,0,0,,
+208.67.222.222,OpenDNS,python.org,SOA,ok,9.5,0,1,885,ns-2046.awsdns-63.co.uk awsdns-hostmaster.amazon.com serial=1 refresh=7200
+208.67.222.222,OpenDNS,python.org,TXT,ok,12.9,0,8,300,libera-1298aas
+208.67.222.222,OpenDNS,wikipedia.org,TXT,ok,70.0,0,3,600,yandex-verification: 35c08d23099dc863
+208.67.222.222,OpenDNS,mozilla.org,A,ok,8.5,0,1,530,35.190.14.201
+208.67.222.222,OpenDNS,mozilla.org,TXT,ok,6.0,0,9,60,MS=ms14343235
+208.67.222.222,OpenDNS,mozilla.org,NS,ok,6.4,0,4,3600,ns4-64.akam.net
+208.67.222.222,OpenDNS,mozilla.org,AAAA,ok,10.7,0,1,1721,2600:1901:0:c197::
+208.67.222.222,OpenDNS,mozilla.org,MX,ok,10.7,0,4,60,1 aspmx.l.google.com
+208.67.222.222,OpenDNS,mozilla.org,SOA,ok,7.2,0,1,57,ns5-65.akam.net hostmaster.mozilla.com serial=2024020869 refresh=180
+208.67.222.222,OpenDNS,github.com,NS,ok,32.6,0,8,900,dns1.p08.nsone.net
+208.67.222.222,OpenDNS,baidu.com,A,ok,6.8,0,4,337,111.63.65.247
+208.67.222.222,OpenDNS,baidu.com,AAAA,ok,7.0,0,0,,
+208.67.222.222,OpenDNS,python.org,MX,ok,25.5,0,1,60,50 mail.python.org
+208.67.222.222,OpenDNS,baidu.com,SOA,ok,5.0,0,1,587,dns.baidu.com sa.baidu.com serial=2012151833 refresh=300
+208.67.222.222,OpenDNS,qq.com,A,ok,5.1,0,3,317,203.205.254.157
+208.67.222.222,OpenDNS,baidu.com,NS,ok,9.2,0,5,86374,dns.baidu.com
+208.67.222.222,OpenDNS,qq.com,AAAA,ok,5.9,0,0,,
+208.67.222.222,OpenDNS,qq.com,NS,ok,5.1,0,4,61606,ns1.qq.com
+208.67.222.222,OpenDNS,mozilla.org,CNAME,ok,21.8,0,0,,
+9.9.9.9,Quad9,baidu.com,SOA,ok,190.6,0,1,7200,dns.baidu.com sa.baidu.com serial=2012151833 refresh=300
+9.9.9.9,Quad9,qq.com,TXT,ok,177.7,0,1,600,v=spf1 include:spf.mail.qq.com ~all
+208.67.222.222,OpenDNS,qq.com,MX,ok,30.9,0,3,7200,10 mx3.qq.com
+208.67.222.222,OpenDNS,qq.com,SOA,ok,27.1,0,1,600,ns1.qq.com webmaster.qq.com serial=1330914143 refresh=3600
+208.67.222.222,OpenDNS,piccalc.com,A,ok,23.3,0,2,300,104.21.78.98
+9.9.9.9,Quad9,baidu.com,TXT,ok,222.1,0,4,7200,google-site-verification=GHb98-6msqyx_qqjGl5eRatD3QTHyVB6-xQ3gJB5UwM
+208.67.222.222,OpenDNS,piccalc.com,MX,ok,32.4,0,0,,
+208.67.222.222,OpenDNS,piccalc.com,TXT,ok,35.9,0,2,300,v=spf1 -all
+208.67.222.222,OpenDNS,piccalc.com,SOA,ok,19.7,0,1,1800,nucum.ns.cloudflare.com dns.cloudflare.com serial=2422954060 refresh=10000
+9.9.9.9,Quad9,baidu.com,CNAME,ok,233.6,0,0,,
+208.67.222.222,OpenDNS,piccalc.com,NS,ok,30.2,0,2,3600,rick.ns.cloudflare.com
+208.67.222.222,OpenDNS,piccalc.com,AAAA,ok,53.4,0,2,300,2606:4700:3032::6815:4e62
+208.67.222.222,OpenDNS,github.com,TXT,ok,103.6,0,9,300,MS=ms44452932
+208.67.222.222,OpenDNS,hub.piccalc.com,TXT,ok,16.1,0,0,,
+208.67.222.222,OpenDNS,piccalc.com,CNAME,ok,37.5,0,0,,
+208.67.222.222,OpenDNS,hub.piccalc.com,NS,ok,9.2,0,0,,
+208.67.222.222,OpenDNS,hub.piccalc.com,AAAA,ok,24.3,0,2,300,2606:4700:3035::ac43:dc33
+208.67.222.222,OpenDNS,hub.piccalc.com,SOA,ok,15.9,0,0,,
+208.67.222.222,OpenDNS,python.org,CNAME,ok,98.6,0,0,,
+208.67.222.222,OpenDNS,hub.piccalc.com,CNAME,ok,10.8,0,0,,
+208.67.222.222,OpenDNS,hub.piccalc.com,A,ok,40.6,0,2,300,104.21.78.98
+208.67.222.222,OpenDNS,hub.piccalc.com,MX,ok,35.0,0,0,,
+223.5.5.5,AliDNS,example.com,A,ok,25.4,0,2,143,172.66.147.243
+9.9.9.9,Quad9,baidu.com,MX,ok,278.8,0,2,600,10 mx.maillb.baidu.com
+223.5.5.5,AliDNS,example.com,MX,ok,31.8,0,1,300,0 
+223.5.5.5,AliDNS,example.com,AAAA,ok,35.1,0,2,300,2606:4700:10::6814:179a
+223.5.5.5,AliDNS,example.com,NS,ok,33.7,0,2,3600,hera.ns.cloudflare.com
+223.5.5.5,AliDNS,example.com,CNAME,ok,27.2,0,0,,
+223.5.5.5,AliDNS,example.com,TXT,ok,36.0,0,2,299,v=spf1 -all
+223.5.5.5,AliDNS,example.com,SOA,ok,31.0,0,1,1800,elliott.ns.cloudflare.com dns.cloudflare.com serial=2422151317 refresh=10000
+223.5.5.5,AliDNS,cloudflare.com,A,ok,30.7,0,2,134,104.16.133.229
+223.5.5.5,AliDNS,cloudflare.com,AAAA,ok,28.3,0,2,300,2606:4700::6810:84e5
+223.5.5.5,AliDNS,cloudflare.com,MX,ok,33.0,0,4,1800,5 mxb-canary.global.inbound.cf-emailsecurity.net
+223.5.5.5,AliDNS,cloudflare.com,SOA,ok,30.6,0,1,300,ns3.cloudflare.com dns.cloudflare.com serial=2423007994 refresh=10000
+223.5.5.5,AliDNS,cloudflare.com,TXT,ok,39.5,0,5,300,_saml-domain-challenge.2dc00405-79cd-457b-b288-a119c6f0c7b7.71996d53-d178-4ba9-bef4-7f7e46edab74.cloudflare.com=1c8736fd-84b2-4197-985f-3fb2852f2457
+223.5.5.5,AliDNS,cloudflare.com,NS,ok,34.0,0,5,86400,ns4.cloudflare.com
+223.5.5.5,AliDNS,cloudflare.com,CNAME,ok,30.8,0,0,,
+223.5.5.5,AliDNS,wikipedia.org,TXT,ok,38.3,0,3,600,google-site-verification=AMHkgs-4ViEvIJf5znZle-BSE2EPNFqM1nDJGRyn2qk
+223.5.5.5,AliDNS,wikipedia.org,CNAME,ok,41.9,0,0,,
+223.5.5.5,AliDNS,github.com,AAAA,ok,33.3,0,0,,
+223.5.5.5,AliDNS,github.com,MX,ok,48.1,0,1,300,0 github-com.mail.protection.outlook.com
+208.67.222.222,OpenDNS,baidu.com,TXT,ok,191.2,0,4,7200,9279nznttl321bxp1j464rd9vpps246v
+223.5.5.5,AliDNS,wikipedia.org,A,ok,85.1,0,1,1,208.80.153.224
+223.5.5.5,AliDNS,wikipedia.org,SOA,ok,87.1,0,1,3600,ns0.wikimedia.org hostmaster.wikimedia.org serial=2026112518 refresh=43200
+208.67.222.222,OpenDNS,baidu.com,CNAME,ok,212.4,0,0,,
+223.5.5.5,AliDNS,wikipedia.org,NS,ok,105.1,0,3,3600,ns0.wikimedia.org
+223.5.5.5,AliDNS,wikipedia.org,AAAA,ok,110.7,0,1,180,2620:0:860:ed1a::1
+223.5.5.5,AliDNS,wikipedia.org,MX,ok,109.5,0,2,300,10 mx-in2001.wikimedia.org
+223.5.5.5,AliDNS,github.com,A,ok,88.0,0,1,1,140.82.114.4
+208.67.222.222,OpenDNS,baidu.com,MX,ok,239.2,0,2,600,10 mx.maillb.baidu.com
+223.5.5.5,AliDNS,python.org,A,ok,54.3,0,4,300,151.101.0.223
+223.5.5.5,AliDNS,python.org,MX,ok,46.5,0,1,60,50 mail.python.org
+223.5.5.5,AliDNS,python.org,AAAA,ok,55.0,0,4,300,2a04:4e42:200::223
+223.5.5.5,AliDNS,github.com,TXT,ok,116.8,0,6,300,calendly-site-verification=at0DQARi7IZvJtXQAWhMqpmIzpvoBNF7aam5VKKxP
+223.5.5.5,AliDNS,python.org,TXT,ok,52.7,0,6,300,MS=73147F1EC0843C399CF17F586EC6B8EAF8C57961
+223.5.5.5,AliDNS,python.org,CNAME,ok,40.8,0,0,,
+223.5.5.5,AliDNS,github.com,CNAME,ok,91.1,0,0,,
+208.67.222.222,OpenDNS,qq.com,CNAME,ok,252.8,0,0,,
+223.5.5.5,AliDNS,github.com,NS,ok,112.4,0,8,900,dns2.p08.nsone.net
+223.5.5.5,AliDNS,mozilla.org,A,ok,44.8,0,1,599,35.190.14.201
+223.5.5.5,AliDNS,mozilla.org,AAAA,ok,41.1,0,1,3600,2600:1901:0:c197::
+223.5.5.5,AliDNS,python.org,NS,ok,61.1,0,4,86400,ns-484.awsdns-60.com
+223.5.5.5,AliDNS,mozilla.org,MX,ok,38.9,0,4,60,5 alt1.aspmx.l.google.com
+223.5.5.5,AliDNS,python.org,SOA,ok,60.5,0,1,900,ns-2046.awsdns-63.co.uk awsdns-hostmaster.amazon.com serial=1 refresh=7200
+223.5.5.5,AliDNS,baidu.com,A,ok,23.8,0,4,342,110.242.74.102
+223.5.5.5,AliDNS,mozilla.org,TXT,ok,52.5,0,7,60,_zojr3c56nq36tokzhnj9crit28tiqly
+223.5.5.5,AliDNS,mozilla.org,NS,ok,54.5,0,4,3600,ns1-240.akam.net
+223.5.5.5,AliDNS,mozilla.org,SOA,ok,50.5,0,1,3600,ns5-65.akam.net hostmaster.mozilla.com serial=2024020869 refresh=180
+223.5.5.5,AliDNS,qq.com,MX,ok,24.3,0,3,2214,20 mx2.qq.com
+223.5.5.5,AliDNS,mozilla.org,CNAME,ok,51.2,0,0,,
+223.5.5.5,AliDNS,qq.com,AAAA,ok,36.4,0,0,,
+223.5.5.5,AliDNS,qq.com,A,ok,39.5,0,3,599,123.150.76.218
+223.5.5.5,AliDNS,qq.com,NS,ok,30.7,0,4,3600,ns3.qq.com
+223.5.5.5,AliDNS,qq.com,CNAME,ok,28.7,0,0,,
+223.5.5.5,AliDNS,github.com,SOA,ok,160.9,0,1,3600,dns1.p08.nsone.net hostmaster.nsone.net serial=1656468023 refresh=43200
+223.5.5.5,AliDNS,qq.com,SOA,ok,30.9,0,1,600,ns1.qq.com webmaster.qq.com serial=1330914143 refresh=3600
+208.67.222.222,OpenDNS,qq.com,TXT,ok,331.5,0,1,600,v=spf1 include:spf.mail.qq.com ~all
+223.5.5.5,AliDNS,baidu.com,AAAA,ok,88.3,0,0,,
+223.5.5.5,AliDNS,piccalc.com,A,ok,49.7,0,2,300,104.21.78.98
+223.5.5.5,AliDNS,piccalc.com,MX,ok,54.4,0,0,,
+223.5.5.5,AliDNS,piccalc.com,AAAA,ok,61.8,0,2,300,2606:4700:3032::6815:4e62
+223.5.5.5,AliDNS,piccalc.com,TXT,ok,60.8,0,2,300,v=spf1 -all
+223.5.5.5,AliDNS,piccalc.com,CNAME,ok,51.4,0,0,,
+223.5.5.5,AliDNS,hub.piccalc.com,MX,ok,35.6,0,0,,
+223.5.5.5,AliDNS,hub.piccalc.com,AAAA,ok,52.5,0,2,300,2606:4700:3035::ac43:dc33
+223.5.5.5,AliDNS,hub.piccalc.com,TXT,ok,38.5,0,0,,
+119.29.29.29,DNSPod,example.com,A,ok,33.3,0,2,50,104.20.23.154
+223.5.5.5,AliDNS,piccalc.com,SOA,ok,86.0,0,1,1800,nucum.ns.cloudflare.com dns.cloudflare.com serial=2422954060 refresh=10000
+223.5.5.5,AliDNS,piccalc.com,NS,ok,89.8,0,2,86400,nucum.ns.cloudflare.com
+119.29.29.29,DNSPod,example.com,MX,ok,24.9,0,1,300,0 
+223.5.5.5,AliDNS,hub.piccalc.com,A,ok,90.8,0,2,300,172.67.220.51
+223.5.5.5,AliDNS,hub.piccalc.com,NS,ok,56.8,0,0,,
+223.5.5.5,AliDNS,hub.piccalc.com,CNAME,ok,51.4,0,0,,
+119.29.29.29,DNSPod,example.com,NS,ok,28.5,0,2,3600,elliott.ns.cloudflare.com
+223.5.5.5,AliDNS,qq.com,TXT,ok,182.2,0,1,600,v=spf1 include:spf.mail.qq.com ~all
+223.5.5.5,AliDNS,hub.piccalc.com,SOA,ok,98.5,0,0,,
+119.29.29.29,DNSPod,cloudflare.com,SOA,ok,27.5,0,1,300,ns3.cloudflare.com dns.cloudflare.com serial=2423007994 refresh=10000
+223.5.5.5,AliDNS,baidu.com,SOA,ok,225.4,0,1,5837,dns.baidu.com sa.baidu.com serial=2012151833 refresh=300
+119.29.29.29,DNSPod,cloudflare.com,CNAME,ok,25.6,0,0,,
+223.5.5.5,AliDNS,baidu.com,NS,ok,236.5,0,5,75894,ns4.baidu.com
+223.5.5.5,AliDNS,baidu.com,MX,ok,252.8,0,2,600,20 mx.baidu.com
+119.29.29.29,DNSPod,wikipedia.org,AAAA,ok,66.6,0,1,180,2620:0:863:ed1a::1
+119.29.29.29,DNSPod,wikipedia.org,A,ok,78.0,0,1,180,198.35.26.224
+119.29.29.29,DNSPod,wikipedia.org,TXT,ok,76.9,0,3,600,yandex-verification: 35c08d23099dc863
+119.29.29.29,DNSPod,wikipedia.org,CNAME,ok,29.4,0,0,,
+119.29.29.29,DNSPod,example.com,AAAA,ok,313.3,0,2,300,2606:4700:10::6814:179a
+223.5.5.5,AliDNS,baidu.com,TXT,ok,457.7,0,4,3600,v=spf1 include:spf1.baidu.com include:spf2.baidu.com include:spf3.baidu.com include:spf4.baidu.com -all
+119.29.29.29,DNSPod,example.com,SOA,ok,315.1,0,1,1800,elliott.ns.cloudflare.com dns.cloudflare.com serial=2422151317 refresh=10000
+223.5.5.5,AliDNS,baidu.com,CNAME,ok,460.7,0,0,,
+119.29.29.29,DNSPod,example.com,CNAME,ok,315.2,0,0,,
+119.29.29.29,DNSPod,cloudflare.com,AAAA,ok,311.5,0,2,300,2606:4700::6810:84e5
+119.29.29.29,DNSPod,github.com,A,ok,164.3,0,1,56,20.64.190.225
+119.29.29.29,DNSPod,example.com,TXT,ok,354.6,0,2,300,v=spf1 -all
+119.29.29.29,DNSPod,github.com,MX,ok,52.0,0,1,300,0 github-com.mail.protection.outlook.com
+119.29.29.29,DNSPod,cloudflare.com,A,ok,336.0,0,2,300,104.16.133.229
+119.29.29.29,DNSPod,cloudflare.com,NS,ok,322.9,0,5,3600,ns7.cloudflare.com
+119.29.29.29,DNSPod,cloudflare.com,MX,ok,341.8,0,4,1800,5 mxb-canary.global.inbound.cf-emailsecurity.net
+119.29.29.29,DNSPod,cloudflare.com,TXT,ok,344.8,0,5,300,canva-site-verification=oOyaVnHC-OiFoR1BPvetNA
+119.29.29.29,DNSPod,wikipedia.org,MX,ok,351.6,0,2,300,10 mx-in1001.wikimedia.org
+119.29.29.29,DNSPod,wikipedia.org,NS,ok,355.3,0,3,3600,ns1.wikimedia.org
+119.29.29.29,DNSPod,wikipedia.org,SOA,ok,338.5,0,1,3600,ns0.wikimedia.org hostmaster.wikimedia.org serial=2026112518 refresh=43200
+119.29.29.29,DNSPod,github.com,AAAA,ok,310.7,0,0,,
+119.29.29.29,DNSPod,mozilla.org,NS,ok,33.5,0,4,3600,ns5-65.akam.net
+119.29.29.29,DNSPod,github.com,SOA,ok,305.4,0,1,3600,dns1.p08.nsone.net hostmaster.nsone.net serial=1656468023 refresh=43200
+119.29.29.29,DNSPod,github.com,CNAME,ok,307.8,0,0,,
+119.29.29.29,DNSPod,github.com,NS,ok,311.8,0,8,2835,dns1.p08.nsone.net
+119.29.29.29,DNSPod,github.com,TXT,ok,327.1,0,6,300,google-site-verification=82Le34Flgtd15ojYhHlGF_6g72muSjamlMVThBOJpks
+119.29.29.29,DNSPod,python.org,A,ok,326.3,0,4,300,151.101.0.223
+119.29.29.29,DNSPod,baidu.com,A,ok,23.1,0,4,367,110.242.74.102
+119.29.29.29,DNSPod,python.org,TXT,ok,308.0,0,6,300,libera-1298aas
+119.29.29.29,DNSPod,python.org,MX,ok,316.9,0,1,60,50 mail.python.org
+119.29.29.29,DNSPod,python.org,NS,ok,324.6,0,4,3600,ns-1134.awsdns-13.org
+119.29.29.29,DNSPod,python.org,AAAA,ok,338.6,0,4,300,2a04:4e42:400::223
+119.29.29.29,DNSPod,python.org,SOA,ok,351.2,0,1,900,ns-2046.awsdns-63.co.uk awsdns-hostmaster.amazon.com serial=1 refresh=7200
+119.29.29.29,DNSPod,qq.com,AAAA,ok,32.7,0,0,,
+119.29.29.29,DNSPod,mozilla.org,A,ok,346.3,0,1,600,35.190.14.201
+119.29.29.29,DNSPod,python.org,CNAME,ok,351.6,0,0,,
+119.29.29.29,DNSPod,mozilla.org,AAAA,ok,312.7,0,1,3600,2600:1901:0:c197::
+119.29.29.29,DNSPod,mozilla.org,MX,ok,341.7,0,4,60,10 aspmx3.googlemail.com
+119.29.29.29,DNSPod,baidu.com,AAAA,ok,191.4,0,0,,
+119.29.29.29,DNSPod,mozilla.org,TXT,ok,347.6,0,6,60,google-site-verification=Brpe3hQpo9FlGIHMtK4ViKL60L0G8VM16nXopwVDoEU
+119.29.29.29,DNSPod,baidu.com,TXT,ok,200.9,0,4,3600,9279nznttl321bxp1j464rd9vpps246v
+119.29.29.29,DNSPod,mozilla.org,SOA,ok,317.8,0,1,3600,ns5-65.akam.net hostmaster.mozilla.com serial=2024020869 refresh=180
+119.29.29.29,DNSPod,piccalc.com,NS,ok,38.5,0,2,3600,nucum.ns.cloudflare.com
+119.29.29.29,DNSPod,piccalc.com,TXT,ok,77.4,0,2,300,v=spf1 -all
+119.29.29.29,DNSPod,piccalc.com,CNAME,ok,40.0,0,0,,
+119.29.29.29,DNSPod,mozilla.org,CNAME,ok,348.5,0,0,,
+119.29.29.29,DNSPod,hub.piccalc.com,A,ok,42.3,0,2,300,104.21.78.98
+119.29.29.29,DNSPod,qq.com,SOA,ok,319.1,0,1,600,ns1.qq.com webmaster.qq.com serial=1330914143 refresh=3600
+119.29.29.29,DNSPod,qq.com,MX,ok,337.9,0,3,3600,10 mx3.qq.com
+119.29.29.29,DNSPod,qq.com,CNAME,ok,311.0,0,0,,
+119.29.29.29,DNSPod,qq.com,A,ok,407.5,0,3,600,123.150.76.218
+119.29.29.29,DNSPod,qq.com,TXT,ok,392.0,0,1,600,v=spf1 include:spf.mail.qq.com ~all
+119.29.29.29,DNSPod,qq.com,NS,ok,397.2,0,4,3600,ns4.qq.com
+119.29.29.29,DNSPod,baidu.com,SOA,ok,456.5,0,1,3600,dns.baidu.com sa.baidu.com serial=2012151833 refresh=300
+119.29.29.29,DNSPod,piccalc.com,A,ok,321.9,0,2,300,172.67.220.51
+114.114.114.114,114DNS,example.com,A,ok,37.3,0,2,131,172.66.147.243
+114.114.114.114,114DNS,example.com,AAAA,ok,32.6,0,2,44,2606:4700:10::6814:179a
+119.29.29.29,DNSPod,piccalc.com,AAAA,ok,318.7,0,2,300,2606:4700:3035::ac43:dc33
+114.114.114.114,114DNS,example.com,MX,ok,39.3,0,1,300,0 
+119.29.29.29,DNSPod,piccalc.com,MX,ok,313.9,0,0,,
+114.114.114.114,114DNS,example.com,TXT,ok,33.2,0,2,300,v=spf1 -all
+119.29.29.29,DNSPod,baidu.com,NS,ok,508.2,0,5,3600,dns.baidu.com
+119.29.29.29,DNSPod,baidu.com,MX,ok,524.1,0,2,600,10 mx.maillb.baidu.com
+114.114.114.114,114DNS,example.com,NS,ok,34.2,0,2,1138,elliott.ns.cloudflare.com
+114.114.114.114,114DNS,example.com,CNAME,ok,33.4,0,0,,
+114.114.114.114,114DNS,example.com,SOA,ok,35.2,0,1,1800,elliott.ns.cloudflare.com dns.cloudflare.com serial=2422151317 refresh=10000
+114.114.114.114,114DNS,cloudflare.com,A,ok,32.9,0,2,115,104.16.132.229
+114.114.114.114,114DNS,cloudflare.com,AAAA,ok,30.3,0,2,173,2606:4700::6810:85e5
+114.114.114.114,114DNS,cloudflare.com,MX,ok,39.4,0,4,1800,10 mxa.global.inbound.cf-emailsecurity.net
+119.29.29.29,DNSPod,piccalc.com,SOA,ok,309.4,0,1,1800,nucum.ns.cloudflare.com dns.cloudflare.com serial=2422954060 refresh=10000
+114.114.114.114,114DNS,cloudflare.com,NS,ok,35.0,0,5,3337,ns6.cloudflare.com
+114.114.114.114,114DNS,cloudflare.com,SOA,ok,32.8,0,1,300,ns3.cloudflare.com dns.cloudflare.com serial=2423007994 refresh=10000
+114.114.114.114,114DNS,cloudflare.com,TXT,ok,44.9,0,4,300,creatopy-domain-verification=97d2ca50-9b6f-4a21-9bdb-fbb630e4cec7
+114.114.114.114,114DNS,wikipedia.org,A,ok,29.8,0,1,136,198.35.26.224
+114.114.114.114,114DNS,cloudflare.com,CNAME,ok,34.4,0,0,,
+114.114.114.114,114DNS,wikipedia.org,AAAA,ok,33.4,0,1,44,2620:0:863:ed1a::1
+114.114.114.114,114DNS,github.com,A,ok,30.9,0,1,44,20.169.109.160
+114.114.114.114,114DNS,github.com,AAAA,ok,32.9,0,0,,
+114.114.114.114,114DNS,wikipedia.org,MX,ok,65.7,0,2,300,10 mx-in1001.wikimedia.org
+114.114.114.114,114DNS,github.com,MX,ok,43.1,0,1,300,0 github-com.mail.protection.outlook.com
+114.114.114.114,114DNS,github.com,TXT,ok,46.2,0,8,300,apple-domain-verification=RyQhdzTl6Z6x8ZP4
+114.114.114.114,114DNS,wikipedia.org,SOA,ok,61.5,0,1,3600,ns0.wikimedia.org hostmaster.wikimedia.org serial=2026112518 refresh=43200
+114.114.114.114,114DNS,wikipedia.org,CNAME,ok,63.5,0,0,,
+114.114.114.114,114DNS,wikipedia.org,TXT,ok,67.7,0,3,600,google-site-verification=AMHkgs-4ViEvIJf5znZle-BSE2EPNFqM1nDJGRyn2qk
+114.114.114.114,114DNS,wikipedia.org,NS,ok,67.3,0,3,1074,ns1.wikimedia.org
+114.114.114.114,114DNS,github.com,SOA,ok,33.6,0,1,900,ns-1707.awsdns-21.co.uk awsdns-hostmaster.amazon.com serial=1 refresh=7200
+114.114.114.114,114DNS,github.com,CNAME,ok,31.1,0,0,,
+114.114.114.114,114DNS,python.org,A,ok,30.5,0,4,44,151.101.192.223
+114.114.114.114,114DNS,github.com,NS,ok,50.0,0,8,900,ns-421.awsdns-52.com
+119.29.29.29,DNSPod,hub.piccalc.com,AAAA,ok,326.2,0,2,300,2606:4700:3032::6815:4e62
+114.114.114.114,114DNS,python.org,TXT,ok,34.7,0,6,300,twilio-domain-verification=1c295667813cc0aaae819ed7657818f8
+114.114.114.114,114DNS,python.org,MX,ok,40.6,0,1,60,50 mail.python.org
+114.114.114.114,114DNS,python.org,NS,ok,35.1,0,4,3600,ns-1134.awsdns-13.org
+114.114.114.114,114DNS,python.org,AAAA,ok,44.1,0,4,44,2a04:4e42:600::223
+114.114.114.114,114DNS,python.org,SOA,ok,37.3,0,1,900,ns-2046.awsdns-63.co.uk awsdns-hostmaster.amazon.com serial=1 refresh=7200
+114.114.114.114,114DNS,python.org,CNAME,ok,37.1,0,0,,
+114.114.114.114,114DNS,mozilla.org,A,ok,31.3,0,1,190,35.190.14.201
+114.114.114.114,114DNS,mozilla.org,AAAA,ok,40.6,0,1,3600,2600:1901:0:c197::
+114.114.114.114,114DNS,mozilla.org,MX,ok,43.1,0,4,60,5 alt1.aspmx.l.google.com
+119.29.29.29,DNSPod,hub.piccalc.com,MX,ok,320.5,0,0,,
+114.114.114.114,114DNS,baidu.com,AAAA,ok,31.1,0,0,,
+114.114.114.114,114DNS,mozilla.org,TXT,ok,37.3,0,5,60,ZOOM_verify_lGxIzL49Id7PipUgDgTd9K
+114.114.114.114,114DNS,mozilla.org,CNAME,ok,35.3,0,0,,
+114.114.114.114,114DNS,mozilla.org,NS,ok,36.6,0,4,1723,ns4-64.akam.net
+114.114.114.114,114DNS,baidu.com,A,ok,35.2,0,4,408,111.63.65.103
+114.114.114.114,114DNS,mozilla.org,SOA,ok,39.5,0,1,3600,ns5-65.akam.net hostmaster.mozilla.com serial=2024020869 refresh=180
+119.29.29.29,DNSPod,baidu.com,CNAME,ok,706.9,0,0,,
+114.114.114.114,114DNS,qq.com,MX,ok,29.9,0,3,1128,30 mx1.qq.com
+114.114.114.114,114DNS,qq.com,AAAA,ok,30.2,0,0,,
+119.29.29.29,DNSPod,hub.piccalc.com,TXT,ok,338.7,0,0,,
+114.114.114.114,114DNS,qq.com,A,ok,38.4,0,3,44,123.150.76.218
+114.114.114.114,114DNS,qq.com,TXT,ok,44.1,0,1,600,v=spf1 include:spf.mail.qq.com ~all
+114.114.114.114,114DNS,qq.com,SOA,ok,40.8,0,1,600,ns1.qq.com webmaster.qq.com serial=1330914143 refresh=3600
+114.114.114.114,114DNS,qq.com,NS,ok,43.1,0,4,2157,ns2.qq.com
+119.29.29.29,DNSPod,hub.piccalc.com,NS,ok,349.3,0,0,,
+119.29.29.29,DNSPod,hub.piccalc.com,SOA,ok,339.3,0,0,,
+114.114.114.114,114DNS,qq.com,CNAME,ok,39.2,0,0,,
+114.114.114.114,114DNS,piccalc.com,CNAME,ok,32.7,0,0,,
+114.114.114.114,114DNS,piccalc.com,A,ok,48.0,0,2,300,104.21.78.98
+114.114.114.114,114DNS,piccalc.com,SOA,ok,33.1,0,1,1800,nucum.ns.cloudflare.com dns.cloudflare.com serial=2422954060 refresh=10000
+114.114.114.114,114DNS,piccalc.com,MX,ok,47.1,0,0,,
+114.114.114.114,114DNS,piccalc.com,AAAA,ok,49.1,0,2,300,2606:4700:3032::6815:4e62
+114.114.114.114,114DNS,piccalc.com,NS,ok,36.1,0,2,3600,rick.ns.cloudflare.com
+119.29.29.29,DNSPod,hub.piccalc.com,CNAME,ok,345.4,0,0,,
+114.114.114.114,114DNS,piccalc.com,TXT,ok,48.6,0,2,300,google-site-verification=SvRpfNncoHQCPQT0HOvYMSLsAsH4plfawvA4Jqi15fU
+114.114.114.114,114DNS,hub.piccalc.com,A,ok,33.1,0,2,300,104.21.78.98
+114.114.114.114,114DNS,hub.piccalc.com,AAAA,ok,36.6,0,2,300,2606:4700:3032::6815:4e62
+114.114.114.114,114DNS,hub.piccalc.com,MX,ok,34.2,0,0,,
+114.114.114.114,114DNS,hub.piccalc.com,TXT,ok,33.7,0,0,,
+114.114.114.114,114DNS,hub.piccalc.com,NS,ok,39.6,0,0,,
+114.114.114.114,114DNS,hub.piccalc.com,SOA,ok,41.2,0,0,,
+114.114.114.114,114DNS,hub.piccalc.com,CNAME,ok,41.0,0,0,,
+114.114.114.114,114DNS,baidu.com,MX,ok,211.5,0,2,600,10 mx.maillb.baidu.com
+114.114.114.114,114DNS,baidu.com,NS,ok,204.4,0,5,2488,ns3.baidu.com
+114.114.114.114,114DNS,baidu.com,CNAME,ok,202.7,0,0,,
+114.114.114.114,114DNS,baidu.com,SOA,ok,205.9,0,1,3600,dns.baidu.com sa.baidu.com serial=2012151833 refresh=300
+114.114.114.114,114DNS,baidu.com,TXT,ok,985.1,0,4,3600,_globalsign-domain-verification=qjb28W2jJSrWj04NHpB0CvgK9tle5JkOq-EcyWBgnE
