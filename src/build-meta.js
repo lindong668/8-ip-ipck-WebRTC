@@ -1,7 +1,7 @@
 // 由 tools/gen_build_meta.py 生成 · 勿手改
 export default {
-  "buildId": "HUB-V206-20261220",
-  "buildDate": "2026-12-20T13:23:38+08:00",
+  "buildId": "HUB-V207-20261225",
+  "buildDate": "2026-12-25T08:58:54+08:00",
   "buildSha": "88ff01a",
   "shaSource": "git rev-parse --short HEAD",
   "sitemapUrls": 248,

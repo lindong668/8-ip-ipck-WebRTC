@@ -18,6 +18,12 @@
 
 ## 更新日志
 
+### v2.07（2026-12-25）Lab 英文页数据矛盾修复
+- lab/type-mismatch 英文版：12-14 周度批次（GitHub 出口）测出 0 条类型不符，页面却残留旧批 24 条标题、空表格、空域名。改成两批对照：最新批 0/560、旧批 24 条 wikipedia.org 行逐条列出；TCP 对照段数字与表格对齐（32/40 含所查类型）。
+- lab/public-resolvers 英文版：超时表为空表，补「本批无超时」行，标题去误导。
+- 生成器 tools/lab_content.py 同步去旧批静态标题、TCP 句改真实计数，防下周批次复发。两页 sitemap lastmod 2026-12-25。
+
+
 ### v2.06（2026-12-20）WebRTC 看不清整类修复
 - 用户截图两处：检测中主按钮黑字深底、泄露结果白底浅字。根因是 network.css 旧浅色皮肤层 !important 状态色没被装甲层覆盖。
 - 整类翻深：verdict 三态（ok/leak/gray）、error-box、hint/risk、badge/tag、diag 三态、cross、net-legend、subject、loading/spinner、progress、表格滚动条、卡内链接全部深底亮字；禁用态整类（主按钮检测中黄字深棕底、普通/幽灵按钮、输入框、DNS 按钮）可读。样式表 ?v=206，worker 改写正则兼容已有 ?v= 串。
