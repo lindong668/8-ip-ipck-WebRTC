@@ -88,14 +88,15 @@ export function classifyNetwork(asn, org, asnCategory) {
   return { type: 'unknown', confidence: 'low', basis: 'none', risk: 'unknown' };
 }
 
-// ipverse/as-metadata ASN 类别表（CC0，随站部署在 assets/geo/asn-category.json）。
+// ipverse/as-metadata ASN 类别表（CC0，随站部署在 assets/asn-category.json（geo 目录会被月度 workflow 整目录重建，勿放回））。
 let ASN_CATEGORY_CACHE = null;
 async function asnCategoryOf(asn, env) {
   const num = Number(String(asn || '').replace(/^AS/i, ''));
   if (!num || !env || !env.ASSETS || typeof env.ASSETS.fetch !== 'function') return null;
   try {
     if (!ASN_CATEGORY_CACHE) {
-      const r = await env.ASSETS.fetch(new Request('https://ipckit.assets/geo/asn-category.json'));
+      let r = await env.ASSETS.fetch(new Request('https://ipckit.assets/asn-category.json'));
+      if (!r.ok) r = await env.ASSETS.fetch(new Request('https://ipckit.assets/geo/asn-category.json'));
       if (!r || !r.ok) return null;
       const j = await r.json();
       const m = new Map();

@@ -19,8 +19,8 @@
 ## 更新日志
 
 ### v2.08（2026-12-26）IP 库月度更新防误删 + 手动更新 12 月版
-- workflow 重建 assets/geo 后从备份还原 asn-category.json 与 README.txt（非 build-lib 产物），防 1 月 1 日定时跑误删 ASN 类别兜底表。
-- 线上库仍 2026-11 版（12-02 bot 更新被 12-03 仓库重置冲掉），本次手动触发 workflow 拉 2026-12 版。
+- token 无 Workflows/Actions 权限，workflow 改不了也手动触发不了；改把 asn-category.json 挪到 assets/ 根（ip.js 新路径优先、旧路径兜底），1 月 1 日 workflow 整目录重建 geo 也删不到类别表。workflow 本地修复稿已备，待 token 加 Workflows 权限后补推。
+- 线上库仍 2026-11 版（12-02 bot 更新被 12-03 仓库重置冲掉），本次本地拉建 2026-12 版推送。
 
 ### v2.07（2026-12-25）Lab 英文页数据矛盾修复
 - lab/type-mismatch 英文版：12-14 周度批次（GitHub 出口）测出 0 条类型不符，页面却残留旧批 24 条标题、空表格、空域名。改成两批对照：最新批 0/560、旧批 24 条 wikipedia.org 行逐条列出；TCP 对照段数字与表格对齐（32/40 含所查类型）。
