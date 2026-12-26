@@ -56,9 +56,9 @@ function rewriteIpck(txt, isZh) {
 
 
 // ---------------- v1.8 统一 UI ----------------
-const HUB_ICONS = '<link rel="icon" href="/favicon.svg?v=206" type="image/svg+xml">'
-  + '<link rel="icon" href="/favicon.ico?v=206" sizes="any">'
-  + '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=206">';
+const HUB_ICONS = '<link rel="icon" href="/favicon.svg?v=209" type="image/svg+xml">'
+  + '<link rel="icon" href="/favicon.ico?v=209" sizes="any">'
+  + '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=209">';
 const HUB_CSS_LINK = '<link rel="stylesheet" href="/assets/hub-unify.css">';
 
 // 8 号 handler 返回 nonce-based CSP：style-src 'nonce-xxx'。
@@ -466,12 +466,12 @@ const NAV_MOBILE_STYLE = '<style>@media(max-width:680px){'
 function injectNavStyle(html, csp) {
   // [v2.00] CSS 文件名无哈希、有一天缓存：统一给样式表链接打版本，
   // 否则用户一天内看到的是旧皮新骨。只改 href 查询串，不改 URL 结构。
-  html = html.replace(/\/(favicon\.(?:svg|ico)|apple-touch-icon\.png)(?:\?v=\d+)?"/g, '/$1?v=206"');
-  html = html.replace(/\/assets\/(hub|hub-unify|network)\.css(?:\?v=\d+)?"/g, '/assets/$1.css?v=206"')
-             .replace(/\/assets\/css\/(style-(?:en|zh))\.css(?:\?v=\d+)?"/g, '/assets/css/$1.css?v=206"');
+  html = html.replace(/\/(favicon\.(?:svg|ico)|apple-touch-icon\.png)(?:\?v=\d+)?"/g, '/$1?v=209"');
+  html = html.replace(/\/assets\/(hub|hub-unify|network)\.css(?:\?v=\d+)?"/g, '/assets/$1.css?v=209"')
+             .replace(/\/assets\/css\/(style-(?:en|zh))\.css(?:\?v=\d+)?"/g, '/assets/css/$1.css?v=209"');
   // [v2.06] 站内截图/OG 图同名换新后浏览器还缓存旧图（max-age 一天）：
   // 全部 shots/ 与 og.png 引用打版本串强制取新图，页面对应关系不变。
-  html = html.replace(/((?:https:\/\/hub\.piccalc\.com)?\/(?:shots\/[^"?]+\.(?:png|webp|jpg)|og\.png))(?:\?v=\d+)?"/g, '$1?v=206"');
+  html = html.replace(/((?:https:\/\/hub\.piccalc\.com)?\/(?:shots\/[^"?]+\.(?:png|webp|jpg)|og\.png))(?:\?v=\d+)?"/g, '$1?v=209"');
   if (!html.includes('class="hubbar"')) return html;
   // [v2.00] 顶栏右侧黄按钮（选定图 ALL 56 TOOLS），与语言框同排；
   // 静态页 258 个文件各自内联顶栏，统一在 wrapper 层注入防漂移。

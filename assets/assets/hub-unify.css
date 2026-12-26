@@ -364,12 +364,12 @@ main.wrap{max-width:1180px!important;margin:0 auto!important;padding:0 24px!impo
 .hero .wrap,.hero>div{max-width:1180px!important;margin:0 auto!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}
 body .ipck-risk-note,body .ipck-hint.warn{background:#2a2312!important;border-color:#8a6a22!important;color:#e8c66a!important}
 body .ipck-panel h2,body .ipck-lookup-head h2{color:#ffc61a!important}
-body a:not(.alltools):not(.ipck-btn){color:#ffc61a}
+body a:not(.alltools):not(.ipck-btn):not(.btn):not(.btn-primary):not(.cta):not(.nav-cta){color:#ffc61a}
 @media(max-width:680px){.hub-mod{padding:0 14px!important}.ipck-main{padding:0 14px 20px!important}main.wrap{padding:0 14px!important}}
 .wrap{max-width:1180px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}
 @media(max-width:680px){.wrap{padding-left:14px!important;padding-right:14px!important}}
 body .hub-mod-sub a.is-active{color:#0a0c10!important}
-body a.alltools,body a.btn,body a.cta,body .ipck-btn:not(:disabled){color:#0a0c10!important}
+body a.alltools,body a.btn,body a.btn-primary,body a.cta,body a.nav-cta,body .ipck-btn.ipck-run-main{color:#0a0c10!important}
 body .ipck-btn:disabled{background:#141a23!important;color:#66727f!important}
 body .ipck-btn:not(.ipck-run-main){background:#1a212d!important;color:#eef2f7!important;border:1px solid #39434f!important}
 body .ipck-btn.ghost{background:transparent!important;color:#b8c2cf!important}

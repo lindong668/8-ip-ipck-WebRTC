@@ -18,6 +18,10 @@
 
 ## 更新日志
 
+### v2.09（2026-12-27）首页黄底按钮黄字看不清修复
+- 根因：全局黄字链接规则 `main a:not(...)` / `body a:not(...)` 没排除 `.btn-primary`，高优先级把黄底按钮文字压成黄色；中英首页「全部 56 工具 / All 56 tools」中招。
+- 修 hub.css + hub-unify.css 两处：黄字规则排除 btn/btn-primary/cta/nav-cta，黄底按钮类统一黑字 `!important`；全站同类黄底（alltools/btn/cta/nav-cta/is-active/图标块/selection/ipck-run-main）逐类核过均为黑字。资产缓存版 206→209 防旧 CSS。URL/canonical/试点/211 条 301 未动。
+
 ### v2.08（2026-12-26）IP 库月度更新防误删 + 手动更新 12 月版
 - token 无 Workflows/Actions 权限，workflow 改不了也手动触发不了；改把 asn-category.json 挪到 assets/ 根（ip.js 新路径优先、旧路径兜底），1 月 1 日 workflow 整目录重建 geo 也删不到类别表。workflow 本地修复稿已备，待 token 加 Workflows 权限后补推。
 - 线上库仍 2026-11 版（12-02 bot 更新被 12-03 仓库重置冲掉），本次本地拉建 2026-12 版推送。

@@ -791,7 +791,7 @@ main code,code{background:#161d28!important;color:#ffd84d!important}
 .article-figure img.article-zoom{background:#10141b!important}
 figure.shot img{background:#10141b!important}
 a{color:#ffc61a}
-main a:not(.btn):not(.cta):not(.nav-cta):not(.alltools):not(.unit-card):not(.card):not(.hubcard){color:#ffc61a}
+main a:not(.btn):not(.btn-primary):not(.cta):not(.nav-cta):not(.alltools):not(.unit-card):not(.card):not(.hubcard){color:#ffc61a}
 .nav-related,.rel-wrap,.nav-relwrap{color:#9aa7b4}
 main li,main p{color:#c3cedb}
 .ipck-risk-note,.ipck-hint.warn{background:#2a2312!important;border-color:#8a6a22!important;color:#e8c66a!important}
@@ -802,5 +802,5 @@ main.guide-en>.info b,.info b{color:#ffc61a!important}
 .nav-cta-row .nav-rev{background:transparent!important;border:1px solid #39434f!important;color:#ffc61a!important}
 table tr{background:transparent!important}
 .matrixtable tr,.labtable tr{background:#10141b!important}
-a.alltools,a.btn,a.cta,a.nav-cta,.alltools,.btn,.cta,.nav-cta{color:#0a0c10!important}
+a.alltools,a.btn,a.btn-primary,a.cta,a.nav-cta,.alltools,.btn,.btn-primary,.cta,.nav-cta{color:#0a0c10!important}
 .hub-mod-sub a.is-active{color:#0a0c10!important}
