@@ -56,9 +56,9 @@ function rewriteIpck(txt, isZh) {
 
 
 // ---------------- v1.8 统一 UI ----------------
-const HUB_ICONS = '<link rel="icon" href="/favicon.svg?v=209" type="image/svg+xml">'
-  + '<link rel="icon" href="/favicon.ico?v=209" sizes="any">'
-  + '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=209">';
+const HUB_ICONS = '<link rel="icon" href="/favicon.svg?v=210" type="image/svg+xml">'
+  + '<link rel="icon" href="/favicon.ico?v=210" sizes="any">'
+  + '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=210">';
 const HUB_CSS_LINK = '<link rel="stylesheet" href="/assets/hub-unify.css">';
 
 // 8 号 handler 返回 nonce-based CSP：style-src 'nonce-xxx'。
@@ -457,21 +457,44 @@ function injectBrand(html) {
 
 // [v1.83] 手机端导航布局：品牌左上、语言右上、菜单整排在下。
 // hub.css 有 1 天缓存，关键布局内联注入，避免用户手机一天内看不到新版。
-const NAV_MOBILE_STYLE = '<style>@media(max-width:680px){'
-  + '.hubbar{gap:10px!important;padding:8px 14px 10px!important}'
+// [v2.10] 手机端五大类改两行大按钮：第一行在线工具/IP查询/域名解析查询，
+// 第二行导航目录/实测实验室；17px 加粗、48px 高。只有当前选中页黄框黄字，
+// 其余白字中性边框（用户 2026-12-31 定版，IP/DNS 不常驻高亮）。
+const NAV_MOBILE_CSS = '@media(max-width:680px){'
+  + '.hubbar{gap:10px!important;padding:8px 14px 12px!important}'
   + '.hubbar .brand{order:1}.hubbar .brand-word{font-size:19px}.hubbar .brand-mark{width:32px;height:32px}.hubbar .brand-sub{font-size:7.5px}.alltools{display:none!important}.hubbar .lang{order:2;margin-left:auto!important}'
-  + '.hubnav{order:3!important;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:14px!important;overflow-x:auto;scrollbar-width:none}'
-  + '.hubnav::-webkit-scrollbar{display:none}.hubnav a{font-size:12px!important;letter-spacing:.07em!important;font-weight:800!important;color:#eef2f7!important}}'
-  + '</style>';
-function injectNavStyle(html, csp) {
+  + '.hubnav{order:3!important;flex:1 1 100%!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px!important;overflow:visible!important}'
+  + '.hubnav a{display:flex!important;align-items:center;justify-content:center;min-height:48px;padding:6px 4px;box-sizing:border-box;text-align:center;line-height:1.25;font-size:17px!important;letter-spacing:0!important;font-weight:800!important;color:#fff!important;background:#10141b;border:1px solid #39434f;border-radius:8px;text-decoration:none;white-space:normal!important;overflow-wrap:anywhere}'
+  + '.hubnav a:nth-child(1){order:1;grid-column:span 2}.hubnav a:nth-child(3){order:2;grid-column:span 2}.hubnav a:nth-child(4){order:3;grid-column:span 2}'
+  + '.hubnav a:nth-child(2){order:4;grid-column:span 3}.hubnav a:nth-child(5){order:5;grid-column:span 3}'
+  + '.hubnav a:nth-child(4){font-size:15px!important}.hubnav a.is-active{color:#ffc61a!important;border:2px solid #ffc61a!important;background:#1a1608!important}'
+  + '}';
+const NAV_MOBILE_STYLE = '<style>' + NAV_MOBILE_CSS + '</style>';
+// 当前页所属大类：给对应导航链接打 is-active（黄框只给选中页）。
+function markNavActive(html, pathname) {
+  const p = pathname || '/';
+  const zh = p === '/zh/' || p.startsWith('/zh/');
+  const base = zh ? '/zh' : '';
+  let active = null;
+  if (p.startsWith(base + '/tools/')) active = base + '/tools/';
+  else if (p.startsWith(base + '/nav/')) active = base + '/nav/';
+  else if (p.startsWith(base + '/network/')) active = base + '/network/';
+  else if (p.startsWith(base + '/dns/') || p.startsWith(base + '/guides/dns/')) active = base + '/dns/';
+  else if (p.startsWith(base + '/lab/')) active = base + '/lab/';
+  if (!active) return html;
+  return html.replace('<nav class="hubnav">', '<nav class="hubnav">')
+    .replace('<a href="' + active + '">', '<a href="' + active + '" class="is-active" aria-current="page">');
+}
+function injectNavStyle(html, csp, pathname) {
+  html = markNavActive(html, pathname);
   // [v2.00] CSS 文件名无哈希、有一天缓存：统一给样式表链接打版本，
   // 否则用户一天内看到的是旧皮新骨。只改 href 查询串，不改 URL 结构。
-  html = html.replace(/\/(favicon\.(?:svg|ico)|apple-touch-icon\.png)(?:\?v=\d+)?"/g, '/$1?v=209"');
-  html = html.replace(/\/assets\/(hub|hub-unify|network)\.css(?:\?v=\d+)?"/g, '/assets/$1.css?v=209"')
-             .replace(/\/assets\/css\/(style-(?:en|zh))\.css(?:\?v=\d+)?"/g, '/assets/css/$1.css?v=209"');
+  html = html.replace(/\/(favicon\.(?:svg|ico)|apple-touch-icon\.png)(?:\?v=\d+)?"/g, '/$1?v=210"');
+  html = html.replace(/\/assets\/(hub|hub-unify|network)\.css(?:\?v=\d+)?"/g, '/assets/$1.css?v=210"')
+             .replace(/\/assets\/css\/(style-(?:en|zh))\.css(?:\?v=\d+)?"/g, '/assets/css/$1.css?v=210"');
   // [v2.06] 站内截图/OG 图同名换新后浏览器还缓存旧图（max-age 一天）：
   // 全部 shots/ 与 og.png 引用打版本串强制取新图，页面对应关系不变。
-  html = html.replace(/((?:https:\/\/hub\.piccalc\.com)?\/(?:shots\/[^"?]+\.(?:png|webp|jpg)|og\.png))(?:\?v=\d+)?"/g, '$1?v=209"');
+  html = html.replace(/((?:https:\/\/hub\.piccalc\.com)?\/(?:shots\/[^"?]+\.(?:png|webp|jpg)|og\.png))(?:\?v=\d+)?"/g, '$1?v=210"');
   if (!html.includes('class="hubbar"')) return html;
   // [v2.00] 顶栏右侧黄按钮（选定图 ALL 56 TOOLS），与语言框同排；
   // 静态页 258 个文件各自内联顶栏，统一在 wrapper 层注入防漂移。
@@ -503,7 +526,7 @@ export default {
       const ct0 = res.headers.get('Content-Type') || '';
       if (ct0.startsWith('text/html')) {
         const html0 = await res.text();
-        body = html0.includes('<body') ? injectNavStyle(injectBrand(injectFooterDisclaimer(html0)), res.headers.get('Content-Security-Policy')) : html0;
+        body = html0.includes('<body') ? injectNavStyle(injectBrand(injectFooterDisclaimer(html0)), res.headers.get('Content-Security-Policy'), new URL(req.url).pathname) : html0;
         injectedChanged = body !== html0;
       }
     }

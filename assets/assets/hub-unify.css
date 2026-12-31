@@ -432,3 +432,16 @@ body .ipck-lookup-row input:disabled{background:#0b0f16!important;color:#9aa7b4!
 body .btn:disabled{background:#3a2f14!important;color:#ffd84d!important;opacity:1!important;cursor:wait}
 body .ghost:disabled,body button:disabled{opacity:1}
 body input:disabled,body select:disabled,body textarea:disabled{color:#9aa7b4!important;opacity:1!important}
+
+/* [v2.10] 手机端五大类两行大按钮，选中页才黄框黄字（与 src/index.js 内联同款） */
+@media(max-width:680px){
+.hubnav{order:3;flex:1 1 100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;overflow:visible}
+.hubnav a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 4px;box-sizing:border-box;text-align:center;line-height:1.25;font-size:17px;letter-spacing:0;font-weight:800;color:#fff;background:#10141b;border:1px solid #39434f;border-radius:8px;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
+.hubnav a:nth-child(1){order:1;grid-column:span 2}
+.hubnav a:nth-child(3){order:2;grid-column:span 2}
+.hubnav a:nth-child(4){order:3;grid-column:span 2}
+.hubnav a:nth-child(2){order:4;grid-column:span 3}
+.hubnav a:nth-child(5){order:5;grid-column:span 3}
+.hubnav a:nth-child(4){font-size:15px}
+.hubnav a.is-active{color:#ffc61a;border:2px solid #ffc61a;background:#1a1608}
+}

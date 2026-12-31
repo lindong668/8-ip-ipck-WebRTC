@@ -18,6 +18,10 @@
 
 ## 更新日志
 
+### v2.10（2026-12-31）手机端五大类导航两行大按钮
+- 用户手机实测：顶部五大类字太小，IP 查询/域名解析查询注意不到。手机端（≤680px）改两行大按钮：第一行在线工具/IP 查询/域名解析查询，第二行导航目录/实测实验室，17px 加粗、48px 高、带边框底色；只有当前选中页黄框黄字，其余白字中性边框，IP/DNS 不常驻高亮。桌面端不变，英文版同理。
+- 实现：src/index.js wrapper 内联样式 + 按路径给选中链接打 is-active，hub.css/hub-unify.css 同步同款；资产缓存版 209→210。推送前已同步远端 2026-12-28 周度 DNS bot 更新，URL/canonical/试点/211 条 301 未动。
+
 ### v2.09（2026-12-27）首页黄底按钮黄字看不清修复
 - 根因：全局黄字链接规则 `main a:not(...)` / `body a:not(...)` 没排除 `.btn-primary`，高优先级把黄底按钮文字压成黄色；中英首页「全部 56 工具 / All 56 tools」中招。
 - 修 hub.css + hub-unify.css 两处：黄字规则排除 btn/btn-primary/cta/nav-cta，黄底按钮类统一黑字 `!important`；全站同类黄底（alltools/btn/cta/nav-cta/is-active/图标块/selection/ipck-run-main）逐类核过均为黑字。资产缓存版 206→209 防旧 CSS。URL/canonical/试点/211 条 301 未动。
