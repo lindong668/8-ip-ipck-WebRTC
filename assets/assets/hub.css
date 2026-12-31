@@ -808,7 +808,7 @@ a.alltools,a.btn,a.btn-primary,a.cta,a.nav-cta,.alltools,.btn,.btn-primary,.cta,
 /* [v2.11] 手机端五大类两行按钮（缩小版），选中页才黄框黄字（与 src/index.js 内联同款） */
 @media(max-width:680px){
 .hubnav{order:3;flex:1 1 100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;overflow:visible}
-.hubnav a{display:flex;align-items:center;justify-content:center;min-height:38px;padding:4px 3px;box-sizing:border-box;text-align:center;line-height:1.25;font-size:14px;letter-spacing:0;font-weight:800;color:#fff;background:#39434f;border:none;border-radius:0;text-decoration:none;white-space:normal;overflow-wrap:anywhere;position:relative;isolation:isolate;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.hubnav a{display:flex;align-items:center;justify-content:center;min-height:36px;padding:4px 3px;box-sizing:border-box;text-align:center;line-height:1.25;font-size:14px;letter-spacing:0;font-weight:800;color:#fff;background:#39434f;border:none;border-radius:0;text-decoration:none;white-space:normal;overflow-wrap:anywhere;position:relative;isolation:isolate;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
 .hubnav a:nth-child(1){order:1;grid-column:span 2}
 .hubnav a:nth-child(3){order:2;grid-column:span 2}
 .hubnav a:nth-child(4){order:3;grid-column:span 2}
