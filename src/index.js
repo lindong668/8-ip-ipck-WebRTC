@@ -464,10 +464,13 @@ const NAV_MOBILE_CSS = '@media(max-width:680px){'
   + '.hubbar{gap:10px!important;padding:8px 14px 12px!important}'
   + '.hubbar .brand{order:1}.hubbar .brand-word{font-size:19px}.hubbar .brand-mark{width:32px;height:32px}.hubbar .brand-sub{font-size:7.5px}.alltools{display:none!important}.hubbar .lang{order:2;margin-left:auto!important}'
   + '.hubnav{order:3!important;flex:1 1 100%!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px!important;overflow:visible!important}'
-  + '.hubnav a{display:flex!important;align-items:center;justify-content:center;min-height:38px;padding:4px 3px;box-sizing:border-box;text-align:center;line-height:1.25;font-size:14px!important;letter-spacing:0!important;font-weight:800!important;color:#fff!important;background:#10141b;border:1px solid #39434f;border-radius:8px;text-decoration:none;white-space:normal!important;overflow-wrap:anywhere}'
+  + '.hubnav a{display:flex!important;align-items:center;justify-content:center;min-height:38px;padding:4px 3px;box-sizing:border-box;text-align:center;line-height:1.25;font-size:14px!important;letter-spacing:0!important;font-weight:800!important;color:#fff!important;background:#39434f;border:none;border-radius:0;text-decoration:none;white-space:normal!important;overflow-wrap:anywhere;position:relative;isolation:isolate;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}'
   + '.hubnav a:nth-child(1){order:1;grid-column:span 2}.hubnav a:nth-child(3){order:2;grid-column:span 2}.hubnav a:nth-child(4){order:3;grid-column:span 2}'
   + '.hubnav a:nth-child(2){order:4;grid-column:span 3}.hubnav a:nth-child(5){order:5;grid-column:span 3}'
-  + '.hubnav a:nth-child(4){font-size:13px!important}.hubnav a.is-active{color:#ffc61a!important;border:2px solid #ffc61a!important;background:#1a1608!important}'
+  + '.hubnav a:nth-child(4){font-size:13px!important}'
+  + '.hubnav a::before{content:"";position:absolute;inset:1px;z-index:-1;background:#10141b;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}'
+  + '.hubnav a.is-active{color:#ffc61a!important;background:#ffc61a!important}'
+  + '.hubnav a.is-active::before{inset:2px;background:#1a1608;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}'
   + '}';
 const NAV_MOBILE_STYLE = '<style>' + NAV_MOBILE_CSS + '</style>';
 // 当前页所属大类：给对应导航链接打 is-active（黄框只给选中页）。
